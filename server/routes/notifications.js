@@ -1,11 +1,12 @@
 const express = require('express');
 const router = express.Router();
 const { db, admin } = require('../firebase-admin');
-const { verifyStaffOrAdmin } = require('../middleware/verifyFirebaseToken');
+const { verifyFirebaseToken, verifyStaffOrAdmin } = require('../middleware/verifyFirebaseToken');
 
 const fs = require('fs');
 const path = require('path');
 const { runJobDeadlineScheduler, parseToIsoDate, getTodayIsoDate } = require('../services/jobAlertScheduler');
+const { resolveCacheDir } = require('../utils/planUtils');
 
 // Helper to broadcast FCM Push Notifications to registered mobile devices
 async function sendFcmPushToAll(title, body, actionUrl = '', notifId = '') {
@@ -72,8 +73,8 @@ async function sendFcmPushToAll(title, body, actionUrl = '', notifId = '') {
   }
 }
 
-// Cache configuration to protect Firestore daily read quota
-const NOTIFS_CACHE_PATH = path.join(__dirname, '../cache/notifications-cache.json');
+// Cache configuration to protect Firestore daily read quota (serverless-safe via /tmp)
+const NOTIFS_CACHE_PATH = path.join(resolveCacheDir(path.join(__dirname, '../cache'), 'notifications'), 'notifications-cache.json');
 let inMemoryNotifsCache = null;
 let lastCacheFetchTime = 0;
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes cache TTL
@@ -155,8 +156,8 @@ router.get('/', async (req, res) => {
   }
 });
 
-// POST /api/notifications/job-alerts/scan - Manually trigger job deadline scan & cleanup
-router.post('/job-alerts/scan', async (req, res) => {
+// POST /api/notifications/job-alerts/scan - Manually trigger job deadline scan & cleanup (Admin/Staff)
+router.post('/job-alerts/scan', verifyStaffOrAdmin('news'), async (req, res) => {
   try {
     const result = await runJobDeadlineScheduler();
     res.json(result);
@@ -207,10 +208,10 @@ router.post('/admin', verifyStaffOrAdmin('news'), async (req, res) => {
   }
 });
 
-// POST /api/notifications/fcm-token - Register device FCM token for native push notifications
-router.post('/fcm-token', async (req, res) => {
+// POST /api/notifications/fcm-token - Register device FCM token for authenticated user
+router.post('/fcm-token', verifyFirebaseToken, async (req, res) => {
   try {
-    const { token, platform, userId } = req.body;
+    const { token, platform } = req.body;
     if (!token || typeof token !== 'string') {
       return res.status(400).json({ error: 'FCM token is required' });
     }
@@ -219,7 +220,7 @@ router.post('/fcm-token', async (req, res) => {
     await db.collection('fcm_tokens').doc(docId).set({
       token: token.trim(),
       platform: platform || 'android',
-      userId: userId || 'anonymous',
+      userId: req.user.uid,
       updatedAt: new Date().toISOString()
     }, { merge: true });
 

@@ -1,9 +1,10 @@
 const { db } = require('../firebase-admin');
 const fs = require('fs');
 const path = require('path');
+const { resolveCacheDir } = require('../utils/planUtils');
 
 const JOBS_CACHE_DOC = db.collection('jobs').doc('cache');
-const LOCAL_JOBS_CACHE_PATH = path.join(__dirname, '../cache/jobs-cache.json');
+const LOCAL_JOBS_CACHE_PATH = path.join(resolveCacheDir(path.join(__dirname, '../cache'), 'jobs'), 'jobs-cache.json');
 
 // In-memory cache for jobs to protect Firestore quota
 let inMemoryJobsCache = null;

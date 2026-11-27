@@ -96,37 +96,37 @@ const MOTIVATIONAL_MORNING_MESSAGES = [
   {
     title: '☀️ CG Guru: आज का Daily MCQ Test तैयार है!',
     body: '10 मिनट अभ्यास करें और अपनी तैयारी जांचें। आपकी मेहनत ही आपकी रैंक तय करेगी! 🎯',
-    url: '/tests'
+    url: '/?tab=practice'
   },
   {
     title: '🏆 Target CG Exams: रोज़ 15 मिनट अभ्यास',
     body: 'नियमित अभ्यास करने वाले छात्र ही मेरिट लिस्ट में आते हैं। आज का टेस्ट अभी शुरू करें!',
-    url: '/tests'
+    url: '/?tab=practice'
   },
   {
     title: '📚 CG GK & Current Affairs Live',
     body: 'नए महत्वपूर्ण प्रश्न अपडेट हो चुके हैं। 5 सवाल हल करके अपनी तैयारी परखें ⚡',
-    url: '/tests'
+    url: '/?tab=practice'
   },
   {
     title: '🔥 Daily Practice Streak जारी रखें!',
     body: 'आज का क्विज़ हल करें और अपनी लगातार पढ़ाई की स्ट्रीक को आगे बढ़ाएं 🚀',
-    url: '/tests'
+    url: '/?tab=practice'
   },
   {
     title: '💡 Exam Preparation Booster',
     body: 'सिलेबस के अनुसार महत्वपूर्ण MCQs उपलब्ध हैं। अपनी कमज़ोरियों को मज़बूती में बदलें!',
-    url: '/syllabus'
+    url: '/?tab=syllabus'
   },
   {
     title: '⚡ Quick 5-Minute Challenge',
     body: 'क्या आप आज 5 में से 5 सही उत्तर दे सकते हैं? टेस्ट शुरू करें और खुद को चुनौती दें!',
-    url: '/tests'
+    url: '/?tab=practice'
   },
   {
     title: '📝 Weekly Practice & Revision',
     body: 'सप्ताह भर की तैयारी का आंकलन करें। CG Guru पर नया फुल लेंथ मॉक टेस्ट दें 🌟',
-    url: '/tests'
+    url: '/?tab=practice'
   }
 ];
 
@@ -134,32 +134,32 @@ const MOTIVATIONAL_EVENING_MESSAGES = [
   {
     title: '🔥 Streak Alert: आज का अभ्यास बाकी है!',
     body: 'सोने से पहले 5 मिनट में आज का टेस्ट पूरा करें और अपनी डेली स्ट्रीक टूटने न दें ⏳',
-    url: '/tests'
+    url: '/?tab=practice'
   },
   {
     title: '🧠 Evening Revision: दिनभर की पढ़ाई का टेस्ट लें',
     body: 'आज जो भी पढ़ा, उसके 10 प्रश्न हल करके देखें कितना याद रहा! 🎯',
-    url: '/tests'
+    url: '/?tab=practice'
   },
   {
     title: '⚡ 5-Minute Quick Quiz Break',
     body: 'दिनभर की थकान के बाद 5 आसान सवालों का जवाब देकर अपना स्कोर और रैंक सुधारें 🏆',
-    url: '/tests'
+    url: '/?tab=practice'
   },
   {
     title: '🎯 CG Guru Mock Test Series',
     body: 'हज़ारों छात्र अभ्यास कर रहे हैं। अपनी राज्य स्तरीय रैंक देखने के लिए टेस्ट दें!',
-    url: '/tests'
+    url: '/?tab=practice'
   },
   {
     title: '📖 सोने से पहले 1 छोटा टेस्ट',
     body: 'हर रोज़ का छोटा प्रयास ही परीक्षा के दिन बड़ी रैंक दिलाता है। शुभ रात्रि अभ्यास करें ✨',
-    url: '/tests'
+    url: '/?tab=practice'
   },
   {
     title: '🔥 Daily Practice: Streak Protection',
     body: 'सिर्फ 5 मिनट निकालें, सवाल हल करें और अपनी तैयारी को सबसे आगे रखें 🚀',
-    url: '/tests'
+    url: '/?tab=practice'
   },
   {
     title: '📊 अपनी रैंक और प्रगति देखें',
@@ -286,7 +286,7 @@ export const scheduleJobDeadlineNotifications = async (notifs: any[]) => {
             allowWhileIdle: true
           },
           sound: 'default',
-          extra: { url: notif.actionUrl || '/jobs' }
+          extra: { url: notif.actionUrl || '/?tab=jobs' }
         });
       }
 
@@ -307,7 +307,7 @@ export const scheduleJobDeadlineNotifications = async (notifs: any[]) => {
             allowWhileIdle: true
           },
           sound: 'default',
-          extra: { url: notif.actionUrl || '/jobs' }
+          extra: { url: notif.actionUrl || '/?tab=jobs' }
         });
       }
     }

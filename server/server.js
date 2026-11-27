@@ -90,12 +90,20 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({
+  limit: '10mb',
+  verify: (req, res, buf) => {
+    if (req.originalUrl && req.originalUrl.startsWith('/api/payment/webhook')) {
+      req.rawBody = buf;
+    }
+  }
+}));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Apply general rate limiting across all API routes
 app.use('/api', generalRateLimiter);
 app.use('/api/user/send-otp', otpRateLimiter);
+app.use('/api/user/verify-otp', otpRateLimiter);
 
 // Direct redirect for Android App APK to reliable CDN
 const DEFAULT_APK_DOWNLOAD_URL = 'https://raw.githubusercontent.com/Master-abhi/StudyAI/main/cgguru.apk';

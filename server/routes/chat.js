@@ -2,10 +2,11 @@ const express = require('express');
 const router = express.Router();
 const { chat, chatStream } = require('../services/aiManager');
 const { db } = require('../firebase-admin');
-const { optionalFirebaseToken, verifyFirebaseToken } = require('../middleware/verifyFirebaseToken');
+const { verifyFirebaseToken } = require('../middleware/verifyFirebaseToken');
 const { aiRateLimiter } = require('../middleware/rateLimiter');
+const { isUserPlanActive } = require('../utils/planUtils');
 
-router.post('/', optionalFirebaseToken, aiRateLimiter, async (req, res) => {
+router.post('/', verifyFirebaseToken, aiRateLimiter, async (req, res) => {
   try {
     const { message, examName, language, history, stream } = req.body;
 
@@ -18,7 +19,7 @@ router.post('/', optionalFirebaseToken, aiRateLimiter, async (req, res) => {
       try {
         const userDoc = await db.collection('users').doc(req.user.uid).get();
         const userData = userDoc.exists ? userDoc.data() : {};
-        const isPaid = userData.isPaid === true || userData.plan === 'paid';
+        const isPaid = isUserPlanActive(userData);
         
         if (!isPaid) {
           const now = new Date();

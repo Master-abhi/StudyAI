@@ -100,31 +100,27 @@ router.get('/subjects', async (req, res) => {
 router.get('/topics', async (req, res) => {
   try {
     const userId = req.user.uid;
-    const subject = req.query.subject;
+    const subject = cleanDocId(req.query.subject, '');
     let topics = [];
 
     if (subject) {
-      try {
-        const snapshot = await db.collection('analytics')
-          .doc(userId)
-          .collection('subjects')
-          .doc(subject)
-          .collection('topics')
-          .get();
-        topics = snapshot.docs.map(d => {
-          const t = d.data();
-          return {
-            name: d.id,
-            total: t.total || 0,
-            correct: t.correct || 0,
-            accuracy: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0,
-            status: t.total > 0 ? (t.correct / t.total >= 0.75 ? 'strong' : t.correct / t.total < 0.5 ? 'weak' : 'average') : 'average',
-            ...t
-          };
-        });
-      } catch (e) {
-        console.error('[Analytics] Topics read error:', e.message);
-      }
+      const snapshot = await db.collection('analytics')
+        .doc(userId)
+        .collection('subjects')
+        .doc(subject)
+        .collection('topics')
+        .get();
+      topics = snapshot.docs.map(d => {
+        const t = d.data();
+        return {
+          name: d.id,
+          total: t.total || 0,
+          correct: t.correct || 0,
+          accuracy: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0,
+          status: t.total > 0 ? (t.correct / t.total >= 0.75 ? 'strong' : t.correct / t.total < 0.5 ? 'weak' : 'average') : 'average',
+          ...t
+        };
+      });
     }
 
     res.json(topics);
@@ -143,38 +139,34 @@ router.post('/record', async (req, res) => {
       return res.json({ success: true, skipped: true });
     }
 
-    try {
-      const recordRef = db.collection('analytics').doc(userId);
-      const subjRef = db.collection('analytics').doc(userId).collection('subjects').doc(record.subject);
-      const topicRef = record.topic ? subjRef.collection('topics').doc(record.topic) : null;
+    const recordRef = db.collection('analytics').doc(userId);
+    const subjRef = db.collection('analytics').doc(userId).collection('subjects').doc(record.subject);
+    const topicRef = record.topic ? subjRef.collection('topics').doc(record.topic) : null;
 
-      const batch = db.batch();
-      batch.set(recordRef, {
+    const batch = db.batch();
+    batch.set(recordRef, {
+      lastUpdated: admin.firestore.FieldValue.serverTimestamp(),
+      totalStudyTime: admin.firestore.FieldValue.increment(record.studyTime),
+      totalAttempted: admin.firestore.FieldValue.increment(record.total),
+    }, { merge: true });
+
+    if (record.subject) {
+      batch.set(subjRef, {
+        total: admin.firestore.FieldValue.increment(record.total),
+        correct: admin.firestore.FieldValue.increment(record.correct),
         lastUpdated: admin.firestore.FieldValue.serverTimestamp(),
-        totalStudyTime: admin.firestore.FieldValue.increment(record.studyTime),
-        totalAttempted: admin.firestore.FieldValue.increment(record.total),
       }, { merge: true });
-
-      if (record.subject) {
-        batch.set(subjRef, {
-          total: admin.firestore.FieldValue.increment(record.total),
-          correct: admin.firestore.FieldValue.increment(record.correct),
-          lastUpdated: admin.firestore.FieldValue.serverTimestamp(),
-        }, { merge: true });
-      }
-
-      if (topicRef) {
-        batch.set(topicRef, {
-          total: admin.firestore.FieldValue.increment(record.total),
-          correct: admin.firestore.FieldValue.increment(record.correct),
-          lastUpdated: admin.firestore.FieldValue.serverTimestamp(),
-        }, { merge: true });
-      }
-
-      await batch.commit();
-    } catch (e) {
-      console.error('[Analytics] Record write error:', e.message);
     }
+
+    if (topicRef) {
+      batch.set(topicRef, {
+        total: admin.firestore.FieldValue.increment(record.total),
+        correct: admin.firestore.FieldValue.increment(record.correct),
+        lastUpdated: admin.firestore.FieldValue.serverTimestamp(),
+      }, { merge: true });
+    }
+
+    await batch.commit();
 
     res.json({ success: true });
   } catch (err) {

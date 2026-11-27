@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { admin, db } = require('../firebase-admin');
 const { verifyFirebaseToken } = require('../middleware/verifyFirebaseToken');
+const { sanitizeDocId } = require('../utils/planUtils');
 
 // Import calculations engine
 const {
@@ -70,7 +71,8 @@ router.post('/log-event', async (req, res) => {
     });
 
     // 2. Increment topic progress totals
-    const masteryRef = db.collection('topic_mastery').doc(`${userId}_${topicId}`);
+    const safeTopicId = sanitizeDocId(topicId, 'general');
+    const masteryRef = db.collection('topic_mastery').doc(`${userId}_${safeTopicId}`);
     const updatePayload = {
       userId,
       examId,
@@ -90,13 +92,13 @@ router.post('/log-event', async (req, res) => {
     // Commit updates
     await batch.commit();
 
-    // 3. Re-evaluate topic status and recalculate mastery
+    // 3. Re-evaluate topic status and recalculate mastery (post-commit counts already include the increment)
     const currentDoc = await masteryRef.get();
     const cur = currentDoc.exists ? currentDoc.data() : {};
     
     const accuracy = cur.accuracy || 0;
-    const notesCount = (cur.notesReadCount || 0) + (activityType === 'read_notes' ? 1 : 0);
-    const videoCount = (cur.videosWatchedCount || 0) + (activityType === 'watch_video' ? 1 : 0);
+    const notesCount = cur.notesReadCount || 0;
+    const videoCount = cur.videosWatchedCount || 0;
     const mcqsCount = cur.totalMcqsAttempted || 0;
     const avgResponseTime = cur.averageResponseTimeMs || 0;
     const revisionCount = cur.revisionCount || 0;
@@ -169,7 +171,8 @@ router.post('/log-mcq-attempt', async (req, res) => {
     });
 
     // 2. Fetch current mastery aggregates
-    const masteryRef = db.collection('topic_mastery').doc(`${userId}_${topicId}`);
+    const safeTopicId = sanitizeDocId(topicId, 'general');
+    const masteryRef = db.collection('topic_mastery').doc(`${userId}_${safeTopicId}`);
     const doc = await masteryRef.get();
     const cur = doc.exists ? doc.data() : {};
 
@@ -251,7 +254,8 @@ router.post('/log-revision', async (req, res) => {
     }
 
     const timestamp = admin.firestore.FieldValue.serverTimestamp();
-    const srRef = db.collection('spaced_repetition').doc(`${userId}_${topicId}`);
+    const safeTopicId = sanitizeDocId(topicId, 'general');
+    const srRef = db.collection('spaced_repetition').doc(`${userId}_${safeTopicId}`);
     const srDoc = await srRef.get();
     const sr = srDoc.exists ? srDoc.data() : {};
 

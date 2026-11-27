@@ -3,6 +3,7 @@ const router = express.Router();
 const multer = require('multer');
 const { admin, db, bucket } = require('../firebase-admin');
 const { safeFirestoreQuery } = require('../services/firestoreCache');
+const { isUserPlanActive } = require('../utils/planUtils');
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -33,6 +34,8 @@ router.post('/send-otp', async (req, res) => {
       otp: otpCode,
       expiresAt: admin.firestore.Timestamp.fromDate(expiresAt),
       verified: false,
+      consumed: false,
+      attempts: 0,
       updatedAt: admin.firestore.FieldValue.serverTimestamp()
     });
 
@@ -74,7 +77,14 @@ router.post('/verify-otp', async (req, res) => {
       return res.status(400).json({ error: 'OTP has expired. Please request a new one.' });
     }
 
+    if ((data.attempts || 0) >= 5) {
+      return res.status(429).json({ error: 'Too many invalid OTP attempts. Please request a new OTP.' });
+    }
+
     if (data.otp !== cleanOtp) {
+      await db.collection('otps').doc(cleanMobile).update({
+        attempts: admin.firestore.FieldValue.increment(1)
+      });
       return res.status(400).json({ error: 'Invalid OTP code. Please try again.' });
     }
 
@@ -273,14 +283,21 @@ router.post('/session/verify', async (req, res) => {
     }
     const cleanType = (deviceType === 'desktop' || deviceType === 'mobile') ? deviceType : 'desktop';
 
-    // Admin & Staff bypass: Admins and staff can log in on multiple devices without restrictions
+    const userDocRef = db.collection('users').doc(req.user.uid);
+    const userDoc = await userDocRef.get();
+    const data = userDoc.exists ? userDoc.data() : {};
+
+    // Admin & Staff bypass: rely on verified custom claims, verified primary admin email, or Firestore role
     const isAdminOrStaff = !!(
-      req.user && (
+      (req.user && (
         req.user.admin ||
         req.user.staff ||
-        req.user.email === 'a8hi.sao@gmail.com' ||
-        req.user.email?.endsWith('@studyworld.app')
-      )
+        (req.user.email === 'a8hi.sao@gmail.com' && req.user.email_verified === true)
+      )) ||
+      data.role === 'admin' ||
+      data.role === 'staff' ||
+      data.isAdmin === true ||
+      data.isStaff === true
     );
     if (isAdminOrStaff) {
       return res.json({
@@ -292,9 +309,6 @@ router.post('/session/verify', async (req, res) => {
       });
     }
 
-    const userDocRef = db.collection('users').doc(req.user.uid);
-    const userDoc = await userDocRef.get();
-    const data = userDoc.exists ? userDoc.data() : {};
     const activeDevices = data.activeDevices || {};
 
     const mobileSlot = activeDevices.mobile || null;
@@ -342,8 +356,7 @@ router.post('/session/register', async (req, res) => {
       req.user && (
         req.user.admin ||
         req.user.staff ||
-        req.user.email === 'a8hi.sao@gmail.com' ||
-        req.user.email?.endsWith('@studyworld.app')
+        (req.user.email === 'a8hi.sao@gmail.com' && req.user.email_verified === true)
       )
     );
     if (isAdminOrStaff) {
@@ -432,7 +445,16 @@ router.post('/session/logout', async (req, res) => {
 router.get('/data', async (req, res) => {
   try {
     const doc = await db.collection('users').doc(req.user.uid).get();
-    res.json(doc.exists ? doc.data() : {});
+    if (!doc.exists) {
+      return res.json({});
+    }
+    const data = doc.data();
+    const isActive = isUserPlanActive(data);
+    res.json({
+      ...data,
+      isPaid: isActive,
+      plan: isActive ? 'paid' : 'free'
+    });
   } catch (err) {
     console.error('[User Data] Read error:', err.message);
     res.status(500).json({ error: 'Failed to load user data' });
@@ -440,36 +462,9 @@ router.get('/data', async (req, res) => {
 });
 
 router.post('/upgrade-plan', async (req, res) => {
-  try {
-    if (!req.user || !req.user.uid) {
-      return res.status(401).json({ error: 'Authentication required' });
-    }
-    const uid = req.user.uid;
-    const { planDuration = '6_months', price = 99 } = req.body || {};
-    
-    // Calculate expiry date
-    const now = new Date();
-    const expiryDate = new Date();
-    if (planDuration === '1_year') {
-      expiryDate.setFullYear(now.getFullYear() + 1);
-    } else {
-      expiryDate.setMonth(now.getMonth() + 6);
-    }
-
-    await db.collection('users').doc(uid).set({
-      plan: 'paid',
-      isPaid: true,
-      planDuration,
-      planPrice: price,
-      planActivatedAt: admin.firestore.FieldValue.serverTimestamp(),
-      planExpiresAt: admin.firestore.Timestamp.fromDate(expiryDate)
-    }, { merge: true });
-    console.log(`[User Plan Upgrade] User ${uid} upgraded to Pro Pass (${planDuration}, ₹${price}) ✅`);
-    res.json({ success: true, plan: 'paid', isPaid: true, planDuration, message: 'Pro Pass activated successfully' });
-  } catch (err) {
-    console.error('[Upgrade Plan Error]:', err.message);
-    res.status(500).json({ error: 'Failed to upgrade plan' });
-  }
+  return res.status(403).json({
+    error: 'Direct plan upgrades are disabled. Complete payment verification via /api/payment/verify-payment.'
+  });
 });
 
 router.post('/sync', async (req, res) => {
@@ -534,11 +529,14 @@ router.post('/sync', async (req, res) => {
           verified = true;
         }
 
-        // Check 2: Check fallback internal OTP verification in Firestore
+        // Check 2: Check fallback internal OTP verification in Firestore (must be unexpired & unconsumed)
         if (!verified) {
           const otpDoc = await db.collection('otps').doc(cleanMobile).get();
-          if (otpDoc.exists && otpDoc.data().verified === true) {
+          const otpData = otpDoc.exists ? otpDoc.data() : null;
+          const otpExpiresAt = otpData?.expiresAt?.toDate ? otpData.expiresAt.toDate() : null;
+          if (otpData && otpData.verified === true && !otpData.consumed && (!otpExpiresAt || otpExpiresAt > new Date())) {
             verified = true;
+            await db.collection('otps').doc(cleanMobile).delete().catch(() => {});
           }
         }
 
@@ -708,7 +706,14 @@ router.post('/upload-avatar', upload.single('avatar'), async (req, res) => {
       return res.status(400).json({ error: 'Please upload an image file.' });
     }
 
-    const fileExtension = req.file.originalname.split('.').pop() || 'png';
+    const mimeExtMap = {
+      'image/jpeg': 'jpg',
+      'image/jpg': 'jpg',
+      'image/png': 'png',
+      'image/webp': 'webp',
+      'image/gif': 'gif'
+    };
+    const fileExtension = mimeExtMap[req.file.mimetype] || 'png';
     const storageFileName = `avatars/avatar-${req.user.uid}-${Date.now()}.${fileExtension}`;
     const fileRef = bucket.file(storageFileName);
 

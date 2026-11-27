@@ -3,7 +3,8 @@ const router = express.Router();
 const { getCachedNews } = require('../services/newsService');
 const ai = require('../services/aiManager');
 const { admin, db } = require('../firebase-admin');
-const { verifyFirebaseToken } = require('../middleware/verifyFirebaseToken');
+const { verifyFirebaseToken, verifyStaffOrAdmin, optionalFirebaseToken } = require('../middleware/verifyFirebaseToken');
+const { aiRateLimiter } = require('../middleware/rateLimiter');
 const crypto = require('crypto');
 
 function verifyRefreshSecret(req, res, next) {
@@ -36,22 +37,24 @@ router.get('/', async (req, res) => {
     const { category, includeJobs, admin: isAdminView } = req.query;
 
     if (isAdminView === 'true') {
-      let adminArticles = [];
-      try {
-        const snap = await db.collection('news_articles').orderBy('createdAt', 'desc').limit(500).get();
-        adminArticles = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      } catch (dbErr) {
-        console.warn('[Admin News DB read fail]:', dbErr.message);
-      }
-      if (!adminArticles || adminArticles.length === 0) {
-        const cached = await getCachedNews(true);
-        adminArticles = cached.articles || [];
-      }
-      res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-      return res.json({
-        lastUpdated: new Date().toISOString(),
-        totalArticles: adminArticles.length,
-        articles: adminArticles
+      return verifyStaffOrAdmin('news')(req, res, async () => {
+        let adminArticles = [];
+        try {
+          const snap = await db.collection('news_articles').orderBy('createdAt', 'desc').limit(500).get();
+          adminArticles = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        } catch (dbErr) {
+          console.warn('[Admin News DB read fail]:', dbErr.message);
+        }
+        if (!adminArticles || adminArticles.length === 0) {
+          const cached = await getCachedNews(true);
+          adminArticles = cached.articles || [];
+        }
+        res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+        return res.json({
+          lastUpdated: new Date().toISOString(),
+          totalArticles: adminArticles.length,
+          articles: adminArticles
+        });
       });
     }
 
@@ -109,12 +112,12 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/news/intelligence — reads or generates AI news intelligence (cached)
-router.get('/intelligence', async (req, res) => {
+// GET /api/news/intelligence — reads or generates AI news intelligence (cached, rate-limited)
+router.get('/intelligence', optionalFirebaseToken, aiRateLimiter, async (req, res) => {
   try {
     const { title, description, category, source } = req.query;
-    if (!title) {
-      return res.status(400).json({ error: 'Title is required' });
+    if (!title || typeof title !== 'string' || title.trim().length > 500) {
+      return res.status(400).json({ error: 'Valid title (max 500 chars) is required' });
     }
 
     const docId = crypto.createHash('md5').update(title).digest('hex');
@@ -511,8 +514,8 @@ router.get('/capsules', async (req, res) => {
   }
 });
 
-// POST /api/news/summarize — generates on-the-fly summary of an article
-router.post('/summarize', async (req, res) => {
+// POST /api/news/summarize — generates on-the-fly summary of an article (authenticated & rate-limited)
+router.post('/summarize', verifyFirebaseToken, aiRateLimiter, async (req, res) => {
   try {
     const { title, category, source, language } = req.body;
     if (!title) {

@@ -51,9 +51,12 @@ router.post('/create-order', verifyFirebaseToken, async (req, res) => {
 
     const rzp = getRazorpayInstance();
 
-    // If Razorpay API credentials are not yet configured in .env, generate simulated order
+    // If Razorpay API credentials are not yet configured, only allow simulated orders outside production
     if (!rzp) {
-      console.warn('[Payment] RAZORPAY_KEY_ID/SECRET not configured in .env. Creating simulated order.');
+      if (process.env.NODE_ENV === 'production' && process.env.ALLOW_SIMULATED_PAYMENTS !== 'true') {
+        return res.status(503).json({ error: 'Payment gateway is not configured on this server.' });
+      }
+      console.warn('[Payment] RAZORPAY_KEY_ID/SECRET not configured. Creating simulated order for non-production testing.');
       const simulatedOrder = {
         id: `order_sim_${Date.now()}_${Math.random().toString(36).substring(2, 8)}`,
         entity: 'order',
@@ -141,11 +144,10 @@ router.post('/create-order', verifyFirebaseToken, async (req, res) => {
  */
 router.post('/verify-payment', verifyFirebaseToken, async (req, res) => {
   try {
-    const { 
-      razorpay_order_id, 
-      razorpay_payment_id, 
-      razorpay_signature, 
-      planDuration = '1_year' 
+    const {
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature
     } = req.body || {};
 
     const uid = req.user.uid;
@@ -154,29 +156,47 @@ router.post('/verify-payment', verifyFirebaseToken, async (req, res) => {
       return res.status(400).json({ error: 'Order ID and Payment ID are required' });
     }
 
-    const keySecret = process.env.RAZORPAY_KEY_SECRET;
-    const isSimulated = razorpay_order_id.startsWith('order_sim_');
+    const orderRef = db.collection('orders').doc(String(razorpay_order_id));
+    const orderDoc = await orderRef.get();
+    if (!orderDoc.exists) {
+      return res.status(404).json({ error: 'Order not found' });
+    }
 
-    if (!isSimulated) {
+    const orderData = orderDoc.data() || {};
+    if (orderData.uid && orderData.uid !== uid) {
+      return res.status(403).json({ error: 'Order does not belong to authenticated user' });
+    }
+
+    const canUseSimulated =
+      orderData.isSimulated === true &&
+      process.env.ALLOW_SIMULATED_PAYMENTS === 'true' &&
+      process.env.NODE_ENV !== 'production' &&
+      !getRazorpayInstance();
+
+    if (!canUseSimulated) {
+      const keySecret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
       if (!keySecret) {
         return res.status(500).json({ error: 'Payment gateway configuration missing' });
       }
+      if (!razorpay_signature || typeof razorpay_signature !== 'string') {
+        return res.status(400).json({ error: 'Payment signature is required' });
+      }
 
-      // Generate expected signature
-      const hmac = crypto.createHmac('sha256', keySecret);
-      hmac.update(`${razorpay_order_id}|${razorpay_payment_id}`);
-      const generatedSignature = hmac.digest('hex');
+      const generatedSignature = crypto
+        .createHmac('sha256', keySecret)
+        .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+        .digest('hex');
 
-      if (generatedSignature !== razorpay_signature) {
-        console.error('[Payment Verification Failed] Signature mismatch:', {
-          received: razorpay_signature,
-          expected: generatedSignature
-        });
+      const sigBuf = Buffer.from(razorpay_signature, 'utf8');
+      const genBuf = Buffer.from(generatedSignature, 'utf8');
+      if (sigBuf.length !== genBuf.length || !crypto.timingSafeEqual(sigBuf, genBuf)) {
+        console.error('[Payment Verification Failed] Signature mismatch for order:', razorpay_order_id);
         return res.status(400).json({ error: 'Invalid payment signature. Verification failed.' });
       }
     }
 
-    // Determine plan validity and pricing
+    // Derive authoritative plan duration & price from server-side order record
+    const planDuration = orderData.planDuration === '6_months' ? '6_months' : '1_year';
     const planPrice = planDuration === '6_months' ? 99 : 149;
     const now = new Date();
     const expiryDate = new Date();
@@ -187,7 +207,7 @@ router.post('/verify-payment', verifyFirebaseToken, async (req, res) => {
     }
 
     // 1. Update order record in Firestore
-    await db.collection('orders').doc(razorpay_order_id).set({
+    await orderRef.set({
       paymentId: razorpay_payment_id,
       signature: razorpay_signature || 'simulated',
       status: 'paid',
@@ -229,24 +249,34 @@ router.post('/verify-payment', verifyFirebaseToken, async (req, res) => {
  * Razorpay Webhook listener (for asynchronous server-to-server confirmation)
  * POST /api/payment/webhook
  */
-router.post('/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
+router.post('/webhook', async (req, res) => {
   try {
-    const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
+    const webhookSecret = (process.env.RAZORPAY_WEBHOOK_SECRET || '').trim();
     const signature = req.headers['x-razorpay-signature'];
 
-    if (webhookSecret && signature) {
-      const expectedSignature = crypto
-        .createHmac('sha256', webhookSecret)
-        .update(req.body)
-        .digest('hex');
-
-      if (expectedSignature !== signature) {
-        console.warn('[Razorpay Webhook] Invalid signature');
-        return res.status(400).send('Invalid webhook signature');
-      }
+    if (!webhookSecret) {
+      return res.status(503).send('Webhook secret not configured');
+    }
+    if (!signature || typeof signature !== 'string') {
+      return res.status(400).send('Missing webhook signature');
     }
 
-    const event = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+    const rawPayload = req.rawBody || (Buffer.isBuffer(req.body) ? req.body : JSON.stringify(req.body || {}));
+    const expectedSignature = crypto
+      .createHmac('sha256', webhookSecret)
+      .update(rawPayload)
+      .digest('hex');
+
+    const sigBuf = Buffer.from(signature, 'utf8');
+    const expBuf = Buffer.from(expectedSignature, 'utf8');
+    if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+      console.warn('[Razorpay Webhook] Invalid signature');
+      return res.status(400).send('Invalid webhook signature');
+    }
+
+    const event = Buffer.isBuffer(req.body)
+      ? JSON.parse(req.body.toString('utf8'))
+      : (typeof req.body === 'string' ? JSON.parse(req.body) : req.body);
 
     if (event && event.event === 'payment.captured') {
       const payment = event.payload.payment.entity;

@@ -1,7 +1,8 @@
 const fs = require('fs');
 const path = require('path');
+const { resolveCacheDir } = require('../utils/planUtils');
 
-const cacheDir = path.join(__dirname, '..', 'data_cache');
+const cacheDir = resolveCacheDir(path.join(__dirname, '..', 'data_cache'), 'data_cache');
 if (!fs.existsSync(cacheDir)) {
   try {
     fs.mkdirSync(cacheDir, { recursive: true });

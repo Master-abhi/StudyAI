@@ -52,7 +52,7 @@ interface SyllabusPageProps {
   onSelectExam: (examId: string) => void;
   topicProgress: Record<string, any>;
   serverAnalytics: any;
-  onToggleActivity: (topicId: string, activityType: 'notesRead' | 'mcqCompleted' | 'videoWatched') => void;
+  onToggleActivity: (topicId: string, activityType: 'notesRead' | 'mcqCompleted' | 'videoWatched' | 'all') => void;
   onMarkRevised: (topicId: string) => void;
   streak: number;
   onStartPractice: (subjectName: string, testId?: string, mode?: 'quiz' | 'mock' | 'pyq', durationMinutes?: number) => void | Promise<void>;

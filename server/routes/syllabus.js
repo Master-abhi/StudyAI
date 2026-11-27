@@ -6,7 +6,7 @@ const path = require('path');
 const { extractTextFromPDF } = require('../services/syllabusParser');
 const { parseSyllabus } = require('../services/aiManager');
 const { db } = require('../firebase-admin');
-const { verifyFirebaseToken } = require('../middleware/verifyFirebaseToken');
+const { verifyFirebaseToken, optionalFirebaseToken } = require('../middleware/verifyFirebaseToken');
 const { aiRateLimiter } = require('../middleware/rateLimiter');
 const { createSignedPdfUrl } = require('../services/supabaseStorage');
 
@@ -89,10 +89,11 @@ router.post('/parse', verifyFirebaseToken, aiRateLimiter, upload.single('syllabu
 const { safeFirestoreQuery, invalidateCache } = require('../services/firestoreCache');
 
 // GET /api/syllabus/custom - Retrieve all custom syllabi stored in Firestore (cached)
-router.get('/custom', async (req, res) => {
+router.get('/custom', optionalFirebaseToken, async (req, res) => {
   try {
     res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-    if (req.query.force === 'true' || req.query.refresh === 'true') {
+    const isStaffOrAdmin = Boolean(req.user && (req.user.admin || req.user.staff));
+    if (isStaffOrAdmin && (req.query.force === 'true' || req.query.refresh === 'true')) {
       invalidateCache('syllabi_custom_all');
     }
     const syllabi = await safeFirestoreQuery('syllabi_custom_all', async () => {
@@ -239,7 +240,7 @@ router.get('/topic-pdf-url', verifyFirebaseToken, async (req, res) => {
 });
 
 // GET /api/syllabus/topic-notes - Get formatted interactive study notes for a topic
-router.get('/topic-notes', async (req, res) => {
+router.get('/topic-notes', optionalFirebaseToken, async (req, res) => {
   try {
     const { examId, topicId, topicName, topicNameHi, refresh } = req.query;
     if (!topicId && !topicName && !topicNameHi) {
@@ -247,7 +248,7 @@ router.get('/topic-notes', async (req, res) => {
     }
 
     const cacheKey = `topic_notes_${examId || 'all'}_${topicId || topicName || 'unknown'}`;
-    if (refresh === 'true') {
+    if (refresh === 'true' && req.user) {
       invalidateCache(cacheKey);
       if (topicId) invalidateCache(topicId);
     }
@@ -403,7 +404,7 @@ router.get('/topic-notes', async (req, res) => {
 });
 
 // GET /api/syllabus/topic-lectures - Curated precision YouTube search for exact topics
-router.get('/topic-lectures', async (req, res) => {
+router.get('/topic-lectures', verifyFirebaseToken, aiRateLimiter, async (req, res) => {
   try {
     const { query, topicName, topicNameHi, subjectName, examName } = req.query;
 
@@ -555,60 +556,11 @@ router.get('/topic-tests', async (req, res) => {
       return res.json({ success: true, tests: [] });
     }
 
-    // 1. Ultra-fast Catalog Loading with 30-min in-memory & disk cache
+    // 1. Ultra-fast Catalog Loading with in-memory & disk cache (always includes topic metadata via field projection)
     const rawTests = await safeFirestoreQuery('topic_tests_catalog', async () => {
-      const fs = require('fs');
-      const path = require('path');
-      const cacheDir = path.join(__dirname, '../data_cache');
       const catalogMap = new Map();
 
-      // Read pre-cached test lists from disk first (takes ~3ms)
-      if (fs.existsSync(cacheDir)) {
-        try {
-          const baseFiles = fs.readdirSync(cacheDir).filter(f => 
-            (f.startsWith('tests_base_') || f.startsWith('admin_tests_meta') || f.startsWith('tests_')) && 
-            f.endsWith('.json')
-          );
-          for (const cf of baseFiles) {
-            try {
-              const cached = JSON.parse(fs.readFileSync(path.join(cacheDir, cf), 'utf8'));
-              if (Array.isArray(cached)) {
-                for (const ct of cached) {
-                  if (ct && ct.id && !catalogMap.has(ct.id)) {
-                    catalogMap.set(ct.id, {
-                      id: ct.id,
-                      title: ct.title || '',
-                      topic: ct.topic || ct.topicName || ct.topicNameHi || ct.subTopic || '',
-                      topicId: ct.topicId || '',
-                      topicIds: ct.topicIds || [],
-                      examId: ct.examId || (ct.examIds && ct.examIds[0]) || '',
-                      examIds: ct.examIds || (ct.examId ? [ct.examId] : []),
-                      examName: ct.examName || '',
-                      subject: ct.subject || 'General Knowledge',
-                      mode: ct.mode || 'quiz',
-                      totalQuestions: ct.pattern?.totalQuestions || (ct.questions ? ct.questions.length : (ct.totalQuestions || 10)),
-                      durationMinutes: (() => {
-                        const qc = ct.pattern?.totalQuestions || (ct.questions ? ct.questions.length : (ct.totalQuestions || 10));
-                        const rd = ct.pattern?.durationMinutes || ct.durationMinutes;
-                        if (rd && !(qc <= 25 && rd >= 60)) return rd;
-                        return qc <= 10 ? 15 : qc <= 25 ? Math.round(qc * 1.5) : (ct.mode === 'mock' ? 120 : 15);
-                      })(),
-                      totalMarks: ct.pattern?.totalMarks || ct.totalMarks || (ct.questions ? ct.questions.length : 10),
-                      createdAt: ct.createdAt || ''
-                    });
-                  }
-                }
-              }
-            } catch (_) {}
-          }
-        } catch (_) {}
-      }
-
-      if (catalogMap.size > 0) {
-        return Array.from(catalogMap.values());
-      }
-
-      // Fallback: lightweight field projection from Firestore (avoids downloading questions)
+      // Lightweight field projection from Firestore (avoids downloading full questions while preserving topic & pattern metadata)
       try {
         const snapshot = await db.collection('tests').select(
           'id', 'title', 'topic', 'topicId', 'topicIds', 'topicName', 'topicNameHi', 

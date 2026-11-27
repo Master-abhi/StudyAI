@@ -12,7 +12,7 @@ interface TopicListProps {
   unlockedTopicIds?: Set<string>;
   userPlan?: 'free' | 'paid';
   onOpenUpgrade?: (topicName?: string) => void;
-  onToggleActivity: (topicId: string, activityType: 'notesRead' | 'mcqCompleted' | 'videoWatched') => void;
+  onToggleActivity: (topicId: string, activityType: 'notesRead' | 'mcqCompleted' | 'videoWatched' | 'all') => void;
   onMarkRevised: (topicId: string) => void;
   onOpenPdf?: (topic: Topic) => void;
   onOpenNotes?: (topic: Topic) => void;
@@ -215,10 +215,7 @@ export const TopicList: React.FC<TopicListProps> = ({
                       if (onOpenUpgrade) onOpenUpgrade(topic.nameHi || topic.name);
                       return;
                     }
-                    const targetVal = !isCompleted;
-                    if (progress.notesRead !== targetVal) onToggleActivity(topic.id, 'notesRead');
-                    if (progress.videoWatched !== targetVal) onToggleActivity(topic.id, 'videoWatched');
-                    if (progress.mcqCompleted !== targetVal) onToggleActivity(topic.id, 'mcqCompleted');
+                    onToggleActivity(topic.id, 'all');
                   }}
                   className="p-1.5 rounded hover:bg-bg-s2 text-saffron transition-all cursor-pointer"
                   title={isLocked ? "Pro Plan Required" : isCompleted ? "Mark Incomplete" : "Mark Completed"}

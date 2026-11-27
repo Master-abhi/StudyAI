@@ -9,6 +9,7 @@ const { fetchExamSyllabusContext } = require('../services/syllabusHelper');
 const { safeFirestoreQuery, invalidateCache } = require('../services/firestoreCache');
 const { setInMemoryNewsCache, getCachedNews, updateNewsCacheInFirestore } = require('../services/newsService');
 const { setInMemoryJobsCache, getCachedJobs, updateJobsCacheInFirestore } = require('../services/jobsService');
+const { isUserPlanActive } = require('../utils/planUtils');
 
 function invalidateTestsAndPoolCache() {
   invalidateCache('tests');
@@ -64,7 +65,11 @@ const logStaffActivity = async (req, action, details) => {
 
 const verifyAdminPassword = async (email, password) => {
   if (!email || !password) return false;
-  const apiKey = process.env.FIREBASE_API_KEY || process.env.VITE_FIREBASE_API_KEY || 'AIzaSyC1zPetkyHD_07pr_ZIqLBE942NxIOJMxw';
+  const apiKey = (process.env.FIREBASE_API_KEY || process.env.VITE_FIREBASE_API_KEY || '').trim();
+  if (!apiKey) {
+    console.warn('[Verify Admin Password] FIREBASE_API_KEY / VITE_FIREBASE_API_KEY not configured.');
+    return false;
+  }
   try {
     const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${apiKey}`, {
       method: 'POST',
@@ -2730,8 +2735,8 @@ router.get('/users', verifyAdmin, async (req, res) => {
         streak: fDoc.streak?.count || 0,
         mcqsSolved: fDoc.mcqsSolved !== undefined ? fDoc.mcqsSolved : 25, // default match client initial
         testResultsCount: Array.isArray(fDoc.testResults) ? fDoc.testResults.length : 0,
-        isPaid: fDoc.isPaid === true || fDoc.plan === 'paid',
-        plan: fDoc.plan || (fDoc.isPaid === true ? 'paid' : 'free')
+        isPaid: isUserPlanActive(fDoc),
+        plan: isUserPlanActive(fDoc) ? 'paid' : 'free'
       };
     });
 
@@ -2878,12 +2883,13 @@ router.post('/users/:uid/profile', verifyAdmin, async (req, res) => {
       firestoreUpdates.username = String(username).trim().slice(0, 50);
     }
 
-    // Update in Firebase Auth if needed
+    // Update in Firebase Auth if needed — abort before Firestore write on Auth failure to keep accounts synced
     if (Object.keys(authUpdates).length > 0) {
       try {
         await authAdmin.updateUser(uid, authUpdates);
       } catch (authErr) {
-        console.warn(`[Admin User Profile Auth Update Warning]:`, authErr.message);
+        console.error('[Admin User Profile Auth Update Error]:', authErr.message);
+        return res.status(400).json({ error: authErr.message || 'Failed to update user in Firebase Auth' });
       }
     }
 
@@ -3596,8 +3602,10 @@ router.post('/users/:uid/promote', verifyAdmin, async (req, res) => {
     const email = userRecord.email || '';
     const displayId = email.endsWith('@studyworld.app') ? email.split('@')[0] : email;
 
-    // 2. Set Custom Claims: staff: true, roles
+    // 2. Preserve existing custom claims (e.g., admin: true) while adding staff roles
+    const existingClaims = userRecord.customClaims || {};
     await authAdmin.setCustomUserClaims(uid, {
+      ...existingClaims,
       staff: true,
       roles
     });

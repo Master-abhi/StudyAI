@@ -22,6 +22,8 @@ interface AiTutorTabProps {
   onOpenUpgrade?: () => void;
   currentUser?: any;
   onOpenAuth?: () => void;
+  initialPrompt?: string | null;
+  onConsumeInitialPrompt?: () => void;
 }
 
 
@@ -30,7 +32,9 @@ export const AiTutorTab: React.FC<AiTutorTabProps> = ({
   userPlan = 'free', 
   onOpenUpgrade, 
   currentUser,
-  onOpenAuth
+  onOpenAuth,
+  initialPrompt,
+  onConsumeInitialPrompt
 }) => {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputVal, setInputVal] = useState<string>('');
@@ -316,36 +320,48 @@ export const AiTutorTab: React.FC<AiTutorTabProps> = ({
       if (!reader) throw new Error('No readable body stream');
 
       let accumulatedContent = '';
+      let sseBuffer = '';
+
+      const processLine = (line: string) => {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith('data: ')) return;
+        let data: any;
+        try {
+          data = JSON.parse(trimmed.slice(6));
+        } catch {
+          return;
+        }
+        if (data.type === 'error') {
+          throw new Error(data.content || 'Error from AI service');
+        }
+        if (data.type === 'text') {
+          accumulatedContent += data.content;
+          setMessages(prev => prev.map(m => {
+            if (m.id === aiMsgId) {
+              return { ...m, content: accumulatedContent };
+            }
+            return m;
+          }));
+        }
+      };
 
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
 
-        const chunk = decoder.decode(value);
-        const lines = chunk.split('\n');
+        sseBuffer += decoder.decode(value, { stream: true });
+        const lines = sseBuffer.split('\n');
+        sseBuffer = lines.pop() ?? '';
 
         for (const line of lines) {
-          if (line.startsWith('data: ')) {
-            try {
-              const data = JSON.parse(line.slice(6));
-              if (data.type === 'error') {
-                throw new Error(data.content || 'Error from AI service');
-              }
-              if (data.type === 'text') {
-                accumulatedContent += data.content;
-                setMessages(prev => prev.map(m => {
-                  if (m.id === aiMsgId) {
-                    return { ...m, content: accumulatedContent };
-                  }
-                  return m;
-                }));
-              }
-            } catch (jsonErr: any) {
-              if (jsonErr.message && !jsonErr.message.includes('JSON')) {
-                throw jsonErr;
-              }
-            }
-          }
+          processLine(line);
+        }
+      }
+
+      const trailing = sseBuffer + decoder.decode();
+      if (trailing.trim()) {
+        for (const line of trailing.split('\n')) {
+          processLine(line);
         }
       }
 
@@ -375,6 +391,19 @@ export const AiTutorTab: React.FC<AiTutorTabProps> = ({
       abortControllerRef.current = null;
     }
   };
+
+  const handleSendRef = useRef(handleSend);
+  useEffect(() => {
+    handleSendRef.current = handleSend;
+  });
+
+  useEffect(() => {
+    if (initialPrompt && initialPrompt.trim() && !generating) {
+      const promptToAsk = initialPrompt.trim();
+      if (onConsumeInitialPrompt) onConsumeInitialPrompt();
+      handleSendRef.current(promptToAsk);
+    }
+  }, [initialPrompt, generating, onConsumeInitialPrompt]);
 
   const handleStop = () => {
     if (abortControllerRef.current) {

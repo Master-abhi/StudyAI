@@ -41,9 +41,22 @@ service cloud.firestore {
     }
 
     // ── User Profiles & Subcollections (Chats, Progress, Settings) ──
-    // Each user can only read/write their own document and subcollections
+    // Each user can read their own profile and write non-privileged fields; billing/roles/quotas stay server-only
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && !request.resource.data.keys().hasAny([
+          'plan', 'isPaid', 'planDuration', 'planPrice', 'planActivatedAt', 'planExpiresAt',
+          'paymentId', 'orderId', 'role', 'isAdmin', 'isStaff', 'roles',
+          'mobileVerified', 'aiQuestionsToday', 'aiQuestionsDate', 'activeDevices'
+        ]);
+      allow update: if request.auth != null && request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'plan', 'isPaid', 'planDuration', 'planPrice', 'planActivatedAt', 'planExpiresAt',
+          'paymentId', 'orderId', 'role', 'isAdmin', 'isStaff', 'roles',
+          'mobileVerified', 'aiQuestionsToday', 'aiQuestionsDate', 'activeDevices'
+        ]);
+      allow delete: if false;
 
       match /{allSubcollections=**} {
         allow read, write: if request.auth != null && request.auth.uid == uid;

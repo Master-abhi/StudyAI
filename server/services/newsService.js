@@ -1,9 +1,10 @@
 const { db } = require('../firebase-admin');
 const fs = require('fs');
 const path = require('path');
+const { resolveCacheDir } = require('../utils/planUtils');
 
 const NEWS_DOC = db.collection('news').doc('cache');
-const LOCAL_CACHE_PATH = path.join(__dirname, '../cache/news-cache.json');
+const LOCAL_CACHE_PATH = path.join(resolveCacheDir(path.join(__dirname, '../cache'), 'news'), 'news-cache.json');
 
 // In-Memory cache to shield Firestore from 50k daily read limit exhaustion
 let inMemoryNewsCache = null;

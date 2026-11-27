@@ -74,7 +74,6 @@ const LandingTab = lazy(() => import('./components/LandingTab').then(m => ({ def
 // Lazy Loaded Modals
 const AuthModal = lazy(() => import('./components/AuthModal').then(m => ({ default: m.AuthModal })));
 const SettingsModal = lazy(() => import('./components/SettingsModal').then(m => ({ default: m.SettingsModal })));
-const TopicStudyModal = lazy(() => import('./components/TopicStudyModal').then(m => ({ default: m.TopicStudyModal })));
 const PublicProfileModal = lazy(() => import('./components/PublicProfileModal').then(m => ({ default: m.PublicProfileModal })));
 const NotificationsModal = lazy(() => import('./components/NotificationsModal').then(m => ({ default: m.NotificationsModal })));
 const UpgradeModal = lazy(() => import('./components/UpgradeModal').then(m => ({ default: m.UpgradeModal })));
@@ -101,7 +100,7 @@ const TabFallback = () => (
 );
 
 import type { Exam } from './components/syllabus/syllabusData';
-import { SUPABASE_APK_URL, CURRENT_APP_VERSION, CURRENT_APP_BUILD, isNewerVersion, getApkFilename } from './constants';
+import { SUPABASE_APK_URL, CURRENT_APP_VERSION, CURRENT_APP_BUILD, isNewerVersion, isUpdateNeeded, getApkFilename } from './constants';
 import { 
   EXAMS_DATA, 
   getProgressFromLocalStorage, 
@@ -214,14 +213,36 @@ const MOCK_QUESTIONS: Question[] = [
   }
 ];
 
+type AppTab = 'home' | 'practice' | 'typing' | 'chat' | 'news' | 'jobs' | 'profile' | 'syllabus' | 'admin' | 'staff' | 'landing';
+
+const resolveTabFromPathname = (pathname: string): AppTab | null => {
+  const clean = (pathname || '').replace(/\/+$/, '').toLowerCase();
+  if (clean === '/admin' || clean.startsWith('/admin/')) return 'admin';
+  if (clean === '/landing' || clean.startsWith('/landing/')) return 'landing';
+  if (clean === '/tests' || clean === '/practice') return 'practice';
+  if (clean === '/syllabus') return 'syllabus';
+  if (clean === '/jobs') return 'jobs';
+  if (clean === '/news') return 'news';
+  if (clean === '/chat') return 'chat';
+  if (clean === '/typing') return 'typing';
+  if (clean === '/profile') return 'profile';
+  return null;
+};
+
+const isPlanExpired = (expiresAt?: string | null): boolean => {
+  if (!expiresAt) return false;
+  const ms = new Date(expiresAt).getTime();
+  return !Number.isNaN(ms) && ms <= Date.now();
+};
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'home' | 'practice' | 'typing' | 'chat' | 'news' | 'jobs' | 'profile' | 'syllabus' | 'admin' | 'staff' | 'landing'>(() => {
+  const [activeTab, setActiveTab] = useState<AppTab>(() => {
     if (typeof window !== 'undefined') {
       const isNative = !!(window as any).Capacitor?.isNativePlatform?.();
       const params = new URLSearchParams(window.location.search);
       const urlTab = params.get('tab') || params.get('page');
       if (urlTab && ['home', 'practice', 'typing', 'chat', 'news', 'jobs', 'profile', 'syllabus', 'admin', 'staff', 'landing'].includes(urlTab)) {
-        return urlTab as any;
+        return urlTab as AppTab;
       }
       if (params.get('testId')) {
         return 'practice';
@@ -229,19 +250,20 @@ export default function App() {
       if (params.get('notes') || params.get('topicId')) {
         return 'syllabus';
       }
-      if (window.location.pathname === '/admin' || window.location.pathname.startsWith('/admin/')) {
-        return 'admin';
+      const pathTab = resolveTabFromPathname(window.location.pathname);
+      if (pathTab) {
+        return pathTab;
       }
       // If running inside Android/iOS native app, go straight to home or saved tab!
       if (isNative) {
         const savedTab = localStorage.getItem('cg_active_tab');
         if (savedTab && ['home', 'practice', 'typing', 'chat', 'news', 'jobs', 'profile', 'syllabus'].includes(savedTab)) {
-          return savedTab as any;
+          return savedTab as AppTab;
         }
         return 'home';
       }
-      // Opening main URL on web (e.g. cg-guru.web.app without ?tab) directly shows landing page
-      return 'landing';
+      // Opening main URL on web (https://cg-guru.web.app/ without ?tab) directly shows Home page
+      return 'home';
     }
     return 'home';
   });
@@ -307,15 +329,45 @@ export default function App() {
     const url = new URL(window.location.href);
     let changed = false;
 
-    // Sync activeTab (landing is the default root URL '/')
-    const currentUrlTab = url.searchParams.get('tab') || url.searchParams.get('page');
-    if (activeTab === 'landing') {
-      if (currentUrlTab) {
+    // Default root URL '/' is Home! Landing page has dedicated '/landing' route
+    if (activeTab === 'home') {
+      if (url.pathname !== '/') {
+        url.pathname = '/';
+        changed = true;
+      }
+      if (url.searchParams.has('tab') || url.searchParams.has('page')) {
         url.searchParams.delete('tab');
         url.searchParams.delete('page');
         changed = true;
       }
+    } else if (activeTab === 'landing') {
+      if (url.pathname !== '/landing') {
+        url.pathname = '/landing';
+        changed = true;
+      }
+      if (url.searchParams.has('tab') || url.searchParams.has('page')) {
+        url.searchParams.delete('tab');
+        url.searchParams.delete('page');
+        changed = true;
+      }
+    } else if (activeTab === 'admin') {
+      if (url.pathname !== '/admin' && !url.pathname.startsWith('/admin/')) {
+        if (url.pathname !== '/') {
+          url.pathname = '/';
+          changed = true;
+        }
+        if (url.searchParams.get('tab') !== 'admin') {
+          url.searchParams.set('tab', 'admin');
+          url.searchParams.delete('page');
+          changed = true;
+        }
+      }
     } else {
+      if (url.pathname !== '/') {
+        url.pathname = '/';
+        changed = true;
+      }
+      const currentUrlTab = url.searchParams.get('tab') || url.searchParams.get('page');
       if (currentUrlTab !== activeTab) {
         url.searchParams.set('tab', activeTab);
         url.searchParams.delete('page');
@@ -363,17 +415,19 @@ export default function App() {
       const urlTab = params.get('tab') || params.get('page');
       const urlTestId = params.get('testId');
       const urlNotes = params.get('notes') || params.get('topicId');
+      const pathname = window.location.pathname;
 
+      const pathTab = resolveTabFromPathname(pathname);
       if (urlTab && ['home', 'practice', 'typing', 'chat', 'news', 'jobs', 'profile', 'syllabus', 'admin', 'staff', 'landing'].includes(urlTab)) {
-        setActiveTab(urlTab as any);
-      } else if (!urlTab && window.location.pathname.startsWith('/admin')) {
-        setActiveTab('admin');
-      } else if (!urlTab && urlTestId) {
+        setActiveTab(urlTab as AppTab);
+      } else if (pathTab) {
+        setActiveTab(pathTab);
+      } else if (urlTestId) {
         setActiveTab('practice');
-      } else if (!urlTab && urlNotes) {
+      } else if (urlNotes) {
         setActiveTab('syllabus');
-      } else if (!urlTab) {
-        setActiveTab('landing');
+      } else {
+        setActiveTab('home');
       }
 
       if (!urlTestId && isTestActive) {
@@ -545,13 +599,17 @@ export default function App() {
   });
 
   const setUserPlan = (plan: 'free' | 'paid', expiresAt?: string | null) => {
-    setUserPlanState(plan);
+    const expired = plan === 'paid' && isPlanExpired(expiresAt);
+    const effectivePlan: 'free' | 'paid' = expired ? 'free' : plan;
+    const effectiveExpiry = expired ? null : expiresAt;
+
+    setUserPlanState(effectivePlan);
     try {
-      localStorage.setItem('cgguru_user_plan', plan);
-      if (expiresAt !== undefined) {
-        if (expiresAt) {
-          localStorage.setItem('cgguru_plan_expires_at', expiresAt);
-          setPlanExpiresAtState(expiresAt);
+      localStorage.setItem('cgguru_user_plan', effectivePlan);
+      if (effectiveExpiry !== undefined) {
+        if (effectiveExpiry) {
+          localStorage.setItem('cgguru_plan_expires_at', effectiveExpiry);
+          setPlanExpiresAtState(effectiveExpiry);
         } else {
           localStorage.removeItem('cgguru_plan_expires_at');
           setPlanExpiresAtState(null);
@@ -564,8 +622,8 @@ export default function App() {
   const [upgradeModalReason, setUpgradeModalReason] = useState<UpgradeReason>('general');
   const [upgradeModalTopic, setUpgradeModalTopic] = useState<string>('');
   const [upgradeModalInitialPlan, setUpgradeModalInitialPlan] = useState<'6_months' | '1_year'>('1_year');
-  const [studyModalOpen, setStudyModalOpen] = useState<boolean>(false);
-  const [studyTopicParams] = useState<any>({ id: '', name: '', nameHi: '' });
+  const [pendingAiPrompt, setPendingAiPrompt] = useState<string | null>(null);
+  const profileExamAppliedForUidRef = useRef<string | null>(null);
 
   // 3. Quiz Taking Workspace State (from old App)
   const [questions, setQuestions] = useState<Question[]>(MOCK_QUESTIONS);
@@ -733,105 +791,129 @@ export default function App() {
     }
   };
 
-  const [deviceAppVersion, setDeviceAppVersion] = useState<string>(() => {
-    return localStorage.getItem('cg_device_app_version') || CURRENT_APP_VERSION;
-  });
-  const [deviceAppBuild, setDeviceAppBuild] = useState<string>(() => {
-    return localStorage.getItem('cg_device_app_build') || CURRENT_APP_BUILD;
-  });
+  const getInitialInstalledVersion = (): string => {
+    const stored = (localStorage.getItem('cg_device_app_version') || '').trim();
+    if (!stored) return CURRENT_APP_VERSION;
+    // Android preserves WebView localStorage across APK updates — never let an older cached version override the bundled version
+    return isNewerVersion(CURRENT_APP_VERSION, stored) ? CURRENT_APP_VERSION : stored;
+  };
+
+  const [deviceAppVersion, setDeviceAppVersion] = useState<string>(getInitialInstalledVersion);
   const [appUpdateVersion, setAppUpdateVersion] = useState<string>(() => {
     return localStorage.getItem('cg_app_update_version') || '';
   });
   const [appUpdateUrl, setAppUpdateUrl] = useState<string>(() => {
     return localStorage.getItem('cg_app_update_url') || SUPABASE_APK_URL;
   });
+
+  // Track latest state with refs to prevent stale closure issues in listeners
+  const deviceAppVersionRef = useRef<string>(getInitialInstalledVersion());
+  const deviceAppBuildRef = useRef<string>(
+    localStorage.getItem('cg_device_app_build') || CURRENT_APP_BUILD
+  );
+  const appUpdateVersionRef = useRef<string>(
+    localStorage.getItem('cg_app_update_version') || ''
+  );
+  const appUpdateFlagRef = useRef<boolean>(
+    localStorage.getItem('cg_app_update_flag') === 'true'
+  );
+
   const [appUpdateAvailable, setAppUpdateAvailable] = useState<boolean>(() => {
-    const flag = localStorage.getItem('cg_app_update_available') === 'true';
-    const remoteVer = localStorage.getItem('cg_app_update_version') || '';
-    const localVer = localStorage.getItem('cg_device_app_version') || CURRENT_APP_VERSION;
-    const localBuild = localStorage.getItem('cg_device_app_build') || CURRENT_APP_BUILD;
-    if (!flag) return false;
-    if (remoteVer && remoteVer.trim()) {
-      return isNewerVersion(remoteVer, localVer) || isNewerVersion(remoteVer, localBuild);
-    }
-    return flag;
+    const flag = localStorage.getItem('cg_app_update_flag') === 'true';
+    const remoteVer = (localStorage.getItem('cg_app_update_version') || '').trim();
+    const localVer = getInitialInstalledVersion();
+    if (!flag || !remoteVer) return false;
+    return isUpdateNeeded(remoteVer, localVer);
   });
+
+  // Re-usable config applier that evaluates strictly whether remote version is newer than installed app version
+  const applyAppUpdateConfig = (data: any) => {
+    const flag = !!data?.appUpdateAvailable;
+    const remoteVersion = (data?.appUpdateVersion || '').trim();
+    const updateUrl = data?.appUpdateUrl || SUPABASE_APK_URL;
+
+    appUpdateFlagRef.current = flag;
+    appUpdateVersionRef.current = remoteVersion;
+
+    setAppUpdateUrl(updateUrl);
+    setAppUpdateVersion(remoteVersion);
+    localStorage.setItem('cg_app_update_url', updateUrl);
+    localStorage.setItem('cg_app_update_version', remoteVersion);
+    localStorage.setItem('cg_app_update_flag', String(flag));
+
+    // Update is only needed if flag is true AND remote version is strictly newer than installed version
+    const installedVer = (deviceAppVersionRef.current || deviceAppVersion || CURRENT_APP_VERSION).trim();
+    const effectiveInstalled = isNewerVersion(CURRENT_APP_VERSION, installedVer) ? CURRENT_APP_VERSION : installedVer;
+    const isNeeded = flag && isUpdateNeeded(remoteVersion, effectiveInstalled);
+
+    setAppUpdateAvailable(isNeeded);
+    localStorage.setItem('cg_app_update_available', String(isNeeded));
+  };
 
   // Query installed app version dynamically from native app package info
   useEffect(() => {
+    let isMounted = true;
     const detectAppInfo = async () => {
       if (isCapacitorNative()) {
         try {
           const { App: CapApp } = await import('@capacitor/app');
           const info = await CapApp.getInfo();
-          if (info.version) {
-            setDeviceAppVersion(info.version);
-            localStorage.setItem('cg_device_app_version', info.version);
-          }
-          if (info.build) {
-            setDeviceAppBuild(info.build);
-            localStorage.setItem('cg_device_app_build', info.build);
-          }
+          if (!isMounted) return;
+
+          const nativeVer = (info.version || '').trim();
+          const currentVer = isNewerVersion(CURRENT_APP_VERSION, nativeVer)
+            ? CURRENT_APP_VERSION
+            : (nativeVer || CURRENT_APP_VERSION);
+          const currentBld = info.build || CURRENT_APP_BUILD;
+
+          deviceAppVersionRef.current = currentVer;
+          deviceAppBuildRef.current = currentBld;
+          setDeviceAppVersion(currentVer);
+          localStorage.setItem('cg_device_app_version', currentVer);
+          localStorage.setItem('cg_device_app_build', currentBld);
+
+          // Re-evaluate update requirement immediately with fresh version info
+          const remoteVer = (appUpdateVersionRef.current || localStorage.getItem('cg_app_update_version') || '').trim();
+          const flag = appUpdateFlagRef.current || localStorage.getItem('cg_app_update_flag') === 'true';
+          const isNeeded = flag && isUpdateNeeded(remoteVer, currentVer);
+
+          setAppUpdateAvailable(isNeeded);
+          localStorage.setItem('cg_app_update_available', String(isNeeded));
         } catch (e) {
           console.warn('[Get App Info Warning]:', e);
         }
       }
     };
     detectAppInfo();
+    return () => { isMounted = false; };
   }, []);
 
   const fetchAppUpdateConfig = async () => {
     try {
-      let currentVer = deviceAppVersion;
-      let currentBld = deviceAppBuild;
-
       if (isCapacitorNative()) {
         try {
           const { App: CapApp } = await import('@capacitor/app');
           const info = await CapApp.getInfo();
-          if (info.version) {
-            currentVer = info.version;
-            setDeviceAppVersion(info.version);
-            localStorage.setItem('cg_device_app_version', info.version);
-          }
+          const nativeVer = (info.version || '').trim();
+          const resolvedVer = isNewerVersion(CURRENT_APP_VERSION, nativeVer)
+            ? CURRENT_APP_VERSION
+            : (nativeVer || CURRENT_APP_VERSION);
+          deviceAppVersionRef.current = resolvedVer;
+          setDeviceAppVersion(resolvedVer);
+          localStorage.setItem('cg_device_app_version', resolvedVer);
           if (info.build) {
-            currentBld = info.build;
-            setDeviceAppBuild(info.build);
+            deviceAppBuildRef.current = info.build;
             localStorage.setItem('cg_device_app_build', info.build);
           }
         } catch (_) {}
       }
-
-      const applyConfig = (data: any) => {
-        const flag = !!data?.appUpdateAvailable;
-        const remoteVersion = (data?.appUpdateVersion || '').trim();
-        const updateUrl = data?.appUpdateUrl || SUPABASE_APK_URL;
-
-        setAppUpdateUrl(updateUrl);
-        setAppUpdateVersion(remoteVersion);
-        localStorage.setItem('cg_app_update_url', updateUrl);
-        localStorage.setItem('cg_app_update_version', remoteVersion);
-
-        // Check if update is strictly newer than installed version on this device
-        let isUpdateNeeded = false;
-        if (flag) {
-          if (remoteVersion) {
-            isUpdateNeeded = isNewerVersion(remoteVersion, currentVer) || isNewerVersion(remoteVersion, currentBld);
-          } else {
-            isUpdateNeeded = true;
-          }
-        }
-
-        setAppUpdateAvailable(isUpdateNeeded);
-        localStorage.setItem('cg_app_update_available', String(isUpdateNeeded));
-      };
 
       const firebase = (window as any).firebase;
       if (firebase) {
         try {
           const doc = await firebase.firestore().collection('config').doc('branding').get();
           if (doc.exists) {
-            applyConfig(doc.data());
+            applyAppUpdateConfig(doc.data());
             return;
           }
         } catch (_) {}
@@ -840,7 +922,7 @@ export default function App() {
       const res = await fetch(getApiUrl('/api/admin/config/branding'));
       if (res.ok) {
         const data = await res.json();
-        applyConfig(data);
+        applyAppUpdateConfig(data);
       }
     } catch (_) {}
   };
@@ -1031,38 +1113,20 @@ export default function App() {
     };
   }, []);
 
+  // Fetch initial configs and subscribe to real-time branding updates once on mount
   useEffect(() => {
-    fetchCustomSyllabi(activeTab === 'syllabus' || activeTab === 'admin' || activeTab === 'staff');
+    fetchCustomSyllabi(false);
     fetchTabVisibility();
     fetchExamVisibility();
     fetchAppUpdateConfig();
 
-    // Listen to real-time branding & app update configuration changes from Firestore
     const firebase = (window as any).firebase;
     if (firebase && firebase.firestore) {
       try {
         const unsubscribe = firebase.firestore().collection('config').doc('branding').onSnapshot(
           (doc: any) => {
             if (doc && doc.exists) {
-              const data = doc.data();
-              const remoteUrl = data?.appUpdateUrl || SUPABASE_APK_URL;
-              const remoteVer = (data?.appUpdateVersion || '').trim();
-              setAppUpdateUrl(remoteUrl);
-              setAppUpdateVersion(remoteVer);
-              localStorage.setItem('cg_app_update_url', remoteUrl);
-              localStorage.setItem('cg_app_update_version', remoteVer);
-
-              const flag = !!data?.appUpdateAvailable;
-              let isUpdateNeeded = false;
-              if (flag) {
-                if (remoteVer) {
-                  isUpdateNeeded = isNewerVersion(remoteVer, deviceAppVersion) || isNewerVersion(remoteVer, deviceAppBuild);
-                } else {
-                  isUpdateNeeded = true;
-                }
-              }
-              setAppUpdateAvailable(isUpdateNeeded);
-              localStorage.setItem('cg_app_update_available', String(isUpdateNeeded));
+              applyAppUpdateConfig(doc.data());
             }
           },
           (err: any) => {
@@ -1073,6 +1137,13 @@ export default function App() {
           if (typeof unsubscribe === 'function') unsubscribe();
         };
       } catch (_) {}
+    }
+  }, []);
+
+  // Refresh custom syllabi when entering syllabus or management tabs
+  useEffect(() => {
+    if (activeTab === 'syllabus' || activeTab === 'admin' || activeTab === 'staff') {
+      fetchCustomSyllabi(true);
     }
   }, [activeTab]);
 
@@ -1179,8 +1250,8 @@ export default function App() {
       if (user) {
         setCurrentUser(user);
         setIsGuest(false);
-        setAuthModalOpen(false);
       } else {
+        profileExamAppliedForUidRef.current = null;
         setCurrentUser(null);
         // Allow new users to freely explore the app without blocking auth modal
         setIsGuest(true);
@@ -1193,54 +1264,66 @@ export default function App() {
 
   // Capacitor Native Integrations (StatusBar, SplashScreen, App BackButton)
   useEffect(() => {
+    let isDisposed = false;
+    let backButtonHandle: { remove: () => Promise<void> } | null = null;
+
     import('@capacitor/core').then(({ Capacitor }) => {
-      if (Capacitor.isNativePlatform()) {
-        Promise.all([
-          import('@capacitor/status-bar'),
-          import('@capacitor/splash-screen'),
-          import('@capacitor/app')
-        ]).then(([{ StatusBar, Style }, { SplashScreen }, { App: CapApp }]) => {
-          // 1. Hide splash screen
-          SplashScreen.hide().catch((err) => console.warn('SplashScreen hide err:', err));
+      if (isDisposed || !Capacitor.isNativePlatform()) return;
+      Promise.all([
+        import('@capacitor/status-bar'),
+        import('@capacitor/splash-screen'),
+        import('@capacitor/app')
+      ]).then(async ([{ StatusBar, Style }, { SplashScreen }, { App: CapApp }]) => {
+        if (isDisposed) return;
 
-          // 2. Set initial status bar styling
-          const updateStatusBar = async () => {
+        // 1. Hide splash screen
+        SplashScreen.hide().catch((err) => console.warn('SplashScreen hide err:', err));
+
+        // 2. Set initial status bar styling
+        const updateStatusBar = async () => {
+          try {
             try {
-              try {
-                await StatusBar.setOverlaysWebView({ overlay: false });
-              } catch (_) {}
+              await StatusBar.setOverlaysWebView({ overlay: false });
+            } catch (_) {}
 
-              try {
-                const info = await StatusBar.getInfo();
-                const h = info && info.height > 0 ? info.height : 28;
-                document.documentElement.style.setProperty('--app-status-bar-height', `${h}px`);
-              } catch (_) {
-                document.documentElement.style.setProperty('--app-status-bar-height', '28px');
-              }
-
-              const currentTheme = localStorage.getItem('cg_theme') || 'dark';
-              const isDark = currentTheme === 'dark' || (currentTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-              await StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light });
-              await StatusBar.setBackgroundColor({ color: isDark ? '#121620' : '#ffffff' });
-            } catch (err) {
-              console.warn('StatusBar style err:', err);
+            try {
+              const info = await StatusBar.getInfo();
+              const h = info && info.height > 0 ? info.height : 28;
+              document.documentElement.style.setProperty('--app-status-bar-height', `${h}px`);
+            } catch (_) {
+              document.documentElement.style.setProperty('--app-status-bar-height', '28px');
             }
-          };
-          updateStatusBar();
 
-          // 3. Setup hardware back button listener
-          const backButtonListener = CapApp.addListener('backButton', (data) => {
-            if (typeof (window as any).onCapacitorBackButton === 'function') {
-              (window as any).onCapacitorBackButton(data);
-            }
-          });
+            const currentTheme = localStorage.getItem('cg_theme') || 'dark';
+            const isDark = currentTheme === 'dark' || (currentTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            await StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light });
+            await StatusBar.setBackgroundColor({ color: isDark ? '#121620' : '#ffffff' });
+          } catch (err) {
+            console.warn('StatusBar style err:', err);
+          }
+        };
+        updateStatusBar();
 
-          return () => {
-            backButtonListener.then((l) => l.remove());
-          };
-        }).catch((err) => console.error('Capacitor plugins import error:', err));
-      }
+        // 3. Setup hardware back button listener
+        const handle = await CapApp.addListener('backButton', (data) => {
+          if (typeof (window as any).onCapacitorBackButton === 'function') {
+            (window as any).onCapacitorBackButton(data);
+          }
+        });
+        if (isDisposed) {
+          handle.remove().catch(() => {});
+        } else {
+          backButtonHandle = handle;
+        }
+      }).catch((err) => console.error('Capacitor plugins import error:', err));
     });
+
+    return () => {
+      isDisposed = true;
+      if (backButtonHandle) {
+        backButtonHandle.remove().catch(() => {});
+      }
+    };
   }, []);
 
   // Sync state values with back button handler to avoid React stale closures
@@ -1250,8 +1333,6 @@ export default function App() {
         setAiModalOpen(false);
       } else if (notificationsModalOpen) {
         setNotificationsModalOpen(false);
-      } else if (studyModalOpen) {
-        setStudyModalOpen(false);
       } else if (reportModalOpen) {
         setReportModalOpen(false);
       } else if (settingsModalOpen) {
@@ -1274,7 +1355,6 @@ export default function App() {
   }, [
     aiModalOpen,
     notificationsModalOpen,
-    studyModalOpen,
     reportModalOpen,
     settingsModalOpen,
     paletteOpen,
@@ -1390,9 +1470,11 @@ export default function App() {
                     expiryStr = data.planExpiresAt;
                   }
                 }
-                if (data.plan) setUserPlan(data.plan, expiryStr);
-                else if (data.isPaid === true) setUserPlan('paid', expiryStr);
-                else setUserPlan('free', null);
+                if (data.plan === 'paid' || data.isPaid === true) {
+                  setUserPlan(isPlanExpired(expiryStr) ? 'free' : 'paid', expiryStr);
+                } else {
+                  setUserPlan('free', null);
+                }
                 if (data.topicProgress && typeof data.topicProgress === 'object') {
                   setTopicProgress(prev => ({ ...prev, ...data.topicProgress }));
                 }
@@ -1557,8 +1639,11 @@ export default function App() {
             localStorage.setItem('cg_theme', profileData.theme);
           }
           if (profileData.selectedExam) {
-            setActiveExamId(profileData.selectedExam);
-            setShowFirstTimeExamSelector(false);
+            if (profileExamAppliedForUidRef.current !== currentUser.uid) {
+              profileExamAppliedForUidRef.current = currentUser.uid;
+              setActiveExamId(profileData.selectedExam);
+              setShowFirstTimeExamSelector(false);
+            }
           } else {
             if (!hasSelectedExamThisSession) {
               setShowFirstTimeExamSelector(true);
@@ -1574,10 +1659,10 @@ export default function App() {
               apiExpiryStr = profileData.planExpiresAt;
             }
           }
-          if (profileData.plan) {
-            setUserPlan(profileData.plan, apiExpiryStr);
-          } else if (profileData.isPaid === true) {
-            setUserPlan('paid', apiExpiryStr);
+          if (profileData.plan === 'paid' || profileData.isPaid === true) {
+            setUserPlan(isPlanExpired(apiExpiryStr) ? 'free' : 'paid', apiExpiryStr);
+          } else {
+            setUserPlan('free', null);
           }
         }
 
@@ -1975,7 +2060,7 @@ export default function App() {
     }
   }, [streakLastDate]);
 
-  const onToggleActivity = async (topicId: string, activityType: 'notesRead' | 'mcqCompleted' | 'videoWatched') => {
+  const onToggleActivity = async (topicId: string, activityType: 'notesRead' | 'mcqCompleted' | 'videoWatched' | 'all') => {
     if (!currentUser || isGuest) {
       setAuthModalOpen(true);
       return;
@@ -1996,11 +2081,22 @@ export default function App() {
         nextRevisionDate: ''
       };
 
-      const updated = {
-        ...current,
-        [activityType]: !current[activityType],
-        lastStudied: new Date().toISOString()
-      };
+      const currentlyCompleted = Boolean(current.notesRead && current.mcqCompleted && current.videoWatched);
+      const targetAll = !currentlyCompleted;
+
+      const updated = activityType === 'all'
+        ? {
+            ...current,
+            notesRead: targetAll,
+            mcqCompleted: targetAll,
+            videoWatched: targetAll,
+            lastStudied: new Date().toISOString()
+          }
+        : {
+            ...current,
+            [activityType]: !current[activityType],
+            lastStudied: new Date().toISOString()
+          };
 
       // Determine new status
       const { notesRead, mcqCompleted, videoWatched } = updated;
@@ -2039,11 +2135,18 @@ export default function App() {
               });
             });
 
-            const serverActivityType = activityType === 'notesRead' ? 'read_notes' : 
-                                       activityType === 'videoWatched' ? 'watch_video' : null;
+            const eventTypes: ('read_notes' | 'watch_video')[] = [];
+            if (activityType === 'all') {
+              if (!current.notesRead && updated.notesRead) eventTypes.push('read_notes');
+              if (!current.videoWatched && updated.videoWatched) eventTypes.push('watch_video');
+            } else if (activityType === 'notesRead') {
+              eventTypes.push('read_notes');
+            } else if (activityType === 'videoWatched') {
+              eventTypes.push('watch_video');
+            }
 
-            if (serverActivityType) {
-              await fetch(getApiUrl('/api/study-intelligence/log-event'), {
+            await Promise.all(eventTypes.map((serverActivityType) =>
+              fetch(getApiUrl('/api/study-intelligence/log-event'), {
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/json',
@@ -2056,8 +2159,8 @@ export default function App() {
                   topicId,
                   timeSpentSeconds: 60
                 })
-              });
-            }
+              })
+            ));
           } catch (err) {
             console.warn('Failed to sync study event to server:', err);
           }
@@ -2489,27 +2592,55 @@ export default function App() {
           })
         });
 
-        // 2. Log MCQ attempts to server database to train AI coach
-        for (let i = 0; i < questions.length; i++) {
-          const q = questions[i];
+        // 2. Log MCQ attempts to server database to train AI coach (concurrent + syllabus matched)
+        const findQuestionSyllabusMeta = (q: any) => {
+          const qSub = String(q.subject || '').toLowerCase();
+          const matchedSubject = activeExam?.subjects?.find((s: any) =>
+            s.id?.toLowerCase() === qSub || s.name?.toLowerCase() === qSub || qSub.includes(String(s.name || '').toLowerCase())
+          ) || activeExam?.subjects?.[0];
+
+          const topicKey = q.topicId || q.topic;
+          let resolvedTopicId = topicKey || 'general-gk';
+          if (topicKey && activeExam?.subjects) {
+            const lowerTopic = String(topicKey).toLowerCase();
+            for (const sub of activeExam.subjects) {
+              for (const chap of sub.chapters || []) {
+                const found = (chap.topics || []).find((t: any) =>
+                  t.id === topicKey || t.name?.toLowerCase() === lowerTopic || t.nameHi?.toLowerCase() === lowerTopic
+                );
+                if (found) {
+                  resolvedTopicId = found.id;
+                  break;
+                }
+              }
+            }
+          }
+          return {
+            subjectId: matchedSubject?.id || 'cgpsc_cg_gk',
+            topicId: resolvedTopicId
+          };
+        };
+
+        await Promise.allSettled(questions.map((q, i) => {
           const isCorrect = answers[i] === q.correctIndex;
-          await fetch(getApiUrl('/api/study-intelligence/log-mcq-attempt'), {
+          const meta = findQuestionSyllabusMeta(q);
+          return fetch(getApiUrl('/api/study-intelligence/log-mcq-attempt'), {
             method: 'POST',
             headers,
             body: JSON.stringify({
               examId: activeExamId,
-              subjectId: activeExam?.subjects[0]?.id || 'cgpsc_cg_gk',
-              topicId: q.id || 'general-gk',
+              subjectId: meta.subjectId,
+              topicId: meta.topicId,
               questionId: q.id || `q_${i}`,
               difficulty: q.difficulty || 'medium',
               answerSelected: answers[i],
               correctIndex: q.correctIndex,
               isCorrect,
-              responseTimeMs: 25000, // mock response time
+              responseTimeMs: Math.max(1000, Math.round((elapsedTime * 1000) / Math.max(questions.length, 1))),
               attemptCount: 1
             })
           });
-        }
+        }));
 
         // 3. Reload dashboard recommendations
         const res = await fetch(getApiUrl(`/api/study-intelligence/dashboard?examId=${activeExamId}`), { headers });
@@ -2637,6 +2768,37 @@ export default function App() {
         console.error('Sign out error', e);
       }
     }
+  };
+
+  const handleUploadAvatar = async (file: File): Promise<string> => {
+    if (!currentUser) {
+      throw new Error('Please sign in to upload your profile photo.');
+    }
+    const token = await currentUser.getIdToken();
+    const formData = new FormData();
+    formData.append('avatar', file);
+
+    const res = await fetch(getApiUrl('/api/user/upload-avatar'), {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`
+      },
+      body: formData
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.photoURL) {
+      throw new Error(data.error || 'Failed to upload profile photo.');
+    }
+
+    try {
+      if (typeof currentUser.updateProfile === 'function') {
+        await currentUser.updateProfile({ photoURL: data.photoURL });
+      }
+      setCurrentUser({ ...currentUser, photoURL: data.photoURL });
+    } catch (_) {}
+
+    return data.photoURL;
   };
 
   const handleClearProgress = () => {
@@ -2811,6 +2973,8 @@ export default function App() {
             userPlan={userPlan}
             currentUser={currentUser}
             onOpenAuth={() => setAuthModalOpen(true)}
+            initialPrompt={pendingAiPrompt}
+            onConsumeInitialPrompt={() => setPendingAiPrompt(null)}
             onOpenUpgrade={() => {
               setUpgradeModalReason('ai_limit');
               setUpgradeModalOpen(true);
@@ -2829,17 +2993,8 @@ export default function App() {
                 setAuthModalOpen(true);
                 return;
               }
+              setPendingAiPrompt(promptText);
               setActiveTab('chat');
-              // Short delay to allow chat client to mount
-              setTimeout(() => {
-                const textInput = document.querySelector('input[placeholder*="Ask anything"]') as HTMLInputElement;
-                if (textInput) {
-                  textInput.value = promptText;
-                  // Trigger form submits
-                  const submitBtn = textInput.nextElementSibling as HTMLButtonElement;
-                  if (submitBtn) submitBtn.click();
-                }
-              }, 150);
             }}
           />
         );
@@ -2854,6 +3009,7 @@ export default function App() {
             userEmail={currentUser?.email || 'guest@studyworld.app'}
             userPlan={userPlan}
             planExpiresAt={planExpiresAt}
+            onUploadAvatar={handleUploadAvatar}
             streak={streak}
             xp={xp}
             testsGivenCount={testHistory.length}
@@ -3906,16 +4062,6 @@ export default function App() {
             localStorage.setItem('examprep_target_date_' + activeExamId, dateStr);
             setActiveExamTargetDate(dateStr);
           }}
-        />
-
-        {/* AI Explainer Video summaries and PDF notes study workspaces */}
-        <TopicStudyModal
-          isOpen={studyModalOpen}
-          onClose={() => setStudyModalOpen(false)}
-          topicId={studyTopicParams.id}
-          topicName={studyTopicParams.name}
-          topicNameHi={studyTopicParams.nameHi}
-          language={appLanguage}
         />
 
         {/* AI Chat Tutor Modal for Workspace Questions */}

@@ -535,6 +535,7 @@ router.post('/generate', verifyFirebaseToken, aiRateLimiter, async (req, res) =>
     invalidateCache('tests_base_all_v2');
     invalidateCache('test_subjects_');
     invalidateCache('tests_');
+    invalidateCache('topic_tests_catalog');
 
     // Continuously save all generated questions to the 'questions' collection on the server
     const batch = db.batch();

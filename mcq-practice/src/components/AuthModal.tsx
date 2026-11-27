@@ -137,7 +137,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
   };
 
-  const checkDeviceAndComplete = async (user: any, _forceReplace = false) => {
+  const checkDeviceAndComplete = async (user: any, forceReplace = false) => {
     try {
       const deviceInfo = getCurrentDeviceInfo();
       // Ensure local active device id is recorded immediately
@@ -147,15 +147,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       const isUserAdminOrStaff = !!(
         tokenResult?.claims?.admin ||
         tokenResult?.claims?.staff ||
-        user?.email === 'a8hi.sao@gmail.com' ||
-        user?.email?.endsWith('@studyworld.app')
+        (user?.email === 'a8hi.sao@gmail.com' && user?.emailVerified === true)
       );
 
       // If user is Admin or Staff: Never block login, trigger conflict or limit devices!
       if (isUserAdminOrStaff) {
         setDeviceConflict(null);
         setPendingUser(null);
-        // Best effort notify server in background
         try {
           await fetch(getApiUrl('/api/user/session/register'), {
             method: 'POST',
@@ -176,6 +174,37 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         return;
       }
 
+      if (!forceReplace) {
+        try {
+          const verifyRes = await fetch(getApiUrl('/api/user/session/verify'), {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${tokenResult.token}`
+            },
+            body: JSON.stringify({
+              deviceId: deviceInfo.deviceId,
+              deviceType: deviceInfo.deviceType,
+              deviceName: deviceInfo.deviceName
+            })
+          });
+          if (verifyRes.ok) {
+            const verifyData = await verifyRes.json();
+            if (!verifyData.isAdmin && verifyData.conflict) {
+              setPendingUser(user);
+              setDeviceConflict({
+                deviceType: verifyData.deviceType || deviceInfo.deviceType,
+                existingDevice: verifyData.currentSlot
+              });
+              setLoading(false);
+              return;
+            }
+          }
+        } catch (verifyErr: any) {
+          console.warn('[Device Verify Warning]:', verifyErr?.message);
+        }
+      }
+
       try {
         await fetch(getApiUrl('/api/user/session/register'), {
           method: 'POST',
@@ -187,7 +216,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             deviceId: deviceInfo.deviceId,
             deviceType: deviceInfo.deviceType,
             deviceName: deviceInfo.deviceName,
-            forceReplace: true
+            forceReplace
           })
         });
       } catch (networkErr: any) {
@@ -386,10 +415,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         console.warn('Failed to send verification email on signup:', verifErr);
       }
 
-      // 5. Log in immediately
+      // 5. Show email verification pending screen instead of bypassing verification
       setPendingVerifyEmail(trimmedEmail);
-      onSuccess(createdUser);
-      onClose();
+      setIsEmailPending(true);
     } catch (err: any) {
       console.error('[Signup/Verification Error]:', err);
       

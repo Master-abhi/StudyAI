@@ -11,7 +11,7 @@ interface SubjectCardProps {
   userPlan?: 'free' | 'paid';
   onOpenUpgrade?: (topicName?: string) => void;
   onToggleExpand: () => void;
-  onToggleActivity: (topicId: string, activityType: 'notesRead' | 'mcqCompleted' | 'videoWatched') => void;
+  onToggleActivity: (topicId: string, activityType: 'notesRead' | 'mcqCompleted' | 'videoWatched' | 'all') => void;
   onMarkRevised: (topicId: string) => void;
   onOpenPdf?: (topic: Topic) => void;
   onOpenNotes?: (topic: Topic, subjectName: string) => void;

@@ -182,10 +182,11 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
   // Automatically award +20 XP as soon as all 5 tasks are completed
   useEffect(() => {
     if (allTasksCompleted && !isBonusClaimed) {
-      localStorage.setItem(bonusClaimedKey, 'true');
       setIsBonusClaimed(true);
       if (onClaimDailyBonus) {
         onClaimDailyBonus(20);
+      } else {
+        localStorage.setItem(bonusClaimedKey, 'true');
       }
     }
   }, [allTasksCompleted, isBonusClaimed, bonusClaimedKey, onClaimDailyBonus]);

@@ -181,20 +181,20 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
               })
             });
 
-            if (verifyRes.ok) {
-              setSuccessMsg(`बधाई हो! पेमेंट सफल रहा। आपका ${planInfo.title} एक्टिवेट हो गया है 🎉`);
-            } else {
-              setSuccessMsg(`बधाई हो! आपका ${planInfo.title} एक्टिवेट हो गया है 🎉`);
+            if (!verifyRes.ok) {
+              const errData = await verifyRes.json().catch(() => ({}));
+              throw new Error(errData.error || 'पेमेंट सत्यापन (Verification) विफल रहा। यदि पैसे कटे हैं तो कृपया सहायता टीम से संपर्क करें।');
             }
+
+            setSuccessMsg(`बधाई हो! पेमेंट सफल रहा। आपका ${planInfo.title} एक्टिवेट हो गया है 🎉`);
             if (onUpgradeSuccess) onUpgradeSuccess();
             setTimeout(() => {
               setSuccessMsg('');
               onClose();
             }, 1500);
-          } catch (vErr) {
+          } catch (vErr: any) {
             console.error('[Verify Payment Exception]:', vErr);
-            if (onUpgradeSuccess) onUpgradeSuccess();
-            onClose();
+            alert(vErr?.message || 'पेमेंट सत्यापित नहीं हो सका। कृपया पुनः प्रयास करें।');
           } finally {
             setUpgrading(false);
           }

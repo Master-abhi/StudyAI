@@ -206,11 +206,51 @@ export const MarkdownRenderer = React.memo(({ content, className = '', pClassNam
     const withPreservedNewlines = preserveSingleNewlines(content);
     return formatSuperscriptsAndMath(withPreservedNewlines);
   }, [content]);
+
+  const rehypeSanitizePlugin = React.useMemo(() => {
+    const BLOCKED_TAGS = new Set([
+      'script', 'style', 'iframe', 'object', 'embed', 'applet', 'form',
+      'input', 'button', 'textarea', 'select', 'meta', 'link', 'base', 'svg', 'math'
+    ]);
+    const URL_ATTRS = new Set(['href', 'src', 'xlinkHref', 'formAction', 'action', 'poster']);
+
+    const sanitizeNode = (node: any): any => {
+      if (!node || typeof node !== 'object') return node;
+      if (node.type === 'element') {
+        const tag = String(node.tagName || '').toLowerCase();
+        if (BLOCKED_TAGS.has(tag)) {
+          return null;
+        }
+        if (node.properties && typeof node.properties === 'object') {
+          for (const key of Object.keys(node.properties)) {
+            const lowerKey = key.toLowerCase();
+            if (lowerKey.startsWith('on') || lowerKey === 'srcdoc' || lowerKey === 'style') {
+              delete node.properties[key];
+              continue;
+            }
+            if (URL_ATTRS.has(key) || URL_ATTRS.has(lowerKey)) {
+              const val = String(node.properties[key] || '').trim().toLowerCase();
+              if (val.startsWith('javascript:') || val.startsWith('vbscript:') || val.startsWith('data:text/html')) {
+                delete node.properties[key];
+              }
+            }
+          }
+        }
+      }
+      if (Array.isArray(node.children)) {
+        node.children = node.children.map(sanitizeNode).filter(Boolean);
+      }
+      return node;
+    };
+
+    return () => (tree: any) => sanitizeNode(tree);
+  }, []);
+
   return (
     <div className={`markdown-content select-text font-sans break-words ${className}`}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[rehypeRaw, rehypeKatex]}
+        rehypePlugins={[rehypeRaw, rehypeSanitizePlugin, rehypeKatex]}
         components={{
           h1: ({ node, ...props }) => (
             <h1 className="text-sm font-black my-2.5 text-saffron border-b border-border pb-1 uppercase tracking-wider" {...props} />
@@ -262,7 +302,7 @@ export const MarkdownRenderer = React.memo(({ content, className = '', pClassNam
 
             // ── Mermaid block: render as 2D diagram ──
             if (lang === 'mermaid') {
-              return null;
+              return <MermaidDiagram code={String(children).replace(/\n$/, '')} />;
             }
 
             // ── Plotly block: ignore/remove ──
