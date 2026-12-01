@@ -18,7 +18,8 @@ try {
     const parsed = JSON.parse(raw);
     if (parsed && Array.isArray(parsed.articles) && parsed.articles.length > 0) {
       inMemoryNewsCache = parsed;
-      lastNewsFetchTime = Date.now();
+      // Keep lastNewsFetchTime = 0 so the first request still refreshes from Firestore
+      lastNewsFetchTime = 0;
       console.log(`[NewsService] Preloaded ${parsed.articles.length} news articles from local disk cache ✅`);
     }
   }
@@ -210,12 +211,30 @@ async function updateNewsCacheInFirestore() {
 
     // Prepare Firestore cache doc ensuring UTF-8 byte size stays well under Firestore's 1 MiB limit
     // (Hindi Devanagari chars are 3 bytes each in UTF-8, so check Buffer.byteLength rather than .length)
+    // Deduplicate identical summary/description fields in Firestore cache to fit 200+ bilingual articles cleanly
     let firestoreArticles = cleanedArticles.map((art, idx) => {
-      if (idx >= 25 && art.intelligence) {
-        const { intelligence, ...rest } = art;
-        return rest;
-      }
-      return art;
+      const compact = {
+        id: art.id,
+        title: art.title,
+        title_hi: art.title_hi,
+        description: art.description,
+        description_hi: art.description_hi,
+        history: art.history,
+        history_hi: art.history_hi,
+        source: art.source,
+        category: art.category,
+        state: art.state,
+        pubDate: art.pubDate,
+        date: art.date,
+        url: art.url,
+        examRelevance: art.examRelevance,
+        icon: art.icon,
+        lang: art.lang
+      };
+      if (art.summary && art.summary !== art.description) compact.summary = art.summary;
+      if (art.summary_hi && art.summary_hi !== art.description_hi) compact.summary_hi = art.summary_hi;
+      if (idx < 25 && art.intelligence) compact.intelligence = art.intelligence;
+      return compact;
     });
 
     const getPayloadBytes = (arts) =>
