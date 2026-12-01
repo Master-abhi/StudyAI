@@ -9,7 +9,7 @@ const LOCAL_CACHE_PATH = path.join(resolveCacheDir(path.join(__dirname, '../cach
 // In-Memory cache to shield Firestore from 50k daily read limit exhaustion
 let inMemoryNewsCache = null;
 let lastNewsFetchTime = 0;
-const NEWS_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes cache in memory
+const NEWS_CACHE_TTL_MS = 2 * 60 * 1000; // 2 minutes cache in memory so updates propagate fast across instances
 
 // Immediately load disk cache on module startup so cold starts are never empty
 try {
@@ -139,15 +139,17 @@ async function updateNewsCacheInFirestore() {
   try {
     const timestamp = new Date().toISOString();
     let allStored = [];
+    let dbReadFailed = false;
     try {
       const snap = await db.collection('news_articles').orderBy('createdAt', 'desc').limit(500).get();
       allStored = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
     } catch (readErr) {
+      dbReadFailed = true;
       console.warn('[Update News Cache Firestore read fail]:', readErr.message);
     }
 
-    // Merge with any existing in-memory / local disk cache articles to prevent dropping
-    if (inMemoryNewsCache && Array.isArray(inMemoryNewsCache.articles)) {
+    // Only fall back to existing in-memory cache if Firestore read failed (avoids resurrecting deleted articles)
+    if (dbReadFailed && inMemoryNewsCache && Array.isArray(inMemoryNewsCache.articles)) {
       const existingMap = new Map();
       allStored.forEach(a => existingMap.set(a.id || a.url || a.title, a));
       inMemoryNewsCache.articles.forEach(a => {
@@ -166,8 +168,8 @@ async function updateNewsCacheInFirestore() {
     });
 
     allStored.sort((a, b) => {
-      const dateA = a.pubDate || a.date || '';
-      const dateB = b.pubDate || b.date || '';
+      const dateA = String(a.pubDate || a.date || '');
+      const dateB = String(b.pubDate || b.date || '');
       if (dateA !== dateB) return dateB.localeCompare(dateA);
       const createA = a.createdAt ? (a.createdAt.toDate ? a.createdAt.toDate().getTime() : new Date(a.createdAt).getTime()) : 0;
       const createB = b.createdAt ? (b.createdAt.toDate ? b.createdAt.toDate().getTime() : new Date(b.createdAt).getTime()) : 0;
@@ -206,8 +208,8 @@ async function updateNewsCacheInFirestore() {
     };
     setInMemoryNewsCache(fullCacheData);
 
-    // Prepare Firestore cache doc ensuring it never exceeds Firestore 1MB binary limit
-    // Full intelligence for every article is stored in news_intelligence collection & local disk cache
+    // Prepare Firestore cache doc ensuring UTF-8 byte size stays well under Firestore's 1 MiB limit
+    // (Hindi Devanagari chars are 3 bytes each in UTF-8, so check Buffer.byteLength rather than .length)
     let firestoreArticles = cleanedArticles.map((art, idx) => {
       if (idx >= 25 && art.intelligence) {
         const { intelligence, ...rest } = art;
@@ -216,8 +218,15 @@ async function updateNewsCacheInFirestore() {
       return art;
     });
 
-    while (JSON.stringify({ lastUpdated: timestamp, articles: firestoreArticles }).length > 700000 && firestoreArticles.length > 50) {
-      firestoreArticles = firestoreArticles.slice(0, firestoreArticles.length - 10);
+    const getPayloadBytes = (arts) =>
+      Buffer.byteLength(JSON.stringify({ lastUpdated: timestamp, totalArticles: arts.length, articles: arts }), 'utf8');
+
+    if (getPayloadBytes(firestoreArticles) > 850000) {
+      firestoreArticles = firestoreArticles.map(({ intelligence, ...rest }) => rest);
+    }
+
+    while (getPayloadBytes(firestoreArticles) > 850000 && firestoreArticles.length > 5) {
+      firestoreArticles = firestoreArticles.slice(0, Math.max(5, firestoreArticles.length - 10));
     }
 
     const firestoreCacheData = {

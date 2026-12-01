@@ -8,6 +8,7 @@ const { getActiveAI, setActiveAI, getGeminiConfig, updateAIConfig, generateTest,
 const { fetchExamSyllabusContext } = require('../services/syllabusHelper');
 const { safeFirestoreQuery, invalidateCache } = require('../services/firestoreCache');
 const { setInMemoryNewsCache, getCachedNews, updateNewsCacheInFirestore } = require('../services/newsService');
+const newsRouter = require('./news');
 const { setInMemoryJobsCache, getCachedJobs, updateJobsCacheInFirestore } = require('../services/jobsService');
 const { isUserPlanActive } = require('../utils/planUtils');
 
@@ -612,6 +613,9 @@ router.post('/news/refresh', verifyStaffOrAdmin('news'), async (req, res) => {
   try {
     console.log('[Admin News Refresh] Scraper disabled. Refreshing cache from manual news articles...');
     const cacheData = await updateNewsCacheInFirestore();
+    if (typeof newsRouter.clearUserRecsCache === 'function') {
+      newsRouter.clearUserRecsCache();
+    }
 
     await logStaffActivity(req, 'refresh_news_cache', { totalArticles: cacheData?.articles?.length || 0 });
 
@@ -638,7 +642,16 @@ router.post('/news/upload', verifyStaffOrAdmin('news'), async (req, res) => {
 
     const crypto = require('crypto');
     const timestamp = new Date().toISOString();
-    const batch = db.batch();
+    let batch = db.batch();
+    let batchOpCount = 0;
+
+    const commitBatchIfFull = async () => {
+      if (batchOpCount >= 400) {
+        await batch.commit();
+        batch = db.batch();
+        batchOpCount = 0;
+      }
+    };
 
     const cleanedArticles = [];
     const jobsToRoute = [];
@@ -680,6 +693,8 @@ router.post('/news/upload', verifyStaffOrAdmin('news'), async (req, res) => {
           createdAt: admin.firestore.FieldValue.serverTimestamp()
         };
         batch.set(db.collection('job_alerts').doc(docId), cleanJob, { merge: true });
+        batchOpCount++;
+        await commitBatchIfFull();
         jobsToRoute.push(cleanJob);
         continue;
       }
@@ -703,6 +718,8 @@ router.post('/news/upload', verifyStaffOrAdmin('news'), async (req, res) => {
           createdAt: timestamp
         };
         batch.set(db.collection('news_intelligence').doc(intelDocId), fullIntel, { merge: true });
+        batchOpCount++;
+        await commitBatchIfFull();
       }
 
       const historyEn = art.history || art.historicalContext || art.history_en || '';
@@ -734,11 +751,15 @@ router.post('/news/upload', verifyStaffOrAdmin('news'), async (req, res) => {
 
       const docRef = db.collection('news_articles').doc(docId);
       batch.set(docRef, cleanArt, { merge: true });
+      batchOpCount++;
+      await commitBatchIfFull();
       cleanedArticles.push(cleanArt);
     }
 
     try {
-      await batch.commit();
+      if (batchOpCount > 0) {
+        await batch.commit();
+      }
       console.log(`[Admin Upload] Committed batch: ${cleanedArticles.length} news to news_articles, ${jobsToRoute.length} jobs to job_alerts ✅`);
     } catch (batchErr) {
       console.warn('[Admin Upload] Batch commit warning (quota?):', batchErr.message);
@@ -746,6 +767,9 @@ router.post('/news/upload', verifyStaffOrAdmin('news'), async (req, res) => {
 
     if (cleanedArticles.length > 0) {
       await updateNewsCacheInFirestore();
+      if (typeof newsRouter.clearUserRecsCache === 'function') {
+        newsRouter.clearUserRecsCache();
+      }
     }
     if (jobsToRoute.length > 0) {
       await updateJobsCacheInFirestore();
@@ -779,6 +803,9 @@ router.post('/news/edit', verifyStaffOrAdmin('news'), async (req, res) => {
 
     await db.collection('news_articles').doc(docId).set(updatedArt, { merge: true });
     await updateNewsCacheInFirestore();
+    if (typeof newsRouter.clearUserRecsCache === 'function') {
+      newsRouter.clearUserRecsCache();
+    }
 
     await logStaffActivity(req, 'edit_news', { id: docId, title: article.title });
 
@@ -810,6 +837,9 @@ router.post('/news/delete', verifyStaffOrAdmin('news'), async (req, res) => {
     }
 
     await updateNewsCacheInFirestore();
+    if (typeof newsRouter.clearUserRecsCache === 'function') {
+      newsRouter.clearUserRecsCache();
+    }
     await logStaffActivity(req, 'delete_news', { id: docId, title });
 
     res.json({ success: true, message: 'Article deleted successfully' });
@@ -846,6 +876,9 @@ router.post('/news/delete-bulk', verifyStaffOrAdmin('news'), async (req, res) =>
 
     await batch.commit().catch(() => {});
     await updateNewsCacheInFirestore();
+    if (typeof newsRouter.clearUserRecsCache === 'function') {
+      newsRouter.clearUserRecsCache();
+    }
     await logStaffActivity(req, 'delete_news_bulk', { count: items.length });
 
     res.json({ success: true, count: items.length, message: `Successfully deleted ${items.length} news entries` });

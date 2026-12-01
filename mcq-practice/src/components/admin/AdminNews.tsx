@@ -540,41 +540,57 @@ export const AdminNews: React.FC<AdminNewsProps> = ({ currentUser }) => {
   };
 
   const fetchNewsCache = async () => {
+    if (!currentUser) return;
     setLoadingList(true);
     setErrorMessage('');
     try {
+      const token = await currentUser.getIdToken();
+      const headers = {
+        'Authorization': `Bearer ${token}`
+      };
+
       // If on Jobs tab, fetch directly from dedicated /api/jobs endpoint
       // If on News tab, fetch from /api/news endpoint
       if (activeAdminTab === 'jobs') {
-        const res = await fetch(getApiUrl('/api/jobs?admin=true'));
+        const res = await fetch(getApiUrl(`/api/jobs?admin=true&_t=${Date.now()}`), {
+          headers,
+          cache: 'no-store'
+        });
         if (res.ok) {
           const data = await res.json();
           setArticles(data.articles || []);
           setLastUpdated(data.lastUpdated || '');
         } else {
-          throw new Error('Failed to retrieve job alerts.');
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || 'Failed to retrieve job alerts.');
         }
       } else {
-        const res = await fetch(getApiUrl('/api/news?admin=true'));
+        const res = await fetch(getApiUrl(`/api/news?admin=true&_t=${Date.now()}`), {
+          headers,
+          cache: 'no-store'
+        });
         if (res.ok) {
           const data = await res.json();
           setArticles(data.articles || []);
           setLastUpdated(data.lastUpdated || '');
         } else {
-          throw new Error('Failed to retrieve news cache.');
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || 'Failed to retrieve news cache.');
         }
       }
     } catch (e: any) {
       console.error(e);
-      setErrorMessage(activeAdminTab === 'jobs' ? 'Could not load job alerts.' : 'Could not load current affairs cache.');
+      setErrorMessage(e.message || (activeAdminTab === 'jobs' ? 'Could not load job alerts.' : 'Could not load current affairs cache.'));
     } finally {
       setLoadingList(false);
     }
   };
 
   useEffect(() => {
-    fetchNewsCache();
-  }, [activeAdminTab]);
+    if (currentUser) {
+      fetchNewsCache();
+    }
+  }, [activeAdminTab, currentUser]);
 
   const handleRefreshNews = async () => {
     setLoadingRefresh(true);
