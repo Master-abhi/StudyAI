@@ -86,6 +86,7 @@ import {
   incrementDailyMcqs 
 } from './utils/userTierLimits';
 import { getCurrentDeviceInfo } from './utils/deviceSession';
+import { sendVisitorTrack, sendVisitorLeave } from './utils/visitorTracker';
 
 const TabFallback = () => (
   <div className="flex flex-col items-center justify-center min-h-[260px] w-full py-8 gap-2.5 text-text-muted select-none">
@@ -1261,6 +1262,74 @@ export default function App() {
 
     return () => unsubscribe();
   }, []);
+
+  // Website & App Visitor Counter (Initial Visit + Live Heartbeat)
+  const activeTabRef = useRef(activeTab);
+  const currentUserRef = useRef(currentUser);
+  const lastVisitorPingAtRef = useRef<number>(0);
+  const hasTrackedVisitRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    activeTabRef.current = activeTab;
+  }, [activeTab]);
+
+  useEffect(() => {
+    currentUserRef.current = currentUser;
+  }, [currentUser]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const ping = (event: 'visit' | 'heartbeat') => {
+      lastVisitorPingAtRef.current = Date.now();
+      sendVisitorTrack({
+        event,
+        path: activeTabRef.current,
+        currentUser: currentUserRef.current
+      });
+    };
+
+    if (!hasTrackedVisitRef.current) {
+      hasTrackedVisitRef.current = true;
+      ping('visit');
+    }
+
+    const heartbeatTimer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        ping('heartbeat');
+      }
+    }, 60 * 1000);
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastVisitorPingAtRef.current >= 45 * 1000) {
+        ping('heartbeat');
+      }
+    };
+
+    const handlePageHide = () => {
+      sendVisitorLeave(activeTabRef.current);
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', handlePageHide);
+
+    return () => {
+      window.clearInterval(heartbeatTimer);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', handlePageHide);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!hasTrackedVisitRef.current) return;
+    if (Date.now() - lastVisitorPingAtRef.current < 5000 && !currentUser) return;
+    lastVisitorPingAtRef.current = Date.now();
+    sendVisitorTrack({
+      event: 'heartbeat',
+      path: activeTab,
+      currentUser
+    });
+  }, [activeTab, currentUser]);
 
   // Capacitor Native Integrations (StatusBar, SplashScreen, App BackButton)
   useEffect(() => {

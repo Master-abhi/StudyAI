@@ -25,6 +25,7 @@ const studyIntelligenceRoutes = require('./routes/studyIntelligence');
 const jobsRoutes = require('./routes/jobs');
 const notificationsRoutes = require('./routes/notifications');
 const paymentRoutes = require('./routes/payment');
+const visitorsRoutes = require('./routes/visitors');
 const { initJobAlertScheduler } = require('./services/jobAlertScheduler');
 
 const { generalRateLimiter, otpRateLimiter } = require('./middleware/rateLimiter');
@@ -126,6 +127,7 @@ app.use('/api/study-intelligence', studyIntelligenceRoutes);
 app.use('/api/jobs', jobsRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/payment', paymentRoutes);
+app.use('/api/visitors', visitorsRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({
@@ -138,6 +140,11 @@ app.get('/api/health', (req, res) => {
 });
 
 
+
+// Return JSON 404 for unknown /api routes instead of falling back to SPA index.html
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: `API endpoint not found: ${req.originalUrl}` });
+});
 
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));

@@ -44,14 +44,19 @@ export const getApiUrl = (path: string = ''): string => {
     return `https://study-ai-olive.vercel.app${path}`;
   }
 
-  // 3. If running on Vite dev server (ports 5173, 5174, 4173, etc.), route to local Express backend
+  // 3. If running on Vite dev server or directly on local Express server (port 3000)
   const isLocal = hostname === 'localhost' ||
                   hostname === '127.0.0.1' ||
                   hostname === '[::1]' ||
                   hostname.startsWith('192.168.');
 
-  if (isLocal && (port === '5173' || port === '5174' || port === '4173' || (port && port !== '3000'))) {
-    return `http://localhost:3000${path}`;
+  if (isLocal) {
+    if (port === '3000') {
+      return path;
+    }
+    if (port === '5173' || port === '5174' || port === '4173' || (port && port !== '3000')) {
+      return `http://${hostname}:3000${path}`;
+    }
   }
 
   // 4. Default for production web hosting (cgguru.in, *.web.app, *.firebaseapp.com, etc.)

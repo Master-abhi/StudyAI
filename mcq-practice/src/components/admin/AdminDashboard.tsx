@@ -2,7 +2,7 @@ import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { 
   LayoutDashboard, Trophy, Newspaper, BookOpen, Cpu, 
   ArrowLeft, Sparkles, Server, AlertTriangle, Users, ShieldCheck, History, Sliders, Eye,
-  MessageSquare, Award, Keyboard, Brain, Bell
+  MessageSquare, Award, Keyboard, Brain, Bell, Activity
 } from 'lucide-react';
 
 // Lazy load heavy admin sub-panels for instant initial load and code-splitting
@@ -22,6 +22,7 @@ const AdminReports = lazy(() => import('./AdminReports').then(m => ({ default: m
 const AdminTraining = lazy(() => import('./AdminTraining').then(m => ({ default: m.AdminTraining })));
 const AdminBranding = lazy(() => import('./AdminBranding').then(m => ({ default: m.AdminBranding })));
 const AdminNotifications = lazy(() => import('./AdminNotifications').then(m => ({ default: m.AdminNotifications })));
+const AdminVisitors = lazy(() => import('./AdminVisitors').then(m => ({ default: m.AdminVisitors })));
 
 import type { Exam } from '../syllabus/syllabusData';
 
@@ -40,7 +41,7 @@ interface AdminDashboardProps {
 }
 
 const VALID_SUBPAGES = [
-  'overview', 'users', 'feedbacks', 'reports', 'staffs', 'tests', 
+  'overview', 'visitors', 'users', 'feedbacks', 'reports', 'staffs', 'tests', 
   'news', 'notifications', 'syllabus', 'aiconfig', 'logs', 
   'tabsconfig', 'examsconfig', 'badges', 'typing', 'training', 'branding'
 ] as const;
@@ -114,6 +115,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onG
     materialsCount: 0,
     articlesCount: 0,
     usersCount: 0,
+    liveVisitors: 0,
+    todayVisitors: 0,
+    todayVisits: 0,
+    totalVisitors: 0,
+    totalVisits: 0,
     activeAI: 'gemini',
     loading: true,
     error: ''
@@ -149,6 +155,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onG
           materialsCount: data.materialsCount || 0,
           articlesCount: data.articlesCount || 0,
           usersCount: data.usersCount || 0,
+          liveVisitors: data.liveVisitors || 0,
+          todayVisitors: data.todayVisitors || 0,
+          todayVisits: data.todayVisits || 0,
+          totalVisitors: data.totalVisitors || 0,
+          totalVisits: data.totalVisits || 0,
           activeAI: data.activeAI || 'gemini',
           loading: false,
           error: ''
@@ -174,6 +185,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onG
   // Sidebar items
   const menuItems = [
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+    { id: 'visitors', label: 'Visitors (Live)', icon: Activity },
     { id: 'users', label: 'Users', icon: Users },
     { id: 'notifications', label: 'Notifications & Broadcasts', icon: Bell },
     { id: 'feedbacks', label: 'Feedbacks', icon: MessageSquare },
@@ -197,6 +209,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onG
     switch (activeSubPage) {
       case 'overview':
         return renderOverview();
+      case 'visitors':
+        return <AdminVisitors currentUser={currentUser} />;
       case 'users':
         return <AdminUsers currentUser={currentUser} />;
       case 'notifications':
@@ -269,6 +283,52 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onG
             <span>{stats.error}</span>
           </div>
         )}
+
+        {/* Visitor Counter Quick Banner */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div
+            onClick={() => setActiveSubPage('visitors')}
+            className="p-5 bg-bg-s2 border border-greenL/35 rounded-xl shadow-md flex items-center gap-4 hover:border-greenL/60 transition-colors cursor-pointer"
+          >
+            <div className="w-12 h-12 bg-greenL/10 border border-greenL/25 rounded-lg flex items-center justify-center text-greenL shrink-0 relative">
+              <Activity className="w-6 h-6" />
+              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-greenL animate-ping" />
+            </div>
+            <div className="flex flex-col truncate">
+              <span className="text-[9px] font-black text-greenL uppercase tracking-wider">Live Visitors</span>
+              <span className="text-2xl font-black text-text mt-1">{stats.liveVisitors}</span>
+              <span className="text-[10px] text-text-muted mt-0.5">Active right now (click for details)</span>
+            </div>
+          </div>
+
+          <div
+            onClick={() => setActiveSubPage('visitors')}
+            className="p-5 bg-bg-s2 border border-border rounded-xl shadow-md flex items-center gap-4 hover:border-saffron-border/40 transition-colors cursor-pointer"
+          >
+            <div className="w-12 h-12 bg-saffron/10 border border-saffron-border/30 rounded-lg flex items-center justify-center text-saffron shrink-0">
+              <Users className="w-6 h-6" />
+            </div>
+            <div className="flex flex-col truncate">
+              <span className="text-[9px] font-black text-text-muted uppercase tracking-wider">Today&apos;s Visitors</span>
+              <span className="text-2xl font-black text-text mt-1">{stats.todayVisitors}</span>
+              <span className="text-[10px] text-text-muted mt-0.5">{stats.todayVisits} visits today</span>
+            </div>
+          </div>
+
+          <div
+            onClick={() => setActiveSubPage('visitors')}
+            className="p-5 bg-bg-s2 border border-border rounded-xl shadow-md flex items-center gap-4 hover:border-saffron-border/40 transition-colors cursor-pointer"
+          >
+            <div className="w-12 h-12 bg-blue-500/10 border border-blue-500/20 rounded-lg flex items-center justify-center text-blue-400 shrink-0">
+              <Eye className="w-6 h-6" />
+            </div>
+            <div className="flex flex-col truncate">
+              <span className="text-[9px] font-black text-text-muted uppercase tracking-wider">All-Time Visitors</span>
+              <span className="text-2xl font-black text-text mt-1">{stats.totalVisitors}</span>
+              <span className="text-[10px] text-text-muted mt-0.5">{stats.totalVisits} total visits</span>
+            </div>
+          </div>
+        </div>
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">

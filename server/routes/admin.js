@@ -11,6 +11,7 @@ const { setInMemoryNewsCache, getCachedNews, updateNewsCacheInFirestore } = requ
 const newsRouter = require('./news');
 const { setInMemoryJobsCache, getCachedJobs, updateJobsCacheInFirestore } = require('../services/jobsService');
 const { isUserPlanActive } = require('../utils/planUtils');
+const { getVisitorStats, getOverviewVisitorSummary } = require('../services/visitorService');
 
 function invalidateTestsAndPoolCache() {
   invalidateCache('tests');
@@ -205,14 +206,45 @@ router.get('/stats', verifyStaffOrAdmin('any'), async (req, res) => {
     }, { testsCount: 0, materialsCount: 0, usersCount: 0, articlesCount: 0 }, 10 * 60 * 1000); // 10 min cache
 
     const activeAI = await getActiveAI().catch(() => 'gemini');
+    const visitorSummary = await getOverviewVisitorSummary().catch(() => ({
+      liveVisitors: 0,
+      todayVisitors: 0,
+      todayVisits: 0,
+      totalVisitors: 0,
+      totalVisits: 0
+    }));
 
     res.json({
       ...stats,
-      activeAI
+      activeAI,
+      ...visitorSummary
     });
   } catch (err) {
     console.error('[Admin Stats Error]:', err.message);
-    res.json({ testsCount: 0, materialsCount: 0, usersCount: 0, articlesCount: 0, activeAI: 'gemini' });
+    res.json({
+      testsCount: 0,
+      materialsCount: 0,
+      usersCount: 0,
+      articlesCount: 0,
+      activeAI: 'gemini',
+      liveVisitors: 0,
+      todayVisitors: 0,
+      todayVisits: 0,
+      totalVisitors: 0,
+      totalVisits: 0
+    });
+  }
+});
+
+// GET /api/admin/visitors - Live and date-wise website/app visitor stats
+router.get('/visitors', verifyAdmin, async (req, res) => {
+  try {
+    const { days, startDate, endDate } = req.query;
+    const data = await getVisitorStats({ days, startDate, endDate });
+    res.json(data);
+  } catch (err) {
+    console.error('[Admin Visitors Error]:', err.message);
+    res.status(500).json({ error: 'Failed to load visitor analytics.' });
   }
 });
 

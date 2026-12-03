@@ -702,7 +702,6 @@
     "stage": "Prelims",
     "daysRemaining": 365,
     "totalMarks": 100,
-    "updatedAt": "2026-10-18T10:57:51.547Z",
     "subjects": [
       {
         "id": "cgv_master_sub_0",
@@ -3052,7 +3051,8 @@
                   "Triangle",
                   "Circle"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "math_men_2",
@@ -3065,7 +3065,8 @@
                   "Cone",
                   "Sphere"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3082,7 +3083,8 @@
                   "Cos",
                   "Tan"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "math_tri_2",
@@ -3092,7 +3094,8 @@
                   "Angle of Elevation",
                   "Angle of Depression"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3109,7 +3112,8 @@
                   "Median",
                   "Mode"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "math_di_2",
@@ -3121,7 +3125,8 @@
                   "Pie Chart",
                   "Line Graph"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "math_di_3",
@@ -3131,7 +3136,8 @@
                   "Basic Probability",
                   "Events"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3147,7 +3153,8 @@
                   "शेषफल आधारित प्रश्न",
                   "भाज्यता"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_2",
@@ -3157,7 +3164,8 @@
                   "Unit Digit",
                   "Last Two Digits"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_3",
@@ -3167,7 +3175,8 @@
                   "Factors",
                   "Multiples"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3183,7 +3192,8 @@
                   "Linear Arrangement",
                   "Circular Arrangement"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_5",
@@ -3193,7 +3203,8 @@
                   "Selection Problems",
                   "Grouping Problems"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_6",
@@ -3203,7 +3214,8 @@
                   "Conditional Probability",
                   "Independent Events"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3220,7 +3232,8 @@
                   "Intersection",
                   "Complement"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_8",
@@ -3230,7 +3243,8 @@
                   "Two Sets",
                   "Three Sets"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3246,7 +3260,8 @@
                   "Nth Term",
                   "Sum of Terms"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_10",
@@ -3256,7 +3271,8 @@
                   "Common Ratio",
                   "Sum of GP"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_11",
@@ -3266,7 +3282,8 @@
                   "Pattern Recognition",
                   "Missing Term"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3282,7 +3299,8 @@
                   "Cartesian Plane",
                   "Coordinates"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_13",
@@ -3291,7 +3309,8 @@
                 "subtopics": [
                   "Distance Between Points"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_14",
@@ -3301,7 +3320,8 @@
                   "Internal Division",
                   "External Division"
                 ],
-                "importanceScore": 6
+                "importanceScore": 6,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3317,7 +3337,8 @@
                   "Volume",
                   "Surface Area"
                 ],
-                "importanceScore": 6
+                "importanceScore": 6,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_16",
@@ -3326,7 +3347,8 @@
                 "subtopics": [
                   "Composite Solids"
                 ],
-                "importanceScore": 6
+                "importanceScore": 6,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3341,7 +3363,8 @@
                 "subtopics": [
                   "Paragraph Based DI"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_18",
@@ -3350,7 +3373,8 @@
                 "subtopics": [
                   "Inference Based Questions"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_19",
@@ -3360,7 +3384,8 @@
                   "Bar + Pie",
                   "Table + Line Graph"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3376,7 +3401,8 @@
                   "Statements",
                   "Logical Conclusions"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_21",
@@ -3385,7 +3411,8 @@
                 "subtopics": [
                   "Quantity I vs Quantity II"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3401,7 +3428,8 @@
                   "Present Age",
                   "Past/Future Age"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_23",
@@ -3410,7 +3438,8 @@
                 "subtopics": [
                   "Angle Between Hands"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_24",
@@ -3420,7 +3449,8 @@
                   "Odd Days",
                   "Leap Year"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "adv_math_25",
@@ -3430,7 +3460,8 @@
                   "Relative Speed",
                   "Winning Margin"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               }
             ]
           }
@@ -3457,7 +3488,8 @@
                   "Wrong Number",
                   "Pattern Based Series"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_ser_2",
@@ -3467,7 +3499,8 @@
                   "Letter Pattern",
                   "Mixed Series"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_ser_3",
@@ -3477,7 +3510,8 @@
                   "Number-Letter Combination",
                   "Position Analysis"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_ser_4",
@@ -3486,7 +3520,8 @@
                 "subtopics": [
                   "Pattern Recognition"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3503,7 +3538,8 @@
                   "Number Analogy",
                   "Letter Analogy"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_ana_2",
@@ -3513,7 +3549,8 @@
                   "Odd One Out",
                   "Group Identification"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_ana_3",
@@ -3522,7 +3559,8 @@
                 "subtopics": [
                   "Concept Based"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3538,7 +3576,8 @@
                   "Direct Coding",
                   "Reverse Coding"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_cd_2",
@@ -3547,7 +3586,8 @@
                 "subtopics": [
                   "Mathematical Coding"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_cd_3",
@@ -3556,7 +3596,8 @@
                 "subtopics": [
                   "Grid Based Coding"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_cd_4",
@@ -3565,7 +3606,8 @@
                 "subtopics": [
                   "Symbol Coding"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3581,7 +3623,8 @@
                   "Family Tree",
                   "Generation Problems"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_br_2",
@@ -3590,7 +3633,8 @@
                 "subtopics": [
                   "Symbol Based Relations"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3606,7 +3650,8 @@
                   "North-South-East-West",
                   "Turning Problems"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_dir_2",
@@ -3616,7 +3661,8 @@
                   "Shortest Distance",
                   "Final Position"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3632,7 +3678,8 @@
                   "Left-Right Ranking",
                   "Top-Bottom Ranking"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_rank_2",
@@ -3641,7 +3688,8 @@
                 "subtopics": [
                   "Seating Position"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3657,7 +3705,8 @@
                   "Single Row",
                   "Double Row"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_seat_2",
@@ -3667,7 +3716,8 @@
                   "Clockwise",
                   "Anti-Clockwise"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3683,7 +3733,8 @@
                   "Venn Method",
                   "Logical Conclusions"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_syl_2",
@@ -3693,7 +3744,8 @@
                   "Assumption",
                   "Inference"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_syl_3",
@@ -3703,7 +3755,8 @@
                   "Strong Argument",
                   "Weak Argument"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3720,7 +3773,8 @@
                   "Box Puzzle",
                   "Scheduling Puzzle"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_ana_5",
@@ -3729,7 +3783,8 @@
                 "subtopics": [
                   "Pattern Based"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_ana_6",
@@ -3739,7 +3794,8 @@
                   "Single Statement",
                   "Double Statement"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3755,7 +3811,8 @@
                   "Vertical Mirror",
                   "Horizontal Mirror"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_nv_2",
@@ -3764,7 +3821,8 @@
                 "subtopics": [
                   "Reflection Based"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_nv_3",
@@ -3773,7 +3831,8 @@
                 "subtopics": [
                   "Punching Patterns"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_nv_4",
@@ -3782,7 +3841,8 @@
                 "subtopics": [
                   "Symmetry Based Questions"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_nv_5",
@@ -3791,7 +3851,8 @@
                 "subtopics": [
                   "Shape Detection"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_nv_6",
@@ -3800,7 +3861,8 @@
                 "subtopics": [
                   "Pattern Matching"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3816,7 +3878,8 @@
                   "Situational Judgement",
                   "Administrative Decisions"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_dm_2",
@@ -3825,7 +3888,8 @@
                 "subtopics": [
                   "Reason Analysis"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_dm_3",
@@ -3834,7 +3898,8 @@
                 "subtopics": [
                   "Best Action Selection"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3850,7 +3915,8 @@
                   "Deductive Reasoning",
                   "Inductive Reasoning"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_adv_2",
@@ -3860,7 +3926,8 @@
                   "Strengthen Argument",
                   "Weaken Argument"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               },
               {
                 "id": "reas_adv_3",
@@ -3869,7 +3936,8 @@
                 "subtopics": [
                   "Statement Analysis"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           }
@@ -3896,7 +3964,8 @@
                   "व्यंजन",
                   "अयोगवाह"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_varn_2",
@@ -3908,7 +3977,8 @@
                   "स्पर्श",
                   "ऊष्म"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_varn_3",
@@ -3918,7 +3988,8 @@
                   "उच्चारण नियम",
                   "ध्वनि परिवर्तन"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3936,7 +4007,8 @@
                   "वृद्धि",
                   "यण"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_sandhi_2",
@@ -3945,7 +4017,8 @@
                 "subtopics": [
                   "व्यंजन परिवर्तन"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_sandhi_3",
@@ -3954,7 +4027,8 @@
                 "subtopics": [
                   "विसर्ग परिवर्तन"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -3971,7 +4045,8 @@
                   "करण",
                   "सम्प्रदान"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_samas_2",
@@ -3981,7 +4056,8 @@
                   "समाहार",
                   "इतरेतर"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_samas_3",
@@ -3990,7 +4066,8 @@
                 "subtopics": [
                   "उदाहरण आधारित प्रश्न"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_samas_4",
@@ -4000,7 +4077,8 @@
                   "रचना",
                   "पहचान"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4016,7 +4094,8 @@
                   "संस्कृत उपसर्ग",
                   "हिंदी उपसर्ग"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_up_2",
@@ -4026,7 +4105,8 @@
                   "कृत प्रत्यय",
                   "तद्धित प्रत्यय"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4041,7 +4121,8 @@
                 "subtopics": [
                   "शब्द पहचान"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_shabd_2",
@@ -4052,7 +4133,8 @@
                   "फारसी",
                   "अंग्रेजी मूल"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_shabd_3",
@@ -4061,7 +4143,8 @@
                 "subtopics": [
                   "शब्द वर्गीकरण"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4077,7 +4160,8 @@
                   "एकार्थी",
                   "अनेकार्थी पर्याय"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_vocab_2",
@@ -4087,7 +4171,8 @@
                   "तत्सम विलोम",
                   "प्रचलित विलोम"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_vocab_3",
@@ -4097,7 +4182,8 @@
                   "प्रशासनिक",
                   "साहित्यिक"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_vocab_4",
@@ -4106,7 +4192,8 @@
                 "subtopics": [
                   "अर्थ भेद"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4122,7 +4209,8 @@
                   "अर्थ",
                   "प्रयोग"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_idiom_2",
@@ -4132,7 +4220,8 @@
                   "अर्थ",
                   "संदर्भ"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4148,7 +4237,8 @@
                   "भेद",
                   "उपयोग"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_gram_2",
@@ -4157,7 +4247,8 @@
                 "subtopics": [
                   "भेद"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_gram_3",
@@ -4166,7 +4257,8 @@
                 "subtopics": [
                   "भेद"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_gram_4",
@@ -4176,7 +4268,8 @@
                   "सकर्मक",
                   "अकर्मक"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_gram_5",
@@ -4187,7 +4280,8 @@
                   "भूत",
                   "भविष्य"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_gram_6",
@@ -4197,7 +4291,8 @@
                   "कर्तृवाच्य",
                   "कर्मवाच्य"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4213,7 +4308,8 @@
                   "व्याकरणिक त्रुटि",
                   "अर्थगत त्रुटि"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_sent_2",
@@ -4222,7 +4318,8 @@
                 "subtopics": [
                   "सामान्य त्रुटियाँ"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_sent_3",
@@ -4233,7 +4330,8 @@
                   "संयुक्त",
                   "मिश्र"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4248,7 +4346,8 @@
                 "subtopics": [
                   "नवरस"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_lit_2",
@@ -4258,7 +4357,8 @@
                   "शब्दालंकार",
                   "अर्थालंकार"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_lit_3",
@@ -4268,7 +4368,8 @@
                   "मात्रिक",
                   "वर्णिक"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_lit_4",
@@ -4280,7 +4381,8 @@
                   "रीतिकाल",
                   "आधुनिक काल"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_lit_5",
@@ -4293,7 +4395,8 @@
                   "प्रेमचंद",
                   "महादेवी वर्मा"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4309,7 +4412,8 @@
                   "तथ्यात्मक प्रश्न",
                   "विश्लेषणात्मक प्रश्न"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_comp_2",
@@ -4318,7 +4422,8 @@
                 "subtopics": [
                   "संदर्भानुसार अर्थ"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4334,7 +4439,8 @@
                   "राजभाषा नियम",
                   "संवैधानिक प्रावधान"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_adv_2",
@@ -4343,7 +4449,8 @@
                 "subtopics": [
                   "कार्यालयी शब्दावली"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "hin_adv_3",
@@ -4353,7 +4460,8 @@
                   "अंग्रेजी से हिंदी",
                   "हिंदी से अंग्रेजी"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               }
             ]
           }
@@ -4385,7 +4493,8 @@
                   "Conjunction",
                   "Interjection"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_gram_2",
@@ -4396,7 +4505,8 @@
                   "An",
                   "The"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_gram_3",
@@ -4408,7 +4518,8 @@
                   "Much",
                   "Many"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4426,7 +4537,8 @@
                   "Perfect",
                   "Perfect Continuous"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_tense_2",
@@ -4438,7 +4550,8 @@
                   "Perfect",
                   "Perfect Continuous"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_tense_3",
@@ -4450,7 +4563,8 @@
                   "Perfect",
                   "Perfect Continuous"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4466,7 +4580,8 @@
                   "Singular Subjects",
                   "Plural Subjects"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_verb_2",
@@ -4477,7 +4592,8 @@
                   "Have",
                   "Do"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_verb_3",
@@ -4490,7 +4606,8 @@
                   "Must",
                   "Should"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4506,7 +4623,8 @@
                   "Tense Based Voice",
                   "Modal Voice"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_voice_2",
@@ -4518,7 +4636,8 @@
                   "Commands",
                   "Exclamations"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4535,7 +4654,8 @@
                   "Compound Sentence",
                   "Complex Sentence"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_sent_2",
@@ -4547,7 +4667,8 @@
                   "Exclamatory",
                   "Imperative"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_sent_3",
@@ -4557,7 +4678,8 @@
                   "Positive Tag",
                   "Negative Tag"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4572,7 +4694,8 @@
                 "subtopics": [
                   "Word Meaning"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_vocab_2",
@@ -4581,7 +4704,8 @@
                 "subtopics": [
                   "Opposite Words"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_vocab_3",
@@ -4590,7 +4714,8 @@
                 "subtopics": [
                   "Common Exam Words"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_vocab_4",
@@ -4599,7 +4724,8 @@
                 "subtopics": [
                   "Common Homophones"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_vocab_5",
@@ -4608,7 +4734,8 @@
                 "subtopics": [
                   "Common Usage"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4624,7 +4751,8 @@
                   "Meaning",
                   "Usage"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_idiom_2",
@@ -4633,7 +4761,8 @@
                 "subtopics": [
                   "Common Expressions"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4650,7 +4779,8 @@
                   "Agreement Error",
                   "Article Error"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_err_2",
@@ -4659,7 +4789,8 @@
                 "subtopics": [
                   "Best Alternative"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4676,7 +4807,8 @@
                   "Inference Questions",
                   "Vocabulary Questions"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_comp_2",
@@ -4686,7 +4818,8 @@
                   "Grammar Based",
                   "Vocabulary Based"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4702,7 +4835,8 @@
                   "Accept/Except",
                   "Affect/Effect"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_use_2",
@@ -4711,7 +4845,8 @@
                 "subtopics": [
                   "Frequently Asked Words"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4726,7 +4861,8 @@
                 "subtopics": [
                   "Sentence Arrangement"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_adv_2",
@@ -4736,7 +4872,8 @@
                   "Single Blank",
                   "Double Blank"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_adv_3",
@@ -4745,7 +4882,8 @@
                 "subtopics": [
                   "Context Based Usage"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4762,7 +4900,8 @@
                   "Letter",
                   "Email Basics"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               },
               {
                 "id": "eng_comm_2",
@@ -4772,7 +4911,8 @@
                   "Greetings",
                   "Formal Usage"
                 ],
-                "importanceScore": 6
+                "importanceScore": 6,
+                "hasStudyNotes": true
               }
             ]
           }
@@ -4799,7 +4939,8 @@
                   "Characteristics",
                   "Applications"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_basic_2",
@@ -4810,7 +4951,8 @@
                   "Charles Babbage",
                   "ENIAC"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_basic_3",
@@ -4823,7 +4965,8 @@
                   "Fourth Generation",
                   "Fifth Generation"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_basic_4",
@@ -4835,7 +4978,8 @@
                   "Mainframe",
                   "Super Computer"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4855,7 +4999,8 @@
                   "OCR",
                   "OMR"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_hw_2",
@@ -4867,7 +5012,8 @@
                   "Plotter",
                   "Speaker"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_hw_3",
@@ -4879,7 +5025,8 @@
                   "Registers",
                   "Cache Memory"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_hw_4",
@@ -4891,7 +5038,8 @@
                   "CD/DVD",
                   "Pen Drive"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4907,7 +5055,8 @@
                   "System Software",
                   "Application Software"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_sw_2",
@@ -4918,7 +5067,8 @@
                   "Linux",
                   "Android"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_sw_3",
@@ -4929,7 +5079,8 @@
                   "Process Management",
                   "File Management"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_sw_4",
@@ -4940,7 +5091,8 @@
                   "Assembly Language",
                   "High Level Language"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -4957,7 +5109,8 @@
                   "Tables",
                   "Mail Merge"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_office_2",
@@ -4969,7 +5122,8 @@
                   "Charts",
                   "Sorting"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_office_3",
@@ -4980,7 +5134,8 @@
                   "Animations",
                   "Presentation"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_office_4",
@@ -4991,7 +5146,8 @@
                   "Tables",
                   "Queries"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5008,7 +5164,8 @@
                   "Information",
                   "Database"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_db_2",
@@ -5018,7 +5175,8 @@
                   "Advantages",
                   "Applications"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_db_3",
@@ -5029,7 +5187,8 @@
                   "Relations",
                   "Keys"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5046,7 +5205,8 @@
                   "Web Browser",
                   "Search Engine"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_net_2",
@@ -5057,7 +5217,8 @@
                   "MAN",
                   "WAN"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_net_3",
@@ -5069,7 +5230,8 @@
                   "FTP",
                   "TCP/IP"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_net_4",
@@ -5081,7 +5243,8 @@
                   "BCC",
                   "Attachments"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5097,7 +5260,8 @@
                   "Cyber Threats",
                   "Cyber Attacks"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_cyber_2",
@@ -5109,7 +5273,8 @@
                   "Trojan",
                   "Ransomware"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_cyber_3",
@@ -5120,7 +5285,8 @@
                   "Identity Theft",
                   "Online Fraud"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_cyber_4",
@@ -5131,7 +5297,8 @@
                   "Firewall",
                   "Encryption"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5147,7 +5314,8 @@
                   "Objectives",
                   "Pillars"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_digi_2",
@@ -5158,7 +5326,8 @@
                   "G2B",
                   "G2G"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_digi_3",
@@ -5171,7 +5340,8 @@
                   "RTGS",
                   "IMPS"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_digi_4",
@@ -5181,7 +5351,8 @@
                   "UIDAI",
                   "Digital Documents"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5198,7 +5369,8 @@
                   "PaaS",
                   "SaaS"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_new_2",
@@ -5209,7 +5381,8 @@
                   "Machine Learning",
                   "Deep Learning"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_new_3",
@@ -5219,7 +5392,8 @@
                   "Cryptography",
                   "Distributed Ledger"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_new_4",
@@ -5229,7 +5403,8 @@
                   "Smart Devices",
                   "Applications"
                 ],
-                "importanceScore": 7
+                "importanceScore": 7,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5248,7 +5423,8 @@
                   "USB",
                   "URL"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_exam_2",
@@ -5260,7 +5436,8 @@
                   "SMTP",
                   "HTML"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "comp_exam_3",
@@ -5270,7 +5447,8 @@
                   "Latest Technologies",
                   "Government Initiatives"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           }
@@ -5299,7 +5477,8 @@
                   "Jal Jeevan Mission",
                   "PM Vishwakarma"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_nat_2",
@@ -5310,7 +5489,8 @@
                   "संविधान संशोधन",
                   "संसदीय घटनाएँ"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_nat_3",
@@ -5322,7 +5502,8 @@
                   "मुख्य न्यायाधीश",
                   "सेना प्रमुख"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_nat_4",
@@ -5333,7 +5514,8 @@
                   "Global Hunger Index",
                   "World Happiness Report"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5350,7 +5532,8 @@
                   "कृषि योजनाएँ",
                   "युवा योजनाएँ"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_cg_2",
@@ -5361,7 +5544,8 @@
                   "राजस्व",
                   "व्यय"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_cg_3",
@@ -5372,7 +5556,8 @@
                   "DGP",
                   "राज्य आयोग"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_cg_4",
@@ -5384,7 +5569,8 @@
                   "पुरस्कार",
                   "खेल"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5403,7 +5589,8 @@
                   "World Bank",
                   "WTO"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_int_2",
@@ -5415,7 +5602,8 @@
                   "SCO",
                   "ASEAN"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_int_3",
@@ -5426,7 +5614,8 @@
                   "भारत-रूस",
                   "भारत-जापान"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_int_4",
@@ -5437,7 +5626,8 @@
                   "संधियाँ",
                   "वैश्विक संकट"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5453,7 +5643,8 @@
                   "Budget Highlights",
                   "Tax Reforms"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_eco_2",
@@ -5465,7 +5656,8 @@
                   "CRR",
                   "SLR"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_eco_3",
@@ -5476,7 +5668,8 @@
                   "Growth Rate",
                   "Inflation"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_eco_4",
@@ -5487,7 +5680,8 @@
                   "UPI",
                   "Financial Inclusion"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5505,7 +5699,8 @@
                   "Gaganyaan",
                   "Aditya L1"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_sci_2",
@@ -5515,7 +5710,8 @@
                   "Missiles",
                   "Defence Exercises"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_sci_3",
@@ -5526,7 +5722,8 @@
                   "Quantum Computing",
                   "Blockchain"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_sci_4",
@@ -5536,7 +5733,8 @@
                   "Research",
                   "Innovations"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5552,7 +5750,8 @@
                   "COP Summit",
                   "Global Warming"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_env_2",
@@ -5562,7 +5761,8 @@
                   "IPCC",
                   "UNEP Reports"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_env_3",
@@ -5572,7 +5772,8 @@
                   "Tiger Conservation",
                   "Project Elephant"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5588,7 +5789,8 @@
                   "Khelo India",
                   "National Games"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_sports_2",
@@ -5599,7 +5801,8 @@
                   "Asian Games",
                   "Commonwealth Games"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_sports_3",
@@ -5610,7 +5813,8 @@
                   "Arjuna Award",
                   "Dronacharya Award"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5626,7 +5830,8 @@
                   "Bharat Ratna",
                   "Padma Awards"
                 ],
-                "importanceScore": 10
+                "importanceScore": 10,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_award_2",
@@ -5637,7 +5842,8 @@
                   "Booker Prize",
                   "Oscar Awards"
                 ],
-                "importanceScore": 9
+                "importanceScore": 9,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5653,7 +5859,8 @@
                   "Recent Books",
                   "Important Authors"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           },
@@ -5669,7 +5876,8 @@
                   "National Youth Day",
                   "Constitution Day"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               },
               {
                 "id": "ca_day_2",
@@ -5680,12 +5888,14 @@
                   "Environment Day",
                   "Yoga Day"
                 ],
-                "importanceScore": 8
+                "importanceScore": 8,
+                "hasStudyNotes": true
               }
             ]
           }
         ]
       }
-    ]
+    ],
+    "updatedAt": "2026-10-24T16:28:57.174Z"
   }
 ]
