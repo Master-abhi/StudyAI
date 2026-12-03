@@ -868,16 +868,13 @@ export const EXAMS_DATA: Exam[] = (() => {
   return dynamic.length > 0 ? dynamic : DETAILED_EXAMS_DATA;
 })();
 
-// Seed initial progress state for a beautiful dashboard out of the box
+// Initialize clean empty progress state for new users
 export const getInitialProgress = (examId: string): ExamProgressState => {
   const exam = EXAMS_DATA.find(e => e.id === examId) || EXAMS_DATA[0];
   const topicProgress: Record<string, TopicProgress> = {};
 
   const today = new Date();
-  
-  // Seed status with a realistic distribution: some completed, some weak, some in progress
-  let topicIndex = 0;
-  
+
   const subjects = Array.isArray(exam?.subjects) ? exam.subjects : [];
   subjects.forEach(subject => {
     const chapters = Array.isArray(subject?.chapters) ? subject.chapters : [];
@@ -885,97 +882,24 @@ export const getInitialProgress = (examId: string): ExamProgressState => {
       const topics = Array.isArray(chapter?.topics) ? chapter.topics : [];
       topics.forEach(topic => {
         if (!topic) return;
-        let status: TopicProgress['status'] = 'Not Started';
-        let notesRead = false;
-        let mcqCompleted = false;
-        let videoWatched = false;
-        let accuracy = 0;
-        let lastStudied = '';
-        let nextRevisionDate = '';
-        let revisionCount = 0;
-
-        // Distribute progress states
-        if (topicIndex % 5 === 0) {
-          status = 'Completed';
-          notesRead = true;
-          mcqCompleted = true;
-          videoWatched = true;
-          accuracy = 75 + (topicIndex % 20); // 75% to 95%
-          const lastStudiedDate = new Date();
-          lastStudiedDate.setDate(today.getDate() - (topicIndex % 10) - 2);
-          lastStudied = lastStudiedDate.toISOString();
-          
-          const revDate = new Date();
-          revDate.setDate(today.getDate() + (topicIndex % 7) + 1); // future revision
-          nextRevisionDate = revDate.toISOString();
-          revisionCount = 2;
-        } else if (topicIndex % 5 === 1) {
-          status = 'Weak Area';
-          notesRead = true;
-          mcqCompleted = true;
-          videoWatched = false;
-          accuracy = 35 + (topicIndex % 15); // 35% to 50%
-          const lastStudiedDate = new Date();
-          lastStudiedDate.setDate(today.getDate() - 1);
-          lastStudied = lastStudiedDate.toISOString();
-          
-          // Overdue revision (scheduled in the past or today)
-          const revDate = new Date();
-          revDate.setDate(today.getDate() - (topicIndex % 3)); 
-          nextRevisionDate = revDate.toISOString();
-          revisionCount = 1;
-        } else if (topicIndex % 5 === 2) {
-          status = 'Revised';
-          notesRead = true;
-          mcqCompleted = true;
-          videoWatched = true;
-          accuracy = 80 + (topicIndex % 15);
-          const lastStudiedDate = new Date();
-          lastStudiedDate.setDate(today.getDate() - (topicIndex % 14) - 5);
-          lastStudied = lastStudiedDate.toISOString();
-          
-          const revDate = new Date();
-          revDate.setDate(today.getDate() + 10);
-          nextRevisionDate = revDate.toISOString();
-          revisionCount = 4;
-        } else if (topicIndex % 5 === 3) {
-          status = 'In Progress';
-          notesRead = true;
-          mcqCompleted = false;
-          videoWatched = true;
-          accuracy = 55 + (topicIndex % 15);
-          const lastStudiedDate = new Date();
-          lastStudiedDate.setDate(today.getDate());
-          lastStudied = lastStudiedDate.toISOString();
-          
-          const revDate = new Date();
-          revDate.setDate(today.getDate() + 1);
-          nextRevisionDate = revDate.toISOString();
-          revisionCount = 0;
-        } else {
-          status = 'Not Started';
-        }
-
         topicProgress[topic.id] = {
           topicId: topic.id,
-          status,
-          notesRead,
-          mcqCompleted,
-          videoWatched,
-          accuracy,
-          revisionCount,
-          lastStudied,
-          nextRevisionDate
+          status: 'Not Started',
+          notesRead: false,
+          mcqCompleted: false,
+          videoWatched: false,
+          accuracy: 0,
+          revisionCount: 0,
+          lastStudied: '',
+          nextRevisionDate: ''
         };
-
-        topicIndex++;
       });
     });
   });
 
   return {
-    examId: exam.id,
-    streak: 5, // initial streak
+    examId: exam?.id || examId,
+    streak: 0,
     lastActive: today.toISOString(),
     topicProgress
   };

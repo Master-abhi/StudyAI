@@ -1644,9 +1644,18 @@ export default function App() {
   // Fetch / Sync stats on Auth or activeExam change
   useEffect(() => {
     if (isGuest || !currentUser) {
-      // Load fallback local storage tracker progress
-      const localProgress = getProgressFromLocalStorage(activeExamId);
-      setTopicProgress(localProgress.topicProgress);
+      if (isGuest) {
+        // Guests always start with clean uncompleted syllabus progress
+        Object.keys(localStorage).forEach(key => {
+          if (key.startsWith('cg_syllabus_progress_') || key.startsWith('examprep_progress_')) {
+            localStorage.removeItem(key);
+          }
+        });
+        setTopicProgress({});
+      } else {
+        const localProgress = getProgressFromLocalStorage(activeExamId);
+        setTopicProgress(localProgress.topicProgress);
+      }
       // Reset server analytics
       setServerAnalytics(null);
       setUserPlan('free');
