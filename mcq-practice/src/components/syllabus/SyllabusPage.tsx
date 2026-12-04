@@ -785,6 +785,7 @@ export const SyllabusPage: React.FC<SyllabusPageProps> = ({
         topicName={selectedLectureTopic?.topic.name || ''}
         topicNameHi={selectedLectureTopic?.topic.nameHi}
         subjectName={selectedLectureTopic?.subjectName}
+        currentUser={currentUser}
         onMarkComplete={() => {
           if (selectedLectureTopic) {
             onToggleActivity(selectedLectureTopic.topic.id, 'videoWatched');

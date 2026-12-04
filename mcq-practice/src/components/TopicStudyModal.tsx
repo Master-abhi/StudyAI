@@ -27,13 +27,26 @@ export const TopicStudyModal: React.FC<TopicStudyModalProps> = ({
   const [videoLoading, setVideoLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
 
+  const getAuthHeaders = async (): Promise<Record<string, string>> => {
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    try {
+      const fbUser = (window as any).firebase?.auth()?.currentUser;
+      if (fbUser && typeof fbUser.getIdToken === 'function') {
+        const token = await fbUser.getIdToken();
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+      }
+    } catch {}
+    return headers;
+  };
+
   const fetchNotes = async () => {
     setNotesLoading(true);
     setError('');
     try {
+      const headers = await getAuthHeaders();
       const res = await fetch(getApiUrl('/api/study/topic-notes'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           topicName: topicNameHi || topicName,
           language: language === 'hi' ? 'hindi' : 'english'
@@ -55,9 +68,10 @@ export const TopicStudyModal: React.FC<TopicStudyModalProps> = ({
     setVideoLoading(true);
     setError('');
     try {
+      const headers = await getAuthHeaders();
       const res = await fetch(getApiUrl('/api/study/youtube-learn'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           topicName: topicNameHi || topicName,
           language: language === 'hi' ? 'hindi' : 'english'

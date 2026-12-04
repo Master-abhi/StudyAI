@@ -32,6 +32,7 @@ interface LecturesModalProps {
   topicName: string;
   topicNameHi?: string;
   subjectName?: string;
+  currentUser?: any;
   onMarkComplete?: () => void;
   isCompleted?: boolean;
 }
@@ -56,6 +57,7 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
   topicName,
   topicNameHi,
   subjectName,
+  currentUser,
   onMarkComplete,
   isCompleted
 }) => {
@@ -272,8 +274,22 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
         if (topicNameHi) params.append('topicNameHi', topicNameHi);
         if (subjectName) params.append('subjectName', subjectName);
       }
-      const res = await fetch(getApiUrl(`/api/syllabus/topic-lectures?${params.toString()}`));
-      const data = await res.json();
+
+      const headers: Record<string, string> = {};
+      const fbUser = currentUser || (window as any).firebase?.auth()?.currentUser;
+      if (!fbUser || typeof fbUser.getIdToken !== 'function') {
+        throw new Error('Please log in to watch curated video lectures.');
+      }
+
+      const token = await fbUser.getIdToken();
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+
+      const res = await fetch(getApiUrl(`/api/syllabus/topic-lectures?${params.toString()}`), {
+        headers
+      });
+      const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.success && Array.isArray(data.lectures) && data.lectures.length > 0) {
         setLectures(data.lectures);
@@ -302,6 +318,7 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
+      setLectures([]);
       setSelectedVideo(null);
       setCustomSearch('');
       setStartAtBeginning(false);
@@ -329,8 +346,12 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
   if (!isOpen) return null;
 
   // The embed URL is computed from videoInitialStartTime (fixed per play session, stable during playback)
+  const originParam =
+    typeof window !== 'undefined' && window.location?.origin?.startsWith('http')
+      ? `&origin=${encodeURIComponent(window.location.origin)}`
+      : '';
   const embedUrl = selectedVideo 
-    ? `https://www.youtube-nocookie.com/embed/${selectedVideo.videoId}?autoplay=1&enablejsapi=1&rel=0&playsinline=1${videoInitialStartTime > 0 ? `&start=${videoInitialStartTime}` : ''}`
+    ? `https://www.youtube-nocookie.com/embed/${selectedVideo.videoId}?autoplay=1&enablejsapi=1&rel=0&playsinline=1${originParam}${videoInitialStartTime > 0 ? `&start=${videoInitialStartTime}` : ''}`
     : '';
 
   return (
