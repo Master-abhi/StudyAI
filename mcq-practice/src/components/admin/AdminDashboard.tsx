@@ -2,7 +2,7 @@ import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { 
   LayoutDashboard, Trophy, Newspaper, BookOpen, Cpu, 
   ArrowLeft, Sparkles, Server, AlertTriangle, Users, ShieldCheck, History, Sliders, Eye,
-  MessageSquare, Award, Keyboard, Brain, Bell, Activity
+  MessageSquare, Award, Keyboard, Brain, Bell, Activity, Crown
 } from 'lucide-react';
 
 // Lazy load heavy admin sub-panels for instant initial load and code-splitting
@@ -23,6 +23,7 @@ const AdminTraining = lazy(() => import('./AdminTraining').then(m => ({ default:
 const AdminBranding = lazy(() => import('./AdminBranding').then(m => ({ default: m.AdminBranding })));
 const AdminNotifications = lazy(() => import('./AdminNotifications').then(m => ({ default: m.AdminNotifications })));
 const AdminVisitors = lazy(() => import('./AdminVisitors').then(m => ({ default: m.AdminVisitors })));
+const AdminSundayTests = lazy(() => import('./AdminSundayTests').then(m => ({ default: m.AdminSundayTests })));
 
 import type { Exam } from '../syllabus/syllabusData';
 
@@ -41,7 +42,7 @@ interface AdminDashboardProps {
 }
 
 const VALID_SUBPAGES = [
-  'overview', 'visitors', 'users', 'feedbacks', 'reports', 'staffs', 'tests', 
+  'overview', 'visitors', 'sunday_tests', 'users', 'feedbacks', 'reports', 'staffs', 'tests', 
   'news', 'notifications', 'syllabus', 'aiconfig', 'logs', 
   'tabsconfig', 'examsconfig', 'badges', 'typing', 'training', 'branding'
 ] as const;
@@ -186,6 +187,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onG
   const menuItems = [
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
     { id: 'visitors', label: 'Visitors (Live)', icon: Activity },
+    { id: 'sunday_tests', label: 'Sunday Maha Test', icon: Crown },
     { id: 'users', label: 'Users', icon: Users },
     { id: 'notifications', label: 'Notifications & Broadcasts', icon: Bell },
     { id: 'feedbacks', label: 'Feedbacks', icon: MessageSquare },
@@ -211,6 +213,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentUser, onG
         return renderOverview();
       case 'visitors':
         return <AdminVisitors currentUser={currentUser} />;
+      case 'sunday_tests':
+        return <AdminSundayTests currentUser={currentUser} />;
       case 'users':
         return <AdminUsers currentUser={currentUser} />;
       case 'notifications':

@@ -1,11 +1,11 @@
 {
   "rank": 3,
-  "totalUsers": 9,
+  "totalUsers": 13,
   "leaderboard": [
     {
       "uid": "qSO62CCE8Ff3YcdYtquWwAbrnOB2",
       "displayName": "Abhishek sao",
-      "points": 1656,
+      "points": 1663,
       "photoURL": ""
     },
     {
@@ -17,19 +17,19 @@
     {
       "uid": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
       "displayName": "Abhishek",
-      "points": 487,
+      "points": 498,
       "photoURL": ""
     },
     {
-      "uid": "Gzw8l3phNQW4mjt5JwDB0e3CkQW2",
-      "displayName": "Adarsh sao",
-      "points": 0,
+      "uid": "A58mGaE0fCc1Xj6T9GhFOO9hDIg2",
+      "displayName": "Jitendra",
+      "points": 9,
       "photoURL": ""
     },
     {
-      "uid": "K1PZCcLoaHWgz2SQO1kpVxvJrAG3",
-      "displayName": "Anurag sao",
-      "points": 0,
+      "uid": "tqgSvpYVUtPiKpDJPAgYoTtixC83",
+      "displayName": "SAURABH BHARDWAJ",
+      "points": 6,
       "photoURL": ""
     }
   ],

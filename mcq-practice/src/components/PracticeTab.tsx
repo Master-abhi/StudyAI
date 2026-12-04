@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trophy, AlertCircle, Play, Bookmark, Trash2, ChevronRight, ChevronLeft, Zap, BookOpen, Search, SlidersHorizontal, X, Download, CheckCircle2, HardDriveDownload, Loader2, Share2, FolderOpen, Layers, Crown } from 'lucide-react';
+import { Trophy, AlertCircle, Play, Bookmark, Trash2, ChevronRight, ChevronLeft, Zap, BookOpen, Search, SlidersHorizontal, X, Download, CheckCircle2, HardDriveDownload, Loader2, Share2, FolderOpen, Layers, Crown, Calendar } from 'lucide-react';
 import type { Question } from '../types';
 import { getCanonicalSubject, isTestMatchingExamSyllabus } from '../utils/subjectUtils';
 import { canTakeMockTest, canSolveMcq, getRemainingMockTests, getRemainingMcqs } from '../utils/userTierLimits';
@@ -17,6 +17,8 @@ interface ServerTest {
   mode: 'quiz' | 'mock' | 'pyq';
   language: string;
   totalQuestions: number;
+  isDailyQuiz?: boolean;
+  quizDate?: string;
   createdAt: string;
 }
 
@@ -279,6 +281,7 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
   const [selectedLength, setSelectedLength] = useState<string>('All');
   const [sortBy, setSortBy] = useState<string>('newest');
   const [selectedSubject, setSelectedSubject] = useState<string | null>(null);
+  const [selectedDailyDate, setSelectedDailyDate] = useState<string>('');
   const [showFilters, setShowFilters] = useState<boolean>(false);
 
   // Reset filters when mode or active exam changes
@@ -288,6 +291,8 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
     setSelectedLength('All');
     setSortBy('newest');
     setSelectedSubject(null);
+    setSelectedDailyDate('');
+    setSubjectTestsCache({});
   }, [activeMode, activeExam]);
 
   const getSubjectProgress = (subjectTests: ServerTest[], subjectName?: string) => {
@@ -419,6 +424,7 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
 
   const handleSelectSubject = (sub: string | null) => {
     setSelectedSubject(sub);
+    setSelectedDailyDate('');
     if (sub && sub !== 'All') {
       fetchSubjectTests(sub);
     }
@@ -494,7 +500,7 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
   const subjectsMap = React.useMemo(() => {
     const map: Record<string, ServerTest[]> = {};
     baseFilteredTests.forEach(t => {
-      const rawSub = getCanonicalSubject(t.subject || 'General Knowledge');
+      const rawSub = t.isDailyQuiz ? 'Daily Quizes' : getCanonicalSubject(t.subject || 'General Knowledge');
       if (!map[rawSub]) {
         map[rawSub] = [];
       }
@@ -506,20 +512,55 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
   const availableSubjects = React.useMemo(() => {
     const fromFolders = subjectFolders.map(f => getCanonicalSubject(f.subject));
     const fromTests = Object.keys(subjectsMap);
-    return Array.from(new Set([...fromFolders, ...fromTests])).sort();
-  }, [subjectFolders, subjectsMap]);
+    const merged = Array.from(new Set([...fromFolders, ...fromTests]));
+    if (activeMode === 'quiz') {
+      const withoutDaily = merged.filter(s => s.toLowerCase() !== 'daily quizes').sort();
+      return ['Daily Quizes', ...withoutDaily];
+    }
+    return merged.filter(s => s.toLowerCase() !== 'daily quizes').sort();
+  }, [subjectFolders, subjectsMap, activeMode]);
 
   const totalTestsAcrossFolders = React.useMemo(() => {
     const fromFolders = subjectFolders.reduce((sum, f) => sum + (f.count || 0), 0);
     return Math.max(fromFolders, baseFilteredTests.length);
   }, [subjectFolders, baseFilteredTests.length]);
 
+  const formatDailyDateBadge = (dateStr?: string) => {
+    if (!dateStr) return '';
+    try {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      if (!y || !m || !d) return dateStr;
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.toLocaleDateString('en-IN', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC'
+      });
+    } catch {
+      return dateStr;
+    }
+  };
+
+  const availableDailyDates = React.useMemo(() => {
+    const dailyList = subjectsMap['Daily Quizes'] || [];
+    const dates = Array.from(
+      new Set(
+        dailyList
+          .map(t => t.quizDate || (t.createdAt ? t.createdAt.slice(0, 10) : ''))
+          .filter(Boolean)
+      )
+    );
+    return dates.sort((a, b) => b.localeCompare(a));
+  }, [subjectsMap]);
+
   // 4. Apply active filters
   let filteredTests = baseFilteredTests.filter(t => {
     const matchesSearch = searchQuery 
       ? t.subject.toLowerCase().includes(searchQuery.toLowerCase()) || 
         (t.examName && t.examName.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        (t.title && t.title.toLowerCase().includes(searchQuery.toLowerCase()))
+        (t.title && t.title.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        (t.quizDate && t.quizDate.toLowerCase().includes(searchQuery.toLowerCase()))
       : true;
 
     const matchesLanguage = selectedLanguage && selectedLanguage !== 'All'
@@ -535,30 +576,52 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
       matchesLength = t.totalQuestions > 50;
     }
 
-    const normalizedTestSubj = getCanonicalSubject(t.subject || 'General Knowledge');
+    const normalizedTestSubj = t.isDailyQuiz ? 'Daily Quizes' : getCanonicalSubject(t.subject || 'General Knowledge');
 
     const matchesSubject = selectedSubject
       ? (
-          normalizedTestSubj.toLowerCase() === selectedSubject.toLowerCase() ||
-          (selectedSubject.toLowerCase() === 'cg gk' && [
-            'cg history', 'cg geography', 'cg culture & tribes', 
-            'cg polity & governance', 'cg economy', 'cg government schemes'
-          ].includes(normalizedTestSubj.toLowerCase())) ||
-          (selectedSubject.toLowerCase() === 'general knowledge' && [
-            'indian history', 'indian polity', 'indian geography', 
-            'indian economy', 'general science'
-          ].includes(normalizedTestSubj.toLowerCase()))
+          selectedSubject.toLowerCase() === 'daily quizes'
+            ? Boolean(t.isDailyQuiz || normalizedTestSubj.toLowerCase() === 'daily quizes')
+            : (
+                !t.isDailyQuiz && (
+                  normalizedTestSubj.toLowerCase() === selectedSubject.toLowerCase() ||
+                  (selectedSubject.toLowerCase() === 'cg gk' && [
+                    'cg history', 'cg geography', 'cg culture & tribes', 
+                    'cg polity & governance', 'cg economy', 'cg government schemes'
+                  ].includes(normalizedTestSubj.toLowerCase())) ||
+                  (selectedSubject.toLowerCase() === 'general knowledge' && [
+                    'indian history', 'indian polity', 'indian geography', 
+                    'indian economy', 'general science'
+                  ].includes(normalizedTestSubj.toLowerCase()))
+                )
+              )
         )
       : true;
 
-    return matchesSearch && matchesLanguage && matchesLength && matchesSubject;
+    const effectiveTestDate = t.quizDate || (t.createdAt ? t.createdAt.slice(0, 10) : '');
+    const matchesDailyDate =
+      selectedSubject?.toLowerCase() === 'daily quizes' && selectedDailyDate
+        ? effectiveTestDate === selectedDailyDate
+        : true;
+
+    return matchesSearch && matchesLanguage && matchesLength && matchesSubject && matchesDailyDate;
   });
 
   // 4. Sort filtered results
   filteredTests = [...filteredTests].sort((a, b) => {
     if (sortBy === 'newest') {
+      const aDateKey = a.quizDate || '';
+      const bDateKey = b.quizDate || '';
+      if (aDateKey && bDateKey && aDateKey !== bDateKey) {
+        return bDateKey.localeCompare(aDateKey);
+      }
       return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     } else if (sortBy === 'oldest') {
+      const aDateKey = a.quizDate || '';
+      const bDateKey = b.quizDate || '';
+      if (aDateKey && bDateKey && aDateKey !== bDateKey) {
+        return aDateKey.localeCompare(bDateKey);
+      }
       return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
     } else if (sortBy === 'questions-desc') {
       return b.totalQuestions - a.totalQuestions;
@@ -1078,6 +1141,7 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
                     const stats = getSubjectProgress(subjectsMap[sub] || [], sub);
                     const count = stats.total;
                     const isSelected = selectedSubject?.toLowerCase() === sub.toLowerCase();
+                    const isDailyFolder = sub.toLowerCase() === 'daily quizes';
                     return (
                       <button
                         key={sub}
@@ -1085,10 +1149,12 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
                         className={`px-3 py-1.5 rounded-lg text-[11px] font-black shrink-0 transition-all cursor-pointer flex items-center gap-1.5 ${
                           isSelected
                             ? 'bg-saffron text-bg-s1 shadow'
-                            : 'bg-bg-s3 border border-border text-text-muted hover:text-text hover:bg-bg-s3/80'
+                            : isDailyFolder
+                              ? 'bg-saffron/10 border border-saffron/40 text-saffron hover:bg-saffron/20'
+                              : 'bg-bg-s3 border border-border text-text-muted hover:text-text hover:bg-bg-s3/80'
                         }`}
                       >
-                        <BookOpen className="w-3.5 h-3.5" />
+                        {isDailyFolder ? <Calendar className="w-3.5 h-3.5" /> : <BookOpen className="w-3.5 h-3.5" />}
                         <span>{sub}</span>
                         <span className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
                           isSelected ? 'bg-bg-s1/20 text-bg-s1' : 'bg-bg-s2 text-text-muted'
@@ -1121,23 +1187,39 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
                   {availableSubjects.map(sub => {
                     const subTests = subjectsMap[sub] || [];
                     const stats = getSubjectProgress(subTests, sub);
+                    const isDailyFolder = sub.toLowerCase() === 'daily quizes';
                     return (
                       <motion.div
                         key={sub}
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         onClick={() => handleSelectSubject(sub)}
-                        className="p-4 bg-bg-s2 hover:bg-bg-s2/90 border border-border hover:border-saffron-border/60 rounded-xl flex flex-col justify-between gap-3 shadow-sm hover:shadow-md transition-all cursor-pointer group relative overflow-hidden"
+                        className={`p-4 rounded-xl flex flex-col justify-between gap-3 shadow-sm hover:shadow-md transition-all cursor-pointer group relative overflow-hidden border ${
+                          isDailyFolder
+                            ? 'bg-gradient-to-br from-saffron/10 via-bg-s2 to-orange-500/5 border-saffron/45 hover:border-saffron'
+                            : 'bg-bg-s2 hover:bg-bg-s2/90 border-border hover:border-saffron-border/60'
+                        }`}
                       >
                         <div className="absolute top-0 right-0 w-16 h-16 bg-saffron-dim/10 rounded-full blur-xl pointer-events-none group-hover:bg-saffron-dim/20 transition-all" />
                         
                         <div className="flex items-start justify-between gap-2">
-                          <div className="w-9 h-9 bg-saffron-dim/20 border border-saffron-border/30 rounded-lg flex items-center justify-center text-saffron shrink-0 group-hover:bg-saffron group-hover:text-bg-s1 transition-colors">
-                            <BookOpen className="w-4.5 h-4.5" />
+                          <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-colors border ${
+                            isDailyFolder
+                              ? 'bg-saffron text-bg-s1 border-saffron shadow-sm'
+                              : 'bg-saffron-dim/20 border-saffron-border/30 text-saffron group-hover:bg-saffron group-hover:text-bg-s1'
+                          }`}>
+                            {isDailyFolder ? <Calendar className="w-4.5 h-4.5" /> : <BookOpen className="w-4.5 h-4.5" />}
                           </div>
-                          <span className="text-[10px] font-black text-saffron bg-saffron-dim/20 border border-saffron-border/30 px-2 py-0.5 rounded-full shrink-0">
-                            {stats.total} {stats.total === 1 ? 'Test' : 'Tests'}
-                          </span>
+                          <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                            {isDailyFolder && (
+                              <span className="text-[8.5px] font-black uppercase text-orange-400 bg-orange-500/15 border border-orange-500/30 px-2 py-0.5 rounded-full shrink-0">
+                                Date-wise
+                              </span>
+                            )}
+                            <span className="text-[10px] font-black text-saffron bg-saffron-dim/20 border border-saffron-border/30 px-2 py-0.5 rounded-full shrink-0">
+                              {stats.total} {stats.total === 1 ? (isDailyFolder ? 'Quiz' : 'Test') : (isDailyFolder ? 'Quizzes' : 'Tests')}
+                            </span>
+                          </div>
                         </div>
 
                         <div className="flex flex-col gap-1">
@@ -1145,20 +1227,26 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
                             {sub}
                           </h5>
                           <div className="flex items-center gap-2 text-[9px] font-bold text-text-muted">
-                            {stats.completed > 0 && (
-                              <span className="text-greenL font-black">{stats.completed} Completed</span>
-                            )}
-                            {stats.inProgress > 0 && (
-                              <span className="text-saffron font-black">{stats.inProgress} In Progress</span>
-                            )}
-                            {stats.completed === 0 && stats.inProgress === 0 && (
-                              <span>Not Started</span>
+                            {isDailyFolder && stats.total === 0 ? (
+                              <span>Special date-wise daily practice</span>
+                            ) : (
+                              <>
+                                {stats.completed > 0 && (
+                                  <span className="text-greenL font-black">{stats.completed} Completed</span>
+                                )}
+                                {stats.inProgress > 0 && (
+                                  <span className="text-saffron font-black">{stats.inProgress} In Progress</span>
+                                )}
+                                {stats.completed === 0 && stats.inProgress === 0 && (
+                                  <span>{isDailyFolder ? 'Updated date-wise' : 'Not Started'}</span>
+                                )}
+                              </>
                             )}
                           </div>
                         </div>
 
                         <div className="flex items-center justify-between text-[9.5px] font-black text-saffron-border group-hover:text-saffron border-t border-border/40 pt-2">
-                          <span>View {stats.total} {stats.total === 1 ? 'Test' : 'Tests'}</span>
+                          <span>View {stats.total} {stats.total === 1 ? (isDailyFolder ? 'Quiz' : 'Test') : (isDailyFolder ? 'Quizzes' : 'Tests')}</span>
                           <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                         </div>
                       </motion.div>
@@ -1199,6 +1287,63 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
                     <span className="text-[10px] font-black uppercase text-saffron bg-saffron/10 border border-saffron-border/30 px-2.5 py-1 rounded-full shrink-0">
                       {filteredTests.length} {filteredTests.length === 1 ? 'Test' : 'Tests'}
                     </span>
+                  </div>
+                )}
+
+                {/* Date-wise Filter Bar specifically for Daily Quizes folder */}
+                {selectedSubject?.toLowerCase() === 'daily quizes' && (
+                  <div className="p-3 bg-bg-s2 border border-saffron/30 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                      <span className="text-[10px] font-black uppercase text-saffron flex items-center gap-1 shrink-0">
+                        <Calendar className="w-3.5 h-3.5" />
+                        <span>Date:</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDailyDate('')}
+                        className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase shrink-0 cursor-pointer border transition-all ${
+                          !selectedDailyDate
+                            ? 'bg-saffron text-bg-s1 border-saffron'
+                            : 'bg-bg-s3 text-text-muted border-border hover:text-text'
+                        }`}
+                      >
+                        All Dates
+                      </button>
+                      {availableDailyDates.slice(0, 7).map(dt => (
+                        <button
+                          key={dt}
+                          type="button"
+                          onClick={() => setSelectedDailyDate(selectedDailyDate === dt ? '' : dt)}
+                          className={`px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 cursor-pointer border transition-all ${
+                            selectedDailyDate === dt
+                              ? 'bg-saffron text-bg-s1 border-saffron font-black'
+                              : 'bg-bg-s3 text-text-muted border-border hover:text-text'
+                          }`}
+                        >
+                          {formatDailyDateBadge(dt)}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <input
+                        type="date"
+                        value={selectedDailyDate}
+                        onChange={(e) => setSelectedDailyDate(e.target.value)}
+                        className="bg-bg-s3 border border-border focus:border-saffron rounded-lg px-2.5 py-1 text-[11px] text-text outline-none"
+                        aria-label="Filter Daily Quizzes by Date"
+                      />
+                      {selectedDailyDate && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedDailyDate('')}
+                          className="p-1 text-text-muted hover:text-text cursor-pointer"
+                          title="Clear date filter"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
                   </div>
                 )}
 
@@ -1248,11 +1393,19 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
                       className="p-4 bg-bg-s2 border border-border rounded-xl flex items-center justify-between shadow-sm hover:border-saffron-border/30 transition-all duration-200 gap-3"
                     >
                       <div className="flex flex-col gap-0.5 truncate pr-2 flex-1">
-                        <h4 className="text-xs font-black text-text truncate leading-tight" title={displayTitle}>
-                          {displayTitle}
-                        </h4>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          {(test.isDailyQuiz || test.quizDate) && (
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-saffron/15 border border-saffron/30 text-saffron text-[9px] font-black shrink-0">
+                              <Calendar className="w-2.5 h-2.5" />
+                              {formatDailyDateBadge(test.quizDate || test.createdAt?.slice(0, 10))}
+                            </span>
+                          )}
+                          <h4 className="text-xs font-black text-text truncate leading-tight" title={displayTitle}>
+                            {displayTitle}
+                          </h4>
+                        </div>
                         <span className="text-[9px] text-text-muted font-bold uppercase tracking-wider">
-                          {test.totalQuestions} questions • {test.language} • {activeMode === 'quiz' ? 'Quiz' : 'Mock Exam'}{test.subject && displayTitle !== test.subject ? ` • ${test.subject}` : ''}
+                          {test.totalQuestions} questions • {test.language} • {test.isDailyQuiz ? 'Daily Quiz' : (activeMode === 'quiz' ? 'Quiz' : 'Mock Exam')}{test.subject && displayTitle !== test.subject && !test.isDailyQuiz ? ` • ${test.subject}` : ''}
                         </span>
                         
                         {progress && (

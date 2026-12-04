@@ -17,6 +17,10 @@ function getCanonicalSubject(rawSubject) {
   if (lower === 'all' || lower === 'all subjects' || lower === 'mixed' || lower === 'full syllabus' || lower === 'mixed subjects') {
     return 'Full Syllabus / All Subjects';
   }
+
+  if (lower === 'daily quizes' || lower === 'daily quizzes' || lower === 'daily quiz') {
+    return 'Daily Quizes';
+  }
   
   // CG GK & State Specializations
   if (lower.includes('cg history') || lower.includes('chhattisgarh history') || (lower.includes('इतिहास') && lower.includes('छत्तीसगढ़'))) return 'CG History';
@@ -252,6 +256,7 @@ async function getExamSyllabusCategories(examId, explicitExamSubjects) {
 function isTestMatchingExam(test, examId, syllabusCategories) {
   if (!test) return false;
   if (!examId || examId === 'all' || examId === 'cgv_master') return true;
+  if (test.isDailyQuiz || test.examId === 'all' || (Array.isArray(test.examIds) && test.examIds.includes('all'))) return true;
 
   // Direct exam assignment match
   if (test.examId === examId) return true;
@@ -307,17 +312,17 @@ function isTestMatchingExam(test, examId, syllabusCategories) {
 router.get('/subjects', async (req, res) => {
   try {
     const { examId, mode, examSubjects } = req.query;
-    const cacheKey = `test_subjects_${examId || 'all'}_${mode || 'all'}_v2`;
+    const cacheKey = `test_subjects_${examId || 'all'}_${mode || 'all'}_v3`;
 
     const subjects = await safeFirestoreQuery(cacheKey, async () => {
       // 1. Load full base tests list
-      const testsCacheKey = `tests_base_all_v2`;
+      const testsCacheKey = `tests_base_all_v3`;
       const allTests = await safeFirestoreQuery(testsCacheKey, async () => {
         const snapshot = await db.collection('tests').get();
         return snapshot.docs.map(doc => {
           const d = doc.data();
           return {
-            id: d.id,
+            id: d.id || doc.id,
             title: d.title || '',
             examId: d.examId,
             examIds: d.examIds || (d.examId ? [d.examId] : []),
@@ -327,6 +332,8 @@ router.get('/subjects', async (req, res) => {
             mode: d.mode || 'quiz',
             language: d.language || 'hindi',
             totalQuestions: d.questions ? d.questions.length : (d.totalQuestions || 0),
+            isDailyQuiz: Boolean(d.isDailyQuiz),
+            quizDate: d.quizDate || '',
             createdAt: d.createdAt
           };
         });
@@ -342,9 +349,19 @@ router.get('/subjects', async (req, res) => {
       }
 
       const counts = {};
+      let dailyQuizCount = 0;
+      let dailyQuizQuestions = 0;
+
       list.forEach(t => {
         if (mode && t.mode !== mode) return;
         const sub = getCanonicalSubject(t.subject || 'General Knowledge');
+        if (t.isDailyQuiz || sub === 'Daily Quizes') {
+          if (!mode || mode === 'quiz') {
+            dailyQuizCount += 1;
+            dailyQuizQuestions += (t.totalQuestions || 0);
+          }
+          return;
+        }
         if (!counts[sub]) {
           counts[sub] = { subject: sub, count: 0, totalQuestions: 0, modes: new Set() };
         }
@@ -353,10 +370,25 @@ router.get('/subjects', async (req, res) => {
         counts[sub].modes.add(t.mode);
       });
 
-      return Object.values(counts).map(c => ({
+      const regularFolders = Object.values(counts).map(c => ({
         ...c,
         modes: Array.from(c.modes)
       })).sort((a, b) => b.count - a.count);
+
+      if (!mode || mode === 'quiz') {
+        return [
+          {
+            subject: 'Daily Quizes',
+            count: dailyQuizCount,
+            totalQuestions: dailyQuizQuestions,
+            modes: ['quiz'],
+            isDailyQuizFolder: true
+          },
+          ...regularFolders
+        ];
+      }
+
+      return regularFolders;
     }, []);
 
     res.json(subjects || []);
@@ -370,16 +402,16 @@ router.get('/subjects', async (req, res) => {
 router.get('/', async (req, res) => {
   try {
     const { examId, subject, mode, examSubjects } = req.query;
-    const cacheKey = `tests_${examId || 'all'}_${encodeURIComponent(subject || 'all')}_${mode || 'all'}_v2`;
+    const cacheKey = `tests_${examId || 'all'}_${encodeURIComponent(subject || 'all')}_${mode || 'all'}_v3`;
 
     const tests = await safeFirestoreQuery(cacheKey, async () => {
-      const testsCacheKey = `tests_base_all_v2`;
+      const testsCacheKey = `tests_base_all_v3`;
       let allTests = await safeFirestoreQuery(testsCacheKey, async () => {
         const snapshot = await db.collection('tests').get();
         return snapshot.docs.map(doc => {
           const d = doc.data();
           return {
-            id: d.id,
+            id: d.id || doc.id,
             title: d.title || '',
             examId: d.examId,
             examIds: d.examIds || (d.examId ? [d.examId] : []),
@@ -389,6 +421,8 @@ router.get('/', async (req, res) => {
             mode: d.mode || 'quiz',
             language: d.language || 'hindi',
             totalQuestions: d.questions ? d.questions.length : (d.totalQuestions || 0),
+            isDailyQuiz: Boolean(d.isDailyQuiz),
+            quizDate: d.quizDate || '',
             createdAt: d.createdAt
           };
         });
@@ -405,42 +439,54 @@ router.get('/', async (req, res) => {
         list = list.filter(t => t.mode === mode);
       }
 
+      if (mode && mode !== 'quiz') {
+        list = list.filter(t => !t.isDailyQuiz && getCanonicalSubject(t.subject || '') !== 'Daily Quizes');
+      }
+
       if (subject && subject !== 'All') {
         const canonicalTarget = getCanonicalSubject(subject).toLowerCase();
         const subLower = subject.toLowerCase();
-        list = list.filter(t => {
-          const testSub = (t.subject || '').toLowerCase();
-          const testCanonical = getCanonicalSubject(t.subject || '').toLowerCase();
-          if (testSub === subLower || testCanonical === canonicalTarget || testCanonical === subLower || testSub === canonicalTarget) {
-            return true;
-          }
-          // Subcategory inclusion: If user selects "CG GK", include subtopics like CG History, Geography, Culture, etc.
-          if (canonicalTarget === 'cg gk' && (
-            testCanonical === 'cg history' ||
-            testCanonical === 'cg geography' ||
-            testCanonical === 'cg culture & tribes' ||
-            testCanonical === 'cg polity & governance' ||
-            testCanonical === 'cg economy' ||
-            testCanonical === 'cg government schemes'
-          )) {
-            return true;
-          }
-          // Subcategory inclusion: If user selects "General Knowledge", include Indian History, Polity, Geography, Economy, Science
-          if (canonicalTarget === 'general knowledge' && (
-            testCanonical === 'indian history' ||
-            testCanonical === 'indian polity' ||
-            testCanonical === 'indian geography' ||
-            testCanonical === 'indian economy' ||
-            testCanonical === 'general science'
-          )) {
-            return true;
-          }
-          return false;
-        });
+        if (canonicalTarget === 'daily quizes' || subLower === 'daily quizes' || subLower === 'daily quizzes') {
+          list = list.filter(t => t.isDailyQuiz || getCanonicalSubject(t.subject || '').toLowerCase() === 'daily quizes');
+        } else {
+          list = list.filter(t => {
+            if (t.isDailyQuiz) return false;
+            const testSub = (t.subject || '').toLowerCase();
+            const testCanonical = getCanonicalSubject(t.subject || '').toLowerCase();
+            if (testSub === subLower || testCanonical === canonicalTarget || testCanonical === subLower || testSub === canonicalTarget) {
+              return true;
+            }
+            // Subcategory inclusion: If user selects "CG GK", include subtopics like CG History, Geography, Culture, etc.
+            if (canonicalTarget === 'cg gk' && (
+              testCanonical === 'cg history' ||
+              testCanonical === 'cg geography' ||
+              testCanonical === 'cg culture & tribes' ||
+              testCanonical === 'cg polity & governance' ||
+              testCanonical === 'cg economy' ||
+              testCanonical === 'cg government schemes'
+            )) {
+              return true;
+            }
+            // Subcategory inclusion: If user selects "General Knowledge", include Indian History, Polity, Geography, Economy, Science
+            if (canonicalTarget === 'general knowledge' && (
+              testCanonical === 'indian history' ||
+              testCanonical === 'indian polity' ||
+              testCanonical === 'indian geography' ||
+              testCanonical === 'indian economy' ||
+              testCanonical === 'general science'
+            )) {
+              return true;
+            }
+            return false;
+          });
+        }
       }
 
-      // Sort in-memory to avoid requiring a Firestore composite index
+      // Sort in-memory: prioritize quizDate descending for Daily Quizes, then createdAt descending
       list.sort((a, b) => {
+        if (a.quizDate && b.quizDate && a.quizDate !== b.quizDate) {
+          return b.quizDate.localeCompare(a.quizDate);
+        }
         const dateA = a.createdAt ? new Date(a.createdAt) : 0;
         const dateB = b.createdAt ? new Date(b.createdAt) : 0;
         return dateB - dateA;
@@ -453,6 +499,121 @@ router.get('/', async (req, res) => {
   } catch (err) {
     console.error('[Get Tests Error]:', err.message);
     res.json([]);
+  }
+});
+
+// POST /api/tests/hydrate-questions - restore full structured fields (qType, assertion, reason, columnI/II, statements, full question text) for legacy saved history
+router.post('/hydrate-questions', async (req, res) => {
+  try {
+    const { testId, questions } = req.body || {};
+    if (!Array.isArray(questions) || questions.length === 0) {
+      return res.json({ questions: [] });
+    }
+
+    const candidateTestIds = new Set();
+    if (typeof testId === 'string' && testId.trim()) {
+      candidateTestIds.add(testId.trim());
+    }
+
+    const questionIdsToLookup = [];
+    for (const q of questions) {
+      const qId = typeof q?.id === 'string' ? q.id.trim() : '';
+      if (!qId) continue;
+      // Extract testId from standard question id formats like q_<testId>_<idx> or q_dq_<date>_<ts>_<idx>_<ts2>
+      const dqMatch = qId.match(/^q_(dq_\d{4}-\d{2}-\d{2}_\d+)_\d+/);
+      const stdMatch = qId.match(/^q_((?:test|st)_[a-zA-Z0-9_-]+?)_\d+$/);
+      if (dqMatch && dqMatch[1]) {
+        candidateTestIds.add(dqMatch[1]);
+      } else if (stdMatch && stdMatch[1]) {
+        candidateTestIds.add(stdMatch[1]);
+      } else {
+        questionIdsToLookup.push(qId);
+      }
+    }
+
+    if (candidateTestIds.size === 0 && questionIdsToLookup.length > 0) {
+      const sampleIds = [...new Set(questionIdsToLookup)].slice(0, 5);
+      const qDocs = await Promise.all(
+        sampleIds.map((qid) => db.collection('questions').doc(qid).get().catch(() => null))
+      );
+      qDocs.forEach((doc) => {
+        if (doc && doc.exists) {
+          const tid = doc.data()?.testId;
+          if (typeof tid === 'string' && tid.trim()) candidateTestIds.add(tid.trim());
+        }
+      });
+    }
+
+    if (candidateTestIds.size === 0) {
+      return res.json({ questions, hydrated: false });
+    }
+
+    const testIdsArr = [...candidateTestIds].slice(0, 5);
+    const testDocs = await Promise.all(
+      testIdsArr.map((tid) =>
+        safeFirestoreQuery(`test_detail_${tid}`, async () => {
+          const doc = await db.collection('tests').doc(tid).get();
+          return doc.exists ? { id: doc.id, ...doc.data() } : null;
+        }, null, 60 * 60 * 1000)
+      )
+    );
+
+    const byId = new Map();
+    const byPrefix = new Map();
+    const normalizePrefix = (txt) => String(txt || '').replace(/\s+/g, ' ').trim().slice(0, 60).toLowerCase();
+
+    testDocs.forEach((td) => {
+      if (!td || !Array.isArray(td.questions)) return;
+      td.questions.forEach((origQ) => {
+        if (!origQ || typeof origQ !== 'object') return;
+        if (origQ.id) byId.set(String(origQ.id), origQ);
+        const prefix = normalizePrefix(origQ.question);
+        if (prefix && !byPrefix.has(prefix)) {
+          byPrefix.set(prefix, origQ);
+        }
+      });
+    });
+
+    let hydratedCount = 0;
+    const hydratedQuestions = questions.map((sq) => {
+      if (!sq || typeof sq !== 'object') return sq;
+      let match = sq.id ? byId.get(String(sq.id)) : null;
+      if (!match && sq.question) {
+        const prefix = normalizePrefix(sq.question);
+        if (prefix) match = byPrefix.get(prefix);
+      }
+      if (!match) return sq;
+
+      hydratedCount++;
+      const merged = { ...sq };
+      if (match.qType && (!sq.qType || sq.qType === 'standard')) merged.qType = match.qType;
+      if (match.assertion && !sq.assertion) merged.assertion = match.assertion;
+      if (match.reason && !sq.reason) merged.reason = match.reason;
+      if (Array.isArray(match.columnI) && match.columnI.length > 0 && (!Array.isArray(sq.columnI) || sq.columnI.length === 0)) {
+        merged.columnI = match.columnI;
+      }
+      if (Array.isArray(match.columnII) && match.columnII.length > 0 && (!Array.isArray(sq.columnII) || sq.columnII.length === 0)) {
+        merged.columnII = match.columnII;
+      }
+      if (Array.isArray(match.statements) && match.statements.length > 0 && (!Array.isArray(sq.statements) || sq.statements.length === 0)) {
+        merged.statements = match.statements;
+      }
+      if (Array.isArray(match.statementLabels) && match.statementLabels.length > 0 && (!Array.isArray(sq.statementLabels) || sq.statementLabels.length === 0)) {
+        merged.statementLabels = match.statementLabels;
+      }
+      if (typeof match.question === 'string' && match.question.length > String(sq.question || '').length) {
+        merged.question = match.question;
+      }
+      if (typeof match.explanation === 'string' && match.explanation.length > String(sq.explanation || '').length) {
+        merged.explanation = match.explanation;
+      }
+      return merged;
+    });
+
+    res.json({ questions: hydratedQuestions, hydrated: hydratedCount > 0 });
+  } catch (err) {
+    console.error('[Hydrate Questions Error]:', err.message);
+    res.status(500).json({ error: 'Failed to hydrate questions' });
   }
 });
 

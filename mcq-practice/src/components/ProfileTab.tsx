@@ -49,7 +49,7 @@ interface ProfileTabProps {
   isStaff?: boolean;
   onOpenStaff?: () => void;
   onNavigateToTab?: (tabId: string) => void;
-  onReviewTest?: (questions: any[], answers: (number | null)[], subject: string, mode: 'quiz' | 'mock' | 'pyq') => void;
+  onReviewTest?: (questions: any[], answers: (number | null)[], subject: string, mode: 'quiz' | 'mock' | 'pyq', testId?: string, historyIndex?: number) => void;
   rankingData?: any;
   tabVisibility?: Record<string, boolean>;
   currentUser?: any;
@@ -943,7 +943,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                       key={idx}
                       onClick={() => {
                         if (hasQuestions && onReviewTest) {
-                          onReviewTest(log.questions, log.userAnswers || [], log.subject, log.mode);
+                          onReviewTest(log.questions, log.userAnswers || [], log.subject, log.mode, log.testId, idx);
                         } else if (!hasQuestions) {
                           alert("This legacy test log does not have saved question data for review.");
                         }

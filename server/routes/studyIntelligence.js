@@ -328,7 +328,7 @@ router.post('/log-revision', async (req, res) => {
 router.get('/dashboard', async (req, res) => {
   try {
     const userId = req.user.uid;
-    const selectedExamId = req.query.examId || 'cgpsc_sse';
+    const selectedExamId = req.query.examId || 'cgv_master';
 
     // 1. Fetch user data (streak, logs)
     const userDoc = await db.collection('users').doc(userId).get();

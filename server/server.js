@@ -26,6 +26,7 @@ const jobsRoutes = require('./routes/jobs');
 const notificationsRoutes = require('./routes/notifications');
 const paymentRoutes = require('./routes/payment');
 const visitorsRoutes = require('./routes/visitors');
+const sundayTestsRoutes = require('./routes/sundayTests');
 const { initJobAlertScheduler } = require('./services/jobAlertScheduler');
 
 const { generalRateLimiter, otpRateLimiter } = require('./middleware/rateLimiter');
@@ -128,6 +129,7 @@ app.use('/api/jobs', jobsRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/payment', paymentRoutes);
 app.use('/api/visitors', visitorsRoutes);
+app.use('/api/sunday-tests', sundayTestsRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({

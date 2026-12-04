@@ -50,6 +50,66 @@ export const stripStatements = (text: string): string => {
 };
 
 
+const resolveDisplayQuestion = (q: Question): Question => {
+  const hasExplicitStructured =
+    (q.assertion?.trim() && q.reason?.trim()) ||
+    (q.columnI && q.columnI.length > 0 && q.columnII && q.columnII.length > 0) ||
+    (q.statements && q.statements.length > 0);
+
+  if (hasExplicitStructured || !q.question) {
+    return q;
+  }
+
+  const text = q.question;
+
+  // Fallback parse for legacy saved Assertion-Reason questions whose metadata fields were stripped
+  const arMatch = text.match(
+    /([\s\S]*?)(?:\*\*)?(?:कथन|Assertion)\s*(?:\[(?:As|A)\]|\((?:A|As)\))?\s*(?:\*\*)?\s*(?::|：)\s*(?:\*\*)?\s*([\s\S]+?)\n+(?:\*\*)?(?:कारण|Reason)\s*(?:\[R\]|\(R\))?\s*(?:\*\*)?\s*(?::|：)\s*(?:\*\*)?\s*([\s\S]+)/i
+  );
+  if (arMatch && arMatch[2]?.trim() && arMatch[3]?.trim()) {
+    return {
+      ...q,
+      qType: 'assertion_reason',
+      question: arMatch[1].trim() || 'नीचे दिए गए कथन [As] और कारण [R] के लिए सही विकल्प चुनिए:',
+      assertion: arMatch[2].trim(),
+      reason: arMatch[3].trim(),
+    };
+  }
+
+  // Fallback parse for 2-column match markdown tables (e.g. | कॉलम-I | कॉलम-II |)
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const tableRows: string[][] = [];
+  let inTable = false;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('|') && trimmed.includes('|', 1)) {
+      inTable = true;
+      // Skip separator row | :--- | :--- |
+      if (/^\|?\s*:?-+:?\s*\|(?:\s*:?-+:?\s*\|?)*$/.test(trimmed)) continue;
+      const cells = trimmed.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      if (cells.length === 2) {
+        tableRows.push(cells);
+      } else {
+        tableRows.length = 0;
+        break;
+      }
+    } else if (inTable) {
+      break;
+    }
+  }
+  if (tableRows.length >= 3 && /(?:कॉलम|Column|List|सूची)/i.test(tableRows[0][0] + ' ' + tableRows[0][1])) {
+    const bodyRows = tableRows.slice(1);
+    return {
+      ...q,
+      qType: 'match_column',
+      columnI: bodyRows.map(r => r[0]),
+      columnII: bodyRows.map(r => r[1]),
+    };
+  }
+
+  return q;
+};
+
 interface MCQCardProps {
   question: Question;
   index: number;
@@ -59,12 +119,13 @@ interface MCQCardProps {
 }
 
 export const MCQCard: React.FC<MCQCardProps> = ({
-  question,
+  question: rawQuestion,
   index,
   isBookmarked,
   onToggleBookmark,
   onReport,
 }) => {
+  const question = React.useMemo(() => resolveDisplayQuestion(rawQuestion), [rawQuestion]);
   const getDifficultyColor = (diff: string) => {
     switch (diff) {
       case 'easy':

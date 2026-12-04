@@ -19,6 +19,10 @@ export function getCanonicalSubject(rawSubject?: string): string {
   if (lower === 'all' || lower === 'all subjects' || lower === 'mixed' || lower === 'full syllabus' || lower === 'mixed subjects') {
     return 'Full Syllabus / All Subjects';
   }
+
+  if (lower === 'daily quizes' || lower === 'daily quizzes' || lower === 'daily quiz') {
+    return 'Daily Quizes';
+  }
   
   // CG GK & State Specializations
   if (lower.includes('cg history') || lower.includes('chhattisgarh history') || (lower.includes('इतिहास') && lower.includes('छत्तीसगढ़'))) return 'CG History';
@@ -278,6 +282,7 @@ export function getExamSyllabusCategories(activeExam: any): Set<string> {
 export function isTestMatchingExamSyllabus(test: any, activeExam: any): boolean {
   if (!test) return false;
   if (!activeExam || activeExam.id === 'all' || activeExam.id === 'cgv_master') return true;
+  if (test.isDailyQuiz || test.examId === 'all' || (Array.isArray(test.examIds) && test.examIds.includes('all'))) return true;
 
   // Direct exam assignment match
   if (test.examId === activeExam.id) return true;

@@ -1,7 +1,966 @@
 {
-  "lastUpdated": "2026-12-01T03:04:37.233Z",
-  "totalArticles": 203,
+  "lastUpdated": "2026-12-04T02:30:58.761Z",
+  "totalArticles": 207,
   "articles": [
+    {
+      "id": "f333eaa4b74330fcd9c288e69decbaf3",
+      "title": "India Records 60.6% Drop in New HIV Infections and 89.1% Decline in AIDS Deaths on World AIDS Day 2026",
+      "title_hi": "विश्व एड्स दिवस 2026: भारत में 2010 के बाद से नए एचआईवी संक्रमणों में 60.6% और एड्स से होने वाली मौतों में 89.1% की कमी",
+      "description": "Addressing the national observance of World AIDS Day 2026 on December 1, 2026, Union Health Minister J.P. Nadda highlighted that India has achieved a 60.6% reduction in annual new HIV infections and an 89.1% decline in AIDS-related deaths since 2010—substantially outperforming global averages. Releasing the 8th edition of 'Sankalak' and 'India HIV Estimates 2026', the Ministry underscored India's steady march toward the UNAIDS 95-95-95 targets and HIV/AIDS epidemic control by March 2027, supported by free Antiretroviral Therapy (ART), Viral Load testing, and community awareness.",
+      "description_hi": "1 दिसंबर 2026 को 'विश्व एड्स दिवस 2026' के राष्ट्रीय कार्यक्रम को संबोधित करते हुए केंद्रीय स्वास्थ्य मंत्री जे.पी. नड्डा ने बताया कि 2010 की तुलना में भारत में नए एचआईवी (HIV) संक्रमणों में 60.6% और एड्स से होने वाली मौतों में 89.1% की भारी गिरावट दर्ज की गई है, जो वैश्विक औसत से कहीं बेहतर है। इस अवसर पर 'संकलक' का 8वां संस्करण और 'इंडिया एचआईवी एस्टीमेट्स 2026' जारी करते हुए मार्च 2027 तक एचआईवी/एड्स महामारी पर पूर्ण नियंत्रण और UNAIDS के 95-95-95 लक्ष्यों को हासिल करने की प्रतिबद्धता दोहराई गई।",
+      "history": "World AIDS Day was first observed on December 1, 1988, as the first-ever global health day. India established the National AIDS Control Organisation (NACO) in 1992 and enacted the HIV and AIDS (Prevention and Control) Act in 2017 to safeguard patients from discrimination.",
+      "history_hi": "1 दिसंबर 1988 को विश्व एड्स दिवस की शुरुआत हुई थी। भारत में 1992 में राष्ट्रीय एड्स नियंत्रण संगठन (NACO) की स्थापना हुई और रोगियों के अधिकारों की रक्षा हेतु 2017 में एचआईवी एवं एड्स (निवारण और नियंत्रण) अधिनियम लागू किया गया।",
+      "source": "Ministry of Health & Family Welfare / NACO / PIB",
+      "category": "healthcare",
+      "state": "CG",
+      "pubDate": "2026-12-04",
+      "date": "2026-12-04",
+      "url": "https://naco.gov.in",
+      "examRelevance": "CGPSC Prelims & Mains Paper 4 & 6 - Public Health Programmes, NACO, Virology & UNAIDS Targets",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "summary_en": "On World AIDS Day (December 1, 2026), MoHFW reported a 60.6% drop in new HIV infections and an 89.1% fall in AIDS-related deaths in India since 2010, releasing the 8th edition of 'Sankalak' as India progresses toward the UNAIDS 95-95-95 targets.",
+        "title_hi": "विश्व एड्स दिवस 2026: भारत में 2010 के बाद से नए एचआईवी संक्रमणों में 60.6% और एड्स से होने वाली मौतों में 89.1% की कमी",
+        "whyItMatters": "Key December 1, 2026 health statistics from MoHFW and NACO on HIV reduction rates, UNAIDS 95-95-95 targets, and diagnostic tests.",
+        "relevanceScore": 96,
+        "history_hi": "1992 में स्थापित NACO वर्तमान में राष्ट्रीय एड्स और एसटीडी नियंत्रण कार्यक्रम चरण-V संचालित कर रहा है।",
+        "keyFacts_hi": [
+          "आयोजन तिथि: 1 दिसंबर 2026 (विश्व एड्स दिवस)",
+          "भारत की प्रगति (2010 से अब तक): नए HIV संक्रमणों में 60.6% कमी; एड्स से मौतों में 89.1% गिरावट",
+          "प्रमुख प्रकाशन: 'संकलक' (Sankalak) का 8वां संस्करण और इंडिया एचआईवी एस्टीमेट्स 2026",
+          "वैश्विक लक्ष्य: UNAIDS 95-95-95 लक्ष्य और 2030 तक सार्वजनिक स्वास्थ्य खतरे के रूप में एड्स का उन्मूलन"
+        ],
+        "summary_hi": "1 दिसंबर 2026 को विश्व एड्स दिवस पर स्वास्थ्य मंत्रालय ने बताया कि भारत में 2010 से अब तक नए एचआईवी संक्रमणों में 60.6% और एड्स से मौतों में 89.1% की कमी आई है तथा 'संकलक' का 8वां संस्करण जारी किया गया।",
+        "mcqs": [
+          {
+            "question_en": "According to Ministry of Health data released on World AIDS Day 2026, by what percentages have new HIV infections and AIDS-related deaths declined in India since 2010?",
+            "question_hi": "विश्व एड्स दिवस 2026 पर स्वास्थ्य मंत्रालय द्वारा जारी आंकड़ों के अनुसार 2010 के बाद से भारत में नए HIV संक्रमण और एड्स से होने वाली मौतों में क्रमशः कितनी कमी आई है?",
+            "options_en": [
+              "40.0% and 65.0%",
+              "50.2% and 75.4%",
+              "60.6% and 89.1%",
+              "72.0% and 95.0%"
+            ],
+            "options_hi": [
+              "40.0% और 65.0%",
+              "50.2% और 75.4%",
+              "60.6% और 89.1% (60.6% संक्रमण और 89.1% मृत्यु में कमी)",
+              "72.0% और 95.0%"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "India achieved a 60.6% decline in new HIV infections and an 89.1% drop in AIDS-related deaths since 2010.",
+            "explanation_hi": "2010 के बाद से भारत में नए एचआईवी संक्रमणों में 60.6% और एड्स से मौतों में 89.1% की गिरावट आई है।"
+          },
+          {
+            "question_en": "What do the three '95's in the global 'UNAIDS 95-95-95 Targets' represent?",
+            "question_hi": "वैश्विक 'UNAIDS 95-95-95 लक्ष्यों' में तीनों '95' किसका प्रतिनिधित्व करते हैं?",
+            "options_en": [
+              "95% vaccination, 95% hospital beds, 95% free ambulances",
+              "95% of people living with HIV know their status, 95% of diagnosed receive ART, and 95% on ART achieve viral suppression",
+              "95% budget allocation, 95% rural clinics, 95% doctors",
+              "95% reduction in malaria, TB, and dengue"
+            ],
+            "options_hi": [
+              "95% टीकाकरण, 95% अस्पताल बिस्तर, 95% एम्बुलेंस",
+              "HIV संक्रमित 95% लोगों को अपनी स्थिति का ज्ञान हो, 95% को एंटीरेट्रोवाइरल थेरेपी (ART) मिले और 95% में वायरल सप्रेशन प्राप्त हो",
+              "95% बजट आवंटन, 95% ग्रामीण क्लिनिक, 95% डॉक्टर",
+              "मलेरिया, टीबी और डेंगू में 95% कमी"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "The 95-95-95 targets aim for 95% diagnosis, 95% on Antiretroviral Therapy (ART), and 95% viral suppression.",
+            "explanation_hi": "95-95-95 का लक्ष्य 95% जांच/पहचान, 95% को एआरटी उपचार और 95% में वायरस नियंत्रण सुनिश्चित करना है।"
+          },
+          {
+            "question_en": "Which standard immunological screening test is primarily used for the initial detection of HIV antibodies in blood?",
+            "question_hi": "रक्त में एचआईवी (HIV) एंटीबॉडी का प्रारंभिक पता लगाने के लिए मुख्य रूप से किस मानक परीक्षण का उपयोग किया जाता है?",
+            "options_en": [
+              "Widal Test",
+              "ELISA Test (Enzyme-Linked Immunosorbent Assay)",
+              "Mantoux Test",
+              "Schick Test"
+            ],
+            "options_hi": [
+              "विडाल टेस्ट",
+              "एलिसा टेस्ट (ELISA Test)",
+              "मॉन्टौक्स टेस्ट",
+              "शिक टेस्ट"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "ELISA is the primary screening test for HIV antibodies, confirmed by Western Blot or NAAT.",
+            "explanation_hi": "एलिसा (ELISA) परीक्षण एचआईवी संक्रमण की प्रारंभिक जांच के लिए उपयोग किया जाता है।"
+          },
+          {
+            "question_en": "Which specific human immune cells are primarily targeted and destroyed by the Human Immunodeficiency Virus (HIV)?",
+            "question_hi": "ह्यूमन इम्यूनोडेफिशिएंसी वायरस (HIV) मुख्य रूप से मानव शरीर की किन प्रतिरक्षा कोशिकाओं को लक्षित कर नष्ट करता है?",
+            "options_en": [
+              "Red Blood Cells (Erythrocytes)",
+              "CD4+ Helper T-Lymphocytes (White Blood Cells)",
+              "Platelets (Thrombocytes)",
+              "Neurons"
+            ],
+            "options_hi": [
+              "लाल रक्त कोशिकाएं (RBC)",
+              "सीडी4+ हेल्पर टी-लिम्फोसाइट्स (CD4+ Helper T-Cells)",
+              "प्लेटलेट्स",
+              "न्यूरॉन्स"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "HIV is a retrovirus that attacks CD4+ T-lymphocytes, progressively weakening the body's immune system.",
+            "explanation_hi": "HIV एक रेट्रोवायरस है जो शरीर की प्रतिरक्षा प्रणाली की CD4+ हेल्पर टी-कोशिकाओं को नष्ट करता है।"
+          },
+          {
+            "question_en": "In which year was the National AIDS Control Organisation (NACO) established by the Government of India?",
+            "question_hi": "भारत सरकार द्वारा 'राष्ट्रीय एड्स नियंत्रण संगठन' (NACO) की स्थापना किस वर्ष की गई थी?",
+            "options_en": [
+              "1986",
+              "1992",
+              "2000",
+              "2007"
+            ],
+            "options_hi": [
+              "1986",
+              "1992 (वर्ष 1992)",
+              "2000",
+              "2007"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "NACO was set up in 1992 under the Ministry of Health and Family Welfare.",
+            "explanation_hi": "स्वास्थ्य एवं परिवार कल्याण मंत्रालय के तहत 1992 में NACO की स्थापना हुई थी।"
+          }
+        ],
+        "category": "Exam-Specific Topics",
+        "history_en": "NACO established in 1992; currently executing National AIDS and STD Control Programme Phase-V (2021–2026).",
+        "keyFacts_en": [
+          "Observance Date: 1 December 2026 (World AIDS Day)",
+          "India's Progress (Since 2010): 60.6% decline in new HIV infections; 89.1% drop in AIDS-related deaths",
+          "Key Publications Released: 8th Edition of 'Sankalak' & India HIV Estimates 2026",
+          "Global Framework: UNAIDS 95-95-95 Targets & Ending AIDS as a public health threat by 2030"
+        ]
+      }
+    },
+    {
+      "id": "df0b785b7ad75283a119683b108bc1be",
+      "title": "Parliament Passes Constitution (132nd Amendment) and Delimitation Bills 2026; Chhattisgarh Assembly Seats Set to Rise to 135",
+      "title_hi": "संसद से संविधान (132वां संशोधन) और परिसीमन विधेयक 2026 पारित; छत्तीसगढ़ में विधानसभा की 135 और लोकसभा की 17 सीटें होंगी",
+      "description": "In a historic constitutional reform during the Winter Session, Parliament passed the Constitution (132nd Amendment) Bill, 2026, the Delimitation (Second) Bill, 2026, and the Union Territories Laws (Amendment) Second Bill, 2026—cleared by the Lok Sabha on December 1, 2026 (363 Ayes to 166 Noes) and by the Rajya Sabha on December 3, 2026 (177 Ayes to 65 Noes). The legislation expands the strength of the Lok Sabha (from 543 to 824 seats) and all State Legislative Assemblies by 50%, freezes each state's relative share of Lok Sabha seats until 2051, enables delimitation based on the 2011 Census, and operationalizes 33% reservation for women ahead of the 2029 General Elections. For Chhattisgarh, the reform will raise Legislative Assembly seats from 90 to 135 (reserving ~45 seats for women) and Lok Sabha seats from 11 to 17.",
+      "description_hi": "संसद के शीतकालीन सत्र में एक ऐतिहासिक संवैधानिक सुधार के तहत लोकसभा (1 दिसंबर 2026 को 363-166 मतों से) और राज्यसभा (3 दिसंबर 2026 को 177-65 मतों से) ने संविधान (132वां संशोधन) विधेयक 2026, परिसीमन (द्वितीय) विधेयक 2026 और संघ राज्य क्षेत्र विधि (संशोधन) द्वितीय विधेयक 2026 पारित कर दिया है। यह कानून लोकसभा सीटों (543 से बढ़ाकर 824) और सभी राज्य विधानसभाओं की सीटों में 50% की वृद्धि करता है, राज्यों की सापेक्ष हिस्सेदारी को 2051 तक स्थिर रखता है और 2029 के आम चुनावों से पूर्व संसद व विधानसभाओं में महिलाओं के लिए 33% आरक्षण लागू करने का मार्ग प्रशस्त करता है। इस परिसीमन से छत्तीसगढ़ में विधानसभा सीटें 90 से बढ़कर 135 (लगभग 45 सीटें महिलाओं हेतु आरक्षित) और लोकसभा सीटें 11 से बढ़कर 17 हो जाएंगी।",
+      "history": "Under Articles 81, 82, and 170 of the Constitution, seat allocation is linked to census populations. The 42nd Amendment (1976) and 84th Amendment (2001) froze state-wise seat counts based on the 1971 Census until after 2026, while the 106th Amendment (Nari Shakti Vandan Adhiniyam, 2023) linked women's 33% reservation to the next delimitation exercise.",
+      "history_hi": "संविधान के अनुच्छेद 81, 82 और 170 के तहत सीटों का आवंटन जनगणना पर आधारित होता है। 42वें संशोधन (1976) और 84वें संशोधन (2001) द्वारा 1971 की जनगणना के आधार पर 2026 तक सीटें स्थिर रखी गई थीं, जबकि 106वें संशोधन (नारी शक्ति वंदन अधिनियम, 2023) में महिलाओं के 33% आरक्षण को परिसीमन से जोड़ा गया था।",
+      "source": "Parliament of India / PRS / DPR Chhattisgarh",
+      "category": "polity",
+      "state": "CG",
+      "pubDate": "2026-12-04",
+      "date": "2026-12-04",
+      "url": "https://prsindia.org",
+      "examRelevance": "CGPSC Prelims & Mains Paper 3 - Constitutional Amendments, Delimitation Commission & Women's Reservation",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "summary_en": "Parliament passed the Constitution (132nd Amendment) Bill, 2026 and Delimitation (Second) Bill, 2026 on December 1–3, 2026, expanding Lok Sabha (543 to 824) and State Assemblies by 50%, enabling 33% women's reservation before 2029, and raising Chhattisgarh's seats to 135 Assembly and 17 Lok Sabha.",
+        "title_hi": "संसद से संविधान (132वां संशोधन) और परिसीमन विधेयक 2026 पारित; छत्तीसगढ़ में विधानसभा की 135 और लोकसभा की 17 सीटें होंगी",
+        "whyItMatters": "Landmark December 2026 constitutional amendment reshaping Indian Parliamentary and State Assembly seats, women's quota implementation, and Chhattisgarh's electoral map.",
+        "relevanceScore": 99,
+        "history_hi": "84वें संविधान संशोधन (2001), परिसीमन अधिनियम (2002) और 106वें संविधान संशोधन (2023) का संवैधानिक विस्तार।",
+        "keyFacts_hi": [
+          "संसदीय पारित तिथि: लोकसभा में 1 दिसंबर 2026 (363–166 मत); राज्यसभा में 3 दिसंबर 2026 (177–65 मत)",
+          "सीटों में वृद्धि: सभी राज्यों में 50% वृद्धि (लोकसभा सीटें 543 से बढ़कर 824; अधिकतम सीमा 850)",
+          "स्थिरीकरण एवं आधार: राज्यों का सापेक्ष हिस्सा 2051 तक स्थिर; परिसीमन का आधार 2011 की जनगणना",
+          "छत्तीसगढ़ पर प्रभाव: विधानसभा सीटें 90 से बढ़कर 135 (~45 महिला सीटें) और लोकसभा सीटें 11 से बढ़कर 17 होंगी"
+        ],
+        "summary_hi": "1 और 3 दिसंबर 2026 को संसद ने संविधान (132वां संशोधन) और परिसीमन विधेयक 2026 पारित कर लोकसभा (543 से 824) और विधानसभाओं की सीटें 50% बढ़ाने व 2029 से पूर्व 33% महिला आरक्षण लागू करने का रास्ता साफ किया, जिससे छत्तीसगढ़ में 135 विधायक और 17 सांसद होंगे।",
+        "mcqs": [
+          {
+            "question_en": "Which Constitutional Amendment Bill was passed by Parliament in December 2026 to expand legislative seats by 50% and operationalize women's reservation?",
+            "question_hi": "विधायी सीटों में 50% वृद्धि करने और महिला आरक्षण लागू करने के लिए दिसंबर 2026 में संसद द्वारा कौन सा संविधान संशोधन विधेयक पारित किया गया?",
+            "options_en": [
+              "Constitution (128th Amendment) Bill",
+              "Constitution (130th Amendment) Bill",
+              "Constitution (132nd Amendment) Bill, 2026",
+              "Constitution (135th Amendment) Bill"
+            ],
+            "options_hi": [
+              "संविधान (128वां संशोधन) विधेयक",
+              "संविधान (130वां संशोधन) विधेयक",
+              "संविधान (132वां संशोधन) विधेयक, 2026",
+              "संविधान (135वां संशोधन) विधेयक"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "Parliament passed the Constitution (132nd Amendment) Bill, 2026 along with the Delimitation (Second) Bill, 2026.",
+            "explanation_hi": "संसद ने परिसीमन (द्वितीय) विधेयक 2026 के साथ संविधान (132वां संशोधन) विधेयक, 2026 पारित किया।"
+          },
+          {
+            "question_en": "Under the Delimitation (Second) Bill, 2026, to what figures will Chhattisgarh's Vidhan Sabha and Lok Sabha seats increase respectively?",
+            "question_hi": "परिसीमन (द्वितीय) विधेयक, 2026 के तहत छत्तीसगढ़ की विधानसभा और लोकसभा सीटें बढ़कर क्रमशः कितनी हो जाएंगी?",
+            "options_en": [
+              "120 Assembly and 15 Lok Sabha seats",
+              "135 Assembly and 17 Lok Sabha seats",
+              "150 Assembly and 20 Lok Sabha seats",
+              "110 Assembly and 14 Lok Sabha seats"
+            ],
+            "options_hi": [
+              "120 विधानसभा और 15 लोकसभा सीटें",
+              "135 विधानसभा और 17 लोकसभा सीटें (135 Assembly & 17 Lok Sabha)",
+              "150 विधानसभा और 20 लोकसभा सीटें",
+              "110 विधानसभा और 14 लोकसभा सीटें"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "A 50% increase raises Chhattisgarh's Assembly seats from 90 to 135 and Lok Sabha seats from 11 to 17 (16.5 rounded up).",
+            "explanation_hi": "50% वृद्धि के साथ छत्तीसगढ़ विधानसभा की सीटें 90 से बढ़कर 135 और लोकसभा सीटें 11 से बढ़कर 17 हो जाएंगी।"
+          },
+          {
+            "question_en": "Until which year does the Constitution (132nd Amendment) Bill, 2026 freeze the relative share of states in Lok Sabha seats?",
+            "question_hi": "संविधान (132वां संशोधन) विधेयक, 2026 के तहत लोकसभा सीटों में राज्यों की सापेक्ष हिस्सेदारी किस वर्ष तक स्थिर (Freeze) रखी गई है?",
+            "options_en": [
+              "2031",
+              "2041",
+              "2051",
+              "2071"
+            ],
+            "options_hi": [
+              "2031",
+              "2041",
+              "2051 (वर्ष 2051 तक)",
+              "2071"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "The relative share of each state in the Lok Sabha will remain frozen at current proportions until 2051.",
+            "explanation_hi": "राज्यों की सापेक्ष हिस्सेदारी को वर्ष 2051 तक वर्तमान अनुपात में स्थिर रखा गया है।"
+          },
+          {
+            "question_en": "What will be the total strength of the Lok Sabha after the 50% seat expansion enacted under the 2026 Delimitation legislation?",
+            "question_hi": "2026 के परिसीमन कानून के तहत 50% सीटों के विस्तार के बाद लोकसभा की कुल सदस्य संख्या कितनी हो जाएगी?",
+            "options_en": [
+              "750 Seats",
+              "800 Seats",
+              "824 Seats",
+              "888 Seats"
+            ],
+            "options_hi": [
+              "750 सीटें",
+              "800 सीटें",
+              "824 सीटें (824 Seats)",
+              "888 सीटें"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "With a 50% expansion across states and UTs (rounding up odd numbers), Lok Sabha strength rises from 543 to 824 seats.",
+            "explanation_hi": "सभी राज्यों और केंद्रशासित प्रदेशों में 50% वृद्धि (विषम संख्याओं को पूर्णांकित करने) के बाद लोकसभा सीटें 543 से बढ़कर 824 हो जाएंगी।"
+          },
+          {
+            "question_en": "Under which Article of the Constitution of India is a Constitutional Amendment Bill passed by a special majority of Parliament?",
+            "question_hi": "भारतीय संविधान के किस अनुच्छेद के तहत संसद के विशेष बहुमत से संविधान संशोधन विधेयक पारित किया जाता है?",
+            "options_en": [
+              "Article 352",
+              "Article 356",
+              "Article 368",
+              "Article 370"
+            ],
+            "options_hi": [
+              "अनुच्छेद 352",
+              "अनुच्छेद 356",
+              "अनुच्छेद 368 (Article 368)",
+              "अनुच्छेद 370"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "Article 368 governs the procedure for amending the Constitution, requiring a two-thirds majority of members present and voting plus ratification by half of the states for federal provisions.",
+            "explanation_hi": "अनुच्छेद 368 संविधान संशोधन की प्रक्रिया का प्रावधान करता है (संघीय प्रावधानों हेतु आधे राज्यों के अनुसमर्थन सहित)।"
+          }
+        ],
+        "category": "Exam-Specific Topics",
+        "history_en": "Follows the 84th Amendment (2001), Delimitation Act (2002), and 106th Constitutional Amendment (2023).",
+        "keyFacts_en": [
+          "Parliamentary Passage: Lok Sabha on 1 Dec 2026 (363–166); Rajya Sabha on 3 Dec 2026 (177–65)",
+          "Seat Expansion: 50% increase across all states (Lok Sabha rises from 543 to 824; cap raised to 850)",
+          "Freeze Extension: Relative state share in Lok Sabha frozen until 2051; 2011 Census used for delimitation",
+          "Chhattisgarh Impact: Vidhan Sabha seats rise from 90 to 135 (~45 for women); Lok Sabha seats rise from 11 to 17"
+        ]
+      }
+    },
+    {
+      "id": "ba26375e49bb3727bffa847843d26c43",
+      "title": "President Droupadi Murmu Inaugurates 27th Hornbill Festival 2026 on Nagaland's 64th Statehood Day",
+      "title_hi": "नागालैंड के 64वें राज्य स्थापना दिवस पर राष्ट्रपति द्रौपदी मुर्मू ने 27वें 'हॉर्नबिल महोत्सव 2026' का किया उद्घाटन",
+      "description": "On December 1, 2026—marking the 64th Statehood Day of Nagaland—President Droupadi Murmu inaugurated the 27th edition of the iconic 'Hornbill Festival' at Naga Heritage Village, Kisama, located about 12 km from Kohima. Celebrated from December 1 to 10, 2026, under the theme 'Cultural Connect', the 'Festival of Festivals' brings together all 17 major Naga tribes and sub-tribes to showcase traditional war dances, folk songs, indigenous sports, Naga textiles, bamboo handicrafts, and organic cuisine, fostering cultural tourism and Northeast solidarity.",
+      "description_hi": "1 दिसंबर 2026 को नागालैंड के 64वें राज्य स्थापना दिवस के अवसर पर राष्ट्रपति द्रौपदी मुर्मू ने कोहिमा से लगभग 12 किमी दूर स्थित नागा हेरिटेज विलेज, किसामा (Kisama) में विश्व प्रसिद्ध 'हॉर्नबिल महोत्सव' (Hornbill Festival) के 27वें संस्करण का उद्घाटन किया। 1 से 10 दिसंबर 2026 तक 'कल्चरल कनेक्ट' (Cultural Connect) थीम पर आयोजित 'त्योहारों के त्योहार' में नागालैंड की सभी 17 प्रमुख जनजातियां पारंपरिक नृत्य, लोकगीत, स्वदेशी खेल और हस्तशिल्प का प्रदर्शन कर रही हैं।",
+      "history": "Nagaland was carved out as the 16th State of the Indian Union on 1 December 1963 under the State of Nagaland Act, 1962 (and the 13th Constitutional Amendment Act, inserting Article 371A). The Hornbill Festival was instituted by the Government of Nagaland in the year 2000 and is named after the Great Indian Hornbill, revered in Naga folklore.",
+      "history_hi": "नागालैंड राज्य अधिनियम, 1962 (और 13वें संविधान संशोधन, अनुच्छेद 371A) के तहत 1 दिसंबर 1963 को नागालैंड भारत का 16वां राज्य बना। नागालैंड सरकार द्वारा वर्ष 2000 में नागा लोककथाओं में पूजनीय 'ग्रेट इंडियन हॉर्नबिल' पक्षी के नाम पर इस महोत्सव की शुरुआत की गई थी।",
+      "source": "Rashtrapati Bhavan / Govt of Nagaland / PIB",
+      "category": "culture",
+      "state": "CG",
+      "pubDate": "2026-12-04",
+      "date": "2026-12-04",
+      "url": "https://www.pib.gov.in",
+      "examRelevance": "CGPSC Prelims & Mains Paper 3 & 6 - Tribal Festivals of India, Northeast Statehood & Article 371A",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "category": "Exam-Specific Topics",
+        "summary_en": "President Droupadi Murmu inaugurated the 27th Hornbill Festival (Dec 1–10, 2026) at Naga Heritage Village, Kisama on Nagaland's 64th Statehood Day under the theme 'Cultural Connect'.",
+        "title_hi": "नागालैंड के 64वें राज्य स्थापना दिवस पर राष्ट्रपति द्रौपदी मुर्मू ने 27वें 'हॉर्नबिल महोत्सव 2026' का किया उद्घाटन",
+        "whyItMatters": "Annual December 1 flagship cultural event; tests Hornbill Festival edition, theme, Kisama venue, and Article 371A.",
+        "relevanceScore": 97,
+        "history_hi": "1 दिसंबर 1963 को 16वां राज्य बना; वर्ष 2000 में हॉर्नबिल महोत्सव की शुरुआत हुई।",
+        "keyFacts_hi": [
+          "महोत्सव एवं संस्करण: 27वां हॉर्नबिल महोत्सव (1–10 दिसंबर 2026)",
+          "स्थल एवं मुख्य अतिथि: नागा हेरिटेज विलेज, किसामा (कोहिमा); राष्ट्रपति द्रौपदी मुर्मू द्वारा उद्घाटन",
+          "आधिकारिक थीम 2026: 'कल्चरल कनेक्ट' (Cultural Connect)",
+          "नागालैंड स्थापना: 1 दिसंबर 1963 को भारत का 16वां राज्य बना (अनुच्छेद 371A)"
+        ],
+        "summary_hi": "1 दिसंबर 2026 को नागालैंड के 64वें स्थापना दिवस पर राष्ट्रपति द्रौपदी मुर्मू ने किसामा में 'कल्चरल कनेक्ट' थीम पर 27वें हॉर्नबिल महोत्सव का शुभारंभ किया।",
+        "mcqs": [
+          {
+            "question_en": "Who inaugurated the 27th edition of the Hornbill Festival at Naga Heritage Village, Kisama on December 1, 2026?",
+            "question_hi": "1 दिसंबर 2026 को नागा हेरिटेज विलेज, किसामा में 27वें हॉर्नबिल महोत्सव का उद्घाटन किसने किया?",
+            "options_en": [
+              "Prime Minister Narendra Modi",
+              "President Droupadi Murmu",
+              "Vice President Jagdeep Dhankhar",
+              "Union Culture Minister Gajendra Singh Shekhawat"
+            ],
+            "options_hi": [
+              "प्रधानमंत्री नरेंद्र मोदी",
+              "राष्ट्रपति द्रौपदी मुर्मू (President Droupadi Murmu)",
+              "उपराष्ट्रपति जगदीप धनखड़",
+              "केंद्रीय संस्कृति मंत्री गजेंद्र सिंह शेखावत"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "President Droupadi Murmu inaugurated the 27th Hornbill Festival 2026 on Nagaland's 64th Statehood Day.",
+            "explanation_hi": "राष्ट्रपति द्रौपदी मुर्मू ने नागालैंड के 64वें राज्य स्थापना दिवस पर 27वें हॉर्नबिल महोत्सव का उद्घाटन किया।"
+          },
+          {
+            "question_en": "What was the official theme of the 27th Hornbill Festival 2026 held in Nagaland?",
+            "question_hi": "नागालैंड में आयोजित 27वें हॉर्नबिल महोत्सव 2026 की आधिकारिक थीम क्या थी?",
+            "options_en": [
+              "Tribal Harmony",
+              "Cultural Connect",
+              "Voices of the Hills",
+              "Heritage of the East"
+            ],
+            "options_hi": [
+              "ट्राइबल हार्मनी",
+              "कल्चरल कनेक्ट (Cultural Connect)",
+              "वॉइसेज ऑफ द हिल्स",
+              "हेरिटेज ऑफ द ईस्ट"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "The 2026 edition was celebrated around the theme 'Cultural Connect'.",
+            "explanation_hi": "27वें हॉर्नबिल महोत्सव 2026 की थीम 'Cultural Connect' रखी गई थी।"
+          },
+          {
+            "question_en": "Which Article of the Constitution of India grants special constitutional provisions protecting Naga customary law and land ownership?",
+            "question_hi": "भारतीय संविधान का कौन सा अनुच्छेद नागा प्रथागत कानून और भूमि स्वामित्व की रक्षा करने वाले विशेष प्रावधान प्रदान करता है?",
+            "options_en": [
+              "Article 370",
+              "Article 371A",
+              "Article 371G",
+              "Article 371H"
+            ],
+            "options_hi": [
+              "अनुच्छेद 370",
+              "अनुच्छेद 371A (Article 371A)",
+              "अनुच्छेद 371G",
+              "अनुच्छेद 371H"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Article 371A (inserted via the 13th Amendment Act, 1962) safeguards Naga religious/social practices, customary law, and land ownership.",
+            "explanation_hi": "13वें संविधान संशोधन (1962) द्वारा जोड़ा गया अनुच्छेद 371A नागालैंड के लिए विशेष संवैधानिक प्रावधान करता है।"
+          },
+          {
+            "question_en": "Nagaland became which numbered state of the Indian Union upon its formation on December 1, 1963?",
+            "question_hi": "1 दिसंबर 1963 को गठन के समय नागालैंड भारतीय संघ का कौन सा राज्य बना था?",
+            "options_en": [
+              "14th State",
+              "15th State",
+              "16th State",
+              "18th State"
+            ],
+            "options_hi": [
+              "14वां राज्य",
+              "15वां राज्य",
+              "16वां राज्य (16th State)",
+              "18वां राज्य"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "Nagaland was inaugurated on 1 December 1963 as the 16th State of India.",
+            "explanation_hi": "1 दिसंबर 1963 को नागालैंड भारत का 16वां राज्य बना था।"
+          },
+          {
+            "question_en": "Where is the permanent venue 'Naga Heritage Village, Kisama' situated?",
+            "question_hi": "हॉर्नबिल महोत्सव का स्थायी आयोजन स्थल 'नागा हेरिटेज विलेज, किसामा' कहाँ स्थित है?",
+            "options_en": [
+              "Dimapur",
+              "Near Kohima",
+              "Mokokchung",
+              "Mon"
+            ],
+            "options_hi": [
+              "दीमापुर",
+              "कोहिमा के निकट (Near Kohima)",
+              "मोकोकचुंग",
+              "मोन"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Kisama Heritage Village is located approximately 12 km from Nagaland's capital Kohima.",
+            "explanation_hi": "किसामा हेरिटेज विलेज नागालैंड की राजधानी कोहिमा से लगभग 12 किमी की दूरी पर स्थित है।"
+          }
+        ],
+        "history_en": "Nagaland became India's 16th state on 1 Dec 1963; Hornbill Festival began in 2000.",
+        "keyFacts_en": [
+          "Event & Edition: 27th Hornbill Festival (1–10 December 2026)",
+          "Venue & Chief Guest: Naga Heritage Village, Kisama (Kohima); Inaugurated by President Droupadi Murmu",
+          "Official Theme 2026: 'Cultural Connect'",
+          "Nagaland Statehood: Formed on 1 December 1963 as the 16th State of India (Article 371A)"
+        ]
+      }
+    },
+    {
+      "id": "828db42a2e0455c5e865d8bd2c514e1a",
+      "title": "12th India International Science Festival (IISF 2026) to Be Held in Pune from December 21–24",
+      "title_hi": "12वां 'भारतीय अंतरराष्ट्रीय विज्ञान महोत्सव' (IISF 2026) 21 से 24 दिसंबर तक पुणे में होगा आयोजित",
+      "description": "Union Minister of State (Independent Charge) for Science & Technology Dr. Jitendra Singh confirmed that the 12th edition of the India International Science Festival (IISF 2026) will take place from December 21 to 24, 2026, in Pune, Maharashtra—hosted in Pune for the very first time. Organized by the Department of Biotechnology (DBT) in collaboration with Vijnana Bharati (VIBHA) alongside DST, CSIR, MoES, DAE, ISRO, and NITI Aayog, the four-day festival is anchored at BRIC-NCCS (with CSIR-NCL, IISER Pune, IITM, and COEP) under the theme 'Bharat Ka Vigyan, Vishv Ka Bhavishya' and motto 'One Nation, One Science Festival'.",
+      "description_hi": "केंद्रीय विज्ञान एवं प्रौद्योगिकी मंत्री डॉ. जितेंद्र सिंह ने घोषणा की है कि 'भारतीय अंतरराष्ट्रीय विज्ञान महोत्सव' (IISF 2026) का 12वां संस्करण 21 से 24 दिसंबर 2026 तक पहली बार महाराष्ट्र के पुणे में आयोजित किया जाएगा। जैव प्रौद्योगिकी विभाग (DBT) और विज्ञान भारती (VIBHA) द्वारा DST, CSIR, पृथ्वी विज्ञान मंत्रालय, परमाणु ऊर्जा विभाग, इसरो और नीति आयोग के सहयोग से आयोजित यह चार दिवसीय महोत्सव BRIC-NCCS पुणे (CSIR-NCL, IISER पुणे, IITM और COEP के साथ) में 'भारत का विज्ञान, विश्व का भविष्य' थीम और 'एक राष्ट्र, एक विज्ञान महोत्सव' के ध्येय वाक्य पर आधारित होगा।",
+      "history": "Launched in 2015 at IIT Delhi to bridge science with society and inspire young innovators, IISF is India's largest public science outreach carnival; its 11th edition was held in Panchkula, Haryana in December 2025.",
+      "history_hi": "विज्ञान को समाज से जोड़ने और युवा नवप्रवर्तकों को प्रेरित करने हेतु 2015 में आईआईटी दिल्ली से IISF की शुरुआत हुई थी; इसका 11वां संस्करण दिसंबर 2025 में पंचकूला (हरियाणा) में आयोजित हुआ था।",
+      "source": "Ministry of Science & Technology / DBT / PIB",
+      "category": "science",
+      "state": "CG",
+      "pubDate": "2026-12-04",
+      "date": "2026-12-04",
+      "url": "https://dbtindia.gov.in",
+      "examRelevance": "CGPSC Prelims & Mains Paper 4 - Science & Technology Outreach, National Institutes & Scientific Events",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "category": "Exam-Specific Topics",
+        "summary_en": "Dr. Jitendra Singh confirmed that the 12th India International Science Festival (IISF 2026) will be hosted in Pune from December 21 to 24, 2026, led by DBT and VIBHA on the theme 'Bharat Ka Vigyan, Vishv Ka Bhavishya'.",
+        "title_hi": "12वां 'भारतीय अंतरराष्ट्रीय विज्ञान महोत्सव' (IISF 2026) 21 से 24 दिसंबर तक पुणे में होगा आयोजित",
+        "whyItMatters": "Important December 2026 science festival update covering edition, Pune venue, theme, and lead organizing departments.",
+        "relevanceScore": 95,
+        "history_hi": "2015 में स्थापित देश का सबसे बड़ा विज्ञान उत्सव; पुणे के 5 प्रमुख शोध संस्थानों में 26 कार्यक्रम आयोजित होंगे।",
+        "keyFacts_hi": [
+          "महोत्सव एवं तिथियां: 12वां भारतीय अंतरराष्ट्रीय विज्ञान महोत्सव (21–24 दिसंबर 2026)",
+          "मेजबान शहर एवं स्थल: पुणे, महाराष्ट्र (पहली बार पुणे में; मुख्य स्थल BRIC-NCCS एवं CSIR-NCL)",
+          "आधिकारिक थीम 2026: 'भारत का विज्ञान, विश्व का भविष्य' (एक राष्ट्र, एक विज्ञान महोत्सव)",
+          "प्रमुख आयोजक: जैव प्रौद्योगिकी विभाग (DBT) और विज्ञान भारती (VIBHA)"
+        ],
+        "summary_hi": "डॉ. जितेंद्र सिंह ने पुष्टि की कि 12वां भारतीय अंतरराष्ट्रीय विज्ञान महोत्सव (IISF 2026) 21 से 24 दिसंबर 2026 तक पुणे में DBT और विज्ञान भारती के नेतृत्व में 'भारत का विज्ञान, विश्व का भविष्य' थीम पर आयोजित होगा।",
+        "mcqs": [
+          {
+            "question_en": "Which Indian city will host the 12th edition of the India International Science Festival (IISF 2026) from December 21 to 24, 2026?",
+            "question_hi": "21 से 24 दिसंबर 2026 तक '12वें भारतीय अंतरराष्ट्रीय विज्ञान महोत्सव' (IISF 2026) की मेजबानी कौन सा भारतीय शहर करेगा?",
+            "options_en": [
+              "Panchkula",
+              "Pune",
+              "Bengaluru",
+              "Guwahati"
+            ],
+            "options_hi": [
+              "पंचकूला",
+              "पुणे (Pune, Maharashtra)",
+              "बेंगलुरु",
+              "गुवाहाटी"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Pune, Maharashtra will host IISF 2026 for the very first time from 21 to 24 December 2026.",
+            "explanation_hi": "महाराष्ट्र का पुणे शहर पहली बार 21 से 24 दिसंबर 2026 तक IISF की मेजबानी करेगा।"
+          },
+          {
+            "question_en": "What is the official theme of the 12th India International Science Festival (IISF 2026)?",
+            "question_hi": "12वें भारतीय अंतरराष्ट्रीय विज्ञान महोत्सव (IISF 2026) की आधिकारिक थीम क्या है?",
+            "options_en": [
+              "Science for Sustainable Future",
+              "Bharat Ka Vigyan, Vishv Ka Bhavishya",
+              "Innovation for Viksit Bharat",
+              "Global Technology Alliance"
+            ],
+            "options_hi": [
+              "साइंस फॉर सस्टेनेबल फ्यूचर",
+              "भारत का विज्ञान, विश्व का भविष्य (Bharat Ka Vigyan, Vishv Ka Bhavishya)",
+              "इनोवेशन फॉर विकसित भारत",
+              "ग्लोबल टेक्नोलॉजी अलायंस"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "IISF 2026 is themed 'Bharat Ka Vigyan, Vishv Ka Bhavishya' with the motto 'One Nation, One Science Festival'.",
+            "explanation_hi": "IISF 2026 की थीम 'भारत का विज्ञान, विश्व का भविष्य' रखी गई है।"
+          },
+          {
+            "question_en": "Which government department is serving as the nodal lead organizing department for IISF 2026 alongside Vijnana Bharati (VIBHA)?",
+            "question_hi": "विज्ञान भारती (VIBHA) के साथ कौन सा सरकारी विभाग IISF 2026 का प्रमुख नोडल आयोजक है?",
+            "options_en": [
+              "Department of Space (ISRO)",
+              "Department of Biotechnology (DBT)",
+              "Department of Atomic Energy (DAE)",
+              "Department of Telecommunications (DoT)"
+            ],
+            "options_hi": [
+              "अंतरिक्ष विभाग (ISRO)",
+              "जैव प्रौद्योगिकी विभाग (DBT)",
+              "परमाणु ऊर्जा विभाग (DAE)",
+              "दूरसंचार विभाग (DoT)"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "The Department of Biotechnology (DBT) is the lead organizing ministry department for IISF 2026.",
+            "explanation_hi": "जैव प्रौद्योगिकी विभाग (DBT) IISF 2026 का मुख्य नोडल आयोजक विभाग है।"
+          },
+          {
+            "question_en": "In which year was the very first India International Science Festival (IISF) organized?",
+            "question_hi": "पहला भारतीय अंतरराष्ट्रीय विज्ञान महोत्सव (IISF) किस वर्ष आयोजित किया गया था?",
+            "options_en": [
+              "2012",
+              "2015",
+              "2018",
+              "2020"
+            ],
+            "options_hi": [
+              "2012",
+              "2015 (दिसंबर 2015)",
+              "2018",
+              "2020"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "The inaugural IISF was held in December 2015 at IIT Delhi.",
+            "explanation_hi": "प्रथम IISF दिसंबर 2015 में आईआईटी दिल्ली में आयोजित किया गया था।"
+          },
+          {
+            "question_en": "Where is the National Centre for Cell Science (BRIC-NCCS), the main anchor venue of IISF 2026, located?",
+            "question_hi": "IISF 2026 का मुख्य आयोजन स्थल 'राष्ट्रीय कोशिका विज्ञान केंद्र' (BRIC-NCCS) कहाँ स्थित है?",
+            "options_en": [
+              "Mumbai",
+              "Pune",
+              "Hyderabad",
+              "Lucknow"
+            ],
+            "options_hi": [
+              "मुंबई",
+              "पुणे (Pune)",
+              "हैदराबाद",
+              "लखनऊ"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "BRIC-NCCS is a premier autonomous biotechnology research institute located in Pune, Maharashtra.",
+            "explanation_hi": "BRIC-NCCS पुणे (महाराष्ट्र) में स्थित एक प्रमुख स्वायत्त जैव प्रौद्योगिकी शोध संस्थान है।"
+          }
+        ],
+        "history_en": "Instituted in 2015; features 26 thematic programs across 5 Pune research campuses.",
+        "keyFacts_en": [
+          "Festival & Dates: 12th India International Science Festival (21–24 December 2026)",
+          "Host City & Main Venue: Pune, Maharashtra (First time in Pune; anchored at BRIC-NCCS & CSIR-NCL)",
+          "Official Theme 2026: 'Bharat Ka Vigyan, Vishv Ka Bhavishya' (One Nation, One Science Festival)",
+          "Lead Organisers: Department of Biotechnology (DBT) and Vijnana Bharati (VIBHA)"
+        ]
+      }
+    },
+    {
+      "id": "6adf7edf881dfdc601348e12bbec71b7",
+      "title": "India Enters 'High Human Development' Category for the First Time with HDI of 0.700 in UNDP HDR 2026",
+      "title_hi": "यूएनडीपी मानव विकास रिपोर्ट 2026: भारत 0.700 के HDI स्कोर के साथ पहली बार 'उच्च मानव विकास' श्रेणी में हुआ शामिल",
+      "description": "In the United Nations Development Programme (UNDP) Human Development Report 2026—titled 'Thriving Together: Advancing Human Development on a Shared Path for People and Nature'—India entered the 'High Human Development' category for the very first time, achieving a Human Development Index (HDI) value of 0.700 for 2025 (up from 0.699 in 2024) and ranking 127th out of 193 countries. Since 1990, India's HDI value has surged by 60.6% from 0.436 to 0.700, outpacing the global annual growth average. Key drivers include life expectancy at birth rising to 72.5 years (from 69.3 years in 2015), expected years of schooling reaching 13.0 years (13.2 years for girls), and a sharp improvement in the Gender Inequality Index (GII) from 0.497 in 2015 to 0.380 in 2025.",
+      "description_hi": "संयुक्त राष्ट्र विकास कार्यक्रम (UNDP) द्वारा जारी 'मानव विकास रिपोर्ट 2026' (शीर्षक: थ्राइविंग टुगेदर: एडवांसिंग ह्यूमन डेवलपमेंट ऑन ए शेयर्ड पाथ फॉर पीपल एंड नेचर) में भारत ने 2025 के लिए 0.700 का मानव विकास सूचकांक (HDI) स्कोर हासिल कर पहली बार 'उच्च मानव विकास' (High Human Development) श्रेणी में प्रवेश किया है। 193 देशों में भारत 127वें स्थान पर है। 1990 (0.436) के बाद से भारत के एचडीआई में 60.6% की ऐतिहासिक वृद्धि हुई है। जीवन प्रत्याशा बढ़कर 72.5 वर्ष (2015 में 69.3 वर्ष), स्कूली शिक्षा के अपेक्षित वर्ष 13.0 वर्ष (बालिकाओं के लिए 13.2 वर्ष) और लैंगिक असमानता सूचकांक (GII) 0.497 से सुधरकर 0.380 (रैंक 106) हो गया है।",
+      "history": "Launched in 1990 by Pakistani economist Mahbub ul Haq and Indian Nobel laureate Amartya Sen, the UNDP Human Development Index evaluates nations across three core dimensions: a long and healthy life (life expectancy), access to knowledge (expected and mean years of schooling), and a decent standard of living (GNI per capita).",
+      "history_hi": "1990 में अर्थशास्त्री महबूब उल हक और नोबेल पुरस्कार विजेता अमर्त्य सेन द्वारा शुरू किया गया UNDP मानव विकास सूचकांक तीन प्रमुख आयामों—स्वास्थ्य (जीवन प्रत्याशा), शिक्षा (स्कूली शिक्षा के वर्ष) और जीवन स्तर (प्रति व्यक्ति सकल राष्ट्रीय आय)—के आधार पर देशों का मूल्यांकन करता है।",
+      "source": "UNDP / PIB Delhi",
+      "category": "economy",
+      "state": "CG",
+      "pubDate": "2026-12-04",
+      "date": "2026-12-04",
+      "url": "https://hdr.undp.org",
+      "examRelevance": "CGPSC Prelims & Mains Paper 5 - Human Development Indicators, UNDP Reports & Social Sector Progress",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "summary_en": "In UNDP's Human Development Report 2026, India crossed into the High Human Development category for the first time with an HDI score of 0.700 (ranking 127th out of 193 nations), driven by 72.5 years life expectancy, 13 expected years of schooling, and an improved GII of 0.380.",
+        "title_hi": "यूएनडीपी मानव विकास रिपोर्ट 2026: भारत 0.700 के HDI स्कोर के साथ पहली बार 'उच्च मानव विकास' श्रेणी में हुआ शामिल",
+        "whyItMatters": "Historic milestone in December 2026 as India crosses the 0.700 threshold into the High Human Development category.",
+        "relevanceScore": 99,
+        "history_hi": "1990 के 0.436 से बढ़कर 2025 में 0.700 तक पहुंचने की 60.6% की वृद्धि वैश्विक औसत से दोगुनी रही है।",
+        "keyFacts_hi": [
+          "भारत का HDI मान एवं श्रेणी: 0.700 (पहली बार 'उच्च मानव विकास' श्रेणी में प्रवेश)",
+          "वैश्विक रैंक: 193 देशों में 127वां स्थान (बांग्लादेश 134वें और पाकिस्तान 166वें स्थान पर)",
+          "प्रमुख संकेतक: जन्म के समय जीवन प्रत्याशा = 72.5 वर्ष; अपेक्षित स्कूली शिक्षा = 13.0 वर्ष (बालिकाएं 13.2 वर्ष)",
+          "लैंगिक एवं पर्यावरणीय सूचकांक: लैंगिक असमानता सूचकांक (GII) सुधरकर 0.380 (रैंक 106); प्रति व्यक्ति CO2 उत्सर्जन 2.2 टन"
+        ],
+        "summary_hi": "यूएनडीपी मानव विकास रिपोर्ट 2026 में भारत 0.700 के स्कोर (193 देशों में 127वीं रैंक) के साथ पहली बार उच्च मानव विकास श्रेणी में शामिल हुआ, जिसमें 72.5 वर्ष जीवन प्रत्याशा और 13 वर्ष अपेक्षित स्कूली शिक्षा का प्रमुख योगदान रहा।",
+        "mcqs": [
+          {
+            "question_en": "What is India's Human Development Index (HDI) value in the UNDP Human Development Report 2026, marking its entry into the High Human Development category?",
+            "question_hi": "यूएनडीपी मानव विकास रिपोर्ट 2026 में भारत का मानव विकास सूचकांक (HDI) मूल्य क्या है, जिसके साथ भारत पहली बार उच्च मानव विकास श्रेणी में शामिल हुआ?",
+            "options_en": [
+              "0.685",
+              "0.699",
+              "0.700",
+              "0.725"
+            ],
+            "options_hi": [
+              "0.685",
+              "0.699",
+              "0.700 (0.700 स्कोर)",
+              "0.725"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "India reached the exact 0.700 threshold in HDR 2026, moving from Medium to High Human Development.",
+            "explanation_hi": "भारत ने 0.700 का मान हासिल कर मध्यम से उच्च मानव विकास श्रेणी में प्रवेश किया है।"
+          },
+          {
+            "question_en": "What is India's global rank out of 193 countries in the UNDP Human Development Report 2026?",
+            "question_hi": "यूएनडीपी मानव विकास रिपोर्ट 2026 में 193 देशों की सूची में भारत किस स्थान पर है?",
+            "options_en": [
+              "125th",
+              "127th",
+              "130th",
+              "134th"
+            ],
+            "options_hi": [
+              "125वां",
+              "127वां (127th)",
+              "130वां",
+              "134वां"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "India ranked 127th out of 193 countries and territories in HDR 2026.",
+            "explanation_hi": "मानव विकास रिपोर्ट 2026 में भारत 193 देशों में 127वें स्थान पर है।"
+          },
+          {
+            "question_en": "To how many years has India's life expectancy at birth risen according to the UNDP Human Development Report 2026?",
+            "question_hi": "यूएनडीपी मानव विकास रिपोर्ट 2026 के अनुसार भारत में जन्म के समय जीवन प्रत्याशा बढ़कर कितने वर्ष हो गई है?",
+            "options_en": [
+              "69.3 Years",
+              "70.8 Years",
+              "72.5 Years",
+              "75.0 Years"
+            ],
+            "options_hi": [
+              "69.3 वर्ष",
+              "70.8 वर्ष",
+              "72.5 वर्ष (72.5 Years)",
+              "75.0 वर्ष"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "Life expectancy at birth in India rose from 69.3 years in 2015 to 72.5 years in 2025.",
+            "explanation_hi": "भारत में जन्म के समय जीवन प्रत्याशा 2015 के 69.3 वर्ष से बढ़कर 72.5 वर्ष हो गई है।"
+          },
+          {
+            "question_en": "What was the title of the UNDP Human Development Report 2026 released in December 2026?",
+            "question_hi": "दिसंबर 2026 में जारी यूएनडीपी मानव विकास रिपोर्ट 2026 का आधिकारिक शीर्षक क्या था?",
+            "options_en": [
+              "Uncertain Times, Unsettled Lives",
+              "Breaking the Gridlock: Reimagining Cooperation",
+              "Thriving Together: Advancing Human Development on a Shared Path for People and Nature",
+              "A Matter of Choice: People and Possibilities in the Age of AI"
+            ],
+            "options_hi": [
+              "अनिश्चित समय, अस्थिर जीवन",
+              "गतिरोध तोड़ना: सहयोग की पुनर्कल्पना",
+              "थ्राइविंग टुगेदर: एडवांसिंग ह्यूमन डेवलपमेंट ऑन ए शेयर्ड पाथ फॉर पीपल एंड नेचर",
+              "ए मैटर ऑफ चॉइस: एआई के युग में लोग और संभावनाएं"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "HDR 2026 is titled 'Thriving Together: Advancing Human Development on a Shared Path for People and Nature'.",
+            "explanation_hi": "HDR 2026 का शीर्षक 'Thriving Together: Advancing Human Development on a Shared Path for People and Nature' है।"
+          },
+          {
+            "question_en": "Which three core dimensions are measured to compute the UNDP Human Development Index (HDI)?",
+            "question_hi": "यूएनडीपी मानव विकास सूचकांक (HDI) की गणना के लिए किन तीन मुख्य आयामों का मापन किया जाता है?",
+            "options_en": [
+              "Military power, GDP growth, and Exports",
+              "Health (Life Expectancy), Education (Years of Schooling), and Standard of Living (GNI per capita)",
+              "Urbanization, Forest cover, and Internet speed",
+              "Inflation, Fiscal deficit, and Foreign exchange reserves"
+            ],
+            "options_hi": [
+              "सैन्य शक्ति, जीडीपी वृद्धि और निर्यात",
+              "स्वास्थ्य (जीवन प्रत्याशा), शिक्षा (स्कूली शिक्षा के वर्ष) और जीवन स्तर (प्रति व्यक्ति सकल राष्ट्रीय आय)",
+              "शहरीकरण, वनावरण और इंटरनेट गति",
+              "मुद्रास्फीति, राजकोषीय घाटा और विदेशी मुद्रा भंडार"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "HDI is the geometric mean of normalized indices for Health, Education, and Standard of Living.",
+            "explanation_hi": "HDI स्वास्थ्य, शिक्षा और जीवन स्तर के तीन आयामों के सामान्यीकृत सूचकांकों का ज्यामितीय माध्य है।"
+          }
+        ],
+        "category": "Exam-Specific Topics",
+        "history_en": "India's HDI rose 60.6% from 0.436 in 1990 to 0.700 in 2025, averaging 1.36% annual growth versus the global 0.66%.",
+        "keyFacts_en": [
+          "India's HDI Value & Category: 0.700 (Entered 'High Human Development' category for the first time)",
+          "Global Rank: 127th out of 193 countries and territories (ahead of Bangladesh at 134th & Pakistan at 166th)",
+          "Dimension Indicators: Life Expectancy at Birth = 72.5 years; Expected Years of Schooling = 13.0 years",
+          "Gender & Planetary Metrics: Gender Inequality Index (GII) improved to 0.380 (Rank 106); Per capita CO2 at 2.2 tonnes vs 4.5 global average"
+        ]
+      }
+    },
+    {
+      "id": "369700dc2a0a349d2cbf0706386cdec1",
+      "title": "Rural Eco-Tourism in Chhattisgarh's Sarangarh-Bilaigarh Gains Global Attention as Portuguese Tourist Visits Ramnami Community",
+      "title_hi": "छत्तीसगढ़ के सारंगढ़-बिलाईगढ़ जिले में ग्रामीण ईको-टूरिज्म को मिली अंतरराष्ट्रीय पहचान, पुर्तगाली पर्यटक ने रामनामी संस्कृति को सराहा",
+      "description": "Rural eco-tourism and cultural heritage in Chhattisgarh's newly formed Sarangarh-Bilaigarh district gained international acclaim in December 2026 following the visit of Portuguese tourist Francisco Lisboa to Chandlidih and Sariya. Experiencing eco-boating amidst serene natural water bodies and interacting closely with members of the historic Ramnami Samaj, the foreign visitor praised the unique spiritual traditions, hospitality, and pristine environment of the region. The district administration is developing integrated rural tourism circuits featuring local Chhattisgarhi cuisine, tribal handicrafts, trained local guides, and community-run homestays.",
+      "description_hi": "दिसंबर 2026 में पुर्तगाल से आए विदेशी पर्यटक फ्रांसिस्को लिस्बोआ द्वारा छत्तीसगढ़ के सारंगढ़-बिलाईगढ़ जिले के चंदलीडीह और सरिया क्षेत्र के भ्रमण के बाद प्रदेश के ग्रामीण ईको-टूरिज्म को नई अंतरराष्ट्रीय पहचान मिली है। पर्यटक ने चंदलीडीह के शांत प्राकृतिक जलस्रोत में नौकायन का आनंद लिया और ऐतिहासिक 'रामनामी समाज' की अनूठी आध्यात्मिक परंपराओं व संस्कृति से अभिभूत हुए। जिला प्रशासन द्वारा स्थानीय व्यंजनों, पारंपरिक हस्तशिल्प, प्रशिक्षित स्थानीय गाइड और होम-स्टे को जोड़कर ग्रामीण पर्यटन सर्किट विकसित किया जा रहा है।",
+      "history": "The Ramnami Samaj was founded in the late 19th century (around 1890s) by Parasuram Bhardwaj in Chhattisgarh as a peaceful socio-religious reform movement against caste discrimination, where devotees tattoo the name 'Ram' across their bodies and wear shawls inscribed with 'Ram-Ram'. Sarangarh-Bilaigarh was officially inaugurated as Chhattisgarh's 30th district in September 2022.",
+      "history_hi": "रामनामी संप्रदाय की स्थापना 19वीं सदी के अंत (लगभग 1890 के दशक) में परशुराम भारद्वाज द्वारा जातिगत भेदभाव के विरुद्ध एक शांतिपूर्ण भक्ति आंदोलन के रूप में की गई थी, जिसके अनुयायी अपने शरीर पर 'राम' नाम गुदवाते हैं। सारंगढ़-बिलाईगढ़ को सितंबर 2022 में छत्तीसगढ़ के 30वें जिले के रूप में गठित किया गया था।",
+      "source": "DPR Chhattisgarh / Sarangarh-Bilaigarh District Admin",
+      "category": "culture",
+      "state": "CG",
+      "pubDate": "2026-12-04",
+      "date": "2026-12-04",
+      "url": "https://dprcg.gov.in",
+      "examRelevance": "CGPSC Prelims & Mains Paper 6 - Cultural Sects of Chhattisgarh (Ramnami Samaj), Eco-Tourism & New Districts",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "category": "Exam-Specific Topics",
+        "summary_en": "Rural eco-tourism in Sarangarh-Bilaigarh district (Chandlidih and Sariya) received international recognition in December 2026 when Portuguese tourist Francisco Lisboa visited and praised the region's natural beauty and Ramnami cultural traditions.",
+        "title_hi": "छत्तीसगढ़ के सारंगढ़-बिलाईगढ़ जिले में ग्रामीण ईको-टूरिज्म को मिली अंतरराष्ट्रीय पहचान, पुर्तगाली पर्यटक ने रामनामी संस्कृति को सराहा",
+        "whyItMatters": "Connects current rural eco-tourism developments in Sarangarh-Bilaigarh (Chandlidih) with static CGPSC culture questions on the Ramnami Samaj.",
+        "relevanceScore": 96,
+        "history_hi": "1890 के दशक में परशुराम भारद्वाज द्वारा स्थापित रामनामी पंथ; सितंबर 2022 में सारंगढ़-बिलाईगढ़ नया जिला बना।",
+        "keyFacts_hi": [
+          "ईको-टूरिज्म स्थल: चंदलीडीह और सरिया, जिला सारंगढ़-बिलाईगढ़, छत्तीसगढ़",
+          "विदेशी पर्यटक: पुर्तगाल के फ्रांसिस्को लिस्बोआ (दिसंबर 2026)",
+          "सांस्कृतिक विशेषता: रामनामी समाज की अनूठी परंपरा (संस्थापक: परशुराम भारद्वाज)",
+          "पर्यटन मॉडल: होम-स्टे, स्थानीय व्यंजन, पारंपरिक हस्तशिल्प और ईको-बोटिंग"
+        ],
+        "summary_hi": "दिसंबर 2026 में पुर्तगाली पर्यटक फ्रांसिस्को लिस्बोआ द्वारा सारंगढ़-बिलाईगढ़ जिले के चंदलीडीह में बोटिंग और रामनामी संस्कृति के भ्रमण से छत्तीसगढ़ के ग्रामीण ईको-टूरिज्म को नई वैश्विक पहचान मिली है।",
+        "mcqs": [
+          {
+            "question_en": "In which district of Chhattisgarh is the emerging rural eco-tourism spot 'Chandlidih' located, recently visited by a Portuguese tourist in December 2026?",
+            "question_hi": "दिसंबर 2026 में पुर्तगाली पर्यटक द्वारा भ्रमण किया गया उभरता ग्रामीण ईको-टूरिज्म स्थल 'चंदलीडीह' छत्तीसगढ़ के किस जिले में स्थित है?",
+            "options_en": [
+              "Bastar",
+              "Sarangarh-Bilaigarh",
+              "Surguja",
+              "Dhamtari"
+            ],
+            "options_hi": [
+              "बस्तर",
+              "सारंगढ़-बिलाईगढ़ (Sarangarh-Bilaigarh)",
+              "सरगुजा",
+              "धमतरी"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Chandlidih and Sariya are located in the Sarangarh-Bilaigarh district of Chhattisgarh.",
+            "explanation_hi": "चंदलीडीह और सरिया छत्तीसगढ़ के सारंगढ़-बिलाईगढ़ जिले में स्थित हैं।"
+          },
+          {
+            "question_en": "Who is revered as the founder of the 'Ramnami Samaj' socio-religious reform movement in Chhattisgarh?",
+            "question_hi": "छत्तीसगढ़ में सामाजिक-धार्मिक सुधार आंदोलन 'रामनामी समाज' का संस्थापक किसे माना जाता है?",
+            "options_en": [
+              "Guru Ghasidas",
+              "Parasuram Bhardwaj",
+              "Sant Gahira Guru",
+              "Swami Atmanand"
+            ],
+            "options_hi": [
+              "गुरु घासीदास",
+              "परशुराम भारद्वाज (Parasuram Bhardwaj)",
+              "संत गहिरा गुरु",
+              "स्वामी आत्मानंद"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Parasuram Bhardwaj founded the Ramnami Samaj in the late 19th century in Chhattisgarh.",
+            "explanation_hi": "19वीं सदी के उत्तरार्ध में परशुराम भारद्वाज ने छत्तीसगढ़ में रामनामी समाज की स्थापना की थी।"
+          },
+          {
+            "question_en": "What unique devotional practice characterizes the followers of the Ramnami community in Chhattisgarh?",
+            "question_hi": "छत्तीसगढ़ के रामनामी समुदाय के अनुयायियों की कौन सी अनूठी भक्ति परंपरा प्रसिद्ध है?",
+            "options_en": [
+              "Wearing exclusively black robes",
+              "Tattooing the name 'Ram' on their bodies and wearing shawls printed with 'Ram-Ram'",
+              "Living in underground caves",
+              "Practicing complete silence for life"
+            ],
+            "options_hi": [
+              "केवल काले वस्त्र धारण करना",
+              "शरीर पर 'राम' नाम गुदवाना और 'राम-राम' अंकित चादर (ओढ़नी) व मोरमुकुट धारण करना",
+              "भूमिगत गुफाओं में निवास करना",
+              "आजीवन मौन व्रत रखना"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Ramnami devotees tattoo 'Ram' across their bodies and wear shawls inscribed with 'Ram-Ram' and peacock-feather crowns.",
+            "explanation_hi": "रामनामी अनुयायी अपने शरीर पर 'राम' नाम गुदवाते हैं तथा राम-नाम अंकित वस्त्र और मोरमुकुट धारण करते हैं।"
+          },
+          {
+            "question_en": "In which year was Sarangarh-Bilaigarh carved out as a separate administrative district of Chhattisgarh?",
+            "question_hi": "सारंगढ़-बिलाईगढ़ को किस वर्ष छत्तीसगढ़ के एक पृथक प्रशासनिक जिले के रूप में गठित किया गया था?",
+            "options_en": [
+              "2012",
+              "2020",
+              "2022",
+              "2024"
+            ],
+            "options_hi": [
+              "2012",
+              "2020",
+              "2022 (सितंबर 2022)",
+              "2024"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "Sarangarh-Bilaigarh was inaugurated as Chhattisgarh's 30th district on 3 September 2022.",
+            "explanation_hi": "3 सितंबर 2022 को सारंगढ़-बिलाईगढ़ को छत्तीसगढ़ का 30वां जिला बनाया गया था।"
+          },
+          {
+            "question_en": "Sarangarh-Bilaigarh district falls under which administrative revenue division of Chhattisgarh?",
+            "question_hi": "सारंगढ़-बिलाईगढ़ जिला छत्तीसगढ़ के किस प्रशासनिक राजस्व संभाग के अंतर्गत आता है?",
+            "options_en": [
+              "Raipur Division",
+              "Bilaspur Division",
+              "Durg Division",
+              "Surguja Division"
+            ],
+            "options_hi": [
+              "रायपुर संभाग",
+              "बिलासपुर संभाग (Bilaspur Division)",
+              "दुर्ग संभाग",
+              "सरगुजा संभाग"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Sarangarh-Bilaigarh is part of the Bilaspur administrative division.",
+            "explanation_hi": "सारंगढ़-बिलाईगढ़ जिला बिलासपुर राजस्व संभाग के अंतर्गत आता है।"
+          }
+        ],
+        "history_en": "Ramnami Samaj was founded by Parasuram Bhardwaj in the 1890s; Sarangarh-Bilaigarh became a district in Sept 2022.",
+        "keyFacts_en": [
+          "Eco-Tourism Site: Chandlidih and Sariya in Sarangarh-Bilaigarh District, Chhattisgarh",
+          "International Visitor: Francisco Lisboa from Portugal (December 2026)",
+          "Cultural Highlight: Traditions of the Ramnami Samaj (founded by Parasuram Bhardwaj)",
+          "Tourism Model: Homestays, local Chhattisgarhi cuisine, handicrafts, and eco-boating"
+        ]
+      }
+    },
+    {
+      "id": "2f8d8a92cc53dc1bc10f90a63ce27155",
+      "title": "BIRAC Commits ₹485.20 Crore to First Cohort Under ₹1 Lakh Crore Research, Development & Innovation (RDI) Fund",
+      "title_hi": "बायरेक (BIRAC) ने ₹1 लाख करोड़ की आरडीआई (RDI) पहल के तहत पहले समूह हेतु ₹485.20 करोड़ की सहायता की घोषणा की",
+      "description": "Biotechnology Industry Research Assistance Council (BIRAC), a Public Sector Enterprise under the Department of Biotechnology (DBT), Ministry of Science and Technology, announced the first cohort of beneficiaries under the ₹1 lakh crore Research, Development and Innovation (RDI) Fund initiative. Following the signing of five definitive agreements and exchange of four term sheets on December 1, 2026, BIRAC committed ₹485.20 crore in catalytic financial support to accelerate biomanufacturing scale-up, indigenous biologics, vaccines, and deep-tech biotechnology commercialization across India.",
+      "description_hi": "विज्ञान एवं प्रौद्योगिकी मंत्रालय के जैव प्रौद्योगिकी विभाग (DBT) के अधीन सार्वजनिक क्षेत्र के उपक्रम 'जैव प्रौद्योगिकी उद्योग अनुसंधान सहायता परिषद' (BIRAC) ने ₹1 लाख करोड़ की 'अनुसंधान, विकास एवं नवाचार' (RDI) पहल के अंतर्गत लाभार्थियों के पहले समूह की घोषणा की है। 1 दिसंबर 2026 को पांच अंतिम समझौतों पर हस्ताक्षर और चार टर्म शीट के आदान-प्रदान के माध्यम से देश के जैव प्रौद्योगिकी पारिस्थितिकी तंत्र में नवाचार, विस्तार और विनिर्माण को बढ़ावा देने हेतु कुल ₹485.20 करोड़ की वित्तीय सहायता देने की प्रतिबद्धता जताई गई है।",
+      "history": "BIRAC was established in March 2012 as a not-for-profit Section 8 public sector enterprise by the Department of Biotechnology to empower emerging biotech startups and bridge the gap between academic research and commercial product development.",
+      "history_hi": "मार्च 2012 में जैव प्रौद्योगिकी विभाग (DBT) द्वारा उभरते बायोटेक स्टार्टअप्स को सशक्त बनाने और अकादमिक शोध को व्यावसायिक उत्पादों में बदलने हेतु गैर-लाभकारी सार्वजनिक उपक्रम के रूप में बायरेक (BIRAC) की स्थापना की गई थी।",
+      "source": "Department of Biotechnology / BIRAC / PIB",
+      "category": "science",
+      "state": "CG",
+      "pubDate": "2026-12-04",
+      "date": "2026-12-04",
+      "url": "https://birac.nic.in",
+      "examRelevance": "CGPSC Mains Paper 4 - Biotechnology Ecosystem, R&D Funding & Bio-Manufacturing",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "summary_en": "BIRAC signed five definitive agreements and exchanged four term sheets on December 1, 2026, committing ₹485.20 crore to the first cohort of beneficiaries under the ₹1 lakh crore Research, Development & Innovation (RDI) initiative.",
+        "title_hi": "बायरेक (BIRAC) ने ₹1 लाख करोड़ की आरडीआई (RDI) पहल के तहत पहले समूह हेतु ₹485.20 करोड़ की सहायता की घोषणा की",
+        "whyItMatters": "Major December 2026 science & technology funding milestone operationalizing the ₹1 lakh crore RDI corpus in biotechnology.",
+        "relevanceScore": 96,
+        "history_hi": "2012 में DBT द्वारा स्थापित बायरेक देश में बायो-ई3 नीति के लक्ष्यों को साकार कर रहा है।",
+        "keyFacts_hi": [
+          "वित्तीय सहायता प्रतिबद्धता: पहले समूह के लाभार्थियों हेतु ₹485.20 करोड़ (दिसंबर 2026)",
+          "राष्ट्रीय कोष: ₹1 लाख करोड़ की अनुसंधान, विकास एवं नवाचार (RDI) पहल",
+          "कार्यान्वयन एजेंसी: बायरेक (BIRAC - जैव प्रौद्योगिकी विभाग, विज्ञान एवं प्रौद्योगिकी मंत्रालय)",
+          "समझौते: 1 दिसंबर 2026 को 5 अंतिम समझौते हस्ताक्षरित और 4 टर्म शीट का आदान-प्रदान"
+        ],
+        "summary_hi": "1 दिसंबर 2026 को बायरेक (BIRAC) ने ₹1 लाख करोड़ के आरडीआई कोष के पहले समूह के लाभार्थियों हेतु ₹485.20 करोड़ की वित्तीय सहायता की घोषणा की, जिससे जैव-विनिर्माण और बायोटेक नवाचार को गति मिलेगी।",
+        "mcqs": [
+          {
+            "question_en": "How much financial support did BIRAC commit to the first cohort of beneficiaries under the ₹1 lakh crore RDI initiative in December 2026?",
+            "question_hi": "दिसंबर 2026 में ₹1 लाख करोड़ की आरडीआई (RDI) पहल के तहत बायरेक (BIRAC) ने पहले समूह के लाभार्थियों हेतु कितनी सहायता देने की प्रतिबद्धता जताई?",
+            "options_en": [
+              "₹250.00 Crore",
+              "₹380.50 Crore",
+              "₹485.20 Crore",
+              "₹750.00 Crore"
+            ],
+            "options_hi": [
+              "₹250.00 करोड़",
+              "₹380.50 करोड़",
+              "₹485.20 करोड़ (₹485.20 Crore)",
+              "₹750.00 करोड़"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "BIRAC committed ₹485.20 crore across five definitive agreements and four term sheets.",
+            "explanation_hi": "बायरेक ने पांच अंतिम समझौतों और चार टर्म शीट के माध्यम से ₹485.20 करोड़ की सहायता की घोषणा की।"
+          },
+          {
+            "question_en": "What does the acronym 'BIRAC' stand for under the Department of Biotechnology?",
+            "question_hi": "जैव प्रौद्योगिकी विभाग के अधीन सार्वजनिक उपक्रम 'BIRAC' का पूर्ण रूप क्या है?",
+            "options_en": [
+              "Biomedical Innovation and Research Academy",
+              "Biotechnology Industry Research Assistance Council",
+              "Bharat Institute of Robotics and AI",
+              "Bio-Resources and Agricultural Council"
+            ],
+            "options_hi": [
+              "बायोमेडिकल इनोवेशन एंड रिसर्च एकेडमी",
+              "बायोटेक्नोलॉजी इंडस्ट्री रिसर्च असिस्टेंस काउंसिल (BIRAC)",
+              "भारत इंस्टीट्यूट ऑफ रोबोटिक्स एंड एआई",
+              "बायो-रिसोर्सेज एंड एग्रीकल्चरल काउंसिल"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "BIRAC stands for Biotechnology Industry Research Assistance Council, established in 2012.",
+            "explanation_hi": "BIRAC का पूर्ण रूप 'बायोटेक्नोलॉजी इंडस्ट्री रिसर्च असिस्टेंस काउंसिल' है।"
+          },
+          {
+            "question_en": "What is the total corpus of the national 'Research, Development and Innovation (RDI)' initiative announced by the Government of India?",
+            "question_hi": "भारत सरकार द्वारा घोषित राष्ट्रीय 'अनुसंधान, विकास एवं नवाचार' (RDI) पहल का कुल कोष कितना है?",
+            "options_en": [
+              "₹25,000 Crore",
+              "₹50,000 Crore",
+              "₹1 Lakh Crore",
+              "₹2 Lakh Crore"
+            ],
+            "options_hi": [
+              "₹25,000 करोड़",
+              "₹50,000 करोड़",
+              "₹1 लाख करोड़ (₹1 Lakh Crore)",
+              "₹2 लाख करोड़"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "The Government established a ₹1 lakh crore RDI fund to provide long-term low/zero-interest financing for private-sector R&D.",
+            "explanation_hi": "निजी क्षेत्र में दीर्घकालिक अनुसंधान व नवाचार को बढ़ावा देने हेतु ₹1 लाख करोड़ का आरडीआई कोष स्थापित किया गया है।"
+          },
+          {
+            "question_en": "Under which Union Ministry does the Department of Biotechnology (DBT) operate?",
+            "question_hi": "जैव प्रौद्योगिकी विभाग (DBT) किस केंद्रीय मंत्रालय के अधीन कार्य करता है?",
+            "options_en": [
+              "Ministry of Health and Family Welfare",
+              "Ministry of Science and Technology",
+              "Ministry of Chemicals and Fertilizers",
+              "Ministry of Education"
+            ],
+            "options_hi": [
+              "स्वास्थ्य एवं परिवार कल्याण मंत्रालय",
+              "विज्ञान एवं प्रौद्योगिकी मंत्रालय (Ministry of Science and Technology)",
+              "रसायन एवं उर्वरक मंत्रालय",
+              "शिक्षा मंत्रालय"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "The Department of Biotechnology functions under the Ministry of Science and Technology.",
+            "explanation_hi": "जैव प्रौद्योगिकी विभाग केंद्रीय विज्ञान एवं प्रौद्योगिकी मंत्रालय के अंतर्गत आता है।"
+          },
+          {
+            "question_en": "Which flagship scheme implemented by BIRAC provides early-stage seed grants up to ₹50 lakh to young biotech entrepreneurs?",
+            "question_hi": "बायरेक द्वारा संचालित कौन सी प्रमुख योजना युवा बायोटेक उद्यमियों को शुरुआती चरण में ₹50 लाख तक का अनुदान देती है?",
+            "options_en": [
+              "BIG (Biotechnology Ignition Grant)",
+              "Ujjwala Grant",
+              "PM-KUSUM",
+              "Samarth Scheme"
+            ],
+            "options_hi": [
+              "बिग योजना (Biotechnology Ignition Grant - BIG)",
+              "उज्ज्वला अनुदान",
+              "पीएम-कुसुम",
+              "समर्थ योजना"
+            ],
+            "correctIndex": 0,
+            "explanation_en": "The Biotechnology Ignition Grant (BIG) provides up to ₹50 lakh for proof-of-concept biotech startups.",
+            "explanation_hi": "बायोटेक्नोलॉजी इग्निशन ग्रांट (BIG) शुरुआती चरण के बायोटेक नवाचारों हेतु ₹50 लाख तक का अनुदान प्रदान करती है।"
+          }
+        ],
+        "category": "Exam-Specific Topics",
+        "history_en": "BIRAC was founded in 2012 under DBT; supports the BioE3 policy goals.",
+        "keyFacts_en": [
+          "Funding Commitment: ₹485.20 Crore for First Cohort of Beneficiaries (Dec 2026)",
+          "Umbrella National Corpus: ₹1 Lakh Crore Research, Development & Innovation (RDI) Initiative",
+          "Implementing Agency: BIRAC (under Department of Biotechnology, Ministry of Science & Technology)",
+          "Agreements Signed: 5 Definitive Agreements and 4 Term Sheets exchanged on 1 Dec 2026"
+        ]
+      }
+    },
     {
       "id": "ff1940659c53beb3d8768560b276e96f",
       "title": "India's Agricultural Exports Reach $27.1 Billion in H1 FY27 Led by Marine and Livestock Sectors",
@@ -541,143 +1500,6 @@
           "Batter & Age: Vaibhav Sooryavanshi (Age 15, from Samastipur, Bihar)",
           "Innings Score: 204 runs off 53 balls (28 Sixes, 7 Fours)",
           "List A World Records Set: Fastest 200 (52 balls), Fastest 150 (40 balls), Fastest 100 (28 balls), Most Sixes (28)"
-        ]
-      }
-    },
-    {
-      "id": "ba26375e49bb3727bffa847843d26c43",
-      "title": "India–Nepal Joint Military Exercise 'SURYAKIRAN XX' Commences at Saljhandi, Nepal",
-      "title_hi": "नेपाल के सलझंडी में भारत-नेपाल संयुक्त सैन्य अभ्यास 'सूर्यकिरण XX' (20वां संस्करण) शुरू",
-      "description": "On November 25, 2026, the 20th edition of the annual India–Nepal joint military exercise 'SURYAKIRAN XX' commenced at the Nepal Army Battle School in Saljhandi, Nepal, scheduled through December 8, 2026 under the theme 'Two Nations. One Mission. An Enduring Bond'. The Indian Army contingent of 334 personnel is represented primarily by troops from the Kumaon Regiment, while the Nepali Army contingent of 334 personnel is drawn from the Shri Jawla Dal Battalion. The exercise enhances interoperability in jungle warfare, counter-terrorism operations under UN mandates, heliborne drills, and disaster relief.",
-      "description_hi": "25 नवंबर 2026 को नेपाल के सलझंडी स्थित नेपाल आर्मी बैटल स्कूल में भारत और नेपाल के मध्य वार्षिक संयुक्त सैन्य अभ्यास 'सूर्यकिरण XX' (20वां संस्करण) प्रारंभ हुआ, जो 8 दिसंबर 2026 तक 'टू नेशंस, वन मिशन, एन एंड्योरिंग बॉन्ड' थीम पर चलेगा। इस अभ्यास में भारतीय सेना के कुमाऊं रेजिमेंट के 334 जवान और नेपाली सेना की श्री ज्वाला दल बटालियन के 334 जवान भाग ले रहे हैं। इसका उद्देश्य जंगल युद्ध, संयुक्त राष्ट्र जनादेश के तहत आतंकवाद-रोधी अभियानों, हेलीबोर्न ड्रिल और आपदा राहत कार्यों में दोनों सेनाओं के बीच समन्वय बढ़ाना है।",
-      "history": "Exercise Suryakiran was instituted in 2011 and is held annually on a rotational basis between India and Nepal. The 19th edition took place in Pithoragarh, Uttarakhand in November–December 2025.",
-      "history_hi": "सूर्यकिरण सैन्य अभ्यास की शुरुआत 2011 में हुई थी और यह बारी-बारी से प्रतिवर्ष भारत और नेपाल में आयोजित होता है। इसका 19वां संस्करण नवंबर–दिसंबर 2025 में उत्तराखंड के पिथौरागढ़ में आयोजित हुआ था।",
-      "source": "Indian Army / PIB Defence",
-      "category": "defense",
-      "state": "CG",
-      "pubDate": "2026-11-27",
-      "date": "2026-11-27",
-      "url": "https://www.pib.gov.in",
-      "examRelevance": "CGPSC Prelims & Mains Paper 3 - Bilateral Military Exercises & India–Nepal Neighbourhood Ties",
-      "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "category": "Exam-Specific Topics",
-        "summary_en": "The 20th edition of India–Nepal joint exercise SURYAKIRAN XX began at Saljhandi, Nepal (Nov 25 – Dec 8, 2026) with 334 troops each from India's Kumaon Regiment and Nepal's Shri Jawla Dal Battalion.",
-        "title_hi": "नेपाल के सलझंडी में भारत-नेपाल संयुक्त सैन्य अभ्यास 'सूर्यकिरण XX' (20वां संस्करण) शुरू",
-        "whyItMatters": "Direct current defence question covering the 20th edition venue, participating regiments, and theme.",
-        "relevanceScore": 97,
-        "history_hi": "2011 से प्रतिवर्ष आयोजित द्विपक्षीय सैन्य अभ्यास; 19वां संस्करण पिथौरागढ़ में हुआ था।",
-        "keyFacts_hi": [
-          "अभ्यास व संस्करण: सूर्यकिरण XX (20वां संस्करण, 25 नवंबर – 8 दिसंबर 2026)",
-          "स्थान: नेपाल आर्मी बैटल स्कूल, सलझंडी, नेपाल",
-          "प्रतिभागी दल: भारत की कुमाऊं रेजिमेंट (334 जवान) और नेपाल की श्री ज्वाला दल बटालियन (334 जवान)",
-          "थीम 2026: 'Two Nations. One Mission. An Enduring Bond'"
-        ],
-        "summary_hi": "25 नवंबर से 8 दिसंबर 2026 तक नेपाल के सलझंडी में भारत-नेपाल संयुक्त सैन्य अभ्यास सूर्यकिरण के 20वें संस्करण का आयोजन हो रहा है, जिसमें दोनों देशों के 334-334 सैनिक शामिल हैं।",
-        "mcqs": [
-          {
-            "question_en": "Where did the 20th edition of the India–Nepal joint military exercise 'SURYAKIRAN XX' commence on November 25, 2026?",
-            "question_hi": "25 नवंबर 2026 को भारत-नेपाल संयुक्त सैन्य अभ्यास 'सूर्यकिरण XX' का 20वां संस्करण कहाँ प्रारंभ हुआ?",
-            "options_en": [
-              "Pithoragarh, Uttarakhand",
-              "Saljhandi, Nepal",
-              "Kathmandu, Nepal",
-              "Bakloh, Himachal Pradesh"
-            ],
-            "options_hi": [
-              "पिथौरागढ़, उत्तराखंड",
-              "सलझंडी, नेपाल (Saljhandi, Nepal)",
-              "काठमांडू, नेपाल",
-              "बकलोह, हिमाचल प्रदेश"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "SURYAKIRAN XX commenced at the Nepal Army Battle School in Saljhandi, Nepal.",
-            "explanation_hi": "यह अभ्यास नेपाल के सलझंडी स्थित नेपाल आर्मी बैटल स्कूल में शुरू हुआ।"
-          },
-          {
-            "question_en": "Which regiment primarily represents the Indian Army contingent in Exercise SURYAKIRAN XX?",
-            "question_hi": "सूर्यकिरण XX सैन्य अभ्यास में भारतीय सेना के दल का प्रतिनिधित्व मुख्य रूप से किस रेजिमेंट द्वारा किया जा रहा है?",
-            "options_en": [
-              "Gorkha Rifles",
-              "Kumaon Regiment",
-              "Maratha Light Infantry",
-              "Rajputana Rifles"
-            ],
-            "options_hi": [
-              "गोरखा राइफल्स",
-              "कुमाऊं रेजिमेंट (Kumaon Regiment)",
-              "मराठा लाइट इन्फैंट्री",
-              "राजपूताना राइफल्स"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "India sent a 334-member contingent drawn primarily from the Kumaon Regiment.",
-            "explanation_hi": "भारत की ओर से कुमाऊं रेजिमेंट के 334 सैनिक इस अभ्यास में भाग ले रहे हैं।"
-          },
-          {
-            "question_en": "What is the official theme of the 20th edition of Exercise SURYAKIRAN in 2026?",
-            "question_hi": "वर्ष 2026 में आयोजित सूर्यकिरण अभ्यास के 20वें संस्करण की आधिकारिक थीम क्या है?",
-            "options_en": [
-              "Together for Himalayan Peace",
-              "Two Nations. One Mission. An Enduring Bond",
-              "Friendship Beyond Borders",
-              "Guardians of the Peaks"
-            ],
-            "options_hi": [
-              "हिमालयी शांति के लिए एक साथ",
-              "टू नेशंस. वन मिशन. एन एंड्योरिंग बॉन्ड (Two Nations. One Mission. An Enduring Bond)",
-              "सीमाओं से परे मित्रता",
-              "चोटियों के संरक्षक"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "The official theme of SURYAKIRAN XX is 'Two Nations. One Mission. An Enduring Bond'.",
-            "explanation_hi": "20वें संस्करण की थीम 'Two Nations. One Mission. An Enduring Bond' रखी गई है।"
-          },
-          {
-            "question_en": "How many Indian states share an international land border with Nepal?",
-            "question_hi": "भारत के कितने राज्य नेपाल के साथ अंतरराष्ट्रीय स्थलीय सीमा साझा करते हैं?",
-            "options_en": [
-              "3 States",
-              "4 States",
-              "5 States",
-              "6 States"
-            ],
-            "options_hi": [
-              "3 राज्य",
-              "4 राज्य",
-              "5 राज्य (5 States)",
-              "6 राज्य"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "Five Indian states share a border with Nepal: Uttarakhand, Uttar Pradesh, Bihar, West Bengal, and Sikkim.",
-            "explanation_hi": "भारत के 5 राज्य—उत्तराखंड, उत्तर प्रदेश, बिहार, पश्चिम बंगाल और सिक्किम नेपाल की सीमा से लगते हैं।"
-          },
-          {
-            "question_en": "What is the approximate total length of the open international border shared between India and Nepal?",
-            "question_hi": "भारत और नेपाल के बीच साझा की जाने वाली खुली अंतरराष्ट्रीय सीमा की कुल लंबाई लगभग कितनी है?",
-            "options_en": [
-              "1,050 km",
-              "1,751 km",
-              "2,400 km",
-              "3,323 km"
-            ],
-            "options_hi": [
-              "1,050 किमी",
-              "1,751 किमी (1,751 km)",
-              "2,400 किमी",
-              "3,323 किमी"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "India and Nepal share an open border of approximately 1,751 km.",
-            "explanation_hi": "भारत और नेपाल के बीच लगभग 1,751 किलोमीटर लंबी सीमा है।"
-          }
-        ],
-        "history_en": "Conducted annually since 2011 alternately in India and Nepal; 19th edition was held in Pithoragarh.",
-        "keyFacts_en": [
-          "Exercise & Edition: SURYAKIRAN XX (20th Edition, Nov 25 – Dec 8, 2026)",
-          "Location: Nepal Army Battle School, Saljhandi, Nepal",
-          "Participating Contingents: 334 troops from Kumaon Regiment (India) & 334 from Shri Jawla Dal Battalion (Nepal)",
-          "Theme 2026: 'Two Nations. One Mission. An Enduring Bond'"
         ]
       }
     },
@@ -1500,141 +2322,6 @@
       }
     },
     {
-      "id": "369700dc2a0a349d2cbf0706386cdec1",
-      "title": "Chhattisgarh Celebrates Janjatiya Gaurav Diwas 2026 at Dharamjaigarh; Launches 'UDAAN' Divyang Cooperative",
-      "title_hi": "रायगढ़ के धर्मजयगढ़ में मनाया गया 'जनजातीय गौरव दिवस 2026', बलौदाबाजार में 'उड़ान' दिव्यांग सहकारी समिति गठित",
-      "description": "On November 15, 2026, Chhattisgarh celebrated the state-level 'Janjatiya Gaurav Diwas' at Dharamjaigarh in Raigarh district, commemorating the 151st birth anniversary of tribal freedom icon Bhagwan Birsa Munda and reviewing PVTG welfare schemes. Separately, Balodabazar-Bhatapara district launched the pioneering 'UDAAN' Divyang Cooperative Society to transform rural persons with disabilities (Divyangjan) into collective business owners and profit-sharers rather than mere pension recipients, while Balod district rolled out 'Project Dinkar' for localized socio-administrative saturation.",
-      "description_hi": "15 नवंबर 2026 को भगवान बिरसा मुंडा की 151वीं जयंती के उपलक्ष्य में रायगढ़ जिले के धर्मजयगढ़ में राज्य स्तरीय 'जनजातीय गौरव दिवस 2026' समारोह आयोजित किया गया। इसके अतिरिक्त बलौदाबाजार-भाटापारा जिले में ग्रामीण दिव्यांगजनों को केवल सरकारी भत्ते पर निर्भर रखने के बजाय समावेशी उद्यमिता से जोड़कर व्यावसायिक इकाइयों का मालिक बनाने हेतु 'उड़ान' (UDAAN) दिव्यांग सहकारी समिति की शुरुआत की गई है, वहीं बालोद जिले में 'प्रोजेक्ट दिनकर' (Project Dinkar) लॉन्च किया गया है।",
-      "history": "In November 2021, the Union Government declared November 15—the birth anniversary of Dharti Aaba Birsa Munda (born 1875 in Ulihatu, Jharkhand)—as Janjatiya Gaurav Diwas to honour tribal freedom fighters.",
-      "history_hi": "नवंबर 2021 में भारत सरकार ने धरती आबा भगवान बिरसा मुंडा (जन्म 15 नवंबर 1875, उलिहातू) की जयंती को 'जनजातीय गौरव दिवस' के रूप में मनाने की घोषणा की थी।",
-      "source": "DPR Chhattisgarh / Tribal Welfare Dept",
-      "category": "governance",
-      "state": "CG",
-      "pubDate": "2026-11-27",
-      "date": "2026-11-27",
-      "url": "https://dprcg.gov.in",
-      "examRelevance": "CGPSC Prelims & Mains Paper 5 & 6 - Tribal Icons, District Innovations & Cooperative Models",
-      "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "category": "Exam-Specific Topics",
-        "relevanceScore": 97,
-        "summary_en": "Chhattisgarh celebrated Janjatiya Gaurav Diwas 2026 at Dharamjaigarh (Raigarh) on November 15, while Balodabazar-Bhatapara launched the 'UDAAN' Divyang Cooperative Society and Balod initiated 'Project Dinkar'.",
-        "title_hi": "रायगढ़ के धर्मजयगढ़ में मनाया गया 'जनजातीय गौरव दिवस 2026', बलौदाबाजार में 'उड़ान' दिव्यांग सहकारी समिति गठित",
-        "whyItMatters": "High-yield CG district-level innovations (UDAAN cooperative, Project Dinkar) and state-level Janjatiya Gaurav Diwas venue.",
-        "history_hi": "1899–1900 के उलगुलान आंदोलन के महानायक बिरसा मुंडा की 151वीं जयंती के अवसर पर आयोजित।",
-        "keyFacts_hi": [
-          "राज्य स्तरीय जनजातीय गौरव दिवस स्थल (15 नवंबर 2026): धर्मजयगढ़, रायगढ़ जिला",
-          "उड़ान (UDAAN) दिव्यांग सहकारी समिति: बलौदाबाजार-भाटापारा जिला (समावेशी उद्यमिता)",
-          "प्रोजेक्ट दिनकर: बालोद जिले में प्रारंभ (19 नवंबर 2026)"
-        ],
-        "summary_hi": "15 नवंबर को धर्मजयगढ़ (रायगढ़) में जनजातीय गौरव दिवस मनाया गया, बलौदाबाजार में दिव्यांग उद्यमिता हेतु 'उड़ान' सहकारी समिति बनी और बालोद जिले में 'प्रोजेक्ट दिनकर' शुरू हुआ।",
-        "mcqs": [
-          {
-            "question_en": "At which venue in Chhattisgarh was the state-level 'Janjatiya Gaurav Diwas 2026' celebrated on November 15, 2026?",
-            "question_hi": "15 नवंबर 2026 को छत्तीसगढ़ में राज्य स्तरीय 'जनजातीय गौरव दिवस 2026' समारोह किस स्थान पर आयोजित हुआ?",
-            "options_en": [
-              "Jagdalpur, Bastar",
-              "Dharamjaigarh, Raigarh",
-              "Ambikapur, Surguja",
-              "Kanker"
-            ],
-            "options_hi": [
-              "जगदलपुर, बस्तर",
-              "धर्मजयगढ़, रायगढ़ (Dharamjaigarh, Raigarh)",
-              "अंबिकापुर, सरगुजा",
-              "कांकेर"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "The state-level Janjatiya Gaurav Diwas marking Bhagwan Birsa Munda's 151st birth anniversary was held at Dharamjaigarh in Raigarh district.",
-            "explanation_hi": "भगवान बिरसा मुंडा की 151वीं जयंती पर मुख्य समारोह रायगढ़ जिले के धर्मजयगढ़ में आयोजित किया गया।"
-          },
-          {
-            "question_en": "Which district of Chhattisgarh launched the 'UDAAN' Divyang Cooperative Society to promote inclusive entrepreneurship among persons with disabilities?",
-            "question_hi": "दिव्यांगजनों को समावेशी उद्यमिता से जोड़ने हेतु 'उड़ान' (UDAAN) सहकारी समिति किस जिले में शुरू की गई है?",
-            "options_en": [
-              "Durg",
-              "Balodabazar-Bhatapara",
-              "Korba",
-              "Bilaspur"
-            ],
-            "options_hi": [
-              "दुर्ग",
-              "बलौदाबाजार-भाटापारा (Balodabazar-Bhatapara)",
-              "कोरबा",
-              "बिलासपुर"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Balodabazar-Bhatapara district established the 'UDAAN' cooperative society for rural Divyangjan.",
-            "explanation_hi": "बलौदाबाजार-भाटापारा जिले में ग्रामीण दिव्यांगजनों को उद्यमी बनाने हेतु 'उड़ान' सहकारी समिति गठित की गई है।"
-          },
-          {
-            "question_en": "'Project Dinkar', recently launched in November 2026, is an administrative initiative of which district in Chhattisgarh?",
-            "question_hi": "नवंबर 2026 में शुरू किया गया 'प्रोजेक्ट दिनकर' (Project Dinkar) छत्तीसगढ़ के किस जिले की पहल है?",
-            "options_en": [
-              "Balod",
-              "Bemetara",
-              "Mahasamund",
-              "Jashpur"
-            ],
-            "options_hi": [
-              "बालोद (Balod)",
-              "बेमेतरा",
-              "महासमुंद",
-              "जशपुर"
-            ],
-            "correctIndex": 0,
-            "explanation_en": "Project Dinkar was launched in Balod district on November 19, 2026.",
-            "explanation_hi": "प्रोजेक्ट दिनकर की शुरुआत 19 नवंबर 2026 को बालोद जिले में की गई।"
-          },
-          {
-            "question_en": "In which year was tribal freedom fighter Bhagwan Birsa Munda born in Ulihatu village?",
-            "question_hi": "जनजातीय स्वतंत्रता सेनानी भगवान बिरसा मुंडा का जन्म उलिहातू गांव में किस वर्ष हुआ था?",
-            "options_en": [
-              "1857",
-              "1875",
-              "1885",
-              "1899"
-            ],
-            "options_hi": [
-              "1857",
-              "1875 (15 नवंबर 1875)",
-              "1885",
-              "1899"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Birsa Munda was born on 15 November 1875, making 2026 his 151st birth anniversary.",
-            "explanation_hi": "बिरसा मुंडा का जन्म 15 नवंबर 1875 को हुआ था; 2026 में उनकी 151वीं जयंती मनाई गई।"
-          },
-          {
-            "question_en": "Which historic anti-colonial tribal rebellion in Chotanagpur was led by Birsa Munda during 1899–1900?",
-            "question_hi": "1899–1900 के दौरान छोटानागपुर क्षेत्र में बिरसा मुंडा ने किस ऐतिहासिक उपनिवेश-विरोधी जनजातीय विद्रोह का नेतृत्व किया था?",
-            "options_en": [
-              "Santhal Hul",
-              "Ulgulan (The Great Tumult)",
-              "Bhumkal Rebellion",
-              "Koi Revolt"
-            ],
-            "options_hi": [
-              "संथाल हूल",
-              "उलगुलान (Ulgulan)",
-              "भूमकाल विद्रोह",
-              "कोई विद्रोह"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Birsa Munda led the Ulgulan movement against British land alienation and missionary/feudal exploitation.",
-            "explanation_hi": "बिरसा मुंडा ने ब्रिटिश शासन और जमींदारी शोषण के विरुद्ध 'उलगुलान' आंदोलन का नेतृत्व किया था।"
-          }
-        ],
-        "history_en": "Commemorates Bhagwan Birsa Munda's Ulgulan movement (1899–1900) and tribal self-governance.",
-        "keyFacts_en": [
-          "State Janjatiya Gaurav Diwas Venue (Nov 15, 2026): Dharamjaigarh, Raigarh District",
-          "UDAAN Divyang Cooperative Society: Balodabazar-Bhatapara District (Inclusive Entrepreneurship)",
-          "Project Dinkar: Launched in Balod District (Nov 19, 2026)"
-        ]
-      }
-    },
-    {
       "id": "34f5a2a5096a79e31e91e134c4438f87",
       "title": "Union Ministers Launch 'Nayi Chetna 5.0' Campaign & Sign Quadrilateral Violence-Free Village Pact",
       "title_hi": "केंद्रीय मंत्रियों ने 'नई चेतना 5.0: पहल बदलाव की' अभियान लॉन्च किया, हिंसा-मुक्त गांव हेतु चतुष्पक्षीय समझौता",
@@ -2318,143 +3005,6 @@
       }
     },
     {
-      "id": "828db42a2e0455c5e865d8bd2c514e1a",
-      "title": "Government Approves 'BioE3' Policy to Propel India's High-Performance Bio-Manufacturing Economy",
-      "title_hi": "केंद्रीय मंत्रिमंडल ने सतत जैव-विनिर्माण हेतु 'बायो-ई3' (BioE3) नीति को दी औपचारिक मंजूरी",
-      "description": "The Union Cabinet approved the transformative 'BioE3' (Biotechnology for Economy, Environment and Employment) Policy proposed by the Department of Biotechnology. The policy aims to foster a sustainable, circular bio-economy to transition India from chemical-based industrial manufacturing to green bio-manufacturing. It prioritizes six thematic focus areas: bio-based chemicals and polymers, smart proteins and functional foods, precision therapeutics and biologics, climate-resilient agriculture, carbon capture and utilization via microbial bio-foundries, and marine biotechnology.",
-      "description_hi": "केंद्रीय मंत्रिमंडल ने जैव प्रौद्योगिकी विभाग द्वारा प्रस्तावित परिवर्तनकारी 'बायो-ई3' (BioE3 - इकोनॉमी, एनवायरनमेंट एंड एम्प्लॉयमेंट) नीति को औपचारिक स्वीकृति प्रदान की है। इस नीति का मुख्य उद्देश्य भारत को रासायनिक विनिर्माण से हरित जैव-विनिर्माण की ओर ले जाना और चक्रीय जैव-अर्थव्यवस्था को बढ़ावा देना है। इसके तहत बायो-प्लास्टिक, स्मार्ट प्रोटीन, जलवायु-अनुकूल कृषि, कार्बन कैप्चर हेतु बायो-फाउंड्रीज और समुद्री जैव प्रौद्योगिकी जैसे 6 प्रमुख क्षेत्रों में नवाचार और रोजगार सृजन को गति दी जाएगी।",
-      "history": "India's bio-economy grew from $10 billion in 2014 to over $130 billion in 2024, with the BioE3 policy serving as the regulatory and fiscal framework to scale India's bio-economy to $300 billion by 2030.",
-      "history_hi": "भारत की जैव-अर्थव्यवस्था 2014 के $10 अरब से बढ़कर 2024 में $130 अरब के पार पहुंच गई है। बायो-ई3 नीति 2030 तक इस अर्थव्यवस्था को $300 अरब तक पहुंचाने का रोडमैप तैयार करती है।",
-      "source": "Department of Biotechnology / PIB",
-      "category": "science",
-      "state": "CG",
-      "pubDate": "2026-10-30",
-      "date": "2026-10-30",
-      "url": "https://dbtindia.gov.in",
-      "examRelevance": "CGPSC Mains Paper 4 - Biotechnology Applications, Bio-economy & Green Manufacturing",
-      "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "summary_en": "The BioE3 policy approved by Cabinet focuses on high-performance bio-manufacturing across 6 thematic sectors to scale India's bio-economy to $300 billion by 2030.",
-        "title_hi": "केंद्रीय मंत्रिमंडल ने सतत जैव-विनिर्माण हेतु 'बायो-ई3' (BioE3) नीति को दी औपचारिक मंजूरी",
-        "whyItMatters": "Core science-economy policy framework integrating biotechnology, circular economy, and green industrial hubs.",
-        "relevanceScore": 97,
-        "history_hi": "विज्ञान और प्रौद्योगिकी मंत्रालय के जैव प्रौद्योगिकी विभाग द्वारा संचालित नीति।",
-        "keyFacts_hi": [
-          "नीति का संक्षिप्त नाम: BioE3 (अर्थव्यवस्था, पर्यावरण और रोजगार हेतु जैव प्रौद्योगिकी)",
-          "नोडल विभाग: जैव प्रौद्योगिकी विभाग (DBT)",
-          "प्रमुख क्षेत्र: बायो-केमिकल्स, स्मार्ट प्रोटीन, सटीक चिकित्सा, सूक्ष्मजीवी बायो-फाउंड्री",
-          "राष्ट्रीय लक्ष्य: वर्ष 2030 तक $300 अरब की जैव-अर्थव्यवस्था"
-        ],
-        "summary_hi": "मंत्रिमंडल ने बायो-ई3 नीति को मंजूरी दी, जो देश को रासायनिक विनिर्माण से जैव-विनिर्माण की ओर ले जाकर 2030 तक $300 अरब की जैव-अर्थव्यवस्था का लक्ष्य पूरा करेगी।",
-        "mcqs": [
-          {
-            "question_en": "What do the three 'E's stand for in the newly approved 'BioE3' Policy of the Government of India?",
-            "question_hi": "भारत सरकार की नव-स्वीकृत 'BioE3' नीति में तीन 'E' का क्या अर्थ है?",
-            "options_en": [
-              "Energy, Education, and Electronics",
-              "Economy, Environment, and Employment",
-              "Exports, Ecology, and Enterprise",
-              "Electricity, Efficiency, and Engineering"
-            ],
-            "options_hi": [
-              "एनर्जी, एजुकेशन और इलेक्ट्रॉनिक्स",
-              "इकोनॉमी, एनवायरनमेंट और एम्प्लॉयमेंट (Economy, Environment and Employment)",
-              "एक्सपोर्ट्स, इकोलॉजी और एंटरप्राइज",
-              "इलेक्ट्रिसिटी, एफिशिएंसी और इंजीनियरिंग"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "BioE3 stands for Biotechnology for Economy, Environment, and Employment.",
-            "explanation_hi": "BioE3 का अर्थ 'Biotechnology for Economy, Environment and Employment' है।"
-          },
-          {
-            "question_en": "Which Union Ministry oversees the Department of Biotechnology implementing the BioE3 policy?",
-            "question_hi": "बायो-ई3 नीति को लागू करने वाला जैव प्रौद्योगिकी विभाग किस केंद्रीय मंत्रालय के अंतर्गत कार्य करता है?",
-            "options_en": [
-              "Ministry of Environment",
-              "Ministry of Science and Technology",
-              "Ministry of Chemicals and Fertilizers",
-              "Ministry of Commerce"
-            ],
-            "options_hi": [
-              "पर्यावरण मंत्रालय",
-              "विज्ञान एवं प्रौद्योगिकी मंत्रालय",
-              "रसायन एवं उर्वरक मंत्रालय",
-              "वाणिज्य मंत्रालय"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "The Department of Biotechnology (DBT) functions under the Ministry of Science and Technology.",
-            "explanation_hi": "जैव प्रौद्योगिकी विभाग (DBT) विज्ञान एवं प्रौद्योगिकी मंत्रालय के अधीन है।"
-          },
-          {
-            "question_en": "What target valuation has been set for India's bio-economy to reach by the year 2030 under national roadmaps?",
-            "question_hi": "राष्ट्रीय रोडमैप के अनुसार वर्ष 2030 तक भारत की जैव-अर्थव्यवस्था (Bio-economy) को कितने मूल्य तक पहुंचाने का लक्ष्य है?",
-            "options_en": [
-              "$150 Billion",
-              "$200 Billion",
-              "$300 Billion",
-              "$500 Billion"
-            ],
-            "options_hi": [
-              "$150 अरब",
-              "$200 अरब",
-              "$300 अरब",
-              "$500 अरब"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "India targets expanding its bio-economy to $300 billion by 2030.",
-            "explanation_hi": "वर्ष 2030 तक भारत की जैव-अर्थव्यवस्था को $300 अरब तक ले जाने का लक्ष्य है।"
-          },
-          {
-            "question_en": "What is the primary industrial objective of establishing specialized 'Bio-foundries' under BioE3?",
-            "question_hi": "बायो-ई3 नीति के तहत समर्पित 'बायो-फाउंड्रीज' स्थापित करने का प्राथमिक औद्योगिक उद्देश्य क्या है?",
-            "options_en": [
-              "Melting scrap iron with solar heat",
-              "Engineering microbes and biological systems for industrial-scale manufacturing of green chemicals",
-              "Building wooden fishing boats",
-              "Processing mineral bauxite into alumina"
-            ],
-            "options_hi": [
-              "सौर ऊर्जा से लोहे को पिघलाना",
-              "हरित रसायनों और दवाओं के बड़े पैमाने पर उत्पादन हेतु सूक्ष्मजीवों को जेनेटिकली डिजाइन करना",
-              "लकड़ी की नावें बनाना",
-              "बॉक्साइट अयस्क का शोधन करना"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Bio-foundries use synthetic biology to engineer biological microbes for green manufacturing.",
-            "explanation_hi": "बायो-फाउंड्री सिंथेटिक बायोलॉजी के जरिए सूक्ष्मजीवों से पर्यावरण-अनुकूल उत्पाद बनाती हैं।"
-          },
-          {
-            "question_en": "Which of the following is classified as a core thematic priority under the BioE3 framework?",
-            "question_hi": "बायो-ई3 नीति के तहत निम्नलिखित में से किसे मुख्य प्राथमिक क्षेत्र के रूप में शामिल किया गया है?",
-            "options_en": [
-              "Coal gasification",
-              "Smart proteins and functional foods",
-              "Thermal diesel turbines",
-              "Single-use plastics"
-            ],
-            "options_hi": [
-              "कोयला गैसीकरण",
-              "स्मार्ट प्रोटीन और फंक्शनल फूड्स",
-              "थर्मल डीजल टर्बाइन",
-              "सिंगल-यूज़ प्लास्टिक"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Smart proteins, bio-plastics, and precision medicine are core thematic focus areas.",
-            "explanation_hi": "स्मार्ट प्रोटीन, पादप-आधारित खाद्य और बायो-प्लास्टिक इसके प्रमुख स्तंभ हैं।"
-          }
-        ],
-        "category": "Exam-Specific Topics",
-        "history_en": "Pioneered by the Department of Biotechnology under the Ministry of Science and Technology.",
-        "keyFacts_en": [
-          "Policy Acronym: BioE3 (Biotechnology for Economy, Environment and Employment)",
-          "Nodal Department: Department of Biotechnology (DBT)",
-          "Key Themes: Bio-based chemicals, smart proteins, climate-resilient agriculture, microbial bio-foundries",
-          "Target Goal: $300 Billion national bio-economy by 2030"
-        ]
-      }
-    },
-    {
       "id": "6e8c98820ffe25e6078febb14f6719fb",
       "title": "Union Cabinet Approves Classical Language Status for Marathi, Pali, Prakrit, Assamese, and Bengali",
       "title_hi": "केंद्रीय मंत्रिमंडल ने मराठी, पाली, प्राकृत, असमिया और बंगाली को 'शास्त्रीय भाषा' (Classical Language) का दर्जा दिया",
@@ -2881,126 +3431,7 @@
       "url": "https://mea.gov.in",
       "examRelevance": "CGPSC Mains Paper 3 - International Relations, Multilateralism & India's Geopolitical Leadership",
       "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "category": "Exam-Specific Topics",
-        "summary_en": "The 16th BRICS Summit held in Kazan, Russia, adopted the Kazan Declaration emphasizing local currency settlements, UNSC permanent seat reforms, and peaceful diplomacy.",
-        "title_hi": "कज़ान (रूस) में 16वां ब्रिक्स शिखर सम्मेलन संपन्न, मील का पत्थर 'कज़ान घोषणापत्र' अपनाया गया",
-        "whyItMatters": "Top-tier international relations topic on multipolar global order, UN reforms, and de-dollarisation.",
-        "relevanceScore": 99,
-        "history_hi": "पहला सम्मेलन 2009 में हुआ; 2014 के फोर्टालेजा सम्मेलन में न्यू डेवलपमेंट बैंक की स्थापना हुई थी।",
-        "keyFacts_hi": [
-          "शिखर सम्मेलन: 16वां ब्रिक्स शिखर सम्मेलन",
-          "मेजबान शहर: कज़ान, रूस",
-          "दस्तावेज: कज़ान घोषणापत्र (Kazan Declaration)",
-          "शामिल नए सदस्य: मिस्र, इथियोपिया, ईरान और संयुक्त अरब अमीरात"
-        ],
-        "summary_hi": "रूस के कज़ान में 16वां ब्रिक्स सम्मेलन संपन्न हुआ, जिसमें कज़ान घोषणापत्र जारी कर स्थानीय मुद्राओं में व्यापार और सुरक्षा परिषद में विकासशील देशों के प्रतिनिधित्व की मांग की गई।",
-        "mcqs": [
-          {
-            "question_en": "Which city hosted the 16th BRICS Leaders' Summit where the Kazan Declaration was adopted?",
-            "question_hi": "16वें ब्रिक्स शिखर सम्मेलन की मेजबानी किस शहर ने की जहाँ ऐतिहासिक 'कज़ान घोषणापत्र' पारित हुआ?",
-            "options_en": [
-              "Johannesburg, South Africa",
-              "Kazan, Russia",
-              "Brasilia, Brazil",
-              "Beijing, China"
-            ],
-            "options_hi": [
-              "जोहान्सबर्ग, दक्षिण अफ्रीका",
-              "कज़ान, रूस (Kazan)",
-              "ब्रासीलिया, ब्राजील",
-              "बीजिंग, चीन"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "The 16th BRICS Summit was hosted in Kazan, Russia.",
-            "explanation_hi": "यह सम्मेलन रूस के कज़ान शहर में आयोजित किया गया।"
-          },
-          {
-            "question_en": "Which of the following nations attended the 16th BRICS Summit as newly inducted full member countries?",
-            "question_hi": "निम्नलिखित में से कौन से देश नए पूर्ण सदस्य के रूप में 16वें ब्रिक्स शिखर सम्मेलन में शामिल हुए?",
-            "options_en": [
-              "Germany, Japan, and Italy",
-              "Egypt, Ethiopia, Iran, and UAE",
-              "Australia, Canada, and Mexico",
-              "Turkey, Nigeria, and Malaysia"
-            ],
-            "options_hi": [
-              "जर्मनी, जापान और इटली",
-              "मिस्र, इथियोपिया, ईरान और संयुक्त अरब अमीरात (UAE)",
-              "ऑस्ट्रेलिया, कनाडा और मैक्सिको",
-              "तुर्की, नाइजीरिया और मलेशिया"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Egypt, Ethiopia, Iran, and the UAE participated as new full member states.",
-            "explanation_hi": "मिस्र, इथियोपिया, ईरान और यूएई नए पूर्ण सदस्य के रूप में शामिल हुए।"
-          },
-          {
-            "question_en": "Under which historic declaration in 2014 did BRICS establish the New Development Bank (NDB)?",
-            "question_hi": "वर्ष 2014 के किस ऐतिहासिक घोषणापत्र के तहत ब्रिक्स देशों ने 'न्यू डेवलपमेंट बैंक' (NDB) की स्थापना की थी?",
-            "options_en": [
-              "Ufa Declaration",
-              "Fortaleza Declaration",
-              "Goa Declaration",
-              "Sanya Declaration"
-            ],
-            "options_hi": [
-              "उफा घोषणापत्र",
-              "फोर्टालेजा घोषणापत्र (Fortaleza Declaration)",
-              "गोवा घोषणापत्र",
-              "सान्या घोषणापत्र"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "The New Development Bank was formally established under the Fortaleza Declaration in Brazil in 2014.",
-            "explanation_hi": "ब्राजील के फोर्टालेजा सम्मेलन (2014) में न्यू डेवलपमेंट बैंक का गठन हुआ था।"
-          },
-          {
-            "question_en": "What new non-full-member institutional category was created during the 16th BRICS Summit in Kazan?",
-            "question_hi": "कज़ान शिखर सम्मेलन में ब्रिक्स से जुड़ने के इच्छुक देशों के लिए किस नई श्रेणी का सृजन किया गया?",
-            "options_en": [
-              "Associate Colonists",
-              "BRICS Partner Countries",
-              "Temporary Observers",
-              "Military Allies"
-            ],
-            "options_hi": [
-              "सहयोगी उपनिवेश",
-              "ब्रिक्स भागीदार देश (BRICS Partner Countries)",
-              "अस्थायी पर्यवेक्षक",
-              "सैन्य सहयोगी"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "The leaders formalized a new tier of 'BRICS Partner Countries'.",
-            "explanation_hi": "शिखर सम्मेलन में 'ब्रिक्स पार्टनर कंट्रीज' की नई श्रेणी बनाई गई।"
-          },
-          {
-            "question_en": "In which city were the first-ever formal summit meetings of BRIC leaders held in 2009?",
-            "question_hi": "वर्ष 2009 में ब्रिक (BRIC) नेताओं का पहला औपचारिक शिखर सम्मेलन किस शहर में हुआ था?",
-            "options_en": [
-              "Yekaterinburg, Russia",
-              "New Delhi, India",
-              "Durban, South Africa",
-              "Shanghai, China"
-            ],
-            "options_hi": [
-              "येकातेरिनबर्ग, रूस",
-              "नई दिल्ली, भारत",
-              "डरबन, दक्षिण अफ्रीका",
-              "शंघाई, चीन"
-            ],
-            "correctIndex": 0,
-            "explanation_en": "The inaugural BRIC summit took place in Yekaterinburg, Russia on 16 June 2009.",
-            "explanation_hi": "पहला ब्रिक शिखर सम्मेलन 2009 में रूस के येकातेरिनबर्ग में आयोजित हुआ था।"
-          }
-        ],
-        "history_en": "First summit held in 2009; New Development Bank (NDB) was created under the 2014 Fortaleza Declaration.",
-        "keyFacts_en": [
-          "Summit: 16th BRICS Leaders' Summit",
-          "Host City: Kazan, Russia",
-          "Outcome Document: Kazan Declaration",
-          "Expanded Members Present: Egypt, Ethiopia, Iran, and UAE (alongside Brazil, Russia, India, China, South Africa)"
-        ]
-      }
+      "lang": "hi"
     },
     {
       "id": "0f4efbab2d6c6d3def75d09f17063502",
@@ -3018,126 +3449,7 @@
       "url": "https://sickle.nhm.gov.in",
       "examRelevance": "CGPSC Mains Paper 4 & 6 - Tribal Health in CG, Genetic Disorders & Public Health Missions",
       "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "summary_en": "National Sickle Cell Elimination Mission completed 1 crore screenings across tribal states including Chhattisgarh, deploying color-coded genetic cards to eliminate the disease by 2047.",
-        "title_hi": "राष्ट्रीय सिकल सेल एनीमिया उन्मूलन मिशन: आदिवासी क्षेत्रों में 1 करोड़ से अधिक जांच का ऐतिहासिक आंकड़ा पार",
-        "whyItMatters": "Core medical and tribal welfare question in Chhattisgarh regarding genetic traits, inheritance patterns, and the 2047 mission target.",
-        "relevanceScore": 98,
-        "history_hi": "1 जुलाई 2023 को शहडोल से शुरू किया गया राष्ट्रव्यापी स्वास्थ्य अभियान।",
-        "keyFacts_hi": [
-          "उपलब्धि: 17 राज्यों में 1 करोड़ से अधिक नागरिकों की सफल जांच",
-          "लक्षित आयु वर्ग: 0 से 40 वर्ष के आदिवासी और ग्रामीण नागरिक",
-          "राष्ट्रीय उन्मूलन का लक्ष्य वर्ष: 2047",
-          "पहचान प्रणाली: रंग-आधारित जेनेटिक स्टेटस कार्ड (स्वस्थ, वाहक और रोगी)"
-        ],
-        "summary_hi": "सिकल सेल एनीमिया मिशन ने 1 करोड़ जांच पूरी की; छत्तीसगढ़ के आदिवासी जिलों में विशेष कार्ड बांटकर 2047 तक बीमारी के खात्मे का लक्ष्य रखा गया है।",
-        "mcqs": [
-          {
-            "question_en": "By which target year does the National Sickle Cell Anaemia Elimination Mission aim to eliminate Sickle Cell Disease in India?",
-            "question_hi": "राष्ट्रीय सिकल सेल एनीमिया उन्मूलन मिशन के तहत भारत से इस बीमारी को किस वर्ष तक पूरी तरह समाप्त करने का लक्ष्य है?",
-            "options_en": [
-              "2030",
-              "2035",
-              "2040",
-              "2047"
-            ],
-            "options_hi": [
-              "2030",
-              "2035",
-              "2040",
-              "2047"
-            ],
-            "correctIndex": 3,
-            "explanation_en": "The mission aims to eliminate sickle cell disease by the centenary of independence in 2047.",
-            "explanation_hi": "स्वतंत्रता के 100 वर्ष पूरे होने के अवसर पर वर्ष 2047 तक इसके उन्मूलन का लक्ष्य है।"
-          },
-          {
-            "question_en": "From which location was the National Sickle Cell Anaemia Elimination Mission launched by the Prime Minister in July 2023?",
-            "question_hi": "जुलाई 2023 में प्रधानमंत्री द्वारा राष्ट्रीय सिकल सेल एनीमिया उन्मूलन मिशन का शुभारंभ कहाँ से किया गया था?",
-            "options_en": [
-              "Ranchi, Jharkhand",
-              "Shahdol, Madhya Pradesh",
-              "Jagdalpur, Chhattisgarh",
-              "Bhubaneswar, Odisha"
-            ],
-            "options_hi": [
-              "रांची, झारखंड",
-              "शहडोल, मध्य प्रदेश (Shahdol)",
-              "जगदलपुर, छत्तीसगढ़",
-              "भुवनेश्वर, ओडिशा"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "The mission was officially inaugurated from Shahdol district in Madhya Pradesh.",
-            "explanation_hi": "इस मिशन की शुरुआत मध्य प्रदेश के शहडोल जिले से की गई थी।"
-          },
-          {
-            "question_en": "Sickle Cell Disease is primarily what type of biological medical disorder?",
-            "question_hi": "सिकल सेल रोग (Sickle Cell Disease) मूल रूप से किस प्रकार का विकार है?",
-            "options_en": [
-              "Contagious viral infection",
-              "Autosomal recessive genetic blood disorder",
-              "Water-borne bacterial disease",
-              "Airborne fungal condition"
-            ],
-            "options_hi": [
-              "छूत का वायरल संक्रमण",
-              "ऑटोसोमल रिसेसिव अनुवांशिक रक्त विकार",
-              "जल जनित जीवाणु रोग",
-              "हवा से फैलने वाला कवक संक्रमण"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "It is an inherited autosomal recessive genetic disorder affecting hemoglobin in red blood cells.",
-            "explanation_hi": "यह लाल रक्त कोशिकाओं के हीमोग्लोबिन को प्रभावित करने वाला एक अनुवांशिक रक्त विकार है।"
-          },
-          {
-            "question_en": "What physical structural change occurs to red blood cells (RBCs) in patients suffering from sickle cell anaemia?",
-            "question_hi": "सिकल सेल एनीमिया के मरीजों में लाल रक्त कोशिकाओं (RBC) का सामान्य गोल आकार बदलकर कैसा हो जाता है?",
-            "options_en": [
-              "They swell into large cubes",
-              "They deform into a rigid, sickle (crescent) shape",
-              "They dissolve into liquid plasma",
-              "They become transparent triangles"
-            ],
-            "options_hi": [
-              "वे बड़े घनों में बदल जाती हैं",
-              "वे कठोर हसिए/अर्धचंद्राकार (Sickle shape) रूप में विकृत हो जाती हैं",
-              "वे तरल प्लाज्मा में घुल जाती हैं",
-              "वे पारदर्शी त्रिकोण बन जाती हैं"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Red blood cells deform into rigid, crescent/sickle shapes, blocking blood flow in capillaries.",
-            "explanation_hi": "लाल रक्त कोशिकाएं हसिए (दरांती) के आकार में मुड़ जाती हैं, जिससे रक्त प्रवाह बाधित होता है।"
-          },
-          {
-            "question_en": "What target age group is covered for mandatory screening under the National Sickle Cell Mission?",
-            "question_hi": "राष्ट्रीय सिकल सेल मिशन के तहत किस आयु वर्ग के नागरिकों की अनिवार्य जांच की जाती है?",
-            "options_en": [
-              "0 to 14 Years",
-              "0 to 40 Years",
-              "Above 60 Years only",
-              "18 to 25 Years only"
-            ],
-            "options_hi": [
-              "0 से 14 वर्ष",
-              "0 से 40 वर्ष",
-              "केवल 60 वर्ष से ऊपर",
-              "केवल 18 से 25 वर्ष"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "The screening targets tribal and rural individuals aged 0 to 40 years.",
-            "explanation_hi": "यह अभियान 0 से 40 वर्ष तक के युवाओं और बच्चों की जांच पर केंद्रित है।"
-          }
-        ],
-        "category": "Exam-Specific Topics",
-        "history_en": "Launched on 1 July 2023 in Shahdol, MP, targeting 7 crore screenings among 0–40 age tribal groups.",
-        "keyFacts_en": [
-          "Milestone: Over 1 Crore citizens screened across 17 tribal states",
-          "Target Population: Tribal and rural youth aged 0 to 40 years",
-          "National Elimination Target Year: 2047",
-          "Diagnostic Tool: Color-coded Genetic Status Cards (Healthy, Trait, Diseased)"
-        ]
-      }
+      "lang": "hi"
     },
     {
       "id": "0de410a0bba6e20a03091bc0cf221e60",
@@ -3155,126 +3467,7 @@
       "url": "https://agricoop.nic.in",
       "examRelevance": "CGPSC Mains Paper 5 - Agriculture Policies, Central Schemes & Rural Economy",
       "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "relevanceScore": 98,
-        "category": "Exam-Specific Topics",
-        "summary_en": "Cabinet restructured agricultural funding into two umbrella schemes—PM-RKVY (₹57,074 Cr) and Krishonnati Yojana (₹44,246 Cr)—with ₹1.01 lakh crore to drive state-led farm modernization.",
-        "title_hi": "केंद्र सरकार ने कृषि योजनाओं का किया पुनर्गठन: 'पीएम-आरकेवीवाई' और 'कृषोन्नति योजना' हेतु ₹1,01,321 करोड़ मंजूर",
-        "whyItMatters": "Core agrarian policy restructuring question testing central scheme outlays, funding flexibility, and agricultural growth parameters.",
-        "history_hi": "2007 में शुरू हुई आरकेवीवाई योजना का आधुनिक एवं डिजिटल पुनर्गठित स्वरूप।",
-        "keyFacts_hi": [
-          "कुल संयुक्त बजट: ₹1,01,321 करोड़",
-          "पीएम-आरकेवीवाई आवंटन: ₹57,074.72 करोड़ (टिकाऊ खेती व मृदा स्वास्थ्य)",
-          "कृषोन्नति योजना आवंटन: ₹44,246.40 करोड़ (खाद्य सुरक्षा व बीज मिशन)",
-          "क्रियान्वयन मंत्रालय: कृषि एवं किसान कल्याण मंत्रालय"
-        ],
-        "summary_hi": "कृषि क्षेत्र के लिए ₹1.01 लाख करोड़ के बजट के साथ पीएम-आरकेवीवाई और कृषोन्नति योजना को मंजूरी मिली, जिससे राज्यों को कृषि विकास हेतु सीधा वित्तीय लचीलापन मिलेगा।",
-        "mcqs": [
-          {
-            "question_en": "What is the total combined financial outlay approved for the rationalized PM-RKVY and Krishonnati Yojana?",
-            "question_hi": "पुनर्गठित पीएम-आरकेवीवाई और कृषोन्नति योजना हेतु कुल कितना संयुक्त वित्तीय परिव्यय स्वीकृत किया गया है?",
-            "options_en": [
-              "₹50,000 Crore",
-              "₹75,500 Crore",
-              "₹1,01,321 Crore",
-              "₹1,50,000 Crore"
-            ],
-            "options_hi": [
-              "₹50,000 करोड़",
-              "₹75,500 करोड़",
-              "₹1,01,321 करोड़",
-              "₹1,50,000 करोड़"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "The total approved outlay for the two schemes stands at ₹1,01,321 crore.",
-            "explanation_hi": "दोनों योजनाओं के लिए कुल ₹1,01,321 करोड़ का प्रावधान किया गया है।"
-          },
-          {
-            "question_en": "In which year was the original Rashtriya Krishi Vikas Yojana (RKVY) launched in India?",
-            "question_hi": "भारत में मूल राष्ट्रीय कृषि विकास योजना (RKVY) की शुरुआत किस वर्ष की गई थी?",
-            "options_en": [
-              "2002",
-              "2007",
-              "2014",
-              "2018"
-            ],
-            "options_hi": [
-              "2002",
-              "2007",
-              "2014",
-              "2018"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "RKVY was initiated in 2007 following a National Development Council resolution.",
-            "explanation_hi": "आरकेवीवाई की शुरुआत वर्ष 2007 में की गई थी।"
-          },
-          {
-            "question_en": "What is the primary focus of the PM-RKVY umbrella scheme under the rationalized architecture?",
-            "question_hi": "पुनर्गठित व्यवस्था के तहत पीएम-आरकेवीवाई (PM-RKVY) का प्राथमिक फोकस क्षेत्र क्या है?",
-            "options_en": [
-              "Import of foreign foodgrains",
-              "Sustainable agriculture, soil health, and micro-irrigation infrastructure",
-              "Mining coal from agricultural land",
-              "Abolishing cooperative societies"
-            ],
-            "options_hi": [
-              "विदेशी खाद्यान्नों का आयात",
-              "टिकाऊ कृषि, मृदा स्वास्थ्य और सूक्ष्म सिंचाई अवसंरचना",
-              "कृषि भूमि से कोयला खनन",
-              "सहकारी समितियों को समाप्त करना"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "PM-RKVY focuses on sustainable farming practices, water-use efficiency, and farm asset creation.",
-            "explanation_hi": "इसका मुख्य उद्देश्य टिकाऊ खेती, मृदा स्वास्थ्य और सिंचाई दक्षता को बढ़ावा देना है।"
-          },
-          {
-            "question_en": "Which of the following sub-schemes is integrated under the Krishonnati Yojana umbrella?",
-            "question_hi": "निम्नलिखित में से कौन सा उप-मिशन कृषोन्नति योजना अम्ब्रेला के अंतर्गत शामिल है?",
-            "options_en": [
-              "National Food Security Mission",
-              "PM-Awas Yojana",
-              "Make in India Mission",
-              "Swachh Bharat Abhiyan"
-            ],
-            "options_hi": [
-              "राष्ट्रीय खाद्य सुरक्षा एवं पोषण मिशन",
-              "पीएम-आवास योजना",
-              "मेक इन इंडिया मिशन",
-              "स्वच्छ भारत अभियान"
-            ],
-            "correctIndex": 0,
-            "explanation_en": "Food security, seed missions, and horticulture development operate under Krishonnati Yojana.",
-            "explanation_hi": "खाद्य सुरक्षा, बीज मिशन और बागवानी विकास कृषोन्नति योजना के तहत संचालित होते हैं।"
-          },
-          {
-            "question_en": "What primary governance advantage does this restructuring offer to state agriculture departments?",
-            "question_hi": "इस पुनर्गठन से राज्यों के कृषि विभागों को कौन सा प्राथमिक प्रशासनिक लाभ मिलता है?",
-            "options_en": [
-              "Complete centralization of all decisions",
-              "Flexibility to reallocate funds based on local agro-climatic state priorities",
-              "Mandatory ban on fertilizers",
-              "Elimination of minimum support prices"
-            ],
-            "options_hi": [
-              "सभी निर्णयों का पूर्ण केंद्रीकरण",
-              "स्थानीय कृषि-जलवायु प्राथमिकताओं के अनुसार धन आवंटन का लचीलापन",
-              "उर्वरकों पर पूर्ण प्रतिबंध",
-              "न्यूनतम समर्थन मूल्य की समाप्ति"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "It provides states with strategic flexibility to tailor scheme execution to local agro-climatic needs.",
-            "explanation_hi": "राज्यों को अपनी क्षेत्रीय प्राथमिकताओं के अनुसार योजनाओं को लागू करने की वित्तीय छूट मिलती है।"
-          }
-        ],
-        "history_en": "RKVY originated in 2007 to incentivize state budgetary allocations to agriculture and allied sectors.",
-        "keyFacts_en": [
-          "Total Combined Outlay: ₹1,01,321 Crore",
-          "PM-RKVY Allocation: ₹57,074.72 Crore (focus on sustainable farming and soil health)",
-          "Krishonnati Yojana Allocation: ₹44,246.40 Crore (focus on food security and seed missions)",
-          "Executing Body: Ministry of Agriculture and Farmers Welfare"
-        ]
-      }
+      "lang": "hi"
     },
     {
       "id": "ed7684a8e2605de0d8813ed91e9d47f2",
@@ -3292,126 +3485,7 @@
       "url": "https://niti.gov.in",
       "examRelevance": "CGPSC Mains Paper 5 - Poverty Alleviation, NITI Aayog Reports & Sustainable Development Goals (SDG 1)",
       "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "category": "Exam-Specific Topics",
-        "summary_en": "On 17 October, the International Day for the Eradication of Poverty was observed, with NITI Aayog highlighting that 24.8 crore Indians exited multidimensional poverty via welfare saturation.",
-        "title_hi": "अंतरराष्ट्रीय गरीबी उन्मूलन दिवस पर भारत ने बहुआयामी गरीबी सूचकांक (MPI) में दर्ज की ऐतिहासिक प्रगति",
-        "whyItMatters": "Core economics and social development topic covering SDG 1, NITI Aayog MPI indicators, and national welfare programs.",
-        "relevanceScore": 96,
-        "history_hi": "1992 में संयुक्त राष्ट्र द्वारा घोषित; सतत विकास लक्ष्य 1 (SDG 1) गरीबी उन्मूलन से संबंधित है।",
-        "keyFacts_hi": [
-          "मनाने की तिथि: 17 अक्टूबर (प्रतिवर्ष)",
-          "राष्ट्रीय सूचकांक: नीति आयोग का राष्ट्रीय बहुआयामी गरीबी सूचकांक (MPI)",
-          "गरीबी से बाहर निकले नागरिक: 9 वर्षों में 24.8 करोड़",
-          "संबंधित सतत विकास लक्ष्य: SDG 1 (2030 तक गरीबी का पूर्ण उन्मूलन)"
-        ],
-        "summary_hi": "17 अक्टूबर को गरीबी उन्मूलन दिवस पर नीति आयोग ने रिपोर्ट दी कि उज्ज्वला, आवास और राशन योजनाओं से 24.8 करोड़ लोग बहुआयामी गरीबी से बाहर आए हैं।",
-        "mcqs": [
-          {
-            "question_en": "On which date is the International Day for the Eradication of Poverty observed annually by the United Nations?",
-            "question_hi": "संयुक्त राष्ट्र द्वारा प्रतिवर्ष 'अंतरराष्ट्रीय गरीबी उन्मूलन दिवस' किस तिथि को मनाया जाता है?",
-            "options_en": [
-              "2 October",
-              "11 October",
-              "17 October",
-              "24 October"
-            ],
-            "options_hi": [
-              "2 अक्टूबर",
-              "11 अक्टूबर",
-              "17 अक्टूबर (17 October)",
-              "24 अक्टूबर"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "The International Day for the Eradication of Poverty is observed on 17 October.",
-            "explanation_hi": "प्रतिवर्ष 17 अक्टूबर को अंतरराष्ट्रीय गरीबी उन्मूलन दिवस मनाया जाता है।"
-          },
-          {
-            "question_en": "Which United Nations Sustainable Development Goal (SDG) seeks to 'End poverty in all its forms everywhere' by 2030?",
-            "question_hi": "कौन सा संयुक्त राष्ट्र सतत विकास लक्ष्य (SDG) 2030 तक 'सभी रूपों में गरीबी के उन्मूलन' से संबंधित है?",
-            "options_en": [
-              "SDG 1",
-              "SDG 3",
-              "SDG 5",
-              "SDG 8"
-            ],
-            "options_hi": [
-              "SDG 1",
-              "SDG 3",
-              "SDG 5",
-              "SDG 8"
-            ],
-            "correctIndex": 0,
-            "explanation_en": "SDG 1 is aimed at ending poverty in all its forms everywhere by 2030.",
-            "explanation_hi": "सतत विकास लक्ष्य 1 (SDG 1) गरीबी के पूर्ण उन्मूलन से संबंधित है।"
-          },
-          {
-            "question_en": "Which nodal Indian institution computes and publishes the National Multidimensional Poverty Index (MPI)?",
-            "question_hi": "भारत में 'राष्ट्रीय बहुआयामी गरीबी सूचकांक' (MPI) कौन सी नोडल संस्था तैयार व प्रकाशित करती है?",
-            "options_en": [
-              "Reserve Bank of India",
-              "NITI Aayog",
-              "Ministry of Finance",
-              "Central Statistical Office"
-            ],
-            "options_hi": [
-              "भारतीय रिजर्व बैंक",
-              "नीति आयोग (NITI Aayog)",
-              "वित्त मंत्रालय",
-              "केंद्रीय सांख्यिकी कार्यालय"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "NITI Aayog is the nodal agency for developing and releasing India's National MPI.",
-            "explanation_hi": "नीति आयोग राष्ट्रीय बहुआयामी गरीबी सूचकांक जारी करने वाली नोडल संस्था है।"
-          },
-          {
-            "question_en": "How many indicators across Health, Education, and Standard of Living are evaluated in India's National MPI?",
-            "question_hi": "नीति आयोग के राष्ट्रीय बहुआयामी गरीबी सूचकांक में 3 आयामों के तहत कुल कितने संकेतकों (Indicators) का मापन किया जाता है?",
-            "options_en": [
-              "8",
-              "10",
-              "12",
-              "15"
-            ],
-            "options_hi": [
-              "8",
-              "10",
-              "12 (12 संकेतकों)",
-              "15"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "India's National MPI uses 12 indicators (retaining 10 global indicators plus Maternal Health and Bank Accounts).",
-            "explanation_hi": "राष्ट्रीय MPI में 12 संकेतकों (स्वास्थ्य-3, शिक्षा-2, जीवन स्तर-7) का मूल्यांकन होता है।"
-          },
-          {
-            "question_en": "Which central welfare scheme provides 5 kg of free foodgrains per person per month to vulnerable priority households?",
-            "question_hi": "कौन सी केंद्रीय योजना पात्र परिवारों को प्रति व्यक्ति प्रति माह 5 किलोग्राम मुफ्त खाद्यान्न उपलब्ध कराती है?",
-            "options_en": [
-              "Pradhan Mantri Garib Kalyan Anna Yojana (PMGKAY)",
-              "Mid-Day Meal Scheme",
-              "Antyodaya Fast Card",
-              "Annapurna Pension"
-            ],
-            "options_hi": [
-              "प्रधानमंत्री गरीब कल्याण अन्न योजना (PMGKAY)",
-              "मध्याह्न भोजन योजना",
-              "अंत्योदय फास्ट कार्ड",
-              "अन्नपूर्णा पेंशन"
-            ],
-            "correctIndex": 0,
-            "explanation_en": "PMGKAY provides free foodgrains to over 80 crore beneficiaries under the National Food Security Act.",
-            "explanation_hi": "PMGKAY के तहत 80 करोड़ से अधिक लोगों को मुफ्त अनाज दिया जाता है।"
-          }
-        ],
-        "history_en": "United Nations General Assembly adopted resolution 47/196 in December 1992 declaring October 17.",
-        "keyFacts_en": [
-          "Observance Date: 17 October (Annually)",
-          "Key National Metric: National Multidimensional Poverty Index (MPI) by NITI Aayog",
-          "Indians Lifted Out of Poverty: 24.8 Crore over 9 years",
-          "Associated SDG: Sustainable Development Goal 1 (No Poverty by 2030)"
-        ]
-      }
+      "lang": "hi"
     },
     {
       "id": "e7e79d2dcb4598c4964c6fdaede3e7af",

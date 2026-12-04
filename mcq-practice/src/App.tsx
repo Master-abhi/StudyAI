@@ -61,6 +61,7 @@ import { DashboardTab } from './components/DashboardTab';
 
 // Lazy Loaded Secondary Tabs for instant startup & code splitting
 const PracticeTab = lazy(() => import('./components/PracticeTab').then(m => ({ default: m.PracticeTab })));
+const SundayMahaTestTab = lazy(() => import('./components/SundayMahaTestTab').then(m => ({ default: m.SundayMahaTestTab })));
 const TypingTest = lazy(() => import('./components/TypingTest').then(m => ({ default: m.TypingTest })));
 const AiTutorTab = lazy(() => import('./components/AiTutorTab').then(m => ({ default: m.AiTutorTab })));
 const NewsTab = lazy(() => import('./components/NewsTab').then(m => ({ default: m.NewsTab })));
@@ -214,13 +215,14 @@ const MOCK_QUESTIONS: Question[] = [
   }
 ];
 
-type AppTab = 'home' | 'practice' | 'typing' | 'chat' | 'news' | 'jobs' | 'profile' | 'syllabus' | 'admin' | 'staff' | 'landing';
+type AppTab = 'home' | 'practice' | 'sunday_test' | 'typing' | 'chat' | 'news' | 'jobs' | 'profile' | 'syllabus' | 'admin' | 'staff' | 'landing';
 
 const resolveTabFromPathname = (pathname: string): AppTab | null => {
   const clean = (pathname || '').replace(/\/+$/, '').toLowerCase();
   if (clean === '/admin' || clean.startsWith('/admin/')) return 'admin';
   if (clean === '/landing' || clean.startsWith('/landing/')) return 'landing';
   if (clean === '/tests' || clean === '/practice') return 'practice';
+  if (clean === '/sunday-test' || clean === '/maha-test') return 'sunday_test';
   if (clean === '/syllabus') return 'syllabus';
   if (clean === '/jobs') return 'jobs';
   if (clean === '/news') return 'news';
@@ -242,7 +244,7 @@ export default function App() {
       const isNative = !!(window as any).Capacitor?.isNativePlatform?.();
       const params = new URLSearchParams(window.location.search);
       const urlTab = params.get('tab') || params.get('page');
-      if (urlTab && ['home', 'practice', 'typing', 'chat', 'news', 'jobs', 'profile', 'syllabus', 'admin', 'staff', 'landing'].includes(urlTab)) {
+      if (urlTab && ['home', 'practice', 'sunday_test', 'typing', 'chat', 'news', 'jobs', 'profile', 'syllabus', 'admin', 'staff', 'landing'].includes(urlTab)) {
         return urlTab as AppTab;
       }
       if (params.get('testId')) {
@@ -258,7 +260,7 @@ export default function App() {
       // If running inside Android/iOS native app, go straight to home or saved tab!
       if (isNative) {
         const savedTab = localStorage.getItem('cg_active_tab');
-        if (savedTab && ['home', 'practice', 'typing', 'chat', 'news', 'jobs', 'profile', 'syllabus'].includes(savedTab)) {
+        if (savedTab && ['home', 'practice', 'sunday_test', 'typing', 'chat', 'news', 'jobs', 'profile', 'syllabus'].includes(savedTab)) {
           return savedTab as AppTab;
         }
         return 'home';
@@ -271,6 +273,7 @@ export default function App() {
   const [tabVisibility, setTabVisibility] = useState<Record<string, boolean>>({
     home: true,
     practice: true,
+    sunday_test: true,
     typing: true,
     chat: true,
     news: true,
@@ -285,6 +288,7 @@ export default function App() {
   });
   const [examVisibility, setExamVisibility] = useState<Record<string, boolean>>({});
   const [isTestActive, setIsTestActive] = useState<boolean>(false);
+  const [isSundayTestRunning, setIsSundayTestRunning] = useState<boolean>(false);
   const [appLanguage, setAppLanguage] = useState<'hi' | 'en'>('hi');
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
   const [isStaff, setIsStaff] = useState<boolean>(false);
@@ -419,7 +423,7 @@ export default function App() {
       const pathname = window.location.pathname;
 
       const pathTab = resolveTabFromPathname(pathname);
-      if (urlTab && ['home', 'practice', 'typing', 'chat', 'news', 'jobs', 'profile', 'syllabus', 'admin', 'staff', 'landing'].includes(urlTab)) {
+      if (urlTab && ['home', 'practice', 'sunday_test', 'typing', 'chat', 'news', 'jobs', 'profile', 'syllabus', 'admin', 'staff', 'landing'].includes(urlTab)) {
         setActiveTab(urlTab as AppTab);
       } else if (pathTab) {
         setActiveTab(pathTab);
@@ -556,10 +560,10 @@ export default function App() {
       const urlExam = params.get('examId') || params.get('exam');
       if (urlExam) return urlExam;
     }
-    return localStorage.getItem('examprep_selectedExam') || 'cgpsc_sse';
+    return localStorage.getItem('examprep_selectedExam') || 'cgv_master';
   });
   const [activeExamTargetDate, setActiveExamTargetDate] = useState<string>(() => {
-    const activeSelected = localStorage.getItem('examprep_selectedExam') || 'cgpsc_sse';
+    const activeSelected = localStorage.getItem('examprep_selectedExam') || 'cgv_master';
     let stored = localStorage.getItem(`examprep_target_date_${activeSelected}`);
     if (!stored) {
       const initDate = new Date();
@@ -629,7 +633,7 @@ export default function App() {
   // 3. Quiz Taking Workspace State (from old App)
   const [questions, setQuestions] = useState<Question[]>(MOCK_QUESTIONS);
   const [mode, setMode] = useState<'quiz' | 'mock' | 'pyq'>('quiz');
-  const [subjectName, setSubjectName] = useState<string>('CGPSC State Service Exam');
+  const [subjectName, setSubjectName] = useState<string>('CG VYAPAM BASICS');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(Array(MOCK_QUESTIONS.length).fill(null));
   const [markedForReview, setMarkedForReview] = useState<boolean[]>(Array(MOCK_QUESTIONS.length).fill(false));
@@ -691,7 +695,7 @@ export default function App() {
       daysRemaining: getDaysRemainingForExam(ex.id)
     }));
   })();
-  const activeExam = visibleExams.find(e => e.id === activeExamId) || visibleExams[0];
+  const activeExam = visibleExams.find(e => e.id === activeExamId) || visibleExams.find(e => e.id === 'cgv_master') || visibleExams[0];
 
 
   const fetchCustomSyllabi = async (forceRefresh = false) => {
@@ -1197,6 +1201,7 @@ export default function App() {
     setRankingData(null);
     setShowFirstTimeExamSelector(false);
     setHasSelectedExamThisSession(false);
+    setActiveExamId('cgv_master');
     setActiveTab('home');
 
     const keysToRemove = [
@@ -1206,6 +1211,7 @@ export default function App() {
       'examprep_mcqsSolved',
       'examprep_testResults',
       'examprep_typingResults',
+      'examprep_selectedExam',
       'userName',
       'cg_is_guest',
       'cg_active_tab',
@@ -1720,11 +1726,15 @@ export default function App() {
             if (profileExamAppliedForUidRef.current !== currentUser.uid) {
               profileExamAppliedForUidRef.current = currentUser.uid;
               setActiveExamId(profileData.selectedExam);
+              localStorage.setItem('examprep_selectedExam', profileData.selectedExam);
               setShowFirstTimeExamSelector(false);
             }
           } else {
-            if (!hasSelectedExamThisSession) {
-              setShowFirstTimeExamSelector(true);
+            if (profileExamAppliedForUidRef.current !== currentUser.uid && !hasSelectedExamThisSession) {
+              profileExamAppliedForUidRef.current = currentUser.uid;
+              setActiveExamId('cgv_master');
+              localStorage.setItem('examprep_selectedExam', 'cgv_master');
+              setShowFirstTimeExamSelector(false);
             }
           }
           let apiExpiryStr: string | null = null;
@@ -1744,11 +1754,12 @@ export default function App() {
           }
         }
 
-        // Auto-sync display name and email if missing from the server
-        if (!profileData.displayName || !profileData.email) {
+        // Auto-sync display name, email, or default exam if missing from the server
+        if (!profileData.displayName || !profileData.email || !profileData.selectedExam) {
           const syncBody: any = {
             displayName: currentUser.displayName || currentUser.email?.split('@')[0] || 'Aspirant',
-            email: currentUser.email || ''
+            email: currentUser.email || '',
+            selectedExam: profileData.selectedExam || 'cgv_master'
           };
           // If this is a new profile (empty database record), sync current local state as fallback
           if (profileData.points === undefined) {
@@ -2568,8 +2579,18 @@ export default function App() {
     setIsReviewMode(false);
   };
 
+  const reviewSessionRef = useRef<number>(0);
+
   // Review completed test helper
-  const startTestReview = (savedQuestions: Question[], savedAnswers: (number | null)[], subject: string, testMode: 'quiz' | 'mock' | 'pyq') => {
+  const startTestReview = (
+    savedQuestions: Question[],
+    savedAnswers: (number | null)[],
+    subject: string,
+    testMode: 'quiz' | 'mock' | 'pyq',
+    testId?: string,
+    historyIndex?: number
+  ) => {
+    const sessionToken = ++reviewSessionRef.current;
     setQuestions(savedQuestions);
     setMode(testMode);
     setSubjectName(subject);
@@ -2583,6 +2604,40 @@ export default function App() {
     setIsTestActive(true);
     setRulesAccepted(true);
     setIsReviewMode(true);
+
+    // Recover stripped structured fields (qType, assertion, reason, columnI/II, statements, untruncated text) for saved tests
+    const needsHydration = savedQuestions.some(
+      (q) =>
+        (!q.qType || q.qType === 'standard') &&
+        !q.assertion &&
+        !q.reason &&
+        !(q.columnI && q.columnI.length > 0) &&
+        !(q.statements && q.statements.length > 0)
+    ) || savedQuestions.some((q) => (q.question || '').length >= 995);
+
+    if (needsHydration && savedQuestions.length > 0) {
+      fetch(getApiUrl('/api/tests/hydrate-questions'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ testId: testId || '', questions: savedQuestions })
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.hydrated && Array.isArray(data.questions) && data.questions.length === savedQuestions.length) {
+            if (reviewSessionRef.current === sessionToken) {
+              setQuestions(data.questions);
+            }
+            if (typeof historyIndex === 'number') {
+              setTestHistory((prev) =>
+                prev.map((item, idx) => (idx === historyIndex ? { ...item, questions: data.questions } : item))
+              );
+            }
+          }
+        })
+        .catch((err) => {
+          console.warn('[startTestReview Hydrate Error]:', err);
+        });
+    }
   };
 
   // Finish practice session and sync detailed analytics
@@ -3036,6 +3091,15 @@ export default function App() {
             }}
           />
         );
+      case 'sunday_test':
+        return (
+          <SundayMahaTestTab
+            currentUser={currentUser}
+            onOpenAuth={() => setAuthModalOpen(true)}
+            onLiveTestModeChange={setIsSundayTestRunning}
+            onGoBack={() => setActiveTab('home')}
+          />
+        );
       case 'typing':
         return (
           <TypingTest
@@ -3299,7 +3363,7 @@ export default function App() {
     <div className={`${activeTab === 'chat' ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : 'min-h-screen'} bg-bg-s0 text-text flex flex-col md:flex-row items-stretch select-none font-sans overflow-x-hidden relative`}>
       
       {/* Desktop Left Sidebar Navigation */}
-      {!isTestActive && activeTab !== 'admin' && activeTab !== 'staff' && activeTab !== 'landing' && (
+      {!isTestActive && !isSundayTestRunning && activeTab !== 'admin' && activeTab !== 'staff' && activeTab !== 'landing' && (
         <aside className="hidden md:flex flex-col w-72 bg-bg-s2 border-r border-border/60 shrink-0 fixed top-0 left-0 h-screen z-30">
           {/* Logo & Brand */}
           <div className="px-5 py-4 border-b border-border/60 flex items-center gap-3">
@@ -3477,10 +3541,10 @@ export default function App() {
         activeTab === 'chat' 
           ? 'h-[100dvh] max-h-[100dvh] md:h-screen overflow-hidden' 
           : 'min-h-screen'
-      } ${!isTestActive && activeTab !== 'admin' && activeTab !== 'staff' && activeTab !== 'landing' ? (activeTab === 'chat' ? 'pb-20 md:pb-0 md:pl-72' : 'pb-24 md:pb-0 md:pl-72') : 'pb-0'}`}>
+      } ${!isTestActive && !isSundayTestRunning && activeTab !== 'admin' && activeTab !== 'staff' && activeTab !== 'landing' ? (activeTab === 'chat' ? 'pb-20 md:pb-0 md:pl-72' : 'pb-24 md:pb-0 md:pl-72') : 'pb-0'}`}>
         
         {/* Mobile Sticky Top Header (Shown if test workspace is NOT active, hidden on desktop) */}
-        {!isTestActive && activeTab !== 'admin' && activeTab !== 'staff' && activeTab !== 'landing' && (
+        {!isTestActive && !isSundayTestRunning && activeTab !== 'admin' && activeTab !== 'staff' && activeTab !== 'landing' && (
           <header 
             style={{ paddingTop: 'calc(max(env(safe-area-inset-top, 0px), var(--app-status-bar-height, 0px)) + 0.75rem)' }}
             className="md:hidden sticky top-0 left-0 right-0 bg-bg-s1/95 backdrop-blur-md border-b border-border/60 px-4 pb-3 flex items-center justify-between z-30 shadow-sm shrink-0"
@@ -3814,8 +3878,8 @@ export default function App() {
                       <OptionList
                         options={questions[currentIndex].options}
                         correctIndex={questions[currentIndex].correctIndex}
-                        selectedIndex={answers[currentIndex]}
-                        answered={answers[currentIndex] !== null}
+                        selectedIndex={answers[currentIndex] ?? null}
+                        answered={(answers[currentIndex] !== undefined && answers[currentIndex] !== null) || isReviewMode}
                         onSelectOption={handleSelectOption}
                         showFeedback={feedbackEnabled}
                       />
@@ -3824,7 +3888,7 @@ export default function App() {
 
                       {/* AI explanation and tutor prompt cards */}
                       <AnimatePresence>
-                        {answers[currentIndex] !== null && feedbackEnabled && (
+                        {((answers[currentIndex] !== undefined && answers[currentIndex] !== null) || isReviewMode) && feedbackEnabled && (
                           <ExplanationCard
                             question={questions[currentIndex]}
                           />
@@ -3982,7 +4046,7 @@ export default function App() {
         </main>
 
         {/* Mobile Fixed Bottom Navigation Bar (Hidden on desktop) */}
-        {!isTestActive && activeTab !== 'admin' && activeTab !== 'staff' && activeTab !== 'landing' && (
+        {!isTestActive && !isSundayTestRunning && activeTab !== 'admin' && activeTab !== 'staff' && activeTab !== 'landing' && (
           <nav 
             style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 0.5rem)' }}
             className="md:hidden fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-bg-s2/95 backdrop-blur-md border-t border-border px-3 pt-2 flex items-center justify-around z-30 shadow-2xl shrink-0"

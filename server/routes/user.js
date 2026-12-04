@@ -143,12 +143,12 @@ function cleanQuestions(questions) {
   if (!Array.isArray(questions)) return [];
   return questions.map((q) => {
     if (!q || typeof q !== 'object' || Array.isArray(q)) return null;
-    return {
+    const cleaned = {
       id: cleanString(q.id, 80) || '',
-      question: cleanString(q.question, 1000) || '',
-      options: Array.isArray(q.options) ? q.options.map(o => cleanString(o, 500)).filter(Boolean) : [],
+      question: cleanString(q.question, 8000) || '',
+      options: Array.isArray(q.options) ? q.options.map(o => cleanString(String(o ?? ''), 1000) || '').filter((_, i, arr) => i < 10 && arr.length > 0) : [],
       correctIndex: clampInteger(q.correctIndex, 0, 10) ?? 0,
-      explanation: cleanString(q.explanation, 2000) || '',
+      explanation: cleanString(q.explanation, 6000) || '',
       subject: cleanString(q.subject, 120) || '',
       difficulty: cleanString(q.difficulty, 20) || 'medium',
       weightage: cleanString(q.weightage, 20) || 'medium',
@@ -159,12 +159,43 @@ function cleanQuestions(questions) {
       yearTrend: cleanString(q.yearTrend, 50) || '',
       expectedIn2026: typeof q.expectedIn2026 === 'boolean' ? q.expectedIn2026 : false
     };
+
+    const qType = cleanString(q.qType, 40);
+    if (qType) cleaned.qType = qType;
+
+    const assertion = cleanString(q.assertion, 4000);
+    if (assertion) cleaned.assertion = assertion;
+
+    const reason = cleanString(q.reason, 4000);
+    if (reason) cleaned.reason = reason;
+
+    if (Array.isArray(q.columnI) && q.columnI.length > 0) {
+      cleaned.columnI = q.columnI.slice(0, 30).map(item => cleanString(typeof item === 'string' ? item : String(item ?? ''), 1000) || '');
+    }
+    if (Array.isArray(q.columnII) && q.columnII.length > 0) {
+      cleaned.columnII = q.columnII.slice(0, 30).map(item => cleanString(typeof item === 'string' ? item : String(item ?? ''), 1000) || '');
+    }
+    if (Array.isArray(q.statements) && q.statements.length > 0) {
+      cleaned.statements = q.statements.slice(0, 30).map(item => cleanString(typeof item === 'string' ? item : String(item ?? ''), 2000) || '');
+    }
+    if (Array.isArray(q.statementLabels) && q.statementLabels.length > 0) {
+      cleaned.statementLabels = q.statementLabels.slice(0, 30).map(item => cleanString(typeof item === 'string' ? item : String(item ?? ''), 40) || '');
+    }
+
+    return cleaned;
   }).filter(Boolean);
 }
 
 function cleanTestResults(value) {
   if (!Array.isArray(value)) return null;
-  return value.slice(-MAX_TEST_RESULTS).map((result) => {
+  // App prepends newest results at index 0; detect order so MAX_TEST_RESULTS always retains the newest attempts
+  let sliced = value;
+  if (value.length > MAX_TEST_RESULTS) {
+    const firstTs = new Date(value[0]?.timestamp || value[0]?.date || 0).getTime() || 0;
+    const lastTs = new Date(value[value.length - 1]?.timestamp || value[value.length - 1]?.date || 0).getTime() || 0;
+    sliced = firstTs >= lastTs ? value.slice(0, MAX_TEST_RESULTS) : value.slice(-MAX_TEST_RESULTS);
+  }
+  return sliced.map((result) => {
     if (!result || typeof result !== 'object' || Array.isArray(result)) return null;
     const correct = clampInteger(result.correct, 0, 1000);
     const wrong = clampInteger(result.wrong, 0, 1000);
@@ -185,13 +216,14 @@ function cleanTestResults(value) {
     const examId = cleanString(result.exam, 100) || '';
     const subjectName = cleanString(result.subject, 100) || '';
     const studyMode = cleanString(result.mode, 30) || 'quiz';
+    const testId = cleanString(result.testId, 120) || '';
 
     const cleanQuestionsList = cleanQuestions(result.questions);
     const cleanUserAnswers = Array.isArray(result.userAnswers)
-      ? result.userAnswers.map(ans => clampInteger(ans, 0, 10)).filter((ans) => ans !== null)
+      ? result.userAnswers.map(ans => (ans === null || ans === undefined ? null : clampInteger(ans, 0, 10)))
       : [];
 
-    return {
+    const cleanedResult = {
       date: dateStr,
       timestamp: dateStr,
       exam: examId,
@@ -206,6 +238,8 @@ function cleanTestResults(value) {
       questions: cleanQuestionsList,
       userAnswers: cleanUserAnswers
     };
+    if (testId) cleanedResult.testId = testId;
+    return cleanedResult;
   }).filter(Boolean);
 }
 
@@ -446,12 +480,13 @@ router.get('/data', async (req, res) => {
   try {
     const doc = await db.collection('users').doc(req.user.uid).get();
     if (!doc.exists) {
-      return res.json({});
+      return res.json({ selectedExam: 'cgv_master' });
     }
     const data = doc.data();
     const isActive = isUserPlanActive(data);
     res.json({
       ...data,
+      selectedExam: data.selectedExam || 'cgv_master',
       isPaid: isActive,
       plan: isActive ? 'paid' : 'free'
     });

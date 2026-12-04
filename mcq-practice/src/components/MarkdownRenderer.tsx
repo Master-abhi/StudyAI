@@ -137,7 +137,7 @@ export const formatSuperscriptsAndMath = (text: string): string => {
 
 const preserveSingleNewlines = (text: string): string => {
   if (!text) return '';
-  const lines = text.split('\n');
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
   let inCodeBlock = false;
   let inTable = false;
   let inMathBlock = false;
@@ -274,12 +274,12 @@ export const MarkdownRenderer = React.memo(({ content, className = '', pClassNam
             <li className="mb-0.5" {...props} />
           ),
           table: ({ node, ...props }) => (
-            <div className="overflow-x-auto my-3 rounded-lg border border-border bg-[#0B0E14] max-w-full">
+            <div className="overflow-x-auto my-3 rounded-xl border border-border bg-bg-s3/20 max-w-full shadow-sm">
               <table className="min-w-full divide-y divide-border border-collapse text-left" {...props} />
             </div>
           ),
           thead: ({ node, ...props }) => (
-            <thead className="bg-[#121620]" {...props} />
+            <thead className="bg-bg-s3/80" {...props} />
           ),
           tbody: ({ node, ...props }) => (
             <tbody className="divide-y divide-border" {...props} />

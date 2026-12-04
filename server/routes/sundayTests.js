@@ -1,0 +1,783 @@
+const express = require('express');
+const router = express.Router();
+const { admin, db, authAdmin } = require('../firebase-admin');
+const { verifyFirebaseToken, verifyStaffOrAdmin } = require('../middleware/verifyFirebaseToken');
+
+const COLLECTION = 'sunday_maha_tests';
+
+function getPrizeForRank(rank) {
+  if (rank === 1) return 101;
+  if (rank === 2) return 51;
+  if (rank === 3) return 21;
+  if (rank >= 4 && rank <= 10) return 11;
+  return 0;
+}
+
+async function resolveOptionalUser(req) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return null;
+  }
+  const idToken = authHeader.split('Bearer ')[1];
+  if (!idToken) return null;
+  try {
+    return await authAdmin.verifyIdToken(idToken);
+  } catch (_) {
+    return null;
+  }
+}
+
+function getTestStatus(test, nowMs) {
+  const startMs = Number(test.startTimeMs) || 0;
+  const endMs = Number(test.endTimeMs) || 0;
+  if (nowMs < startMs) return 'upcoming';
+  if (nowMs >= startMs && nowMs < endMs) return 'live';
+  return 'ended';
+}
+
+function sanitizeQuestionForLive(q, index) {
+  return {
+    id: q.id || `sq_${index}`,
+    question: q.question || '',
+    options: Array.isArray(q.options) ? q.options : [],
+    subject: q.subject || 'General Knowledge',
+    qType: q.qType || 'standard',
+    assertion: q.assertion || '',
+    reason: q.reason || '',
+    columnI: Array.isArray(q.columnI) ? q.columnI : [],
+    columnII: Array.isArray(q.columnII) ? q.columnII : [],
+    statements: Array.isArray(q.statements) ? q.statements : [],
+    statementLabels: Array.isArray(q.statementLabels) ? q.statementLabels : []
+  };
+}
+
+function normalizeAdminQuestion(q, index, testId) {
+  const options = Array.isArray(q.options) ? q.options.map(opt => String(opt)) : [];
+  const rawIdx = typeof q.correctIndex === 'number' ? q.correctIndex : parseInt(q.correctIndex, 10) || 0;
+  const correctIndex = Math.min(Math.max(rawIdx, 0), Math.max(0, options.length - 1));
+  return {
+    id: (q.id && String(q.id).trim()) || `sq_${testId}_${index}_${Date.now()}`,
+    question: String(q.question || '').trim(),
+    options,
+    correctIndex,
+    explanation: String(q.explanation || '').trim(),
+    subject: String(q.subject || 'General Knowledge').trim() || 'General Knowledge',
+    qType: String(q.qType || 'standard').trim(),
+    assertion: String(q.assertion || '').trim(),
+    reason: String(q.reason || '').trim(),
+    columnI: Array.isArray(q.columnI) ? q.columnI.map(String) : [],
+    columnII: Array.isArray(q.columnII) ? q.columnII.map(String) : [],
+    statements: Array.isArray(q.statements) ? q.statements.map(String) : [],
+    statementLabels: Array.isArray(q.statementLabels) ? q.statementLabels.map(String) : []
+  };
+}
+
+function sortSubmissionsForRanking(submissions) {
+  return [...submissions].sort((a, b) => {
+    if ((b.score ?? 0) !== (a.score ?? 0)) return (b.score ?? 0) - (a.score ?? 0);
+    if ((b.accuracy ?? 0) !== (a.accuracy ?? 0)) return (b.accuracy ?? 0) - (a.accuracy ?? 0);
+    if ((a.timeTakenSeconds ?? 999999) !== (b.timeTakenSeconds ?? 999999)) {
+      return (a.timeTakenSeconds ?? 999999) - (b.timeTakenSeconds ?? 999999);
+    }
+    return (a.submittedAtMs ?? 0) - (b.submittedAtMs ?? 0);
+  });
+}
+
+// ── Public / Student Routes ──
+
+// GET /api/sunday-tests/current - List Sunday Maha Tests with user's enrollment/submission + Top 10 for ended tests
+router.get('/current', async (req, res) => {
+  try {
+    const user = await resolveOptionalUser(req);
+    const now = Date.now();
+
+    const snapshot = await db.collection(COLLECTION).get();
+    const rawTests = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+    // Sort: Live first, then upcoming (nearest first), then ended (newest first)
+    rawTests.sort((a, b) => {
+      const sa = getTestStatus(a, now);
+      const sb = getTestStatus(b, now);
+      const order = { live: 0, upcoming: 1, ended: 2 };
+      if (order[sa] !== order[sb]) return order[sa] - order[sb];
+      if (sa === 'upcoming') return (a.startTimeMs || 0) - (b.startTimeMs || 0);
+      return (b.startTimeMs || 0) - (a.startTimeMs || 0);
+    });
+
+    const testsWithMeta = await Promise.all(
+      rawTests.map(async (t) => {
+        const status = getTestStatus(t, now);
+        let isEnrolled = false;
+        let hasSubmitted = false;
+        let mySubmission = null;
+        let top10 = [];
+        let myRank = null;
+
+        if (user) {
+          const [enrollSnap, subSnap] = await Promise.all([
+            db.collection(COLLECTION).doc(t.id).collection('enrollments').doc(user.uid).get(),
+            db.collection(COLLECTION).doc(t.id).collection('submissions').doc(user.uid).get()
+          ]);
+          isEnrolled = enrollSnap.exists;
+          if (subSnap.exists) {
+            hasSubmitted = true;
+            const sd = subSnap.data() || {};
+            mySubmission = {
+              score: sd.score || 0,
+              maxScore: sd.maxScore || 0,
+              correct: sd.correct || 0,
+              wrong: sd.wrong || 0,
+              skipped: sd.skipped || 0,
+              accuracy: sd.accuracy || 0,
+              timeTakenSeconds: sd.timeTakenSeconds || 0,
+              submittedAt: sd.submittedAt || ''
+            };
+          }
+        }
+
+        if (status === 'ended') {
+          const subsSnap = await db.collection(COLLECTION).doc(t.id).collection('submissions').get();
+          const allSubs = subsSnap.docs.map(d => ({ uid: d.id, ...d.data() }));
+          const ranked = sortSubmissionsForRanking(allSubs);
+
+          top10 = ranked.slice(0, 10).map((s, idx) => {
+            const rank = idx + 1;
+            return {
+              rank,
+              displayName: s.displayName || 'Aspirant',
+              score: s.score ?? 0,
+              maxScore: s.maxScore ?? 0,
+              correct: s.correct ?? 0,
+              wrong: s.wrong ?? 0,
+              accuracy: s.accuracy ?? 0,
+              timeTakenSeconds: s.timeTakenSeconds ?? 0,
+              prizeAmount: getPrizeForRank(rank),
+              prizePaid: Boolean(s.prizePaid),
+              isMe: Boolean(user && s.uid === user.uid)
+            };
+          });
+
+          if (user) {
+            const myIdx = ranked.findIndex(s => s.uid === user.uid);
+            if (myIdx !== -1) {
+              myRank = {
+                rank: myIdx + 1,
+                totalParticipants: ranked.length,
+                prizeAmount: getPrizeForRank(myIdx + 1)
+              };
+            }
+          }
+        }
+
+        return {
+          id: t.id,
+          title: t.title || 'Sunday Maha Test',
+          description: t.description || '',
+          startTime: t.startTime,
+          endTime: t.endTime,
+          startTimeMs: t.startTimeMs,
+          endTimeMs: t.endTimeMs,
+          durationMinutes: t.durationMinutes || 60,
+          language: t.language || 'hindi',
+          positiveMarks: typeof t.positiveMarks === 'number' ? t.positiveMarks : 1,
+          negativeMarks: typeof t.negativeMarks === 'number' ? t.negativeMarks : 0.25,
+          totalQuestions: Array.isArray(t.questions) ? t.questions.length : (t.totalQuestions || 0),
+          enrolledCount: t.enrolledCount || 0,
+          submittedCount: t.submittedCount || 0,
+          status,
+          isEnrolled,
+          hasSubmitted,
+          mySubmission,
+          myRank,
+          top10
+        };
+      })
+    );
+
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.json({
+      success: true,
+      serverTime: now,
+      tests: testsWithMeta
+    });
+  } catch (err) {
+    console.error('[Sunday Tests Current Error]:', err.message);
+    res.status(500).json({ error: 'Failed to load Sunday Maha Tests.' });
+  }
+});
+
+// POST /api/sunday-tests/:id/enroll - Enroll logged-in user into a Sunday Maha Test
+router.post('/:id/enroll', verifyFirebaseToken, async (req, res) => {
+  try {
+    const testId = req.params.id;
+    const uid = req.user.uid;
+    const now = Date.now();
+
+    const testRef = db.collection(COLLECTION).doc(testId);
+    const enrollRef = testRef.collection('enrollments').doc(uid);
+
+    let resultStatus = 'enrolled';
+    let enrolledCount = 0;
+
+    await db.runTransaction(async (transaction) => {
+      const [testSnap, enrollSnap] = await Promise.all([
+        transaction.get(testRef),
+        transaction.get(enrollRef)
+      ]);
+
+      if (!testSnap.exists) {
+        const notFound = new Error('Sunday Maha Test not found.');
+        notFound.statusCode = 404;
+        throw notFound;
+      }
+
+      const testData = testSnap.data() || {};
+      if (now >= (testData.endTimeMs || 0)) {
+        const endedErr = new Error('Enrollment closed because this Sunday Maha Test has already ended.');
+        endedErr.statusCode = 400;
+        throw endedErr;
+      }
+
+      enrolledCount = testData.enrolledCount || 0;
+
+      if (enrollSnap.exists) {
+        resultStatus = 'already_enrolled';
+        return;
+      }
+
+      let resolvedName = req.user.name || req.body?.displayName || '';
+      if (!resolvedName) {
+        try {
+          const userDoc = await transaction.get(db.collection('users').doc(uid));
+          if (userDoc.exists) {
+            resolvedName = userDoc.data()?.displayName || userDoc.data()?.name || '';
+          }
+        } catch (_) {}
+      }
+      if (!resolvedName) {
+        resolvedName = (req.user.email || 'Aspirant').split('@')[0];
+      }
+
+      transaction.set(enrollRef, {
+        uid,
+        displayName: String(resolvedName).trim().slice(0, 80) || 'Aspirant',
+        email: req.user.email || '',
+        enrolledAt: new Date(now).toISOString(),
+        enrolledAtMs: now
+      });
+
+      transaction.set(
+        testRef,
+        {
+          enrolledCount: admin.firestore.FieldValue.increment(1)
+        },
+        { merge: true }
+      );
+      enrolledCount += 1;
+    });
+
+    res.json({
+      success: true,
+      status: resultStatus,
+      enrolledCount
+    });
+  } catch (err) {
+    console.error('[Sunday Test Enroll Error]:', err.message);
+    res.status(err.statusCode || 500).json({ error: err.message || 'Failed to enroll in Sunday Maha Test.' });
+  }
+});
+
+// GET /api/sunday-tests/:id/questions - Fetch live test questions (no answers) for enrolled user
+router.get('/:id/questions', verifyFirebaseToken, async (req, res) => {
+  try {
+    const testId = req.params.id;
+    const uid = req.user.uid;
+    const now = Date.now();
+
+    const testRef = db.collection(COLLECTION).doc(testId);
+    const [testSnap, enrollSnap, subSnap] = await Promise.all([
+      testRef.get(),
+      testRef.collection('enrollments').doc(uid).get(),
+      testRef.collection('submissions').doc(uid).get()
+    ]);
+
+    if (!testSnap.exists) {
+      return res.status(404).json({ error: 'Sunday Maha Test not found.' });
+    }
+
+    const testData = testSnap.data() || {};
+    if (!enrollSnap.exists) {
+      return res.status(403).json({ error: 'Pehle Enroll karein tabhi live test start kar sakte hain.' });
+    }
+
+    if (subSnap.exists) {
+      return res.status(400).json({ error: 'Aap ye Sunday Maha Test pehle hi submit kar chuke hain.' });
+    }
+
+    const startMs = Number(testData.startTimeMs) || 0;
+    const endMs = Number(testData.endTimeMs) || 0;
+    if (now < startMs) {
+      return res.status(403).json({ error: 'Test abhi start nahi hua hai. Scheduled time ka wait karein.' });
+    }
+    if (now >= endMs) {
+      return res.status(403).json({ error: 'Test window samapt ho chuki hai.' });
+    }
+
+    const questions = Array.isArray(testData.questions)
+      ? testData.questions.map((q, idx) => sanitizeQuestionForLive(q, idx))
+      : [];
+
+    if (questions.length === 0) {
+      return res.status(400).json({ error: 'Is test me abhi koi questions available nahi hain.' });
+    }
+
+    const durationSec = (testData.durationMinutes || 60) * 60;
+    const windowRemainingSec = Math.max(1, Math.floor((endMs - now) / 1000));
+    const remainingSeconds = Math.min(durationSec, windowRemainingSec);
+
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.json({
+      success: true,
+      serverTime: now,
+      remainingSeconds,
+      test: {
+        id: testSnap.id,
+        title: testData.title || 'Sunday Maha Test',
+        durationMinutes: testData.durationMinutes || 60,
+        language: testData.language || 'hindi',
+        positiveMarks: typeof testData.positiveMarks === 'number' ? testData.positiveMarks : 1,
+        negativeMarks: typeof testData.negativeMarks === 'number' ? testData.negativeMarks : 0.25,
+        endTimeMs: endMs
+      },
+      questions
+    });
+  } catch (err) {
+    console.error('[Sunday Test Questions Error]:', err.message);
+    res.status(500).json({ error: 'Failed to load live test questions.' });
+  }
+});
+
+// POST /api/sunday-tests/:id/submit - Submit and grade Sunday Maha Test server-side
+router.post('/:id/submit', verifyFirebaseToken, async (req, res) => {
+  try {
+    const testId = req.params.id;
+    const uid = req.user.uid;
+    const now = Date.now();
+    const { answers, timeTakenSeconds } = req.body || {};
+
+    if (!Array.isArray(answers)) {
+      return res.status(400).json({ error: 'Answers array is required.' });
+    }
+
+    const testRef = db.collection(COLLECTION).doc(testId);
+    const enrollRef = testRef.collection('enrollments').doc(uid);
+    const subRef = testRef.collection('submissions').doc(uid);
+
+    let savedSubmission = null;
+
+    await db.runTransaction(async (transaction) => {
+      const [testSnap, enrollSnap, subSnap] = await Promise.all([
+        transaction.get(testRef),
+        transaction.get(enrollRef),
+        transaction.get(subRef)
+      ]);
+
+      if (!testSnap.exists) {
+        const err = new Error('Sunday Maha Test not found.');
+        err.statusCode = 404;
+        throw err;
+      }
+
+      if (!enrollSnap.exists) {
+        const err = new Error('You must enroll before submitting this test.');
+        err.statusCode = 403;
+        throw err;
+      }
+
+      if (subSnap.exists) {
+        const err = new Error('You have already submitted this Sunday Maha Test.');
+        err.statusCode = 400;
+        throw err;
+      }
+
+      const testData = testSnap.data() || {};
+      const startMs = Number(testData.startTimeMs) || 0;
+      const endMs = Number(testData.endTimeMs) || 0;
+
+      if (now < startMs) {
+        const err = new Error('Test has not started yet.');
+        err.statusCode = 400;
+        throw err;
+      }
+      // 2-minute grace period for auto-submit right at endTime
+      if (now > endMs + 2 * 60 * 1000) {
+        const err = new Error('Submission window has closed.');
+        err.statusCode = 400;
+        throw err;
+      }
+
+      const questions = Array.isArray(testData.questions) ? testData.questions : [];
+      const positiveMarks = typeof testData.positiveMarks === 'number' ? testData.positiveMarks : 1;
+      const negativeMarks = typeof testData.negativeMarks === 'number' ? testData.negativeMarks : 0.25;
+
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
+      const cleanedAnswers = questions.map((q, idx) => {
+        const ans = answers[idx];
+        if (typeof ans !== 'number' || ans < 0 || !Array.isArray(q.options) || ans >= q.options.length) {
+          skipped += 1;
+          return null;
+        }
+        if (ans === q.correctIndex) {
+          correct += 1;
+        } else {
+          wrong += 1;
+        }
+        return ans;
+      });
+
+      const rawScore = correct * positiveMarks - wrong * negativeMarks;
+      const score = Math.round(rawScore * 100) / 100;
+      const maxScore = Math.round(questions.length * positiveMarks * 100) / 100;
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const maxDurationSec = (testData.durationMinutes || 60) * 60;
+      const cleanTimeTaken = Math.min(maxDurationSec, Math.max(1, Math.round(Number(timeTakenSeconds) || 1)));
+
+      const enrollData = enrollSnap.data() || {};
+      const displayName = enrollData.displayName || req.user.name || (req.user.email || 'Aspirant').split('@')[0];
+
+      savedSubmission = {
+        uid,
+        displayName,
+        email: req.user.email || enrollData.email || '',
+        answers: cleanedAnswers,
+        correct,
+        wrong,
+        skipped,
+        score,
+        maxScore,
+        accuracy,
+        timeTakenSeconds: cleanTimeTaken,
+        submittedAt: new Date(now).toISOString(),
+        submittedAtMs: now,
+        prizePaid: false
+      };
+
+      transaction.set(subRef, savedSubmission);
+      transaction.set(
+        testRef,
+        {
+          submittedCount: admin.firestore.FieldValue.increment(1)
+        },
+        { merge: true }
+      );
+    });
+
+    res.json({
+      success: true,
+      submission: {
+        score: savedSubmission.score,
+        maxScore: savedSubmission.maxScore,
+        correct: savedSubmission.correct,
+        wrong: savedSubmission.wrong,
+        skipped: savedSubmission.skipped,
+        accuracy: savedSubmission.accuracy,
+        timeTakenSeconds: savedSubmission.timeTakenSeconds,
+        submittedAt: savedSubmission.submittedAt
+      }
+    });
+  } catch (err) {
+    console.error('[Sunday Test Submit Error]:', err.message);
+    res.status(err.statusCode || 500).json({ error: err.message || 'Failed to submit Sunday Maha Test.' });
+  }
+});
+
+// GET /api/sunday-tests/:id/leaderboard - Get Top 10 Ranking & Prizes after test ends
+router.get('/:id/leaderboard', async (req, res) => {
+  try {
+    const testId = req.params.id;
+    const user = await resolveOptionalUser(req);
+    const now = Date.now();
+
+    const testSnap = await db.collection(COLLECTION).doc(testId).get();
+    if (!testSnap.exists) {
+      return res.status(404).json({ error: 'Sunday Maha Test not found.' });
+    }
+
+    const testData = testSnap.data() || {};
+    const endMs = Number(testData.endTimeMs) || 0;
+    if (now < endMs) {
+      return res.json({
+        success: true,
+        locked: true,
+        endTimeMs: endMs,
+        serverTime: now,
+        top10: []
+      });
+    }
+
+    const subsSnap = await db.collection(COLLECTION).doc(testId).collection('submissions').get();
+    const allSubs = subsSnap.docs.map(d => ({ uid: d.id, ...d.data() }));
+    const ranked = sortSubmissionsForRanking(allSubs);
+
+    const top10 = ranked.slice(0, 10).map((s, idx) => {
+      const rank = idx + 1;
+      return {
+        rank,
+        displayName: s.displayName || 'Aspirant',
+        score: s.score ?? 0,
+        maxScore: s.maxScore ?? 0,
+        correct: s.correct ?? 0,
+        wrong: s.wrong ?? 0,
+        accuracy: s.accuracy ?? 0,
+        timeTakenSeconds: s.timeTakenSeconds ?? 0,
+        prizeAmount: getPrizeForRank(rank),
+        prizePaid: Boolean(s.prizePaid),
+        isMe: Boolean(user && s.uid === user.uid)
+      };
+    });
+
+    let myRank = null;
+    if (user) {
+      const myIdx = ranked.findIndex(s => s.uid === user.uid);
+      if (myIdx !== -1) {
+        myRank = {
+          rank: myIdx + 1,
+          totalParticipants: ranked.length,
+          prizeAmount: getPrizeForRank(myIdx + 1)
+        };
+      }
+    }
+
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.json({
+      success: true,
+      locked: false,
+      totalParticipants: ranked.length,
+      top10,
+      myRank,
+      serverTime: now
+    });
+  } catch (err) {
+    console.error('[Sunday Test Leaderboard Error]:', err.message);
+    res.status(500).json({ error: 'Failed to load Sunday Maha Test ranking.' });
+  }
+});
+
+// ── Admin Routes ──
+
+// GET /api/sunday-tests/admin/list - List all Sunday Maha Tests for Admin Panel
+router.get('/admin/list', verifyStaffOrAdmin('tests'), async (req, res) => {
+  try {
+    const now = Date.now();
+    const snapshot = await db.collection(COLLECTION).get();
+    const tests = snapshot.docs.map(doc => {
+      const d = doc.data() || {};
+      return {
+        id: doc.id,
+        title: d.title || 'Sunday Maha Test',
+        description: d.description || '',
+        startTime: d.startTime,
+        endTime: d.endTime,
+        startTimeMs: d.startTimeMs,
+        endTimeMs: d.endTimeMs,
+        durationMinutes: d.durationMinutes || 60,
+        language: d.language || 'hindi',
+        positiveMarks: typeof d.positiveMarks === 'number' ? d.positiveMarks : 1,
+        negativeMarks: typeof d.negativeMarks === 'number' ? d.negativeMarks : 0.25,
+        totalQuestions: Array.isArray(d.questions) ? d.questions.length : (d.totalQuestions || 0),
+        enrolledCount: d.enrolledCount || 0,
+        submittedCount: d.submittedCount || 0,
+        status: getTestStatus(d, now),
+        createdAt: d.createdAt,
+        updatedAt: d.updatedAt
+      };
+    });
+
+    tests.sort((a, b) => (b.startTimeMs || 0) - (a.startTimeMs || 0));
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.json({ success: true, tests, serverTime: now });
+  } catch (err) {
+    console.error('[Admin Sunday Tests List Error]:', err.message);
+    res.status(500).json({ error: 'Failed to load Sunday Maha Tests.' });
+  }
+});
+
+// GET /api/sunday-tests/admin/:id - Full details, questions, enrollments & ranked submissions for Admin
+router.get('/admin/:id', verifyStaffOrAdmin('tests'), async (req, res) => {
+  try {
+    const testId = req.params.id;
+    const testRef = db.collection(COLLECTION).doc(testId);
+    const [testSnap, enrollSnap, subSnap] = await Promise.all([
+      testRef.get(),
+      testRef.collection('enrollments').get(),
+      testRef.collection('submissions').get()
+    ]);
+
+    if (!testSnap.exists) {
+      return res.status(404).json({ error: 'Sunday Maha Test not found.' });
+    }
+
+    const data = testSnap.data() || {};
+    const enrollments = enrollSnap.docs.map(d => ({ uid: d.id, ...d.data() }))
+      .sort((a, b) => (b.enrolledAtMs || 0) - (a.enrolledAtMs || 0));
+
+    const rawSubs = subSnap.docs.map(d => ({ uid: d.id, ...d.data() }));
+    const rankedSubmissions = sortSubmissionsForRanking(rawSubs).map((s, idx) => {
+      const rank = idx + 1;
+      return {
+        rank,
+        uid: s.uid,
+        displayName: s.displayName || 'Aspirant',
+        email: s.email || '',
+        score: s.score ?? 0,
+        maxScore: s.maxScore ?? 0,
+        correct: s.correct ?? 0,
+        wrong: s.wrong ?? 0,
+        skipped: s.skipped ?? 0,
+        accuracy: s.accuracy ?? 0,
+        timeTakenSeconds: s.timeTakenSeconds ?? 0,
+        submittedAt: s.submittedAt || '',
+        prizeAmount: getPrizeForRank(rank),
+        prizePaid: Boolean(s.prizePaid)
+      };
+    });
+
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.json({
+      success: true,
+      test: {
+        id: testSnap.id,
+        ...data,
+        status: getTestStatus(data, Date.now())
+      },
+      enrollments,
+      rankedSubmissions
+    });
+  } catch (err) {
+    console.error('[Admin Sunday Test Detail Error]:', err.message);
+    res.status(500).json({ error: 'Failed to load Sunday Maha Test details.' });
+  }
+});
+
+// POST /api/sunday-tests/admin/save - Create or Update Sunday Maha Test
+router.post('/admin/save', verifyStaffOrAdmin('tests'), async (req, res) => {
+  try {
+    const {
+      id,
+      title,
+      description,
+      startTime,
+      durationMinutes,
+      language,
+      positiveMarks,
+      negativeMarks,
+      questions
+    } = req.body || {};
+
+    if (!title || !String(title).trim()) {
+      return res.status(400).json({ error: 'Test title is required.' });
+    }
+    if (!startTime) {
+      return res.status(400).json({ error: 'Test start date and time are required.' });
+    }
+
+    const parsedStartMs = new Date(startTime).getTime();
+    if (Number.isNaN(parsedStartMs)) {
+      return res.status(400).json({ error: 'Invalid start date/time.' });
+    }
+
+    const durMins = Math.min(Math.max(parseInt(durationMinutes, 10) || 60, 1), 360);
+    const parsedEndMs = parsedStartMs + durMins * 60 * 1000;
+
+    if (!Array.isArray(questions) || questions.length === 0) {
+      return res.status(400).json({ error: 'At least 1 question is required.' });
+    }
+
+    const testId = (id && String(id).trim()) || `smt_${Date.now()}`;
+    const testRef = db.collection(COLLECTION).doc(testId);
+    const existingSnap = id ? await testRef.get() : null;
+    const existingData = existingSnap && existingSnap.exists ? existingSnap.data() || {} : null;
+
+    const normalizedQuestions = questions.map((q, idx) => normalizeAdminQuestion(q, idx, testId));
+    for (let i = 0; i < normalizedQuestions.length; i++) {
+      if (!normalizedQuestions[i].question || normalizedQuestions[i].options.length < 2) {
+        return res.status(400).json({ error: `Question #${i + 1} must have text and at least 2 options.` });
+      }
+    }
+
+    const nowIso = new Date().toISOString();
+    const posMarks = typeof positiveMarks === 'number' && positiveMarks > 0 ? positiveMarks : (parseFloat(positiveMarks) || 1);
+    const negMarks = typeof negativeMarks === 'number' && negativeMarks >= 0 ? negativeMarks : Math.max(0, parseFloat(negativeMarks) || 0);
+
+    const payload = {
+      id: testId,
+      title: String(title).trim(),
+      description: String(description || '').trim(),
+      startTime: new Date(parsedStartMs).toISOString(),
+      endTime: new Date(parsedEndMs).toISOString(),
+      startTimeMs: parsedStartMs,
+      endTimeMs: parsedEndMs,
+      durationMinutes: durMins,
+      language: language === 'english' ? 'english' : 'hindi',
+      positiveMarks: posMarks,
+      negativeMarks: negMarks,
+      questions: normalizedQuestions,
+      totalQuestions: normalizedQuestions.length,
+      enrolledCount: existingData ? (existingData.enrolledCount || 0) : 0,
+      submittedCount: existingData ? (existingData.submittedCount || 0) : 0,
+      createdAt: existingData?.createdAt || nowIso,
+      updatedAt: nowIso
+    };
+
+    await testRef.set(payload, { merge: true });
+
+    res.json({
+      success: true,
+      test: {
+        ...payload,
+        status: getTestStatus(payload, Date.now())
+      }
+    });
+  } catch (err) {
+    console.error('[Admin Sunday Test Save Error]:', err.message);
+    res.status(500).json({ error: err.message || 'Failed to save Sunday Maha Test.' });
+  }
+});
+
+// PATCH /api/sunday-tests/admin/:id/prize-status - Mark prize payout status for a ranker
+router.patch('/admin/:id/prize-status', verifyStaffOrAdmin('tests'), async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { uid, prizePaid } = req.body || {};
+    if (!uid) {
+      return res.status(400).json({ error: 'uid is required.' });
+    }
+    await db
+      .collection(COLLECTION)
+      .doc(id)
+      .collection('submissions')
+      .doc(uid)
+      .set({ prizePaid: Boolean(prizePaid) }, { merge: true });
+    res.json({ success: true, uid, prizePaid: Boolean(prizePaid) });
+  } catch (err) {
+    console.error('[Admin Prize Status Error]:', err.message);
+    res.status(500).json({ error: 'Failed to update prize payout status.' });
+  }
+});
+
+// DELETE /api/sunday-tests/admin/:id - Delete a Sunday Maha Test
+router.delete('/admin/:id', verifyStaffOrAdmin('tests'), async (req, res) => {
+  try {
+    const { id } = req.params;
+    await db.collection(COLLECTION).doc(id).delete();
+    res.json({ success: true });
+  } catch (err) {
+    console.error('[Admin Sunday Test Delete Error]:', err.message);
+    res.status(500).json({ error: 'Failed to delete Sunday Maha Test.' });
+  }
+});
+
+module.exports = router;

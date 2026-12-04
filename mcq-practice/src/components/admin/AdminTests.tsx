@@ -8,6 +8,7 @@ import {
 import type { Exam } from '../syllabus/syllabusData';
 import { MarkdownRenderer } from '../MarkdownRenderer';
 import { getUniqueSubjectOptions, isTestMatchingExamSyllabus } from '../../utils/subjectUtils';
+import { AdminDailyQuizzes } from './AdminDailyQuizzes';
 
 const cleanPrefix = (str: string): string => {
   if (!str) return '';
@@ -309,7 +310,7 @@ export const AdminTests: React.FC<AdminTestsProps> = ({ currentUser, exams }) =>
   const [filterExamId, setFilterExamId] = useState<string>('all');
 
   // Creator state
-  const [creatorTab, setCreatorTab] = useState<'generate' | 'upload' | 'pool_upload' | 'pool_generate' | 'pool_monitor'>('upload');
+  const [creatorTab, setCreatorTab] = useState<'generate' | 'upload' | 'daily_quiz' | 'pool_upload' | 'pool_generate' | 'pool_monitor'>('upload');
   const [uploadJsonText, setUploadJsonText] = useState<string>('');
   const [uploadLoading, setUploadLoading] = useState<boolean>(false);
 
@@ -1872,7 +1873,17 @@ export const AdminTests: React.FC<AdminTestsProps> = ({ currentUser, exams }) =>
         
         {/* Generate & Upload Creator Panel */}
         <div className="w-full bg-bg-s2 border border-border p-5 rounded-xl shadow-md flex flex-col gap-4">
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-bg-s3 border border-border p-1.5 rounded-xl w-full mb-2 select-none">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 bg-bg-s3 border border-border p-1.5 rounded-xl w-full mb-2 select-none">
+            <button
+              type="button"
+              onClick={() => { setCreatorTab('daily_quiz'); setErrorMessage(''); setSuccessMessage(''); }}
+              className={`py-2 px-3 text-[10px] md:text-xs font-black uppercase rounded-lg cursor-pointer transition-all flex items-center justify-center gap-2 ${
+                creatorTab === 'daily_quiz' ? 'bg-saffron text-bg-s1 font-black shadow-md' : 'text-text-muted hover:text-text hover:bg-bg-s2/40'
+              }`}
+            >
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Daily Quizes</span>
+            </button>
             <button
               type="button"
               onClick={() => { setCreatorTab('generate'); setErrorMessage(''); setSuccessMessage(''); }}
@@ -1956,6 +1967,16 @@ export const AdminTests: React.FC<AdminTestsProps> = ({ currentUser, exams }) =>
             </div>
           ) : null}
 
+
+          {creatorTab === 'daily_quiz' && (
+            <AdminDailyQuizzes
+              currentUser={currentUser}
+              exams={exams}
+              onPreviewTest={handlePreviewTest}
+              onEditTest={handleEditClick}
+              onTestsChanged={fetchTestsList}
+            />
+          )}
 
           {creatorTab === 'generate' && (
             <form onSubmit={handleGenerateTest} className="flex flex-col gap-5 font-sans">

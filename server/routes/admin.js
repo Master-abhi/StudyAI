@@ -19,6 +19,7 @@ function invalidateTestsAndPoolCache() {
   invalidateCache('topic_tests_catalog');
   invalidateCache('admin_tests_meta');
   invalidateCache('pool_stats');
+  invalidateCache('daily_quizzes');
 }
 
 // Helper to sanitize data for Firestore (Firestore strictly forbids nested arrays like table rows: [['a','b'],['c','d']])
@@ -2314,6 +2315,7 @@ router.delete('/tests/:id', verifyStaffOrAdmin('tests'), async (req, res) => {
     const { id } = req.params;
     await db.collection('tests').doc(id).delete();
     invalidateTestsAndPoolCache();
+    invalidateCache(`test_detail_${id}`);
     console.log(`[Admin Test Delete] Deleted test ${id} ✅`);
 
     await logStaffActivity(req, 'delete_test', { testId: id });
@@ -2752,6 +2754,7 @@ router.put('/tests/:id', verifyStaffOrAdmin('tests'), async (req, res) => {
 
     // Invalidate tests cache so changes reflect immediately across app
     invalidateTestsAndPoolCache();
+    invalidateCache(`test_detail_${id}`);
 
     await logStaffActivity(req, 'edit_test', { testId: id, title: updatedTest.title, examName: resolvedExamName, subject: updatedTest.subject, mode: testMode, language: updatedTest.language });
 
@@ -2759,6 +2762,229 @@ router.put('/tests/:id', verifyStaffOrAdmin('tests'), async (req, res) => {
   } catch (err) {
     console.error('[Admin Update Test Error]:', err.message);
     res.status(500).json({ error: err.message || 'Failed to update test.' });
+  }
+});
+
+// ── Daily Quizes (Date-wise dedicated quizzes) ──
+
+function getTodayIstDateKey() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(new Date());
+}
+
+function formatDailyQuizDateLabel(dateStr) {
+  try {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC'
+    });
+  } catch {
+    return dateStr;
+  }
+}
+
+// GET /api/admin/daily-quizzes - List all date-wise Daily Quizes
+router.get('/daily-quizzes', verifyStaffOrAdmin('tests'), async (req, res) => {
+  try {
+    const snapshot = await db.collection('tests').where('isDailyQuiz', '==', true).get();
+    const list = snapshot.docs.map(doc => {
+      const d = doc.data() || {};
+      return {
+        id: d.id || doc.id,
+        title: d.title || '',
+        quizDate: d.quizDate || '',
+        examId: d.examId || 'all',
+        examIds: d.examIds || ['all'],
+        examName: d.examName || 'All Exams',
+        examNames: d.examNames || ['All Exams'],
+        subject: d.subject || 'Daily Quizes',
+        mode: d.mode || 'quiz',
+        language: d.language || 'hindi',
+        totalQuestions: Array.isArray(d.questions) ? d.questions.length : (d.totalQuestions || 0),
+        pattern: d.pattern,
+        createdAt: d.createdAt,
+        updatedAt: d.updatedAt
+      };
+    });
+
+    list.sort((a, b) => {
+      if (a.quizDate && b.quizDate && a.quizDate !== b.quizDate) {
+        return b.quizDate.localeCompare(a.quizDate);
+      }
+      const dateA = a.createdAt ? new Date(a.createdAt) : 0;
+      const dateB = b.createdAt ? new Date(b.createdAt) : 0;
+      return dateB - dateA;
+    });
+
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.json({ success: true, quizzes: list });
+  } catch (err) {
+    console.error('[Admin Daily Quizzes Fetch Error]:', err.message);
+    res.status(500).json({ error: 'Failed to load Daily Quizes.' });
+  }
+});
+
+// POST /api/admin/daily-quizzes - Create or append questions to a date-wise Daily Quiz
+router.post('/daily-quizzes', verifyStaffOrAdmin('tests'), async (req, res) => {
+  try {
+    const {
+      quizDate: rawDate,
+      title,
+      language,
+      durationMinutes,
+      examIds,
+      examNames,
+      questions,
+      appendToDate = true
+    } = req.body;
+
+    if (!Array.isArray(questions) || questions.length === 0) {
+      return res.status(400).json({ error: 'At least one question is required.' });
+    }
+
+    const validDateRe = /^\d{4}-\d{2}-\d{2}$/;
+    const quizDate = validDateRe.test(String(rawDate || '').trim())
+      ? String(rawDate).trim()
+      : getTodayIstDateKey();
+
+    const resolvedExamIds = Array.isArray(examIds) && examIds.length > 0 ? examIds : ['all'];
+    const resolvedExamNames = Array.isArray(examNames) && examNames.length > 0 ? examNames : ['All Exams'];
+    const primaryExamId = resolvedExamIds[0] || 'all';
+    const primaryExamName = resolvedExamNames[0] || 'All Exams';
+    const lang = language === 'english' ? 'english' : 'hindi';
+    const timestamp = new Date().toISOString();
+
+    let existingDoc = null;
+    if (appendToDate !== false) {
+      const existingSnap = await db.collection('tests').where('isDailyQuiz', '==', true).get();
+      existingDoc = existingSnap.docs.find(doc => (doc.data()?.quizDate || '') === quizDate) || null;
+    }
+
+    const targetTestId = existingDoc ? (existingDoc.data()?.id || existingDoc.id) : `dq_${quizDate}_${Date.now()}`;
+    const existingQuestions = existingDoc && Array.isArray(existingDoc.data()?.questions)
+      ? existingDoc.data().questions
+      : [];
+
+    const enrichedNewQuestions = questions.map((q, index) => {
+      const norm = normalizeQuestion(q);
+      const qId = norm.id && String(norm.id).trim()
+        ? String(norm.id).trim()
+        : `q_${targetTestId}_${existingQuestions.length + index}_${Date.now()}`;
+      return sanitizeForFirestore({
+        id: qId,
+        question: norm.question,
+        options: norm.options,
+        correctIndex: typeof norm.correctIndex === 'number' ? norm.correctIndex : 0,
+        explanation: norm.explanation || '',
+        subject: q.subject || 'Daily Quizes',
+        difficulty: q.difficulty || 'medium',
+        weightage: q.weightage || 'medium',
+        timestamp,
+        qType: norm.qType || 'standard',
+        assertion: q.assertion || '',
+        reason: q.reason || '',
+        columnI: norm.columnI || [],
+        columnII: norm.columnII || [],
+        statements: norm.statements || [],
+        statementLabels: norm.statementLabels || [],
+        topic: q.topic || `Daily Quiz (${quizDate})`,
+        quizDate
+      });
+    });
+
+    const combinedQuestions = existingDoc
+      ? [...existingQuestions, ...enrichedNewQuestions]
+      : enrichedNewQuestions;
+
+    const resolvedDuration = Math.max(1, parseInt(durationMinutes, 10) || (existingDoc?.data()?.pattern?.durationMinutes) || Math.max(5, combinedQuestions.length));
+    const cleanTitle = (typeof title === 'string' && title.trim())
+      ? title.trim()
+      : (existingDoc?.data()?.title || `Daily Quiz - ${formatDailyQuizDateLabel(quizDate)}`);
+
+    const testPattern = {
+      totalQuestions: combinedQuestions.length,
+      totalMarks: combinedQuestions.length,
+      durationMinutes: resolvedDuration,
+      markingScheme: '+1 for correct, 0 for incorrect'
+    };
+
+    const docPayload = {
+      id: targetTestId,
+      title: cleanTitle,
+      isDailyQuiz: true,
+      quizDate,
+      examId: primaryExamId,
+      examName: primaryExamName,
+      examIds: resolvedExamIds,
+      examNames: resolvedExamNames,
+      subject: 'Daily Quizes',
+      mode: 'quiz',
+      language: lang,
+      questions: combinedQuestions,
+      pattern: testPattern,
+      createdAt: existingDoc?.data()?.createdAt || timestamp,
+      updatedAt: timestamp
+    };
+
+    await db.collection('tests').doc(targetTestId).set(docPayload, { merge: true });
+
+    // Save newly added questions into questions collection
+    const batch = db.batch();
+    enrichedNewQuestions.forEach((q) => {
+      const qRef = db.collection('questions').doc(q.id);
+      batch.set(qRef, {
+        ...q,
+        examId: primaryExamId,
+        examName: primaryExamName,
+        examIds: resolvedExamIds,
+        examNames: resolvedExamNames,
+        testId: targetTestId,
+        mode: 'quiz',
+        language: lang,
+        isDailyQuiz: true,
+        quizDate
+      }, { merge: true });
+    });
+    await batch.commit();
+
+    invalidateTestsAndPoolCache();
+    invalidateCache(`test_detail_${targetTestId}`);
+
+    await logStaffActivity(req, existingDoc ? 'append_daily_quiz' : 'create_daily_quiz', {
+      testId: targetTestId,
+      quizDate,
+      addedQuestions: enrichedNewQuestions.length,
+      totalQuestions: combinedQuestions.length
+    });
+
+    res.json({
+      success: true,
+      merged: Boolean(existingDoc),
+      test: {
+        id: targetTestId,
+        title: cleanTitle,
+        quizDate,
+        subject: 'Daily Quizes',
+        mode: 'quiz',
+        language: lang,
+        totalQuestions: combinedQuestions.length,
+        addedCount: enrichedNewQuestions.length,
+        pattern: testPattern,
+        createdAt: docPayload.createdAt,
+        updatedAt: timestamp
+      }
+    });
+  } catch (err) {
+    console.error('[Admin Daily Quiz Save Error]:', err.message);
+    res.status(500).json({ error: err.message || 'Failed to save Daily Quiz.' });
   }
 });
 

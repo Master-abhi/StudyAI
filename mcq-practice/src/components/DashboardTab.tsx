@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Flame, BookOpen, ChevronRight, Trophy, Zap, Landmark, Home, Shield, Bot, Sparkles,
-  CheckCircle2, Circle, Award, Newspaper, RefreshCw, Target, Keyboard, Loader2
+  CheckCircle2, Circle, Award, Newspaper, RefreshCw, Target, Keyboard, Loader2, Crown
 } from 'lucide-react';
 import { ProgressRing } from './syllabus/ProgressRing';
 
@@ -52,6 +52,7 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
   const [showExamSelector, setShowExamSelector] = useState<boolean>(false);
   const [articles, setArticles] = useState<any[]>([]);
   const [loadingNews, setLoadingNews] = useState<boolean>(true);
+  const [sundayTestSummary, setSundayTestSummary] = useState<any>(null);
 
   const todayKey = new Date().toISOString().split('T')[0];
 
@@ -100,6 +101,32 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
     };
     fetchHomeNews();
   }, [currentUser]);
+
+  useEffect(() => {
+    let active = true;
+    const fetchSundaySummary = async () => {
+      try {
+        const headers: Record<string, string> = {};
+        if (currentUser && typeof currentUser.getIdToken === 'function') {
+          try {
+            const token = await currentUser.getIdToken();
+            if (token) headers['Authorization'] = `Bearer ${token}`;
+          } catch {}
+        }
+        const res = await fetch(getApiUrl('/api/sunday-tests/current'), { headers });
+        if (res.ok && active) {
+          const data = await res.json();
+          if (data && Array.isArray(data.tests) && data.tests.length > 0) {
+            setSundayTestSummary(data.tests[0]);
+          }
+        }
+      } catch {}
+    };
+    fetchSundaySummary();
+    return () => {
+      active = false;
+    };
+  }, [currentUser, getApiUrl]);
 
   const getExamIcon = (iconStr: string) => {
     switch (iconStr) {
@@ -283,6 +310,58 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
             <ChevronRight className="w-3.5 h-3.5" />
           </div>
         </button>
+
+        {/* 2.5 Sunday Maha Test Card (Below Exam Selector) */}
+        {tabVisibility?.sunday_test !== false && (
+          <button
+            type="button"
+            onClick={() => onNavigateToTab('sunday_test')}
+            className="w-full p-4 bg-gradient-to-r from-saffron/15 via-bg-s2 to-orange-500/10 hover:from-saffron/20 hover:to-orange-500/15 border border-saffron/45 rounded-xl flex items-center justify-between text-left shadow-md transition-all group cursor-pointer relative overflow-hidden active:scale-[0.99]"
+          >
+            <div className="absolute top-0 right-0 w-20 h-20 bg-saffron/15 rounded-full blur-2xl pointer-events-none" />
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-10 h-10 bg-saffron text-bg-s1 rounded-lg flex items-center justify-center shrink-0 shadow-sm relative">
+                <Crown className="w-5 h-5" />
+                {sundayTestSummary?.status === 'live' && (
+                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-greenL animate-ping" />
+                )}
+              </div>
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-[10px] font-black uppercase text-saffron tracking-wider">
+                    Sunday Maha Test
+                  </span>
+                  {sundayTestSummary?.status === 'live' ? (
+                    <span className="px-1.5 py-0.5 rounded bg-greenL/20 border border-greenL/40 text-greenL text-[8.5px] font-black uppercase">
+                      ● Live Now
+                    </span>
+                  ) : sundayTestSummary?.status === 'upcoming' ? (
+                    <span className="px-1.5 py-0.5 rounded bg-saffron/20 border border-saffron/40 text-saffron text-[8.5px] font-black uppercase">
+                      {sundayTestSummary.isEnrolled ? 'Enrolled ✓' : 'Enroll Open'}
+                    </span>
+                  ) : (
+                    <span className="px-1.5 py-0.5 rounded bg-saffron/15 border border-saffron/40 text-saffron text-[8.5px] font-black uppercase">
+                      Win ₹101/-
+                    </span>
+                  )}
+                </div>
+                <span className="text-xs sm:text-sm font-black text-text group-hover:text-saffron transition-colors truncate">
+                  {sundayTestSummary?.title || 'Weekly Sunday Maha Test & Top 10 Ranking'}
+                </span>
+                <span className="text-[10px] text-text-muted font-bold truncate">
+                  {sundayTestSummary?.status === 'ended'
+                    ? 'Result & Top 10 Ranking Out • 1st ₹101 • 2nd ₹51 • 3rd ₹21'
+                    : 'Prizes: 1st ₹101 • 2nd ₹51 • 3rd ₹21 • 4th-10th ₹11'}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1 text-[10px] font-black uppercase text-saffron shrink-0 group-hover:translate-x-0.5 transition-transform ml-2">
+              <span>{sundayTestSummary?.status === 'live' ? 'Join' : sundayTestSummary?.status === 'ended' ? 'Rank' : 'Open'}</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </div>
+          </button>
+        )}
 
         {/* 3. Interactive Daily Tasks Widget (Replaces Daily Quiz) */}
         <div className="p-5 bg-bg-s2 border border-border rounded-xl shadow-md flex flex-col gap-4 relative overflow-hidden">

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Crown } from 'lucide-react';
 import { 
   Sliders, Save, Loader2, CheckCircle, ShieldAlert, 
   Home, Trophy, MessageSquare, Newspaper, BookOpen, User, Eye, EyeOff,
@@ -22,6 +23,7 @@ export const AdminTabsConfig: React.FC<AdminTabsConfigProps> = ({ currentUser })
   const [visibility, setVisibility] = useState<Record<string, boolean>>({
     home: true,
     practice: true,
+    sunday_test: true,
     typing: true,
     chat: true,
     news: true,
@@ -164,6 +166,7 @@ export const AdminTabsConfig: React.FC<AdminTabsConfigProps> = ({ currentUser })
     // Main Navigation
     { id: 'home', label: 'Home', category: 'main', desc: 'Main student dashboard containing streak progress, target exam details, quick action shortcuts, and subject completion list cards.', icon: Home },
     { id: 'practice', label: 'Tests', category: 'main', desc: 'Interactive test sessions offering custom mock tests, daily speed quizzes, and previous year papers (PYQs).', icon: Trophy },
+    { id: 'sunday_test', label: 'Sunday Maha Test', category: 'main', desc: 'Weekly live Sunday Maha Test arena with user enrollment, live countdown, Top 10 ranking, and cash prizes.', icon: Crown },
     { id: 'typing', label: 'Typing Test', category: 'main', desc: 'Official live typing test arena for CG High Court, CPCT KrutiDev, Mangal & English speed tests with real-time WPM calculation.', icon: Keyboard },
     { id: 'chat', label: 'AI Guru', category: 'main', desc: 'The AI Tutor Chat Bot interface offering instant doubt clearing, spaced repetition recall questions, and study assistance.', icon: MessageSquare },
     { id: 'news', label: 'News & Alerts', category: 'main', desc: 'Bilingual news feeds summarizing state notifications and current affairs updates.', icon: Newspaper },

@@ -24,7 +24,7 @@ async function runDailySchedulerForUser(userId) {
     const userDoc = await db.collection('users').doc(userId).get();
     if (!userDoc.exists) return;
     const user = userDoc.data();
-    const activeExamId = user.selectedExam || 'cgpsc_sse';
+    const activeExamId = user.selectedExam || 'cgv_master';
     const streak = user.streak?.count || 0;
 
     // 2. Fetch Topic Mastery records
