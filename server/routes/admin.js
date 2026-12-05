@@ -6,7 +6,7 @@ const { verifyAdmin, verifyStaffOrAdmin } = require('../middleware/verifyFirebas
 const { extractTextFromPDF } = require('../services/syllabusParser');
 const { getActiveAI, setActiveAI, getGeminiConfig, updateAIConfig, generateTest, summarizeNews, translateAndSummarizeNews, generateNewsIntelligence } = require('../services/aiManager');
 const { fetchExamSyllabusContext } = require('../services/syllabusHelper');
-const { safeFirestoreQuery, invalidateCache } = require('../services/firestoreCache');
+const { safeFirestoreQuery, saveCache, invalidateCache } = require('../services/firestoreCache');
 const { setInMemoryNewsCache, getCachedNews, updateNewsCacheInFirestore } = require('../services/newsService');
 const newsRouter = require('./news');
 const { setInMemoryJobsCache, getCachedJobs, updateJobsCacheInFirestore } = require('../services/jobsService');
@@ -392,7 +392,6 @@ router.post('/config/ai', verifyAdmin, async (req, res) => {
 // GET /api/admin/config/branding - Retrieve website, app logo and app update configuration (publicly readable)
 router.get('/config/branding', async (req, res) => {
   try {
-    const doc = await db.collection('config').doc('branding').get();
     const defaultBranding = {
       websiteLogo: '',
       appLogo: '',
@@ -400,11 +399,19 @@ router.get('/config/branding', async (req, res) => {
       appUpdateUrl: '',
       appUpdateVersion: ''
     };
-    if (doc.exists) {
-      const data = doc.data();
-      return res.json({ success: true, ...defaultBranding, ...data });
-    }
-    return res.json({ success: true, ...defaultBranding });
+    const branding = await safeFirestoreQuery(
+      'admin_config_branding',
+      async () => {
+        const doc = await db.collection('config').doc('branding').get();
+        if (doc.exists) {
+          return { ...defaultBranding, ...(doc.data() || {}) };
+        }
+        return defaultBranding;
+      },
+      defaultBranding,
+      30 * 60 * 1000
+    );
+    return res.json({ success: true, ...defaultBranding, ...(branding || {}) });
   } catch (err) {
     console.error('[Admin Config Branding GET Error]:', err.message);
     res.status(500).json({ error: 'Failed to retrieve branding configuration' });
@@ -415,7 +422,7 @@ router.get('/config/branding', async (req, res) => {
 router.post('/config/branding', verifyAdmin, async (req, res) => {
   try {
     const { websiteLogo, appLogo, appUpdateAvailable, appUpdateUrl, appUpdateVersion } = req.body;
-    await db.collection('config').doc('branding').set({
+    const payload = {
       websiteLogo: websiteLogo || '',
       appLogo: appLogo || '',
       appUpdateAvailable: !!appUpdateAvailable,
@@ -423,7 +430,9 @@ router.post('/config/branding', verifyAdmin, async (req, res) => {
       appUpdateVersion: appUpdateVersion || '',
       updatedAt: new Date().toISOString(),
       updatedBy: req.user.uid
-    }, { merge: true });
+    };
+    await db.collection('config').doc('branding').set(payload, { merge: true });
+    saveCache('admin_config_branding', payload);
 
     await logStaffActivity(req, 'update_branding_config', { 
       websiteLogo, 
@@ -476,7 +485,6 @@ router.post('/config/branding/upload', verifyAdmin, logoUpload.single('logoFile'
 // GET /api/admin/config/tabs - Retrieve tab visibility settings (publicly readable)
 router.get('/config/tabs', async (req, res) => {
   try {
-    const doc = await db.collection('config').doc('tabs').get();
     const defaultVisibility = {
       home: true,
       practice: true,
@@ -490,12 +498,20 @@ router.get('/config/tabs', async (req, res) => {
       syllabus_strategy: true,
       practice_pyq: true
     };
-    if (doc.exists) {
-      const data = doc.data();
-      const visibility = { ...defaultVisibility, ...(data.visibility || {}) };
-      return res.json({ success: true, visibility });
-    }
-    return res.json({ success: true, visibility: defaultVisibility });
+    const visibility = await safeFirestoreQuery(
+      'admin_config_tabs',
+      async () => {
+        const doc = await db.collection('config').doc('tabs').get();
+        if (doc.exists) {
+          const data = doc.data() || {};
+          return { ...defaultVisibility, ...(data.visibility || {}) };
+        }
+        return defaultVisibility;
+      },
+      defaultVisibility,
+      30 * 60 * 1000
+    );
+    return res.json({ success: true, visibility: { ...defaultVisibility, ...(visibility || {}) } });
   } catch (err) {
     console.error('[Admin Config Tabs GET Error]:', err.message);
     res.status(500).json({ error: 'Failed to retrieve tab configuration' });
@@ -528,6 +544,7 @@ router.post('/config/tabs', verifyAdmin, async (req, res) => {
       visibility: updatedVisibility,
       updatedAt: new Date().toISOString()
     }, { merge: true });
+    saveCache('admin_config_tabs', updatedVisibility);
 
     await logStaffActivity(req, 'update_tabs_config', { visibility: updatedVisibility });
 
@@ -543,12 +560,20 @@ router.post('/config/tabs', verifyAdmin, async (req, res) => {
 // GET /api/admin/config/exams - Retrieve exam visibility settings (publicly readable)
 router.get('/config/exams', async (req, res) => {
   try {
-    const doc = await db.collection('config').doc('exams').get();
-    if (doc.exists) {
-      const data = doc.data();
-      return res.json({ success: true, visibility: data.visibility || {} });
-    }
-    return res.json({ success: true, visibility: {} });
+    const visibility = await safeFirestoreQuery(
+      'admin_config_exams',
+      async () => {
+        const doc = await db.collection('config').doc('exams').get();
+        if (doc.exists) {
+          const data = doc.data() || {};
+          return data.visibility || {};
+        }
+        return {};
+      },
+      {},
+      30 * 60 * 1000
+    );
+    return res.json({ success: true, visibility: visibility || {} });
   } catch (err) {
     console.error('[Admin Config Exams GET Error]:', err.message);
     res.status(500).json({ error: 'Failed to retrieve exam visibility configuration' });
@@ -567,6 +592,7 @@ router.post('/config/exams', verifyAdmin, async (req, res) => {
       visibility,
       updatedAt: new Date().toISOString()
     }, { merge: true });
+    saveCache('admin_config_exams', visibility);
 
     await logStaffActivity(req, 'update_exams_config', { visibility });
 

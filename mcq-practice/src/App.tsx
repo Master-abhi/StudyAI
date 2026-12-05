@@ -90,13 +90,18 @@ import { getCurrentDeviceInfo } from './utils/deviceSession';
 import { sendVisitorTrack, sendVisitorLeave } from './utils/visitorTracker';
 
 const TabFallback = () => (
-  <div className="flex flex-col items-center justify-center min-h-[260px] w-full py-8 gap-2.5 text-text-muted select-none">
+  <div className="flex flex-col items-center justify-center min-h-[340px] w-full py-12 gap-4 text-text-muted select-none">
     <div className="relative flex items-center justify-center">
-      <img src="/CG_GURU.png" alt="CG Guru" className="w-10 h-10 object-contain drop-shadow-sm" />
+      <div className="absolute inset-0 rounded-full bg-saffron/15 blur-xl scale-110 animate-pulse pointer-events-none" />
+      <img
+        src="/CG_GURU.png"
+        alt="CG Guru"
+        className="relative w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-md animate-pulse"
+      />
     </div>
     <div className="flex items-center gap-2 mt-1">
-      <div className="w-3.5 h-3.5 border-2 border-saffron border-t-transparent rounded-full animate-spin" />
-      <span className="text-[10px] font-black uppercase tracking-wider text-saffron">Loading...</span>
+      <div className="w-4 h-4 border-2 border-saffron border-t-transparent rounded-full animate-spin" />
+      <span className="text-[11px] font-black uppercase tracking-widest text-saffron">Loading...</span>
     </div>
   </div>
 );
@@ -1092,13 +1097,13 @@ export default function App() {
 
       setupFirestoreListener();
 
-      // 3. Periodic fallback check every 30 seconds (ensures fresh notifications even if realtime drops)
+      // 3. Periodic fallback check every 60 seconds ONLY when realtime listener is disconnected
       const pollInterval = setInterval(() => {
         if (!unsubscribeFirestore) {
           setupFirestoreListener();
+          fetchNotificationsApi();
         }
-        fetchNotificationsApi();
-      }, 30 * 1000);
+      }, 60 * 1000);
 
       return () => {
         clearInterval(pollInterval);
@@ -1304,10 +1309,10 @@ export default function App() {
       if (document.visibilityState === 'visible') {
         ping('heartbeat');
       }
-    }, 60 * 1000);
+    }, 180 * 1000);
 
     const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible' && Date.now() - lastVisitorPingAtRef.current >= 45 * 1000) {
+      if (document.visibilityState === 'visible' && Date.now() - lastVisitorPingAtRef.current >= 120 * 1000) {
         ping('heartbeat');
       }
     };
@@ -1326,9 +1331,13 @@ export default function App() {
     };
   }, []);
 
+  const lastTrackedUidRef = useRef<string | null>(null);
   useEffect(() => {
     if (!hasTrackedVisitRef.current) return;
-    if (Date.now() - lastVisitorPingAtRef.current < 5000 && !currentUser) return;
+    const uid = currentUser?.uid || null;
+    const uidChanged = uid !== lastTrackedUidRef.current;
+    if (!uidChanged && Date.now() - lastVisitorPingAtRef.current < 120 * 1000) return;
+    lastTrackedUidRef.current = uid;
     lastVisitorPingAtRef.current = Date.now();
     sendVisitorTrack({
       event: 'heartbeat',

@@ -1,1 +1,0 @@
-import{t as e}from"./AdminSyllabus-CDuarjfC.js";export default e();

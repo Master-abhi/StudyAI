@@ -3,6 +3,7 @@ const router = express.Router();
 const { admin, db } = require('../firebase-admin');
 const { verifyFirebaseToken } = require('../middleware/verifyFirebaseToken');
 const { sanitizeDocId } = require('../utils/planUtils');
+const { safeFirestoreQuery, invalidateCache } = require('../services/firestoreCache');
 
 // Import calculations engine
 const {
@@ -124,6 +125,7 @@ router.post('/log-event', async (req, res) => {
       masteryScore: newMastery,
       status
     });
+    invalidateCache(`dashboard_metrics_${userId}`);
 
     res.json({ success: true, masteryScore: newMastery, status });
   } catch (err) {
@@ -227,6 +229,7 @@ router.post('/log-mcq-attempt', async (req, res) => {
     }, { merge: true });
 
     await batch.commit();
+    invalidateCache(`dashboard_metrics_${userId}`);
 
     res.json({
       success: true,
@@ -310,6 +313,7 @@ router.post('/log-revision', async (req, res) => {
     }, { merge: true });
 
     await batch.commit();
+    invalidateCache(`dashboard_metrics_${userId}`);
 
     res.json({
       success: true,
@@ -330,66 +334,102 @@ router.get('/dashboard', async (req, res) => {
     const userId = req.user.uid;
     const selectedExamId = req.query.examId || 'cgv_master';
 
-    // 1. Fetch user data (streak, logs)
-    const userDoc = await db.collection('users').doc(userId).get();
-    const user = userDoc.exists ? userDoc.data() : {};
-    const streak = user.streak?.count || 0;
+    const fallbackDashboard = {
+      metrics: {
+        readinessScore: 0,
+        completionRate: 0,
+        averageMastery: 0,
+        averageAccuracy: 70,
+        revisionCoverage: 0,
+        consistencyIndex: 10,
+        completedCount: 0,
+        weakCount: 0,
+        totalTopics: selectedExamId === 'cgv_master' ? 385 : (selectedExamId === 'cgpsc_sse' ? 29 : 1),
+        weeklyMcqVolume: [0, 0, 0, 0, 0, 0, 0]
+      },
+      weeklyMcqVolume: [0, 0, 0, 0, 0, 0, 0],
+      predictions: predictExamOutcomes(0, selectedExamId, 50, 0, 70),
+      profileClassification: 'regular_learner',
+      dailyStudyPlan: null,
+      masteries: [],
+      spacedRepetitions: []
+    };
 
-    // 2. Fetch all topic masteries for this exam
-    const masterySnap = await db.collection('topic_mastery')
-      .where('userId', '==', userId)
-      .where('examId', '==', selectedExamId)
-      .get();
+    const dashboardData = await safeFirestoreQuery(
+      `dashboard_metrics_${userId}_${selectedExamId}`,
+      async () => {
+        // 1. Fetch user data (reusing user_data cache)
+        const user = await safeFirestoreQuery(
+          `user_data_${userId}`,
+          async () => {
+            const userDoc = await db.collection('users').doc(userId).get();
+            return userDoc.exists ? (userDoc.data() || {}) : {};
+          },
+          {},
+          2 * 60 * 1000
+        ) || {};
+        const streak = user.streak?.count || 0;
 
-    const masteries = masterySnap.docs.map(d => d.data());
+        // 2. Fetch all topic masteries for this exam
+        const masterySnap = await db.collection('topic_mastery')
+          .where('userId', '==', userId)
+          .where('examId', '==', selectedExamId)
+          .get();
 
-    // Merge historical progress from users collection to avoid missing completed topics
-    const historicalProgress = user.progress?.[selectedExamId] || {};
-    const masteryMap = {};
-    masteries.forEach(m => {
-      masteryMap[m.topicId] = m;
-    });
+        const masteries = masterySnap.docs.map(d => d.data());
 
-    Object.entries(historicalProgress).forEach(([topicId, completed]) => {
-      if (completed === true) {
-        if (!masteryMap[topicId]) {
-          const migratedMastery = {
-            userId,
-            examId: selectedExamId,
-            topicId,
-            status: 'Completed',
-            notesReadCount: 1,
-            videosWatchedCount: 1,
-            totalMcqsAttempted: 1,
-            accuracy: 80,
-            averageResponseTimeMs: 25000,
-            guessingAttemptsCount: 0,
-            masteryScore: 80,
-            lastUpdated: new Date().toISOString()
-          };
-          masteries.push(migratedMastery);
-          masteryMap[topicId] = migratedMastery;
-        } else {
-          const existing = masteryMap[topicId];
-          if (existing.status !== 'Completed' && existing.status !== 'Revised') {
-            existing.status = 'Completed';
-            existing.notesReadCount = Math.max(existing.notesReadCount || 0, 1);
-            existing.videosWatchedCount = Math.max(existing.videosWatchedCount || 0, 1);
-            existing.totalMcqsAttempted = Math.max(existing.totalMcqsAttempted || 0, 1);
-            existing.accuracy = Math.max(existing.accuracy || 0, 80);
-            existing.masteryScore = Math.max(existing.masteryScore || 0, 80);
+        // Merge historical progress from users collection to avoid missing completed topics
+        const historicalProgress = user.progress?.[selectedExamId] || {};
+        const masteryMap = {};
+        masteries.forEach(m => {
+          masteryMap[m.topicId] = m;
+        });
+
+        Object.entries(historicalProgress).forEach(([topicId, completed]) => {
+          if (completed === true) {
+            if (!masteryMap[topicId]) {
+              const migratedMastery = {
+                userId,
+                examId: selectedExamId,
+                topicId,
+                status: 'Completed',
+                notesReadCount: 1,
+                videosWatchedCount: 1,
+                totalMcqsAttempted: 1,
+                accuracy: 80,
+                averageResponseTimeMs: 25000,
+                guessingAttemptsCount: 0,
+                masteryScore: 80,
+                lastUpdated: new Date().toISOString()
+              };
+              masteries.push(migratedMastery);
+              masteryMap[topicId] = migratedMastery;
+            } else {
+              const existing = masteryMap[topicId];
+              if (existing.status !== 'Completed' && existing.status !== 'Revised') {
+                existing.status = 'Completed';
+                existing.notesReadCount = Math.max(existing.notesReadCount || 0, 1);
+                existing.videosWatchedCount = Math.max(existing.videosWatchedCount || 0, 1);
+                existing.totalMcqsAttempted = Math.max(existing.totalMcqsAttempted || 0, 1);
+                existing.accuracy = Math.max(existing.accuracy || 0, 80);
+                existing.masteryScore = Math.max(existing.masteryScore || 0, 80);
+              }
+            }
           }
-        }
-      }
-    });
+        });
 
-    // Fetch true total topics in the exam's syllabus (from Firestore 'syllabi' or default fallback)
-    let totalTopicsCount = 0;
-    try {
-      const syllabusDoc = await db.collection('syllabi').doc(selectedExamId).get();
-      if (syllabusDoc.exists) {
-        const syllabusData = syllabusDoc.data();
-        if (syllabusData.subjects && Array.isArray(syllabusData.subjects)) {
+        // Fetch true total topics in the exam's syllabus (cached for 60 min)
+        let totalTopicsCount = 0;
+        const syllabusData = await safeFirestoreQuery(
+          `syllabus_doc_${selectedExamId}`,
+          async () => {
+            const syllabusDoc = await db.collection('syllabi').doc(selectedExamId).get();
+            return syllabusDoc.exists ? (syllabusDoc.data() || null) : null;
+          },
+          null,
+          60 * 60 * 1000
+        );
+        if (syllabusData && syllabusData.subjects && Array.isArray(syllabusData.subjects)) {
           syllabusData.subjects.forEach(sub => {
             if (sub.chapters && Array.isArray(sub.chapters)) {
               sub.chapters.forEach(chap => {
@@ -402,131 +442,133 @@ router.get('/dashboard', async (req, res) => {
             }
           });
         }
-      }
-    } catch (e) {
-      console.warn('[Dashboard Metrics] Error querying syllabi collection:', e.message);
-    }
 
-    // Fallback default counts if not found in db
-    if (totalTopicsCount === 0) {
-      if (selectedExamId === 'cgpsc_sse') {
-        totalTopicsCount = 29;
-      } else if (selectedExamId === 'cgv_patwari') {
-        totalTopicsCount = 4;
-      } else if (selectedExamId === 'cgv_master') {
-        totalTopicsCount = 385;
-      } else if (selectedExamId === 'cg_police_si') {
-        totalTopicsCount = 1;
-      } else {
-        totalTopicsCount = Math.max(1, masteries.length); // fallback
-      }
-    }
-
-    const completedTopicsCount = masteries.filter(m => m.status === 'Completed' || m.status === 'Revised').length;
-    const weakTopicsCount = masteries.filter(m => m.status === 'Weak Area').length;
-    
-    let accuracySum = 0;
-    let accuracyCount = 0;
-    let masterySum = 0;
-
-    masteries.forEach(m => {
-      masterySum += m.masteryScore || 0;
-      if (m.accuracy && m.accuracy > 0) {
-        accuracySum += m.accuracy;
-        accuracyCount++;
-      }
-    });
-
-    const completionRate = totalTopicsCount > 0 ? (completedTopicsCount / totalTopicsCount) * 100 : 0;
-    const averageMastery = totalTopicsCount > 0 ? (masterySum / totalTopicsCount) : 0;
-    const averageAccuracy = accuracyCount > 0 ? (accuracySum / accuracyCount) : 70;
-
-    // Mock test average accuracy
-    const mockResults = (user.testResults || []).filter(r => r.exam === selectedExamId && r.mode === 'mock');
-    const mockAccuracy = mockResults.length > 0
-      ? Math.round(mockResults.reduce((sum, r) => sum + r.percent, 0) / mockResults.length)
-      : averageAccuracy;
-
-    // Revision coverage
-    const revSnap = await db.collection('spaced_repetition')
-      .where('userId', '==', userId)
-      .get();
-    const totalRevised = revSnap.docs.length;
-    const revisionCoverage = totalTopicsCount > 0 ? (totalRevised / totalTopicsCount) * 100 : 0;
-
-    // Consistency Index (streak based)
-    const consistencyIndex = Math.min(100, Math.max(10, streak * 10));
-
-    // Calculate overall readiness
-    const ERS = calculateExamReadiness(
-      completionRate,
-      averageMastery,
-      mockAccuracy,
-      consistencyIndex,
-      revisionCoverage
-    );
-
-    // Get predictions
-    const predictions = predictExamOutcomes(
-      ERS,
-      selectedExamId,
-      totalTopicsCount || 50,
-      completedTopicsCount,
-      averageAccuracy
-    );
-
-    // Calculate weekly MCQ volume (last 7 rolling calendar days, index 0 is 6 days ago, index 6 is today)
-    const weeklyMcqVolume = [0, 0, 0, 0, 0, 0, 0];
-    const daysMap = {};
-    for (let i = 0; i < 7; i++) {
-      const d = new Date();
-      d.setDate(d.getDate() - (6 - i));
-      const dateStr = d.toISOString().split('T')[0];
-      daysMap[dateStr] = i;
-    }
-
-    try {
-      const mcqSnap = await db.collection('mcq_attempts')
-        .where('userId', '==', userId)
-        .get();
-
-      mcqSnap.docs.forEach(doc => {
-        const data = doc.data();
-        if (!data.timestamp) return;
-        const attemptDate = data.timestamp.toDate ? data.timestamp.toDate() : new Date(data.timestamp);
-        const dateStr = attemptDate.toISOString().split('T')[0];
-        if (daysMap[dateStr] !== undefined) {
-          weeklyMcqVolume[daysMap[dateStr]]++;
+        // Fallback default counts if not found in db
+        if (totalTopicsCount === 0) {
+          if (selectedExamId === 'cgpsc_sse') {
+            totalTopicsCount = 29;
+          } else if (selectedExamId === 'cgv_patwari') {
+            totalTopicsCount = 4;
+          } else if (selectedExamId === 'cgv_master') {
+            totalTopicsCount = 385;
+          } else if (selectedExamId === 'cg_police_si') {
+            totalTopicsCount = 1;
+          } else {
+            totalTopicsCount = Math.max(1, masteries.length);
+          }
         }
-      });
-    } catch (e) {
-      console.error('[Dashboard Metrics] Weekly MCQ volume read error:', e.message);
-    }
 
-    // Profile Classification
-    const profileDoc = await db.collection('student_profiles').doc(userId).get();
-    const currentProfile = profileDoc.exists ? profileDoc.data() : {};
+        const completedTopicsCount = masteries.filter(m => m.status === 'Completed' || m.status === 'Revised').length;
+        const weakTopicsCount = masteries.filter(m => m.status === 'Weak Area').length;
+        
+        let accuracySum = 0;
+        let accuracyCount = 0;
+        let masterySum = 0;
 
-    res.json({
-      metrics: {
-        readinessScore: ERS,
-        completionRate: parseFloat(completionRate.toFixed(2)),
-        averageMastery: parseFloat(averageMastery.toFixed(2)),
-        averageAccuracy,
-        revisionCoverage: parseFloat(revisionCoverage.toFixed(2)),
-        consistencyIndex,
-        completedCount: completedTopicsCount,
-        weakCount: weakTopicsCount,
-        totalTopics: totalTopicsCount,
-        weeklyMcqVolume
+        masteries.forEach(m => {
+          masterySum += m.masteryScore || 0;
+          if (m.accuracy && m.accuracy > 0) {
+            accuracySum += m.accuracy;
+            accuracyCount++;
+          }
+        });
+
+        const completionRate = totalTopicsCount > 0 ? (completedTopicsCount / totalTopicsCount) * 100 : 0;
+        const averageMastery = totalTopicsCount > 0 ? (masterySum / totalTopicsCount) : 0;
+        const averageAccuracy = accuracyCount > 0 ? (accuracySum / accuracyCount) : 70;
+
+        // Mock test average accuracy
+        const mockResults = (user.testResults || []).filter(r => r.exam === selectedExamId && r.mode === 'mock');
+        const mockAccuracy = mockResults.length > 0
+          ? Math.round(mockResults.reduce((sum, r) => sum + r.percent, 0) / mockResults.length)
+          : averageAccuracy;
+
+        // Revision coverage
+        const revSnap = await db.collection('spaced_repetition')
+          .where('userId', '==', userId)
+          .get();
+        const totalRevised = revSnap.docs.length;
+        const revisionCoverage = totalTopicsCount > 0 ? (totalRevised / totalTopicsCount) * 100 : 0;
+
+        // Consistency Index (streak based)
+        const consistencyIndex = Math.min(100, Math.max(10, streak * 10));
+
+        // Calculate overall readiness
+        const ERS = calculateExamReadiness(
+          completionRate,
+          averageMastery,
+          mockAccuracy,
+          consistencyIndex,
+          revisionCoverage
+        );
+
+        // Get predictions
+        const predictions = predictExamOutcomes(
+          ERS,
+          selectedExamId,
+          totalTopicsCount || 50,
+          completedTopicsCount,
+          averageAccuracy
+        );
+
+        // Calculate weekly MCQ volume (last 7 rolling calendar days, index 0 is 6 days ago, index 6 is today)
+        const weeklyMcqVolume = [0, 0, 0, 0, 0, 0, 0];
+        const daysMap = {};
+        for (let i = 0; i < 7; i++) {
+          const d = new Date();
+          d.setDate(d.getDate() - (6 - i));
+          const dateStr = d.toISOString().split('T')[0];
+          daysMap[dateStr] = i;
+        }
+
+        try {
+          const mcqSnap = await db.collection('mcq_attempts')
+            .where('userId', '==', userId)
+            .get();
+
+          mcqSnap.docs.forEach(doc => {
+            const data = doc.data();
+            if (!data.timestamp) return;
+            const attemptDate = data.timestamp.toDate ? data.timestamp.toDate() : new Date(data.timestamp);
+            const dateStr = attemptDate.toISOString().split('T')[0];
+            if (daysMap[dateStr] !== undefined) {
+              weeklyMcqVolume[daysMap[dateStr]]++;
+            }
+          });
+        } catch (e) {
+          console.error('[Dashboard Metrics] Weekly MCQ volume read error:', e.message);
+        }
+
+        // Profile Classification
+        const profileDoc = await db.collection('student_profiles').doc(userId).get();
+        const currentProfile = profileDoc.exists ? profileDoc.data() : {};
+
+        return {
+          metrics: {
+            readinessScore: ERS,
+            completionRate: parseFloat(completionRate.toFixed(2)),
+            averageMastery: parseFloat(averageMastery.toFixed(2)),
+            averageAccuracy,
+            revisionCoverage: parseFloat(revisionCoverage.toFixed(2)),
+            consistencyIndex,
+            completedCount: completedTopicsCount,
+            weakCount: weakTopicsCount,
+            totalTopics: totalTopicsCount,
+            weeklyMcqVolume
+          },
+          weeklyMcqVolume,
+          predictions,
+          profileClassification: currentProfile.learningClassification || 'regular_learner',
+          dailyStudyPlan: currentProfile.dailyStudyPlan || null,
+          masteries,
+          spacedRepetitions: revSnap.docs.map(d => d.data())
+        };
       },
-      weeklyMcqVolume,
-      predictions,
-      profileClassification: currentProfile.learningClassification || 'regular_learner',
-      dailyStudyPlan: currentProfile.dailyStudyPlan || null,
-      masteries,
-      spacedRepetitions: revSnap.docs.map(d => d.data())
-    });
+      fallbackDashboard,
+      3 * 60 * 1000
+    );
+
+    res.json(dashboardData || fallbackDashboard);
   } catch (err) {
     console.error('[Dashboard Metrics Error]:', err.message);
     res.status(500).json({ error: 'Failed to retrieve progress dashboard' });

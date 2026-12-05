@@ -1,0 +1,1 @@
+import{L as e}from"./vendor-math-ulLQdcYW.js";import{s as t}from"./index-DiYnCOw_.js";var n=class extends t{show(t){return e(function*(){})()}hide(t){return e(function*(){})()}};export{n as SplashScreenWeb};

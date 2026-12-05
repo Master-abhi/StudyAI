@@ -1,0 +1,99 @@
+[
+  {
+    "subject": "Daily Quizes",
+    "count": 1,
+    "totalQuestions": 10,
+    "modes": [
+      "quiz"
+    ],
+    "isDailyQuizFolder": true
+  },
+  {
+    "subject": "Full Syllabus / All Subjects",
+    "count": 15,
+    "totalQuestions": 125,
+    "modes": [
+      "quiz"
+    ]
+  },
+  {
+    "subject": "General Knowledge",
+    "count": 15,
+    "totalQuestions": 125,
+    "modes": [
+      "quiz"
+    ]
+  },
+  {
+    "subject": "CG GK",
+    "count": 13,
+    "totalQuestions": 115,
+    "modes": [
+      "quiz"
+    ]
+  },
+  {
+    "subject": "Hindi Language",
+    "count": 13,
+    "totalQuestions": 115,
+    "modes": [
+      "quiz"
+    ]
+  },
+  {
+    "subject": "Aptitude & Maths",
+    "count": 13,
+    "totalQuestions": 115,
+    "modes": [
+      "quiz"
+    ]
+  },
+  {
+    "subject": "General Science",
+    "count": 13,
+    "totalQuestions": 115,
+    "modes": [
+      "quiz"
+    ]
+  },
+  {
+    "subject": "Reasoning",
+    "count": 12,
+    "totalQuestions": 110,
+    "modes": [
+      "quiz"
+    ]
+  },
+  {
+    "subject": "Computer Knowledge",
+    "count": 11,
+    "totalQuestions": 105,
+    "modes": [
+      "quiz"
+    ]
+  },
+  {
+    "subject": "Current Affairs",
+    "count": 10,
+    "totalQuestions": 100,
+    "modes": [
+      "quiz"
+    ]
+  },
+  {
+    "subject": "English Language",
+    "count": 10,
+    "totalQuestions": 100,
+    "modes": [
+      "quiz"
+    ]
+  },
+  {
+    "subject": "Indian History",
+    "count": 3,
+    "totalQuestions": 15,
+    "modes": [
+      "quiz"
+    ]
+  }
+]

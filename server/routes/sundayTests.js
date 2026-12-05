@@ -2,8 +2,46 @@ const express = require('express');
 const router = express.Router();
 const { admin, db, authAdmin } = require('../firebase-admin');
 const { verifyFirebaseToken, verifyStaffOrAdmin } = require('../middleware/verifyFirebaseToken');
+const { safeFirestoreQuery, invalidateCache } = require('../services/firestoreCache');
 
 const COLLECTION = 'sunday_maha_tests';
+
+async function getCachedRankedLeaderboard(testId) {
+  return safeFirestoreQuery(
+    `sunday_test_leaderboard_${testId}`,
+    async () => {
+      const subsSnap = await db.collection(COLLECTION).doc(testId).collection('submissions').get();
+      const allSubs = subsSnap.docs.map(d => ({ uid: d.id, ...d.data() }));
+      const ranked = sortSubmissionsForRanking(allSubs);
+      return ranked.map((s) => ({
+        uid: s.uid,
+        displayName: s.displayName || 'Aspirant',
+        score: s.score ?? 0,
+        maxScore: s.maxScore ?? 0,
+        correct: s.correct ?? 0,
+        wrong: s.wrong ?? 0,
+        accuracy: s.accuracy ?? 0,
+        timeTakenSeconds: s.timeTakenSeconds ?? 0,
+        prizePaid: Boolean(s.prizePaid)
+      }));
+    },
+    [],
+    15 * 60 * 1000
+  );
+}
+
+async function getCachedTestDoc(testId) {
+  return safeFirestoreQuery(
+    `sunday_test_doc_${testId}`,
+    async () => {
+      const testSnap = await db.collection(COLLECTION).doc(testId).get();
+      if (!testSnap.exists) return null;
+      return { id: testSnap.id, ...(testSnap.data() || {}) };
+    },
+    null,
+    5 * 60 * 1000
+  );
+}
 
 function getPrizeForRank(rank) {
   if (rank === 1) return 101;
@@ -91,11 +129,37 @@ router.get('/current', async (req, res) => {
     const user = await resolveOptionalUser(req);
     const now = Date.now();
 
-    const snapshot = await db.collection(COLLECTION).get();
-    const rawTests = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    const rawTests = await safeFirestoreQuery(
+      'sunday_tests_catalog',
+      async () => {
+        const snapshot = await db.collection(COLLECTION).get();
+        return snapshot.docs.map(doc => {
+          const d = doc.data() || {};
+          return {
+            id: doc.id,
+            title: d.title || 'Sunday Maha Test',
+            description: d.description || '',
+            startTime: d.startTime,
+            endTime: d.endTime,
+            startTimeMs: d.startTimeMs,
+            endTimeMs: d.endTimeMs,
+            durationMinutes: d.durationMinutes || 60,
+            language: d.language || 'hindi',
+            positiveMarks: typeof d.positiveMarks === 'number' ? d.positiveMarks : 1,
+            negativeMarks: typeof d.negativeMarks === 'number' ? d.negativeMarks : 0.25,
+            totalQuestions: Array.isArray(d.questions) ? d.questions.length : (d.totalQuestions || 0),
+            enrolledCount: d.enrolledCount || 0,
+            submittedCount: d.submittedCount || 0
+          };
+        });
+      },
+      [],
+      5 * 60 * 1000
+    );
 
+    const sortedTests = [...(Array.isArray(rawTests) ? rawTests : [])];
     // Sort: Live first, then upcoming (nearest first), then ended (newest first)
-    rawTests.sort((a, b) => {
+    sortedTests.sort((a, b) => {
       const sa = getTestStatus(a, now);
       const sb = getTestStatus(b, now);
       const order = { live: 0, upcoming: 1, ended: 2 };
@@ -105,7 +169,7 @@ router.get('/current', async (req, res) => {
     });
 
     const testsWithMeta = await Promise.all(
-      rawTests.map(async (t) => {
+      sortedTests.map(async (t) => {
         const status = getTestStatus(t, now);
         let isEnrolled = false;
         let hasSubmitted = false;
@@ -114,33 +178,45 @@ router.get('/current', async (req, res) => {
         let myRank = null;
 
         if (user) {
-          const [enrollSnap, subSnap] = await Promise.all([
-            db.collection(COLLECTION).doc(t.id).collection('enrollments').doc(user.uid).get(),
-            db.collection(COLLECTION).doc(t.id).collection('submissions').doc(user.uid).get()
-          ]);
-          isEnrolled = enrollSnap.exists;
-          if (subSnap.exists) {
-            hasSubmitted = true;
-            const sd = subSnap.data() || {};
-            mySubmission = {
-              score: sd.score || 0,
-              maxScore: sd.maxScore || 0,
-              correct: sd.correct || 0,
-              wrong: sd.wrong || 0,
-              skipped: sd.skipped || 0,
-              accuracy: sd.accuracy || 0,
-              timeTakenSeconds: sd.timeTakenSeconds || 0,
-              submittedAt: sd.submittedAt || ''
-            };
-          }
+          const userMeta = await safeFirestoreQuery(
+            `sunday_test_user_${t.id}_${user.uid}`,
+            async () => {
+              const [enrollSnap, subSnap] = await Promise.all([
+                db.collection(COLLECTION).doc(t.id).collection('enrollments').doc(user.uid).get(),
+                db.collection(COLLECTION).doc(t.id).collection('submissions').doc(user.uid).get()
+              ]);
+              let subData = null;
+              if (subSnap.exists) {
+                const sd = subSnap.data() || {};
+                subData = {
+                  score: sd.score || 0,
+                  maxScore: sd.maxScore || 0,
+                  correct: sd.correct || 0,
+                  wrong: sd.wrong || 0,
+                  skipped: sd.skipped || 0,
+                  accuracy: sd.accuracy || 0,
+                  timeTakenSeconds: sd.timeTakenSeconds || 0,
+                  submittedAt: sd.submittedAt || ''
+                };
+              }
+              return {
+                isEnrolled: enrollSnap.exists,
+                hasSubmitted: subSnap.exists,
+                mySubmission: subData
+              };
+            },
+            { isEnrolled: false, hasSubmitted: false, mySubmission: null },
+            2 * 60 * 1000
+          );
+          isEnrolled = Boolean(userMeta?.isEnrolled);
+          hasSubmitted = Boolean(userMeta?.hasSubmitted);
+          mySubmission = userMeta?.mySubmission || null;
         }
 
         if (status === 'ended') {
-          const subsSnap = await db.collection(COLLECTION).doc(t.id).collection('submissions').get();
-          const allSubs = subsSnap.docs.map(d => ({ uid: d.id, ...d.data() }));
-          const ranked = sortSubmissionsForRanking(allSubs);
+          const ranked = await getCachedRankedLeaderboard(t.id);
 
-          top10 = ranked.slice(0, 10).map((s, idx) => {
+          top10 = (Array.isArray(ranked) ? ranked : []).slice(0, 10).map((s, idx) => {
             const rank = idx + 1;
             return {
               rank,
@@ -157,7 +233,7 @@ router.get('/current', async (req, res) => {
             };
           });
 
-          if (user) {
+          if (user && Array.isArray(ranked)) {
             const myIdx = ranked.findIndex(s => s.uid === user.uid);
             if (myIdx !== -1) {
               myRank = {
@@ -276,6 +352,9 @@ router.post('/:id/enroll', verifyFirebaseToken, async (req, res) => {
       enrolledCount += 1;
     });
 
+    invalidateCache(`sunday_test_user_${testId}_${uid}`);
+    invalidateCache('sunday_tests_catalog');
+
     res.json({
       success: true,
       status: resultStatus,
@@ -295,17 +374,15 @@ router.get('/:id/questions', verifyFirebaseToken, async (req, res) => {
     const now = Date.now();
 
     const testRef = db.collection(COLLECTION).doc(testId);
-    const [testSnap, enrollSnap, subSnap] = await Promise.all([
-      testRef.get(),
+    const [testData, enrollSnap, subSnap] = await Promise.all([
+      getCachedTestDoc(testId),
       testRef.collection('enrollments').doc(uid).get(),
       testRef.collection('submissions').doc(uid).get()
     ]);
 
-    if (!testSnap.exists) {
+    if (!testData) {
       return res.status(404).json({ error: 'Sunday Maha Test not found.' });
     }
-
-    const testData = testSnap.data() || {};
     if (!enrollSnap.exists) {
       return res.status(403).json({ error: 'Pehle Enroll karein tabhi live test start kar sakte hain.' });
     }
@@ -341,7 +418,7 @@ router.get('/:id/questions', verifyFirebaseToken, async (req, res) => {
       serverTime: now,
       remainingSeconds,
       test: {
-        id: testSnap.id,
+        id: testData.id || testId,
         title: testData.title || 'Sunday Maha Test',
         durationMinutes: testData.durationMinutes || 60,
         language: testData.language || 'hindi',
@@ -475,6 +552,10 @@ router.post('/:id/submit', verifyFirebaseToken, async (req, res) => {
       );
     });
 
+    invalidateCache(`sunday_test_user_${testId}_${uid}`);
+    invalidateCache('sunday_tests_catalog');
+    invalidateCache(`sunday_test_leaderboard_${testId}`);
+
     res.json({
       success: true,
       submission: {
@@ -501,12 +582,11 @@ router.get('/:id/leaderboard', async (req, res) => {
     const user = await resolveOptionalUser(req);
     const now = Date.now();
 
-    const testSnap = await db.collection(COLLECTION).doc(testId).get();
-    if (!testSnap.exists) {
+    const testData = await getCachedTestDoc(testId);
+    if (!testData) {
       return res.status(404).json({ error: 'Sunday Maha Test not found.' });
     }
 
-    const testData = testSnap.data() || {};
     const endMs = Number(testData.endTimeMs) || 0;
     if (now < endMs) {
       return res.json({
@@ -518,9 +598,7 @@ router.get('/:id/leaderboard', async (req, res) => {
       });
     }
 
-    const subsSnap = await db.collection(COLLECTION).doc(testId).collection('submissions').get();
-    const allSubs = subsSnap.docs.map(d => ({ uid: d.id, ...d.data() }));
-    const ranked = sortSubmissionsForRanking(allSubs);
+    const ranked = await getCachedRankedLeaderboard(testId);
 
     const top10 = ranked.slice(0, 10).map((s, idx) => {
       const rank = idx + 1;
@@ -733,6 +811,8 @@ router.post('/admin/save', verifyStaffOrAdmin('tests'), async (req, res) => {
     };
 
     await testRef.set(payload, { merge: true });
+    invalidateCache('sunday_tests_catalog');
+    invalidateCache(`sunday_test_doc_${testId}`);
 
     res.json({
       success: true,
@@ -761,6 +841,7 @@ router.patch('/admin/:id/prize-status', verifyStaffOrAdmin('tests'), async (req,
       .collection('submissions')
       .doc(uid)
       .set({ prizePaid: Boolean(prizePaid) }, { merge: true });
+    invalidateCache(`sunday_test_leaderboard_${id}`);
     res.json({ success: true, uid, prizePaid: Boolean(prizePaid) });
   } catch (err) {
     console.error('[Admin Prize Status Error]:', err.message);
@@ -773,6 +854,9 @@ router.delete('/admin/:id', verifyStaffOrAdmin('tests'), async (req, res) => {
   try {
     const { id } = req.params;
     await db.collection(COLLECTION).doc(id).delete();
+    invalidateCache('sunday_tests_catalog');
+    invalidateCache(`sunday_test_doc_${id}`);
+    invalidateCache(`sunday_test_leaderboard_${id}`);
     res.json({ success: true });
   } catch (err) {
     console.error('[Admin Sunday Test Delete Error]:', err.message);

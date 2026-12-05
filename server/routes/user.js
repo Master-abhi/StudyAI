@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const multer = require('multer');
 const { admin, db, bucket } = require('../firebase-admin');
-const { safeFirestoreQuery } = require('../services/firestoreCache');
+const { safeFirestoreQuery, invalidateCache } = require('../services/firestoreCache');
 const { isUserPlanActive } = require('../utils/planUtils');
 
 const upload = multer({
@@ -437,6 +437,7 @@ router.post('/session/register', async (req, res) => {
       activeDevices,
       updatedAt: admin.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
+    invalidateCache(`user_data_${req.user.uid}`);
 
     console.log(`[Device Session Registered] User ${req.user.uid} registered on ${cleanType} (${cleanName}, ID: ${deviceId})`);
 
@@ -469,6 +470,7 @@ router.post('/session/logout', async (req, res) => {
     }
 
     await userDocRef.set({ activeDevices }, { merge: true });
+    invalidateCache(`user_data_${req.user.uid}`);
     res.json({ success: true });
   } catch (err) {
     console.error('[Device Session Logout Error]:', err.message);
@@ -478,15 +480,25 @@ router.post('/session/logout', async (req, res) => {
 
 router.get('/data', async (req, res) => {
   try {
-    const doc = await db.collection('users').doc(req.user.uid).get();
-    if (!doc.exists) {
-      return res.json({ selectedExam: 'cgv_master' });
-    }
-    const data = doc.data();
-    const isActive = isUserPlanActive(data);
+    const uid = req.user.uid;
+    const data = await safeFirestoreQuery(
+      `user_data_${uid}`,
+      async () => {
+        const doc = await db.collection('users').doc(uid).get();
+        if (!doc.exists) {
+          return { selectedExam: 'cgv_master' };
+        }
+        return doc.data() || { selectedExam: 'cgv_master' };
+      },
+      { selectedExam: 'cgv_master' },
+      2 * 60 * 1000
+    );
+
+    const safeData = data || { selectedExam: 'cgv_master' };
+    const isActive = isUserPlanActive(safeData);
     res.json({
-      ...data,
-      selectedExam: data.selectedExam || 'cgv_master',
+      ...safeData,
+      selectedExam: safeData.selectedExam || 'cgv_master',
       isPaid: isActive,
       plan: isActive ? 'paid' : 'free'
     });
@@ -590,6 +602,8 @@ router.post('/sync', async (req, res) => {
     }
 
     await db.collection('users').doc(req.user.uid).set(update, { merge: true });
+    invalidateCache(`user_data_${req.user.uid}`);
+    invalidateCache(`dashboard_metrics_${req.user.uid}`);
     res.json({ success: true });
   } catch (err) {
     console.error('[User Sync] Error:', err.message);
@@ -600,54 +614,51 @@ router.post('/sync', async (req, res) => {
 router.get('/ranking', async (req, res) => {
   try {
     const currentUid = req.user.uid;
-    const rankingData = await safeFirestoreQuery(`ranking_${currentUid}`, async () => {
-      const usersSnapshot = await db.collection('users').get();
-      const userScores = [];
-      let currentUserIncluded = false;
+    const rankingData = await safeFirestoreQuery(`ranking_user_${currentUid}`, async () => {
+      const [topLeaderboard, totalUsersCount, currentUserData] = await Promise.all([
+        safeFirestoreQuery('global_top_leaderboard_v1', async () => {
+          const topSnap = await db.collection('users').orderBy('points', 'desc').limit(10).get();
+          return topSnap.docs.map(doc => {
+            const data = doc.data() || {};
+            return {
+              uid: doc.id,
+              displayName: data.displayName || data.email?.split('@')[0] || 'Aspirant',
+              points: data.points !== undefined ? data.points : 0,
+              photoURL: data.photoURL || ''
+            };
+          });
+        }, [], 15 * 60 * 1000),
+        safeFirestoreQuery('global_users_count_v1', async () => {
+          const countSnap = await db.collection('users').count().get();
+          return Math.max(countSnap.data().count || 1, 1);
+        }, 1, 15 * 60 * 1000),
+        safeFirestoreQuery(`user_data_${currentUid}`, async () => {
+          const doc = await db.collection('users').doc(currentUid).get();
+          return doc.exists ? (doc.data() || {}) : {};
+        }, {}, 2 * 60 * 1000)
+      ]);
 
-      usersSnapshot.forEach(doc => {
-        const data = doc.data();
-        const points = data.points !== undefined ? data.points : 0;
-        const displayName = data.displayName || data.email?.split('@')[0] || 'Aspirant';
-        
-        if (doc.id === currentUid) {
-          currentUserIncluded = true;
-        }
+      const leaderboard = Array.isArray(topLeaderboard) ? topLeaderboard.slice(0, 5) : [];
+      const totalUsers = Math.max(Number(totalUsersCount) || 1, leaderboard.length || 1);
+      const topIdx = Array.isArray(topLeaderboard) ? topLeaderboard.findIndex(u => u.uid === currentUid) : -1;
 
-        userScores.push({
-          uid: doc.id,
-          displayName: displayName,
-          points: points,
-          photoURL: data.photoURL || ''
-        });
-      });
-
-      if (!currentUserIncluded) {
-        const displayName = req.user.name || req.user.email?.split('@')[0] || 'Aspirant';
-        userScores.push({
-          uid: currentUid,
-          displayName: displayName,
-          points: 0,
-          photoURL: ''
-        });
+      let rank = totalUsers;
+      if (topIdx !== -1) {
+        rank = topIdx + 1;
+      } else {
+        const userPoints = Number(currentUserData?.points) || 0;
+        const higherSnap = await db.collection('users').where('points', '>', userPoints).count().get();
+        rank = (higherSnap.data().count || 0) + 1;
       }
 
-      // Sort users by points descending
-      userScores.sort((a, b) => b.points - a.points);
-
-      // Find the rank of the current user
-      const userIndex = userScores.findIndex(u => u.uid === currentUid);
-      const rank = userIndex !== -1 ? userIndex + 1 : userScores.length + 1;
-      const totalUsers = Math.max(userScores.length, 1);
-
       return {
-        rank: rank,
-        totalUsers: totalUsers,
-        leaderboard: userScores.slice(0, 5),
+        rank,
+        totalUsers,
+        leaderboard,
         followersCount: 0,
         followingCount: 0
       };
-    }, { rank: 1, totalUsers: 1, leaderboard: [], followersCount: 0, followingCount: 0 });
+    }, { rank: 1, totalUsers: 1, leaderboard: [], followersCount: 0, followingCount: 0 }, 5 * 60 * 1000);
 
     res.json(rankingData);
   } catch (err) {
@@ -769,6 +780,7 @@ router.post('/upload-avatar', upload.single('avatar'), async (req, res) => {
       photoURL: url,
       updatedAt: admin.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
+    invalidateCache(`user_data_${req.user.uid}`);
 
     res.json({
       success: true,

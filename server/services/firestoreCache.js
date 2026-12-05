@@ -12,6 +12,26 @@ if (!fs.existsSync(cacheDir)) {
 }
 
 const memoryCache = new Map();
+let quotaCooldownUntil = 0;
+const QUOTA_COOLDOWN_MS = 60 * 1000; // 60-second cooldown after RESOURCE_EXHAUSTED
+
+function isQuotaExceededError(err) {
+  if (!err) return false;
+  const msg = String(err.message || '');
+  return err.code === 8 || msg.includes('RESOURCE_EXHAUSTED') || msg.includes('Quota exceeded');
+}
+
+function isQuotaCooldownActive() {
+  return Date.now() < quotaCooldownUntil;
+}
+
+function markQuotaExceeded(err) {
+  if (isQuotaExceededError(err)) {
+    quotaCooldownUntil = Date.now() + QUOTA_COOLDOWN_MS;
+    return true;
+  }
+  return false;
+}
 
 function saveCache(key, data) {
   try {
@@ -66,7 +86,13 @@ async function safeFirestoreQuery(key, queryFn, fallbackValue = null, ttlMs = 10
     }
   } catch (_) {}
 
-  // 3. Cache expired or missing: Execute live query
+  // 3. If Firestore quota was just exceeded, serve stale cache / fallback without hammering Firestore
+  if (isQuotaCooldownActive()) {
+    const stale = loadCache(key, fallbackValue);
+    return stale !== null ? stale : fallbackValue;
+  }
+
+  // 4. Cache expired or missing: Execute live query
   try {
     const result = await queryFn();
     if (result !== undefined && result !== null) {
@@ -74,9 +100,8 @@ async function safeFirestoreQuery(key, queryFn, fallbackValue = null, ttlMs = 10
     }
     return result;
   } catch (err) {
-    const isQuotaError = err.message && (err.message.includes('RESOURCE_EXHAUSTED') || err.message.includes('Quota exceeded') || err.code === 8);
-    if (isQuotaError) {
-      console.warn(`[Firestore Quota Shield] Quota exceeded for "${key}". Serving cached fallback.`);
+    if (markQuotaExceeded(err)) {
+      console.warn(`[Firestore Quota Shield] Quota exceeded for "${key}". Serving cached fallback for ${QUOTA_COOLDOWN_MS / 1000}s.`);
     } else {
       console.warn(`[Firestore Safe Query Error (${key})]:`, err.message);
     }
@@ -114,5 +139,8 @@ module.exports = {
   saveCache,
   loadCache,
   safeFirestoreQuery,
-  invalidateCache
+  invalidateCache,
+  isQuotaExceededError,
+  isQuotaCooldownActive,
+  markQuotaExceeded
 };

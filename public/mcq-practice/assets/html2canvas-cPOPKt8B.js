@@ -1,0 +1,1 @@
+import{t as e}from"./AdminSyllabus-C0ANtLSL.js";export default e();
