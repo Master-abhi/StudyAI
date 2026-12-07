@@ -1,0 +1,14 @@
+{
+  "isEnrolled": true,
+  "hasSubmitted": true,
+  "mySubmission": {
+    "score": 5,
+    "maxScore": 20,
+    "correct": 8,
+    "wrong": 12,
+    "skipped": 0,
+    "accuracy": 40,
+    "timeTakenSeconds": 180,
+    "submittedAt": "2026-12-06T07:33:07.881Z"
+  }
+}

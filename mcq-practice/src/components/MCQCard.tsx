@@ -50,7 +50,49 @@ export const stripStatements = (text: string): string => {
 };
 
 
-const resolveDisplayQuestion = (q: Question): Question => {
+const normalizeCardQType = (rawType?: string): Question['qType'] => {
+  const upper = String(rawType || 'standard').trim().toUpperCase();
+  if (!upper || upper === 'MCQ' || upper === 'STANDARD') return 'standard';
+  if (upper === 'ASSERTION_REASON' || upper === 'ASSERTION-REASON') return 'assertion_reason';
+  if (upper === 'MATCH_COLUMN' || upper === 'MATCH-COLUMN' || upper === 'MATCH') return 'match_column';
+  if (upper === 'ORDERING') return 'ordering';
+  if (upper === 'MULTI_STATEMENT' || upper === 'MULTI-STATEMENT' || upper === 'STATEMENTS') return 'multi_statement';
+  return upper.toLowerCase() as Question['qType'];
+};
+
+const extractTextArray = (arr: any): string[] => {
+  if (!Array.isArray(arr)) return [];
+  return arr
+    .map((item) => {
+      if (item && typeof item === 'object') {
+        return String(item.text ?? item.label ?? item.value ?? '').trim();
+      }
+      return String(item ?? '').trim();
+    })
+    .filter(Boolean);
+};
+
+const resolveDisplayQuestion = (rawQ: Question): Question => {
+  const anyQ = rawQ as any;
+  const colI = extractTextArray(Array.isArray(rawQ.columnI) && rawQ.columnI.length > 0 ? rawQ.columnI : anyQ.columnA);
+  const colII = extractTextArray(Array.isArray(rawQ.columnII) && rawQ.columnII.length > 0 ? rawQ.columnII : anyQ.columnB);
+  const rawStmtSrc = Array.isArray(anyQ.itemsToOrder) && anyQ.itemsToOrder.length > 0 ? anyQ.itemsToOrder : rawQ.statements;
+  const statements = extractTextArray(rawStmtSrc);
+  const statementLabels = Array.isArray(rawStmtSrc)
+    ? rawStmtSrc.map((item: any, idx: number) =>
+        item && typeof item === 'object' ? String(item.id ?? rawQ.statementLabels?.[idx] ?? '') : String(rawQ.statementLabels?.[idx] ?? '')
+      )
+    : rawQ.statementLabels;
+
+  const q: Question = {
+    ...rawQ,
+    qType: normalizeCardQType(rawQ.qType),
+    columnI: colI.length > 0 ? colI : rawQ.columnI,
+    columnII: colII.length > 0 ? colII : rawQ.columnII,
+    statements: statements.length > 0 ? statements : rawQ.statements,
+    statementLabels: statementLabels && statementLabels.some(Boolean) ? statementLabels : rawQ.statementLabels,
+  };
+
   const hasExplicitStructured =
     (q.assertion?.trim() && q.reason?.trim()) ||
     (q.columnI && q.columnI.length > 0 && q.columnII && q.columnII.length > 0) ||
@@ -64,7 +106,7 @@ const resolveDisplayQuestion = (q: Question): Question => {
 
   // Fallback parse for legacy saved Assertion-Reason questions whose metadata fields were stripped
   const arMatch = text.match(
-    /([\s\S]*?)(?:\*\*)?(?:कथन|Assertion)\s*(?:\[(?:As|A)\]|\((?:A|As)\))?\s*(?:\*\*)?\s*(?::|：)\s*(?:\*\*)?\s*([\s\S]+?)\n+(?:\*\*)?(?:कारण|Reason)\s*(?:\[R\]|\(R\))?\s*(?:\*\*)?\s*(?::|：)\s*(?:\*\*)?\s*([\s\S]+)/i
+    /([\s\S]*?)(?:\*\*)?(?:कथन|अभिकथन|Assertion)\s*(?:\[(?:As|A)\]|\((?:A|As|क)\))?\s*(?:\*\*)?\s*(?::|：)\s*(?:\*\*)?\s*([\s\S]+?)\n+(?:\*\*)?(?:कारण|Reason)\s*(?:\[R\]|\((?:R|ख)\))?\s*(?:\*\*)?\s*(?::|：)\s*(?:\*\*)?\s*([\s\S]+)/i
   );
   if (arMatch && arMatch[2]?.trim() && arMatch[3]?.trim()) {
     return {
@@ -194,20 +236,25 @@ export const MCQCard: React.FC<MCQCardProps> = ({
         {/* Action icons */}
         <div className="flex items-center gap-1 text-text-muted">
           <button
+            type="button"
             onClick={onToggleBookmark}
+            aria-label={isBookmarked ? 'Remove Bookmark' : 'Bookmark Question'}
+            aria-pressed={isBookmarked}
             className={`p-1.5 rounded-lg hover:bg-bg-s3 transition-colors cursor-pointer ${
               isBookmarked ? 'text-saffron' : 'hover:text-text'
             }`}
-            title="Bookmark Question"
+            title={isBookmarked ? 'Remove Bookmark' : 'Bookmark Question'}
           >
-            <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-saffron' : ''}`} />
+            <Bookmark aria-hidden="true" className={`w-4 h-4 ${isBookmarked ? 'fill-saffron' : ''}`} />
           </button>
           <button
+            type="button"
             onClick={onReport}
+            aria-label="Report Error or Query"
             className="p-1.5 rounded-lg hover:bg-bg-s3 hover:text-text transition-colors cursor-pointer"
             title="Report Error"
           >
-            <HelpCircle className="w-4 h-4" />
+            <HelpCircle aria-hidden="true" className="w-4 h-4" />
           </button>
         </div>
       </div>

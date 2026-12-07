@@ -9,6 +9,7 @@ interface ExamStrategyCardProps {
 
 export const ExamStrategyCard: React.FC<ExamStrategyCardProps> = ({ exam }) => {
   const isCgpsc = exam.id === 'cgpsc_sse';
+  const isCspdclDeo = exam.id === 'cspdcl_deo';
 
   // Strategic AI recommendations based on active exam
   const getCgpscRecommendations = () => [
@@ -45,7 +46,30 @@ export const ExamStrategyCard: React.FC<ExamStrategyCardProps> = ({ exam }) => {
     }
   ];
 
-  const strategyList = isCgpsc ? getCgpscRecommendations() : getVyapamRecommendations();
+  const getCspdclDeoRecommendations = () => [
+    {
+      title: '1. Highest Priority: Chhattisgarh GK (25 Marks)',
+      text: 'CG GK carries the single highest weightage (25/100 marks). Focus heavily on CG History, Geography, Tribes, Energy Resources, and State Schemes.'
+    },
+    {
+      title: '2. High Priority: General Hindi (20 Marks)',
+      text: 'General Hindi accounts for 20 marks. High-accuracy scoring areas include Sandhi, Samas, Tatsam-Tadbhav, Paryayvachi, Muhavare, and Vakya Shuddhi.'
+    },
+    {
+      title: '3. Medium Priority: Computer, Reasoning & Maths (15 Marks each)',
+      text: 'Together these three sections make 45 marks. Practice MS Office, OS & Internet basics, timed Arithmetic calculations, and Reasoning series/coding-decoding.'
+    },
+    {
+      title: '4. Low Priority: General English (10 Marks)',
+      text: 'Cover core grammar rules (Articles, Tenses, Voice, Narration), error spotting, and common synonyms/antonyms after securing your higher-weightage sections.'
+    }
+  ];
+
+  const strategyList = isCgpsc
+    ? getCgpscRecommendations()
+    : isCspdclDeo
+      ? getCspdclDeoRecommendations()
+      : getVyapamRecommendations();
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -73,7 +97,7 @@ export const ExamStrategyCard: React.FC<ExamStrategyCardProps> = ({ exam }) => {
             </thead>
             <tbody>
               {(Array.isArray(exam?.subjects) ? exam.subjects : []).map((sub) => {
-                const questionCount = Math.round(sub.weightage / 2);
+                const questionCount = exam?.totalMarks === 100 ? sub.weightage : Math.round(sub.weightage / 2);
                 const importanceColors = {
                   Highest: 'bg-redL/15 text-redL border-redL/30',
                   High: 'bg-saffron-dim text-saffron border-saffron-border/40',

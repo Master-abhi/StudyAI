@@ -1,0 +1,199 @@
+{
+  "metrics": {
+    "readinessScore": 15,
+    "completionRate": 0,
+    "averageMastery": 0,
+    "averageAccuracy": 70,
+    "revisionCoverage": 5.11,
+    "consistencyIndex": 10,
+    "completedCount": 0,
+    "weakCount": 0,
+    "totalTopics": 137,
+    "weeklyMcqVolume": [
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "weeklyMcqVolume": [
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+  ],
+  "predictions": {
+    "qualificationProbability": 0.23,
+    "predictedScore": 56,
+    "predictedRank": 41001,
+    "completionForecastDate": "2027-04-23T03:04:27.788Z"
+  },
+  "profileClassification": "practice_focused",
+  "dailyStudyPlan": {
+    "date": "2026-06-02",
+    "recommendations": [
+      {
+        "topicId": "adeo-cg-1",
+        "subjectId": "adeo-cg-gk",
+        "reason": "Highly weighted topic with frequent PYQ patterns. Start study.",
+        "priority": 5
+      }
+    ]
+  },
+  "masteries": [],
+  "spacedRepetitions": [
+    {
+      "easeFactor": 2.5,
+      "topicId": "cg_hist_1",
+      "forgettingProbability": 0.1,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cgv_master_sub_0",
+      "lastUpdated": {
+        "_seconds": 1789350830,
+        "_nanoseconds": 105000000
+      },
+      "nextRevisionDate": {
+        "_seconds": 1814669629,
+        "_nanoseconds": 615000000
+      },
+      "repetitionCount": 6,
+      "halfLifeHours": 7033,
+      "lastRevisionDate": {
+        "_seconds": 1789350830,
+        "_nanoseconds": 105000000
+      }
+    },
+    {
+      "easeFactor": 2.5,
+      "lastUpdated": {
+        "_seconds": 1785161388,
+        "_nanoseconds": 58000000
+      },
+      "nextRevisionDate": {
+        "_seconds": 1785420586,
+        "_nanoseconds": 522000000
+      },
+      "topicId": "cg_hist_2",
+      "repetitionCount": 1,
+      "halfLifeHours": 72,
+      "lastRevisionDate": {
+        "_seconds": 1785161388,
+        "_nanoseconds": 58000000
+      },
+      "forgettingProbability": 0.1,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cgv_master_sub_0"
+    },
+    {
+      "easeFactor": 2.5,
+      "lastUpdated": {
+        "_seconds": 1788676968,
+        "_nanoseconds": 326000000
+      },
+      "nextRevisionDate": {
+        "_seconds": 1788936166,
+        "_nanoseconds": 736000000
+      },
+      "topicId": "cg_hist_3",
+      "repetitionCount": 1,
+      "halfLifeHours": 72,
+      "lastRevisionDate": {
+        "_seconds": 1788676968,
+        "_nanoseconds": 326000000
+      },
+      "forgettingProbability": 0.1,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cgv_master_sub_0"
+    },
+    {
+      "easeFactor": 2.5,
+      "lastUpdated": {
+        "_seconds": 1785288348,
+        "_nanoseconds": 700000000
+      },
+      "nextRevisionDate": {
+        "_seconds": 1785547548,
+        "_nanoseconds": 782000000
+      },
+      "topicId": "cg_hist_4",
+      "repetitionCount": 1,
+      "halfLifeHours": 72,
+      "lastRevisionDate": {
+        "_seconds": 1785288348,
+        "_nanoseconds": 700000000
+      },
+      "forgettingProbability": 0.1,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cgv_master_sub_0"
+    },
+    {
+      "easeFactor": 2.5,
+      "lastUpdated": {
+        "_seconds": 1789122326,
+        "_nanoseconds": 560000000
+      },
+      "nextRevisionDate": {
+        "_seconds": 1789381526,
+        "_nanoseconds": 111000000
+      },
+      "topicId": "hin_sandhi_1",
+      "repetitionCount": 1,
+      "halfLifeHours": 72,
+      "lastRevisionDate": {
+        "_seconds": 1789122326,
+        "_nanoseconds": 560000000
+      },
+      "forgettingProbability": 0.1,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cgv_master_sub_5"
+    },
+    {
+      "easeFactor": 2.5,
+      "lastUpdated": {
+        "_seconds": 1789060678,
+        "_nanoseconds": 250000000
+      },
+      "nextRevisionDate": {
+        "_seconds": 1789319880,
+        "_nanoseconds": 358000000
+      },
+      "topicId": "ind_hist_1",
+      "repetitionCount": 1,
+      "halfLifeHours": 72,
+      "lastRevisionDate": {
+        "_seconds": 1789060678,
+        "_nanoseconds": 250000000
+      },
+      "forgettingProbability": 0.1,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cgv_master_sub_1"
+    },
+    {
+      "easeFactor": 2.5,
+      "lastUpdated": {
+        "_seconds": 1785288664,
+        "_nanoseconds": 137000000
+      },
+      "nextRevisionDate": {
+        "_seconds": 1785547864,
+        "_nanoseconds": 62000000
+      },
+      "topicId": "ind_mod_1",
+      "repetitionCount": 1,
+      "halfLifeHours": 72,
+      "lastRevisionDate": {
+        "_seconds": 1785288664,
+        "_nanoseconds": 137000000
+      },
+      "forgettingProbability": 0.1,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cgv_master_sub_1"
+    }
+  ]
+}

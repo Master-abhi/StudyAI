@@ -19,6 +19,25 @@
     "createdAt": "2026-12-04T16:34:14.151Z"
   },
   {
+    "id": "dq_2026-12-06_1796578294395",
+    "title": "Daily Quiz - 06 Dec 2026",
+    "examId": "all",
+    "examIds": [
+      "all"
+    ],
+    "examName": "All Exams",
+    "examNames": [
+      "All Exams"
+    ],
+    "subject": "Daily Quizes",
+    "mode": "quiz",
+    "language": "hindi",
+    "totalQuestions": 10,
+    "isDailyQuiz": true,
+    "quizDate": "2026-12-06",
+    "createdAt": "2026-12-06T17:31:34.069Z"
+  },
+  {
     "id": "pyq_cg_police_si_2021_1792718959649",
     "title": "CG Police Sub-Inspector (SI भर्ती परीक्षा) 2021",
     "examId": "cg_police_si",

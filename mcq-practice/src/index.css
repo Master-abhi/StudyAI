@@ -382,5 +382,15 @@ textarea::placeholder {
   max-width: 100%;
 }
 
+/* Native Modal Dialog Scroll Containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+
 
 

@@ -844,6 +844,18 @@ const mapOldExamToNew = (oldId: string, oldExam: any, masterMap: Map<string, any
   };
 };
 
+export const orderExamsList = (exams: Exam[]): Exam[] => {
+  const list = [...exams];
+  const deoIdx = list.findIndex(e => e.id === 'cspdcl_deo');
+  const masterIdx = list.findIndex(e => e.id === 'cgv_master');
+  if (deoIdx !== -1 && masterIdx !== -1) {
+    const [deoExam] = list.splice(deoIdx, 1);
+    const updatedMasterIdx = list.findIndex(e => e.id === 'cgv_master');
+    list.splice(updatedMasterIdx + 1, 0, deoExam);
+  }
+  return list;
+};
+
 const getDynamicExams = (): Exam[] => {
   const list: Exam[] = [];
   const cgpscData = (typeof window !== 'undefined' && (window as any).CGPSC_EXAM_DATA) || {};
@@ -860,7 +872,7 @@ const getDynamicExams = (): Exam[] => {
     }
   });
   
-  return list;
+  return orderExamsList(list);
 };
 
 export const EXAMS_DATA: Exam[] = (() => {

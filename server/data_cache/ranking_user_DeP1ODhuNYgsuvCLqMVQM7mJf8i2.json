@@ -1,0 +1,38 @@
+{
+  "rank": 3,
+  "totalUsers": 15,
+  "leaderboard": [
+    {
+      "uid": "qSO62CCE8Ff3YcdYtquWwAbrnOB2",
+      "displayName": "Abhishek sao",
+      "points": 1671.75,
+      "photoURL": ""
+    },
+    {
+      "uid": "nxsZuG3pGcUhiRuMjUbnuvmbGyJ2",
+      "displayName": "Sama",
+      "points": 841,
+      "photoURL": ""
+    },
+    {
+      "uid": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "displayName": "Abhishek",
+      "points": 498,
+      "photoURL": ""
+    },
+    {
+      "uid": "A58mGaE0fCc1Xj6T9GhFOO9hDIg2",
+      "displayName": "Jitendra",
+      "points": 9,
+      "photoURL": ""
+    },
+    {
+      "uid": "tqgSvpYVUtPiKpDJPAgYoTtixC83",
+      "displayName": "SAURABH BHARDWAJ",
+      "points": 6,
+      "photoURL": ""
+    }
+  ],
+  "followersCount": 0,
+  "followingCount": 0
+}

@@ -161,8 +161,8 @@ function predictExamOutcomes(readinessScore, selectedExamId, totalTopicsCount, c
   if (accuracy > 75) qualProb += 0.05;
   qualProb = Math.min(0.99, Math.max(0.01, qualProb));
 
-  // 2. Expected Score (e.g. out of 200 marks)
-  const maxScore = selectedExamId === 'cgpsc_sse' ? 200 : 150;
+  // 2. Expected Score (e.g. out of 200 marks for CGPSC SSE, 100 for CSPDCL DEO, 150 default)
+  const maxScore = selectedExamId === 'cgpsc_sse' ? 200 : (selectedExamId === 'cspdcl_deo' ? 100 : 150);
   let expScore = maxScore * (accuracy / 100) * (0.8 + 0.2 * (completedTopicsCount / totalTopicsCount));
   expScore = Math.min(maxScore, Math.max(0, Math.round(expScore)));
 

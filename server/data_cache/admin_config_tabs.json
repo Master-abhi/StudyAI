@@ -1,0 +1,16 @@
+{
+  "home": true,
+  "practice": true,
+  "chat": true,
+  "news": true,
+  "syllabus": true,
+  "profile": true,
+  "syllabus_ai_planner": false,
+  "syllabus_revision": false,
+  "syllabus_analytics": false,
+  "syllabus_strategy": false,
+  "practice_pyq": true,
+  "typing": true,
+  "receipt": false,
+  "jobs": false
+}

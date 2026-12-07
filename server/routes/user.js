@@ -4,6 +4,7 @@ const multer = require('multer');
 const { admin, db, bucket } = require('../firebase-admin');
 const { safeFirestoreQuery, invalidateCache } = require('../services/firestoreCache');
 const { isUserPlanActive } = require('../utils/planUtils');
+const { getCachedAuthUidList } = require('../services/userDirectory');
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -604,6 +605,10 @@ router.post('/sync', async (req, res) => {
     await db.collection('users').doc(req.user.uid).set(update, { merge: true });
     invalidateCache(`user_data_${req.user.uid}`);
     invalidateCache(`dashboard_metrics_${req.user.uid}`);
+    if (update.points !== undefined || update.displayName !== undefined || update.photoURL !== undefined) {
+      invalidateCache('global_top_leaderboard_v1');
+      invalidateCache(`ranking_user_${req.user.uid}`);
+    }
     res.json({ success: true });
   } catch (err) {
     console.error('[User Sync] Error:', err.message);
@@ -615,23 +620,38 @@ router.get('/ranking', async (req, res) => {
   try {
     const currentUid = req.user.uid;
     const rankingData = await safeFirestoreQuery(`ranking_user_${currentUid}`, async () => {
+      let authUidList = await getCachedAuthUidList();
+      if (Array.isArray(authUidList) && authUidList.length > 0 && !authUidList.includes(currentUid)) {
+        invalidateCache('global_auth_uid_list_v1');
+        invalidateCache('admin_dashboard_stats');
+        invalidateCache('global_top_leaderboard_v1');
+        authUidList = await getCachedAuthUidList();
+      }
+      const hasAuthSet = Array.isArray(authUidList) && authUidList.length > 0;
+      const authUidSet = hasAuthSet ? new Set(authUidList) : null;
+
       const [topLeaderboard, totalUsersCount, currentUserData] = await Promise.all([
         safeFirestoreQuery('global_top_leaderboard_v1', async () => {
-          const topSnap = await db.collection('users').orderBy('points', 'desc').limit(10).get();
-          return topSnap.docs.map(doc => {
-            const data = doc.data() || {};
-            return {
-              uid: doc.id,
-              displayName: data.displayName || data.email?.split('@')[0] || 'Aspirant',
-              points: data.points !== undefined ? data.points : 0,
-              photoURL: data.photoURL || ''
-            };
-          });
+          const topSnap = await db.collection('users').orderBy('points', 'desc').limit(30).get();
+          return topSnap.docs
+            .filter(doc => !authUidSet || authUidSet.has(doc.id))
+            .slice(0, 10)
+            .map(doc => {
+              const data = doc.data() || {};
+              return {
+                uid: doc.id,
+                displayName: data.displayName || data.email?.split('@')[0] || 'Aspirant',
+                points: data.points !== undefined ? data.points : 0,
+                photoURL: data.photoURL || ''
+              };
+            });
         }, [], 15 * 60 * 1000),
-        safeFirestoreQuery('global_users_count_v1', async () => {
-          const countSnap = await db.collection('users').count().get();
-          return Math.max(countSnap.data().count || 1, 1);
-        }, 1, 15 * 60 * 1000),
+        authUidSet
+          ? Promise.resolve(Math.max(authUidSet.size, 1))
+          : safeFirestoreQuery('global_users_count_v1', async () => {
+              const countSnap = await db.collection('users').count().get();
+              return Math.max(countSnap.data().count || 1, 1);
+            }, 1, 15 * 60 * 1000),
         safeFirestoreQuery(`user_data_${currentUid}`, async () => {
           const doc = await db.collection('users').doc(currentUid).get();
           return doc.exists ? (doc.data() || {}) : {};
@@ -647,8 +667,14 @@ router.get('/ranking', async (req, res) => {
         rank = topIdx + 1;
       } else {
         const userPoints = Number(currentUserData?.points) || 0;
-        const higherSnap = await db.collection('users').where('points', '>', userPoints).count().get();
-        rank = (higherSnap.data().count || 0) + 1;
+        if (authUidSet) {
+          const higherSnap = await db.collection('users').where('points', '>', userPoints).select('points').get();
+          const higherCount = higherSnap.docs.filter(doc => authUidSet.has(doc.id)).length;
+          rank = Math.min(higherCount + 1, totalUsers);
+        } else {
+          const higherSnap = await db.collection('users').where('points', '>', userPoints).count().get();
+          rank = Math.min((higherSnap.data().count || 0) + 1, totalUsers);
+        }
       }
 
       return {

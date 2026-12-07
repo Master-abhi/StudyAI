@@ -1,0 +1,18 @@
+[
+  {
+    "id": "smt_1796572135623",
+    "title": "Sunday Maha Test",
+    "description": "",
+    "startTime": "2026-12-13T04:30:00.000Z",
+    "endTime": "2026-12-13T04:40:00.000Z",
+    "startTimeMs": 1797136200000,
+    "endTimeMs": 1797136800000,
+    "durationMinutes": 10,
+    "language": "hindi",
+    "positiveMarks": 1,
+    "negativeMarks": 0.25,
+    "totalQuestions": 20,
+    "enrolledCount": 0,
+    "submittedCount": 0
+  }
+]

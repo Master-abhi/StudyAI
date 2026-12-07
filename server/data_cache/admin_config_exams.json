@@ -1,0 +1,22 @@
+{
+  "cg_tet": true,
+  "cgpsc_sse": false,
+  "cgv_health": false,
+  "cgv_accountant": false,
+  "cgv_steno_deo": false,
+  "cgv_sub_eng": false,
+  "cgv_lab_tech": false,
+  "cgv_master": true,
+  "adeo": true,
+  "cgv_forest": true,
+  "cgv_patwari": true,
+  "cg_police_si": true,
+  "cgv_food": true,
+  "transport_constable": true,
+  "cgv_naib": true,
+  "cgv_police": true,
+  "mandi_nirikshak": true,
+  "cg_constable": true,
+  "excise_constable": true,
+  "cgv_teacher": true
+}

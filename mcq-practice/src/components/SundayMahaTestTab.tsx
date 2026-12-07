@@ -79,6 +79,9 @@ interface SundayMahaTestTabProps {
   onOpenAuth: () => void;
   onLiveTestModeChange?: (isLiveRunning: boolean) => void;
   onGoBack?: () => void;
+  bookmarkedQuestions?: Question[];
+  onToggleBookmark?: (question: Question) => void;
+  onReportQuestion?: (question: Question) => void;
 }
 
 function formatCountdown(ms: number): string {
@@ -122,7 +125,10 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
   currentUser,
   onOpenAuth,
   onLiveTestModeChange,
-  onGoBack
+  onGoBack,
+  bookmarkedQuestions = [],
+  onToggleBookmark,
+  onReportQuestion
 }) => {
   const [tests, setTests] = useState<SundayTestItem[]>([]);
   const [selectedTestId, setSelectedTestId] = useState<string>('');
@@ -140,6 +146,8 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
     title: string;
     questions: Question[];
     durationSec: number;
+    startedAtMs: number;
+    deadlineMs: number;
     endTimeMs: number;
     positiveMarks: number;
     negativeMarks: number;
@@ -151,9 +159,13 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
   const [elapsedSec, setElapsedSec] = useState<number>(0);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [showPaletteModal, setShowPaletteModal] = useState<boolean>(false);
+  const [submitNotice, setSubmitNotice] = useState<string>('');
   const autoSubmittedRef = useRef<boolean>(false);
+  const submitLockRef = useRef<boolean>(false);
+  const confirmDialogRef = useRef<HTMLDialogElement | null>(null);
+  const exitDialogRef = useRef<HTMLDialogElement | null>(null);
 
-  const loadTests = useCallback(async (isSilent = false) => {
+  const loadTests = useCallback(async (isSilent = false, forceFresh = false) => {
     if (!isSilent) setRefreshing(true);
     setError('');
     try {
@@ -165,7 +177,8 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
         } catch {}
       }
 
-      const res = await fetch(getApiUrl('/api/sunday-tests/current'), { headers });
+      const url = getApiUrl(`/api/sunday-tests/current${forceFresh ? '?fresh=1' : ''}`);
+      const res = await fetch(url, { headers });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Failed to load Sunday Maha Tests.');
@@ -292,16 +305,23 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
       } catch {}
 
       autoSubmittedRef.current = false;
+      submitLockRef.current = false;
+      setSubmitNotice('');
+      const initialDurationSec = data.remainingSeconds || test.durationMinutes * 60;
+      const startedAtMs = Date.now();
+      const deadlineMs = startedAtMs + initialDurationSec * 1000;
       setAnswers(initialAnswers);
       setMarkedForReview(Array(qs.length).fill(false));
       setCurrentIdx(0);
-      setRemainingSec(data.remainingSeconds || test.durationMinutes * 60);
+      setRemainingSec(initialDurationSec);
       setElapsedSec(0);
       setLiveSession({
         testId: test.id,
         title: data.test?.title || test.title,
         questions: qs,
-        durationSec: data.remainingSeconds || test.durationMinutes * 60,
+        durationSec: initialDurationSec,
+        startedAtMs,
+        deadlineMs,
         endTimeMs: data.test?.endTimeMs || test.endTimeMs,
         positiveMarks: data.test?.positiveMarks ?? test.positiveMarks,
         negativeMarks: data.test?.negativeMarks ?? test.negativeMarks
@@ -313,17 +333,32 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
     }
   };
 
-  const submitLiveTest = useCallback(async (isAuto = false) => {
-    if (!liveSession || !currentUser || submitting) return;
-    if (!isAuto && !window.confirm('Kya aap apna Sunday Maha Test submit karna chahte hain? Ek baar submit karne ke baad dubara attempt nahi kar payenge.')) {
-      return;
+  const exitLiveTestRunner = useCallback((clearDraft = false) => {
+    if (confirmDialogRef.current?.open) confirmDialogRef.current.close();
+    if (exitDialogRef.current?.open) exitDialogRef.current.close();
+    if (clearDraft && liveSession && currentUser) {
+      try {
+        sessionStorage.removeItem(`cg_smt_draft_${liveSession.testId}_${currentUser.uid}`);
+      } catch {}
     }
+    setLiveSession(null);
+    setShowPaletteModal(false);
+    setError('');
+  }, [liveSession, currentUser]);
+
+  const submitLiveTest = useCallback(async (_isAuto = false) => {
+    if (!liveSession || !currentUser || submitLockRef.current) return;
+
+    submitLockRef.current = true;
+    autoSubmittedRef.current = true;
+    if (confirmDialogRef.current?.open) confirmDialogRef.current.close();
 
     setSubmitting(true);
     setError('');
     try {
       const token = await currentUser.getIdToken();
-      const res = await fetch(getApiUrl(`/api/sunday-tests/${liveSession.testId}/submit`), {
+      const targetTestId = liveSession.testId;
+      const res = await fetch(getApiUrl(`/api/sunday-tests/${targetTestId}/submit`), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -335,41 +370,69 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
         })
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.success) {
+      const isAlreadySubmitted = Boolean(data.alreadySubmitted) || /already submitted|pehle hi submit/i.test(data.error || '');
+
+      if ((!res.ok || !data.success) && !isAlreadySubmitted) {
         throw new Error(data.error || 'Submission failed.');
       }
 
       try {
-        sessionStorage.removeItem(`cg_smt_draft_${liveSession.testId}_${currentUser.uid}`);
+        sessionStorage.removeItem(`cg_smt_draft_${targetTestId}_${currentUser.uid}`);
       } catch {}
 
+      if (data.submission) {
+        setTests(prev =>
+          prev.map(t =>
+            t.id === targetTestId
+              ? {
+                  ...t,
+                  hasSubmitted: true,
+                  mySubmission: data.submission
+                }
+              : t
+          )
+        );
+      }
+
+      setSubmitNotice(
+        isAlreadySubmitted
+          ? 'Aapka Sunday Maha Test pehle hi submit ho chuka hai.'
+          : 'Aapka Sunday Maha Test safaltapurvak submit ho gaya!'
+      );
       setLiveSession(null);
-      await loadTests(true);
+      setShowPaletteModal(false);
+      await loadTests(true, true);
     } catch (err: any) {
       setError(err.message || 'Failed to submit test.');
     } finally {
+      submitLockRef.current = false;
       setSubmitting(false);
     }
-  }, [liveSession, currentUser, submitting, answers, elapsedSec, loadTests]);
+  }, [liveSession, currentUser, answers, elapsedSec, loadTests]);
 
-  // Live CBT countdown timer
+  const submitLiveTestRef = useRef(submitLiveTest);
+  useEffect(() => {
+    submitLiveTestRef.current = submitLiveTest;
+  }, [submitLiveTest]);
+
+  // Live CBT countdown timer (wall-clock based so background tabs stay accurate and interval doesn't reset every second)
   useEffect(() => {
     if (!liveSession) return;
-    const timer = window.setInterval(() => {
-      setElapsedSec(prev => prev + 1);
-      setRemainingSec(prev => {
-        if (prev <= 1) {
-          if (!autoSubmittedRef.current) {
-            autoSubmittedRef.current = true;
-            submitLiveTest(true);
-          }
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
+    const syncClock = () => {
+      const now = Date.now();
+      const rem = Math.max(0, Math.ceil((liveSession.deadlineMs - now) / 1000));
+      const elp = Math.max(0, Math.floor((now - liveSession.startedAtMs) / 1000));
+      setRemainingSec(rem);
+      setElapsedSec(elp);
+      if (rem <= 0 && !autoSubmittedRef.current) {
+        autoSubmittedRef.current = true;
+        submitLiveTestRef.current(true);
+      }
+    };
+    syncClock();
+    const timer = window.setInterval(syncClock, 1000);
     return () => window.clearInterval(timer);
-  }, [liveSession, submitLiveTest]);
+  }, [liveSession]);
 
   // Persist draft answers in sessionStorage during live test
   const handleSelectLiveOption = (optIdx: number) => {
@@ -401,7 +464,17 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
             <h2 className="text-xs sm:text-sm font-black text-text truncate">{liveSession.title}</h2>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+            <button
+              type="button"
+              onClick={() => exitDialogRef.current?.showModal()}
+              className="px-2.5 py-1.5 bg-bg-s3 hover:bg-bg-s3/80 border border-border rounded-lg text-xs font-bold text-text-muted hover:text-text cursor-pointer flex items-center gap-1"
+              title="Exit live test screen"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <span>Exit</span>
+            </button>
+
             <div className={`px-3 py-1.5 rounded-lg border font-mono text-xs sm:text-sm font-black flex items-center gap-1.5 ${
               remainingSec <= 120
                 ? 'bg-red-500/15 border-red-500/40 text-redL animate-pulse'
@@ -422,7 +495,7 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
             <button
               type="button"
               disabled={submitting}
-              onClick={() => submitLiveTest(false)}
+              onClick={() => confirmDialogRef.current?.showModal()}
               className="px-3.5 py-1.5 bg-greenL hover:bg-green-600 text-bg-s1 text-xs font-black uppercase rounded-lg cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
             >
               {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle className="w-3.5 h-3.5" />}
@@ -432,8 +505,31 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
         </div>
 
         {error && (
-          <div className="p-3 bg-red-500/10 border border-red-500/30 text-redL rounded-lg text-xs font-bold">
-            {error}
+          <div className="p-3.5 bg-red-500/10 border border-red-500/30 text-redL rounded-xl text-xs font-bold flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => submitLiveTest(false)}
+                className="px-3 py-1.5 rounded-lg bg-greenL text-bg-s1 text-[11px] font-black uppercase cursor-pointer disabled:opacity-50"
+              >
+                {submitting ? 'Submitting...' : 'Retry Submit'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  exitLiveTestRunner(false);
+                  loadTests(true, true);
+                }}
+                className="px-3 py-1.5 rounded-lg bg-bg-s3 border border-border text-text text-[11px] font-bold cursor-pointer"
+              >
+                Exit Test Screen
+              </button>
+            </div>
           </div>
         )}
 
@@ -476,31 +572,55 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
         )}
 
         {/* Question Card + Options */}
-        {activeQ && (
-          <div className="flex flex-col gap-4 flex-1">
-            <div className="flex items-center justify-between text-xs font-bold text-text-muted px-1">
-              <span>Question {currentIdx + 1} of {liveSession.questions.length}</span>
-              <span>+{liveSession.positiveMarks} / -{liveSession.negativeMarks}</span>
+        {activeQ && (() => {
+          const isActiveBookmarked = bookmarkedQuestions.some(
+            (bq) => bq.question === activeQ.question || (activeQ.id && bq.id === activeQ.id)
+          );
+          return (
+            <div className="flex flex-col gap-4 flex-1">
+              <div className="flex items-center justify-between text-xs font-bold text-text-muted px-1">
+                <span>Question {currentIdx + 1} of {liveSession.questions.length}</span>
+                <span>+{liveSession.positiveMarks} / -{liveSession.negativeMarks}</span>
+              </div>
+
+              <MCQCard
+                question={activeQ}
+                index={currentIdx}
+                isBookmarked={isActiveBookmarked}
+                onToggleBookmark={() => {
+                  if (!currentUser) {
+                    onOpenAuth();
+                    return;
+                  }
+                  onToggleBookmark?.({
+                    ...activeQ,
+                    subject: activeQ.subject || liveSession.title || 'Sunday Maha Test'
+                  });
+                }}
+                onReport={() => {
+                  if (!currentUser) {
+                    onOpenAuth();
+                    return;
+                  }
+                  onReportQuestion?.({
+                    ...activeQ,
+                    subject: activeQ.subject || liveSession.title || 'Sunday Maha Test',
+                    sourcePattern: liveSession.title
+                  });
+                }}
+              />
+
+              <OptionList
+                options={activeQ.options}
+                correctIndex={-1}
+                selectedIndex={answers[currentIdx]}
+                answered={false}
+                showFeedback={false}
+                onSelectOption={handleSelectLiveOption}
+              />
             </div>
-
-            <MCQCard
-              question={activeQ}
-              index={currentIdx}
-              isBookmarked={false}
-              onToggleBookmark={() => {}}
-              onReport={() => {}}
-            />
-
-            <OptionList
-              options={activeQ.options}
-              correctIndex={-1}
-              selectedIndex={answers[currentIdx]}
-              answered={false}
-              showFeedback={false}
-              onSelectOption={handleSelectLiveOption}
-            />
-          </div>
-        )}
+          );
+        })()}
 
         {/* Bottom Nav Controls */}
         <div className="bg-bg-s2 border border-border rounded-xl p-3 flex items-center justify-between gap-2 sticky bottom-2 z-20 shadow-lg">
@@ -559,8 +679,8 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
               <button
                 type="button"
                 disabled={submitting}
-                onClick={() => submitLiveTest(false)}
-                className="px-4 py-2 rounded-lg bg-greenL hover:bg-green-600 text-bg-s1 text-xs font-black uppercase cursor-pointer flex items-center gap-1.5"
+                onClick={() => confirmDialogRef.current?.showModal()}
+                className="px-4 py-2 rounded-lg bg-greenL hover:bg-green-600 text-bg-s1 text-xs font-black uppercase cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
               >
                 {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle className="w-3.5 h-3.5" />}
                 <span>Submit Test</span>
@@ -568,6 +688,104 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
             )}
           </div>
         </div>
+
+        {/* Native Modal Confirm Submit Dialog */}
+        <dialog
+          ref={confirmDialogRef}
+          aria-labelledby="smt-submit-dialog-title"
+          onClose={(e) => {
+            e.currentTarget.returnValue = '';
+          }}
+          className="m-auto w-[min(92vw,420px)] rounded-2xl bg-bg-s2 border border-border p-5 text-text shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        >
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1.5">
+              <h1 id="smt-submit-dialog-title" className="text-base font-black text-text flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-greenL shrink-0" />
+                <span>Sunday Maha Test Submit Karein?</span>
+              </h1>
+              <p className="text-xs text-text-muted leading-relaxed">
+                Ek baar submit karne ke baad aap dubara attempt nahi kar payenge.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 text-center">
+              <div className="p-2.5 rounded-xl bg-bg-s3 border border-border/70">
+                <span className="text-[10px] font-bold uppercase text-text-muted block">Answered</span>
+                <span className="text-sm font-black text-greenL">
+                  {attemptedCount} / {liveSession.questions.length}
+                </span>
+              </div>
+              <div className="p-2.5 rounded-xl bg-bg-s3 border border-border/70">
+                <span className="text-[10px] font-bold uppercase text-text-muted block">Unanswered</span>
+                <span className="text-sm font-black text-saffron">
+                  {liveSession.questions.length - attemptedCount}
+                </span>
+              </div>
+            </div>
+
+            <form method="dialog" className="flex items-center justify-end gap-2.5 pt-1">
+              <button
+                type="submit"
+                value="cancel"
+                autoFocus
+                className="px-4 py-2 rounded-xl bg-bg-s3 border border-border text-xs font-bold text-text hover:bg-bg-s3/80 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => submitLiveTest(false)}
+                className="px-4 py-2 rounded-xl bg-greenL hover:bg-green-600 text-bg-s1 text-xs font-black uppercase cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+              >
+                {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle className="w-3.5 h-3.5" />}
+                <span>Yes, Submit Now</span>
+              </button>
+            </form>
+          </div>
+        </dialog>
+
+        {/* Native Modal Confirm Exit Dialog */}
+        <dialog
+          ref={exitDialogRef}
+          aria-labelledby="smt-exit-dialog-title"
+          onClose={(e) => {
+            e.currentTarget.returnValue = '';
+          }}
+          className="m-auto w-[min(92vw,400px)] rounded-2xl bg-bg-s2 border border-border p-5 text-text shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        >
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1.5">
+              <h1 id="smt-exit-dialog-title" className="text-base font-black text-text">
+                Test Screen se Bahar Niklein?
+              </h1>
+              <p className="text-xs text-text-muted leading-relaxed">
+                Aapke abhi tak ke select kiye gaye answers saved rahenge. Jab tak test window live hai, aap dubara start karke resume kar sakte hain.
+              </p>
+            </div>
+            <form method="dialog" className="flex items-center justify-end gap-2.5">
+              <button
+                type="submit"
+                value="cancel"
+                autoFocus
+                className="px-4 py-2 rounded-xl bg-bg-s3 border border-border text-xs font-bold text-text cursor-pointer"
+              >
+                Stay in Test
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  exitLiveTestRunner(false);
+                  loadTests(true, true);
+                }}
+                className="px-4 py-2 rounded-xl bg-saffron hover:bg-orange-500 text-bg-s1 text-xs font-black uppercase cursor-pointer"
+              >
+                Exit Screen
+              </button>
+            </form>
+          </div>
+        </dialog>
       </div>
     );
   }
@@ -685,6 +903,23 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
           </div>
         </div>
       </div>
+
+      {submitNotice && (
+        <div className="p-3.5 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-400 font-bold flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{submitNotice}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSubmitNotice('')}
+            className="text-xs font-black px-2 py-0.5 rounded hover:bg-emerald-500/20 cursor-pointer"
+            aria-label="Dismiss notice"
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {error && (
         <div className="p-3.5 bg-red-500/10 border border-red-500/25 rounded-xl text-xs text-redL font-semibold flex items-center gap-2">
@@ -867,6 +1102,18 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
                       <span className="text-sm font-black text-text">{formatDurationMMSS(selectedTest.mySubmission.timeTakenSeconds)}</span>
                     </div>
                   </div>
+                  {onGoBack && (
+                    <div className="flex justify-end pt-1">
+                      <button
+                        type="button"
+                        onClick={onGoBack}
+                        className="px-4 py-2 rounded-xl bg-bg-s2 hover:bg-bg-s3 border border-border text-xs font-black text-text flex items-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <ChevronLeft className="w-3.5 h-3.5 text-saffron" />
+                        <span>Back to Home</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
               ) : computedStatus === 'upcoming' ? (
                 selectedTest.isEnrolled ? (
@@ -942,7 +1189,7 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
               {computedStatus === 'ended' && (
                 <div className="border-t border-border/70 pt-5 flex flex-col gap-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h4 className="text-sm font-black uppercase tracking-wider text-text flex items-center gap-2">
+                    <h4 id="smt-rankers-heading" className="text-sm font-black uppercase tracking-wider text-text flex items-center gap-2">
                       <Trophy className="w-4.5 h-4.5 text-saffron" />
                       <span>Top 10 Rankers &amp; Cash Prizes</span>
                     </h4>
@@ -982,7 +1229,12 @@ export const SundayMahaTestTab: React.FC<SundayMahaTestTabProps> = ({
                       Is Sunday Maha Test me koi submissions record nahi hue.
                     </div>
                   ) : (
-                    <div className="overflow-x-auto border border-border rounded-xl">
+                    <div
+                      tabIndex={0}
+                      role="region"
+                      aria-labelledby="smt-rankers-heading"
+                      className="overflow-x-auto border border-border rounded-xl"
+                    >
                       <table className="w-full text-left border-collapse text-xs">
                         <thead className="bg-bg-s3 text-[10px] font-black uppercase text-text-muted tracking-wider">
                           <tr>

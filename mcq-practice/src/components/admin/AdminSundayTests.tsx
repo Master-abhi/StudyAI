@@ -18,10 +18,13 @@ import {
   Eye
 } from 'lucide-react';
 import { getApiUrl } from '../../utils/api';
+import { QuestionBodyRenderer } from './AdminTests';
 
 interface AdminSundayTestsProps {
   currentUser: any;
 }
+
+type SundayQType = 'standard' | 'assertion_reason' | 'match_column' | 'ordering' | 'multi_statement';
 
 interface SundayQuestionDraft {
   id?: string;
@@ -30,6 +33,118 @@ interface SundayQuestionDraft {
   correctIndex: number;
   explanation: string;
   subject: string;
+  qType?: SundayQType;
+  assertion?: string;
+  reason?: string;
+  columnI?: string[];
+  columnII?: string[];
+  statements?: string[];
+  statementLabels?: string[];
+  difficulty?: 'easy' | 'medium' | 'moderate' | 'hard';
+  weightage?: 'high' | 'medium' | 'low';
+  isCgSpecific?: boolean;
+  examRelevance?: string;
+  topic?: string;
+  sourcePattern?: string;
+  yearTrend?: string;
+  expectedIn2026?: boolean;
+}
+
+function normalizeSundayQType(rawType: any): SundayQType {
+  const upper = String(rawType || 'standard').trim().toUpperCase();
+  if (!upper || upper === 'MCQ' || upper === 'STANDARD') return 'standard';
+  if (upper === 'ASSERTION_REASON' || upper === 'ASSERTION-REASON') return 'assertion_reason';
+  if (upper === 'MATCH_COLUMN' || upper === 'MATCH-COLUMN' || upper === 'MATCH') return 'match_column';
+  if (upper === 'ORDERING') return 'ordering';
+  if (upper === 'MULTI_STATEMENT' || upper === 'MULTI-STATEMENT' || upper === 'STATEMENTS') return 'multi_statement';
+  return 'standard';
+}
+
+function extractSundayTextList(rawList: any): string[] {
+  if (!Array.isArray(rawList)) return [];
+  return rawList
+    .map((item: any) => {
+      if (item && typeof item === 'object') {
+        return String(item.text ?? item.label ?? item.value ?? '').trim();
+      }
+      return String(item ?? '').trim();
+    })
+    .filter(Boolean);
+}
+
+function normalizeSundayQuestion(q: any): SundayQuestionDraft {
+  const assertion = String(q.assertion || '').trim();
+  const reason = String(q.reason || '').trim();
+  const columnI = extractSundayTextList(Array.isArray(q.columnI) && q.columnI.length > 0 ? q.columnI : q.columnA);
+  const columnII = extractSundayTextList(Array.isArray(q.columnII) && q.columnII.length > 0 ? q.columnII : q.columnB);
+
+  const rawStmtSrc = Array.isArray(q.itemsToOrder) && q.itemsToOrder.length > 0
+    ? q.itemsToOrder
+    : (Array.isArray(q.statements) ? q.statements : []);
+  const existingLabels = Array.isArray(q.statementLabels) ? q.statementLabels.map((l: any) => String(l ?? '').trim()) : [];
+  const statements: string[] = [];
+  const statementLabels: string[] = [];
+  rawStmtSrc.forEach((item: any, idx: number) => {
+    if (item && typeof item === 'object') {
+      const txt = String(item.text ?? item.statement ?? '').trim();
+      if (txt) {
+        statements.push(txt);
+        statementLabels.push(String(item.id ?? existingLabels[idx] ?? '').trim());
+      }
+    } else {
+      const txt = String(item ?? '').trim();
+      if (txt) {
+        statements.push(txt);
+        statementLabels.push(existingLabels[idx] || '');
+      }
+    }
+  });
+
+  let qType = normalizeSundayQType(q.qType);
+  if (qType === 'standard') {
+    if (assertion && reason) qType = 'assertion_reason';
+    else if (columnI.length > 0 && columnII.length > 0) qType = 'match_column';
+    else if (statements.length > 0) qType = 'multi_statement';
+  }
+
+  let questionText = String(q.question || '').trim();
+  if (!questionText) {
+    if (qType === 'assertion_reason' && (assertion || reason)) {
+      questionText = 'नीचे दिए गए कथन [As] और कारण [R] के लिए सही विकल्प चुनिए:';
+    } else if (qType === 'match_column' && (columnI.length > 0 || columnII.length > 0)) {
+      questionText = 'निम्नलिखित को सुमेलित कीजिए-';
+    } else if ((qType === 'multi_statement' || qType === 'ordering') && statements.length > 0) {
+      questionText = 'नीचे दिए गए कथनों को पढ़िए और सही विकल्प चुनिए:';
+    }
+  }
+
+  const options = Array.isArray(q.options)
+    ? q.options.map((o: any) => (o && typeof o === 'object' ? String(o.text ?? o.label ?? '') : String(o ?? '')))
+    : [];
+
+  return {
+    ...(q.id ? { id: String(q.id) } : {}),
+    question: questionText,
+    options,
+    correctIndex: typeof q.correctIndex === 'number' ? q.correctIndex : parseInt(q.correctIndex, 10) || 0,
+    explanation: String(q.explanation || '').trim(),
+    subject: String(q.subject || 'General Knowledge').trim() || 'General Knowledge',
+    qType,
+    ...(assertion ? { assertion } : {}),
+    ...(reason ? { reason } : {}),
+    ...(columnI.length > 0 ? { columnI } : {}),
+    ...(columnII.length > 0 ? { columnII } : {}),
+    ...(statements.length > 0 ? { statements } : {}),
+    ...(statementLabels.some(Boolean) ? { statementLabels } : {}),
+    ...(q.difficulty ? { difficulty: q.difficulty } : {}),
+    ...(q.weightage ? { weightage: q.weightage } : {}),
+    ...(typeof q.isCgSpecific === 'boolean' ? { isCgSpecific: q.isCgSpecific } : {}),
+    ...(q.examRelevance ? { examRelevance: String(q.examRelevance) } : {}),
+    ...(q.topic ? { topic: String(q.topic) } : {}),
+    ...(q.sourcePattern ? { sourcePattern: String(q.sourcePattern) } : {}),
+    ...(q.yearTrend ? { yearTrend: String(q.yearTrend) } : {}),
+    ...(typeof q.expectedIn2026 === 'boolean' ? { expectedIn2026: q.expectedIn2026 } : {})
+  };
 }
 
 function getNextSundayDefaultLocal(): string {
@@ -105,7 +220,22 @@ export const AdminSundayTests: React.FC<AdminSundayTestsProps> = ({ currentUser 
   const [questions, setQuestions] = useState<SundayQuestionDraft[]>([]);
 
   // Manual Question Fields
+  const [editingQuestionIdx, setEditingQuestionIdx] = useState<number | null>(null);
+  const [qType, setQType] = useState<SundayQType>('standard');
   const [qText, setQText] = useState<string>('');
+  const [qAssertion, setQAssertion] = useState<string>('');
+  const [qReason, setQReason] = useState<string>('');
+  const [qColumnRows, setQColumnRows] = useState<{ left: string; right: string }[]>([
+    { left: '', right: '' },
+    { left: '', right: '' },
+    { left: '', right: '' },
+    { left: '', right: '' }
+  ]);
+  const [qStatements, setQStatements] = useState<{ label: string; text: string }[]>([
+    { label: '1', text: '' },
+    { label: '2', text: '' },
+    { label: '3', text: '' }
+  ]);
   const [optA, setOptA] = useState<string>('');
   const [optB, setOptB] = useState<string>('');
   const [optC, setOptC] = useState<string>('');
@@ -151,6 +281,31 @@ export const AdminSundayTests: React.FC<AdminSundayTestsProps> = ({ currentUser 
     fetchTests();
   }, [fetchTests]);
 
+  const resetManualQuestionForm = () => {
+    setEditingQuestionIdx(null);
+    setQType('standard');
+    setQText('');
+    setQAssertion('');
+    setQReason('');
+    setQColumnRows([
+      { left: '', right: '' },
+      { left: '', right: '' },
+      { left: '', right: '' },
+      { left: '', right: '' }
+    ]);
+    setQStatements([
+      { label: '1', text: '' },
+      { label: '2', text: '' },
+      { label: '3', text: '' }
+    ]);
+    setOptA('');
+    setOptB('');
+    setOptC('');
+    setOptD('');
+    setCorrectIdx(0);
+    setQExplanation('');
+  };
+
   const resetForm = () => {
     setEditingId(null);
     setTitle('Sunday Maha Test');
@@ -163,40 +318,108 @@ export const AdminSundayTests: React.FC<AdminSundayTestsProps> = ({ currentUser 
     setQuestions([]);
     setJsonText('');
     setJsonErr('');
+    resetManualQuestionForm();
   };
 
   const handleAddManualQuestion = () => {
     setErrorMsg('');
-    if (!qText.trim() || !optA.trim() || !optB.trim() || !optC.trim() || !optD.trim()) {
-      setErrorMsg('Please fill question text and all 4 options.');
+    if (!optA.trim() || !optB.trim() || !optC.trim() || !optD.trim()) {
+      setErrorMsg('Please fill all 4 options.');
       return;
     }
-    setQuestions(prev => [
-      ...prev,
-      {
-        question: qText.trim(),
-        options: [optA.trim(), optB.trim(), optC.trim(), optD.trim()],
-        correctIndex: correctIdx,
-        explanation: qExplanation.trim(),
-        subject: qSubject.trim() || 'General Knowledge'
-      }
-    ]);
-    setQText('');
-    setOptA('');
-    setOptB('');
-    setOptC('');
-    setOptD('');
-    setCorrectIdx(0);
-    setQExplanation('');
+
+    if (qType === 'standard' && !qText.trim()) {
+      setErrorMsg('Please fill question text.');
+      return;
+    }
+    if (qType === 'assertion_reason' && (!qAssertion.trim() || !qReason.trim())) {
+      setErrorMsg('Please fill both Assertion (कथन) and Reason (कारण).');
+      return;
+    }
+    const validCols = qColumnRows.filter(r => r.left.trim() || r.right.trim());
+    if (qType === 'match_column' && validCols.length < 2) {
+      setErrorMsg('Please fill at least 2 rows for Column-I and Column-II.');
+      return;
+    }
+    const validStmts = qStatements.filter(s => s.text.trim());
+    if ((qType === 'multi_statement' || qType === 'ordering') && validStmts.length < 2) {
+      setErrorMsg('Please fill at least 2 statements.');
+      return;
+    }
+
+    const existingId = editingQuestionIdx !== null ? questions[editingQuestionIdx]?.id : undefined;
+    const built = normalizeSundayQuestion({
+      ...(existingId ? { id: existingId } : {}),
+      qType,
+      question: qText.trim(),
+      options: [optA.trim(), optB.trim(), optC.trim(), optD.trim()],
+      correctIndex: correctIdx,
+      explanation: qExplanation.trim(),
+      subject: qSubject.trim() || 'General Knowledge',
+      ...(qType === 'assertion_reason' ? { assertion: qAssertion.trim(), reason: qReason.trim() } : {}),
+      ...(qType === 'match_column'
+        ? {
+            columnI: validCols.map(r => r.left.trim()),
+            columnII: validCols.map(r => r.right.trim())
+          }
+        : {}),
+      ...(qType === 'multi_statement' || qType === 'ordering'
+        ? {
+            statements: validStmts.map(s => s.text.trim()),
+            statementLabels: validStmts.map((s, i) => s.label.trim() || String(i + 1))
+          }
+        : {})
+    });
+
+    if (editingQuestionIdx !== null) {
+      setQuestions(prev => prev.map((item, i) => (i === editingQuestionIdx ? built : item)));
+      setSuccessMsg(`Question #${editingQuestionIdx + 1} updated!`);
+    } else {
+      setQuestions(prev => [...prev, built]);
+    }
+    resetManualQuestionForm();
+  };
+
+  const handleEditManualQuestion = (idx: number) => {
+    const q = normalizeSundayQuestion(questions[idx]);
+    setEditingQuestionIdx(idx);
+    setInputMode('manual');
+    setQType(q.qType || 'standard');
+    setQText(q.question || '');
+    setQAssertion(q.assertion || '');
+    setQReason(q.reason || '');
+    const colLen = Math.max(q.columnI?.length || 0, q.columnII?.length || 0, 4);
+    setQColumnRows(
+      Array.from({ length: colLen }).map((_, i) => ({
+        left: q.columnI?.[i] || '',
+        right: q.columnII?.[i] || ''
+      }))
+    );
+    const stmtLen = Math.max(q.statements?.length || 0, 3);
+    setQStatements(
+      Array.from({ length: stmtLen }).map((_, i) => ({
+        label: q.statementLabels?.[i] || String(i + 1),
+        text: q.statements?.[i] || ''
+      }))
+    );
+    setOptA(q.options?.[0] || '');
+    setOptB(q.options?.[1] || '');
+    setOptC(q.options?.[2] || '');
+    setOptD(q.options?.[3] || '');
+    setCorrectIdx(q.correctIndex ?? 0);
+    setQSubject(q.subject || 'General Knowledge');
+    setQExplanation(q.explanation || '');
   };
 
   const handleImportJson = () => {
     setJsonErr('');
-    const trimmed = jsonText.trim();
+    let trimmed = jsonText.trim();
     if (!trimmed) {
       setJsonErr('Please paste JSON questions first.');
       return;
     }
+    // Strip markdown code fences if admin pasted from an AI response
+    trimmed = trimmed.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
     try {
       const parsed = JSON.parse(trimmed);
       const arr = Array.isArray(parsed) ? parsed : parsed?.questions;
@@ -204,17 +427,11 @@ export const AdminSundayTests: React.FC<AdminSundayTestsProps> = ({ currentUser 
         throw new Error('JSON must contain a non-empty array of questions.');
       }
       const imported: SundayQuestionDraft[] = arr.map((q: any, idx: number) => {
-        if (!q.question || !Array.isArray(q.options) || q.options.length < 2) {
+        const normalized = normalizeSundayQuestion(q);
+        if (!normalized.question || !Array.isArray(normalized.options) || normalized.options.length < 2) {
           throw new Error(`Question #${idx + 1} is missing question text or options.`);
         }
-        return {
-          id: q.id,
-          question: String(q.question).trim(),
-          options: q.options.map((o: any) => String(o)),
-          correctIndex: typeof q.correctIndex === 'number' ? q.correctIndex : parseInt(q.correctIndex, 10) || 0,
-          explanation: String(q.explanation || '').trim(),
-          subject: String(q.subject || 'General Knowledge').trim()
-        };
+        return normalized;
       });
       setQuestions(prev => [...prev, ...imported]);
       setJsonText('');
@@ -322,7 +539,8 @@ export const AdminSundayTests: React.FC<AdminSundayTestsProps> = ({ currentUser 
       setLanguage(t.language === 'english' ? 'english' : 'hindi');
       setPositiveMarks(typeof t.positiveMarks === 'number' ? t.positiveMarks : 1);
       setNegativeMarks(typeof t.negativeMarks === 'number' ? t.negativeMarks : 0.25);
-      setQuestions(Array.isArray(t.questions) ? t.questions : []);
+      setQuestions(Array.isArray(t.questions) ? t.questions.map((q: any) => normalizeSundayQuestion(q)) : []);
+      resetManualQuestionForm();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err: any) {
       setErrorMsg(err.message || 'Error loading test.');
@@ -569,13 +787,157 @@ export const AdminSundayTests: React.FC<AdminSundayTestsProps> = ({ currentUser 
 
         {inputMode === 'manual' ? (
           <div className="p-4 bg-bg-s3/60 border border-border rounded-xl flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <label className="text-[10px] font-black uppercase text-text-muted">Question Type</label>
+                <select
+                  value={qType}
+                  onChange={(e) => setQType(e.target.value as SundayQType)}
+                  className="bg-bg-s2 border border-border focus:border-saffron rounded-lg px-2.5 py-1.5 text-xs font-bold text-text outline-none cursor-pointer"
+                >
+                  <option value="standard">Standard MCQ</option>
+                  <option value="match_column">Match Column (सुमेलित / Table)</option>
+                  <option value="assertion_reason">Assertion &amp; Reason (कथन / कारण)</option>
+                  <option value="multi_statement">Multi-Statement (कथनों पर विचार)</option>
+                  <option value="ordering">Ordering / Chronology (क्रम)</option>
+                </select>
+              </div>
+              {editingQuestionIdx !== null && (
+                <button
+                  type="button"
+                  onClick={resetManualQuestionForm}
+                  className="text-[11px] font-bold text-text-muted hover:text-text cursor-pointer"
+                >
+                  Cancel Editing Q#{editingQuestionIdx + 1}
+                </button>
+              )}
+            </div>
+
             <textarea
               rows={2}
               value={qText}
               onChange={(e) => setQText(e.target.value)}
-              placeholder="Question likhein..."
+              placeholder={
+                qType === 'match_column'
+                  ? 'Directive likhein (e.g. निम्नलिखित को सुमेलित कीजिए-)'
+                  : qType === 'assertion_reason'
+                    ? 'Directive likhein (e.g. नीचे दिए गए कथन [As] और कारण [R] के लिए सही विकल्प चुनिए:)'
+                    : 'Question likhein...'
+              }
               className="w-full bg-bg-s2 border border-border focus:border-saffron rounded-lg p-2.5 text-xs text-text outline-none"
             />
+
+            {qType === 'assertion_reason' && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="flex flex-col gap-1">
+                  <span className="text-[10px] font-black uppercase text-saffron">कथन [Assertion - As]</span>
+                  <textarea
+                    rows={2}
+                    value={qAssertion}
+                    onChange={(e) => setQAssertion(e.target.value)}
+                    placeholder="कथन (As) लिखें..."
+                    className="w-full bg-bg-s2 border border-border focus:border-saffron rounded-lg p-2.5 text-xs text-text outline-none"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span className="text-[10px] font-black uppercase text-blue-400">कारण [Reason - R]</span>
+                  <textarea
+                    rows={2}
+                    value={qReason}
+                    onChange={(e) => setQReason(e.target.value)}
+                    placeholder="कारण (R) लिखें..."
+                    className="w-full bg-bg-s2 border border-border focus:border-saffron rounded-lg p-2.5 text-xs text-text outline-none"
+                  />
+                </div>
+              </div>
+            )}
+
+            {qType === 'match_column' && (
+              <div className="flex flex-col gap-2 bg-bg-s2/60 border border-border/70 rounded-lg p-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-black uppercase text-saffron">Column-I &amp; Column-II Rows</span>
+                  <button
+                    type="button"
+                    onClick={() => setQColumnRows(prev => [...prev, { left: '', right: '' }])}
+                    className="text-[10px] font-black uppercase text-saffron hover:underline cursor-pointer"
+                  >
+                    + Add Row
+                  </button>
+                </div>
+                {qColumnRows.map((row, idx) => (
+                  <div key={idx} className="grid grid-cols-[1fr_1fr_auto] gap-2 items-center">
+                    <input
+                      type="text"
+                      value={row.left}
+                      onChange={(e) => setQColumnRows(prev => prev.map((r, i) => (i === idx ? { ...r, left: e.target.value } : r)))}
+                      placeholder={`Column-I (${String.fromCharCode(65 + idx)})`}
+                      className="w-full bg-bg-s2 border border-border focus:border-saffron rounded-lg px-2.5 py-1.5 text-xs text-text outline-none"
+                    />
+                    <input
+                      type="text"
+                      value={row.right}
+                      onChange={(e) => setQColumnRows(prev => prev.map((r, i) => (i === idx ? { ...r, right: e.target.value } : r)))}
+                      placeholder={`Column-II (${idx + 1})`}
+                      className="w-full bg-bg-s2 border border-border focus:border-saffron rounded-lg px-2.5 py-1.5 text-xs text-text outline-none"
+                    />
+                    {qColumnRows.length > 2 && (
+                      <button
+                        type="button"
+                        onClick={() => setQColumnRows(prev => prev.filter((_, i) => i !== idx))}
+                        className="p-1 text-text-muted hover:text-redL cursor-pointer"
+                        title="Remove row"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {(qType === 'multi_statement' || qType === 'ordering') && (
+              <div className="flex flex-col gap-2 bg-bg-s2/60 border border-border/70 rounded-lg p-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-black uppercase text-saffron">Statements / Items</span>
+                  <button
+                    type="button"
+                    onClick={() => setQStatements(prev => [...prev, { label: String(prev.length + 1), text: '' }])}
+                    className="text-[10px] font-black uppercase text-saffron hover:underline cursor-pointer"
+                  >
+                    + Add Statement
+                  </button>
+                </div>
+                {qStatements.map((stmt, idx) => (
+                  <div key={idx} className="grid grid-cols-[64px_1fr_auto] gap-2 items-center">
+                    <input
+                      type="text"
+                      value={stmt.label}
+                      onChange={(e) => setQStatements(prev => prev.map((s, i) => (i === idx ? { ...s, label: e.target.value } : s)))}
+                      placeholder={`${idx + 1}`}
+                      className="w-full bg-bg-s2 border border-border focus:border-saffron rounded-lg px-2 py-1.5 text-xs text-center font-bold text-saffron outline-none"
+                    />
+                    <input
+                      type="text"
+                      value={stmt.text}
+                      onChange={(e) => setQStatements(prev => prev.map((s, i) => (i === idx ? { ...s, text: e.target.value } : s)))}
+                      placeholder={`Statement ${idx + 1}...`}
+                      className="w-full bg-bg-s2 border border-border focus:border-saffron rounded-lg px-2.5 py-1.5 text-xs text-text outline-none"
+                    />
+                    {qStatements.length > 2 && (
+                      <button
+                        type="button"
+                        onClick={() => setQStatements(prev => prev.filter((_, i) => i !== idx))}
+                        className="p-1 text-text-muted hover:text-redL cursor-pointer"
+                        title="Remove statement"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {[
                 { label: 'Option A', val: optA, set: setOptA, idx: 0 },
@@ -629,14 +991,14 @@ export const AdminSundayTests: React.FC<AdminSundayTestsProps> = ({ currentUser 
               className="self-start px-4 py-2 bg-bg-s2 hover:bg-saffron hover:text-bg-s1 border border-saffron/40 text-saffron text-xs font-black uppercase rounded-lg cursor-pointer flex items-center gap-1.5 transition-all"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Add Question to Test</span>
+              <span>{editingQuestionIdx !== null ? `Update Question #${editingQuestionIdx + 1}` : 'Add Question to Test'}</span>
             </button>
           </div>
         ) : (
           <div className="p-4 bg-bg-s3/60 border border-border rounded-xl flex flex-col gap-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <span className="text-[10px] font-black uppercase text-text-muted">
-                Paste JSON Array or {'{ questions: [...] }'}
+                Paste JSON Array or {'{ questions: [...] }'} (Supports match_column, assertion_reason, multi_statement)
               </span>
               <div className="flex items-center gap-3">
                 <label className="text-[10px] font-black uppercase text-saffron hover:underline cursor-pointer flex items-center gap-1">
@@ -648,10 +1010,23 @@ export const AdminSundayTests: React.FC<AdminSundayTestsProps> = ({ currentUser 
                   type="button"
                   onClick={() => setJsonText(JSON.stringify([
                     {
-                      question: 'छत्तीसगढ़ का सबसे बड़ा राष्ट्रीय उद्यान कौन-सा है?',
-                      options: ['इन्द्रावती', 'गुरु घासीदास', 'कांगेर घाटी', 'अचानकमार'],
-                      correctIndex: 1,
-                      explanation: 'गुरु घासीदास राष्ट्रीय उद्यान क्षेत्रफल की दृष्टि से सबसे बड़ा है।',
+                      qType: 'match_column',
+                      question: 'छत्तीसगढ़ के प्रमुख खनिजों को उनके प्रमुख प्राप्ति स्थलों से सुमेलित कीजिए-',
+                      columnI: ['कोयला', 'लौह अयस्क', 'टिन', 'बॉक्साइट'],
+                      columnII: ['कोरबा', 'बैलाडीला', 'दंतेवाड़ा', 'मैनपाट'],
+                      options: ['a-I, b-II, c-III, d-IV', 'a-II, b-I, c-IV, d-III', 'a-III, b-IV, c-I, d-II', 'a-IV, b-III, c-II, d-I'],
+                      correctIndex: 0,
+                      explanation: 'सही मिलान: कोयला-कोरबा, लौह अयस्क-बैलाडीला, टिन-दंतेवाड़ा, बॉक्साइट-मैनपाट।',
+                      subject: 'CG GK'
+                    },
+                    {
+                      qType: 'assertion_reason',
+                      question: 'नीचे दिए गए कथन [As] और कारण [R] के लिए सही विकल्प चुनिए:',
+                      assertion: 'छत्तीसगढ़ को धान का कटोरा कहा जाता है।',
+                      reason: 'यहाँ की अधिकांश कृषि भूमि में धान की खेती की जाती है।',
+                      options: ['[As] और [R] दोनों सही हैं तथा [R], [As] की सही व्याख्या है।', '[As] और [R] दोनों सही हैं, किंतु [R], [As] की सही व्याख्या नहीं है।', '[As] सही है, किंतु [R] गलत है।', '[As] गलत है, किंतु [R] सही है।'],
+                      correctIndex: 0,
+                      explanation: 'दोनों कथन सत्य हैं और कारण सही व्याख्या करता है।',
                       subject: 'CG GK'
                     }
                   ], null, 2))}
@@ -665,7 +1040,7 @@ export const AdminSundayTests: React.FC<AdminSundayTestsProps> = ({ currentUser 
               rows={5}
               value={jsonText}
               onChange={(e) => setJsonText(e.target.value)}
-              placeholder='[{"question": "...", "options": ["A", "B", "C", "D"], "correctIndex": 0}]'
+              placeholder='[{"qType": "match_column", "question": "...", "columnI": [...], "columnII": [...], "options": [...], "correctIndex": 0}]'
               className="w-full bg-bg-s2 border border-border focus:border-saffron rounded-lg p-3 text-[11px] font-mono text-text outline-none"
             />
             {jsonErr && <span className="text-xs text-redL font-bold">{jsonErr}</span>}
@@ -694,24 +1069,44 @@ export const AdminSundayTests: React.FC<AdminSundayTestsProps> = ({ currentUser 
                 Clear All
               </button>
             </div>
-            <div className="max-h-56 overflow-y-auto flex flex-col gap-2 pr-1">
+            <div className="max-h-72 overflow-y-auto flex flex-col gap-2 pr-1">
               {questions.map((q, idx) => (
-                <div key={idx} className="p-2.5 bg-bg-s2 border border-border/70 rounded-lg flex items-start justify-between gap-2 text-xs">
-                  <div className="min-w-0 flex-1">
-                    <p className="font-bold text-text line-clamp-2">
-                      Q{idx + 1}. {q.question}
-                    </p>
+                <div key={idx} className="p-3 bg-bg-s2 border border-border/70 rounded-lg flex items-start justify-between gap-2 text-xs">
+                  <div className="min-w-0 flex-1 flex flex-col gap-1.5">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-black uppercase text-saffron">Q{idx + 1}</span>
+                      {q.qType && q.qType !== 'standard' && (
+                        <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-saffron/15 text-saffron border border-saffron/30">
+                          {q.qType.replace('_', ' ')}
+                        </span>
+                      )}
+                    </div>
+                    <QuestionBodyRenderer q={q} textClassName="text-xs font-bold text-text leading-relaxed font-hindi" />
                     <p className="text-[10px] text-greenL font-bold mt-0.5">
                       Ans: {q.options[q.correctIndex] || ''} ({q.subject})
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setQuestions(prev => prev.filter((_, i) => i !== idx))}
-                    className="p-1 text-text-muted hover:text-redL cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleEditManualQuestion(idx)}
+                      className="p-1 text-text-muted hover:text-saffron cursor-pointer"
+                      title="Edit Question"
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuestions(prev => prev.filter((_, i) => i !== idx));
+                        if (editingQuestionIdx === idx) resetManualQuestionForm();
+                      }}
+                      className="p-1 text-text-muted hover:text-redL cursor-pointer"
+                      title="Delete Question"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

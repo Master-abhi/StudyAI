@@ -110,6 +110,7 @@ import type { Exam } from './components/syllabus/syllabusData';
 import { SUPABASE_APK_URL, CURRENT_APP_VERSION, CURRENT_APP_BUILD, isNewerVersion, isUpdateNeeded, getApkFilename } from './constants';
 import { 
   EXAMS_DATA, 
+  orderExamsList,
   getProgressFromLocalStorage, 
   saveProgressToLocalStorage 
 } from './components/syllabus/syllabusData';
@@ -667,10 +668,21 @@ export default function App() {
       const cached = localStorage.getItem('cg_cached_syllabus_exams_v1');
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const merged = [...parsed];
+          EXAMS_DATA.forEach(builtIn => {
+            const idx = merged.findIndex(e => e.id === builtIn.id);
+            if (idx === -1) {
+              merged.push(builtIn);
+            } else if (builtIn.id === 'cspdcl_deo') {
+              merged[idx] = builtIn;
+            }
+          });
+          return orderExamsList(merged);
+        }
       }
     } catch (_) {}
-    return EXAMS_DATA;
+    return orderExamsList(EXAMS_DATA);
   });
   const getDaysRemainingForExam = (examId: string): number => {
     let storedTarget = localStorage.getItem(`examprep_target_date_${examId}`);
@@ -723,9 +735,10 @@ export default function App() {
               merged.push(builtIn);
             }
           });
-          setExams(merged);
+          const ordered = orderExamsList(merged);
+          setExams(ordered);
           try {
-            localStorage.setItem('cg_cached_syllabus_exams_v1', JSON.stringify(merged));
+            localStorage.setItem('cg_cached_syllabus_exams_v1', JSON.stringify(ordered));
             localStorage.setItem('cg_cached_syllabus_time_v1', String(Date.now()));
           } catch (_) {}
         }
@@ -3107,6 +3120,9 @@ export default function App() {
             onOpenAuth={() => setAuthModalOpen(true)}
             onLiveTestModeChange={setIsSundayTestRunning}
             onGoBack={() => setActiveTab('home')}
+            bookmarkedQuestions={bookmarks}
+            onToggleBookmark={handleToggleBookmark}
+            onReportQuestion={handleReportQuestion}
           />
         );
       case 'typing':

@@ -97,6 +97,8 @@ async function runDailySchedulerForUser(userId) {
         totalTopicsCount = 4;
       } else if (activeExamId === 'cgv_master') {
         totalTopicsCount = 385;
+      } else if (activeExamId === 'cspdcl_deo') {
+        totalTopicsCount = 137;
       } else if (activeExamId === 'cg_police_si') {
         totalTopicsCount = 1;
       } else {
@@ -295,6 +297,24 @@ async function runDailySchedulerForUser(userId) {
                 topicId: item.id,
                 subjectId: item.subId,
                 reason: 'Important Patwari exam syllabus topic. Start practicing MCQs.',
+                priority: 5
+              });
+              foundUnstarted = true;
+              break;
+            }
+          }
+        } else if (activeExamId === 'cspdcl_deo') {
+          const defaultCspdclTopics = [
+            { id: 'cg_hist_1', subId: 'cspdcl_cg_gk' },
+            { id: 'hin_varn_1', subId: 'cspdcl_hindi' },
+            { id: 'comp_basic_1', subId: 'cspdcl_computer' }
+          ];
+          for (const item of defaultCspdclTopics) {
+            if (!allTopicIdsInMastery.has(item.id)) {
+              recommendations.push({
+                topicId: item.id,
+                subjectId: item.subId,
+                reason: 'Important CSPDCL DEO exam syllabus topic. Start learning.',
                 priority: 5
               });
               foundUnstarted = true;

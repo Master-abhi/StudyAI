@@ -73,40 +73,155 @@ function getTestStatus(test, nowMs) {
   return 'ended';
 }
 
+function normalizeQTypeValue(rawType) {
+  const upper = String(rawType || 'standard').trim().toUpperCase();
+  if (!upper || upper === 'MCQ' || upper === 'STANDARD') return 'standard';
+  if (upper === 'ASSERTION_REASON' || upper === 'ASSERTION-REASON') return 'assertion_reason';
+  if (upper === 'MATCH_COLUMN' || upper === 'MATCH-COLUMN' || upper === 'MATCH') return 'match_column';
+  if (upper === 'ORDERING') return 'ordering';
+  if (upper === 'MULTI_STATEMENT' || upper === 'MULTI-STATEMENT' || upper === 'STATEMENTS') return 'multi_statement';
+  return upper.toLowerCase();
+}
+
+function extractStringList(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  return rawList
+    .map(item => {
+      if (item && typeof item === 'object') {
+        return String(item.text ?? item.label ?? item.value ?? '').trim();
+      }
+      return String(item ?? '').trim();
+    })
+    .filter(Boolean);
+}
+
+function extractStatementsAndLabels(q) {
+  const rawItems = Array.isArray(q.itemsToOrder) && q.itemsToOrder.length > 0
+    ? q.itemsToOrder
+    : (Array.isArray(q.statements) ? q.statements : []);
+
+  const statements = [];
+  const statementLabels = [];
+  const existingLabels = Array.isArray(q.statementLabels) ? q.statementLabels.map(l => String(l ?? '').trim()) : [];
+
+  rawItems.forEach((item, idx) => {
+    if (item && typeof item === 'object') {
+      const txt = String(item.text ?? item.statement ?? '').trim();
+      if (txt) {
+        statements.push(txt);
+        statementLabels.push(String(item.id ?? existingLabels[idx] ?? '').trim());
+      }
+    } else {
+      const txt = String(item ?? '').trim();
+      if (txt) {
+        statements.push(txt);
+        statementLabels.push(existingLabels[idx] || '');
+      }
+    }
+  });
+
+  const hasAnyLabel = statementLabels.some(Boolean);
+  return {
+    statements,
+    statementLabels: hasAnyLabel ? statementLabels : []
+  };
+}
+
+function normalizeStructuredFields(q) {
+  const assertion = String(q.assertion || '').trim();
+  const reason = String(q.reason || '').trim();
+  const columnI = extractStringList(Array.isArray(q.columnI) && q.columnI.length > 0 ? q.columnI : q.columnA);
+  const columnII = extractStringList(Array.isArray(q.columnII) && q.columnII.length > 0 ? q.columnII : q.columnB);
+  const { statements, statementLabels } = extractStatementsAndLabels(q);
+
+  let qType = normalizeQTypeValue(q.qType);
+  if (qType === 'standard') {
+    if (assertion && reason) {
+      qType = 'assertion_reason';
+    } else if (columnI.length > 0 && columnII.length > 0) {
+      qType = 'match_column';
+    } else if (statements.length > 0) {
+      qType = 'multi_statement';
+    }
+  }
+
+  let questionText = String(q.question || '').trim();
+  if (!questionText) {
+    if (qType === 'assertion_reason' && (assertion || reason)) {
+      questionText = 'नीचे दिए गए कथन [As] और कारण [R] के लिए सही विकल्प चुनिए:';
+    } else if (qType === 'match_column' && (columnI.length > 0 || columnII.length > 0)) {
+      questionText = 'निम्नलिखित को सुमेलित कीजिए-';
+    } else if ((qType === 'multi_statement' || qType === 'ordering') && statements.length > 0) {
+      questionText = 'नीचे दिए गए कथनों को पढ़िए और सही विकल्प चुनिए:';
+    }
+  }
+
+  const meta = {};
+  if (q.difficulty) meta.difficulty = String(q.difficulty);
+  if (q.weightage) meta.weightage = String(q.weightage);
+  if (typeof q.isCgSpecific === 'boolean') meta.isCgSpecific = q.isCgSpecific;
+  if (q.examRelevance) meta.examRelevance = String(q.examRelevance);
+  if (q.topic) meta.topic = String(q.topic);
+  if (q.sourcePattern) meta.sourcePattern = String(q.sourcePattern);
+  if (q.yearTrend) meta.yearTrend = String(q.yearTrend);
+  if (typeof q.expectedIn2026 === 'boolean') meta.expectedIn2026 = q.expectedIn2026;
+
+  return {
+    questionText,
+    qType,
+    assertion,
+    reason,
+    columnI,
+    columnII,
+    statements,
+    statementLabels,
+    meta
+  };
+}
+
 function sanitizeQuestionForLive(q, index) {
+  const s = normalizeStructuredFields(q || {});
+  const options = Array.isArray(q?.options)
+    ? q.options.map(opt => (opt && typeof opt === 'object' ? String(opt.text ?? opt.label ?? '') : String(opt ?? '')))
+    : [];
   return {
     id: q.id || `sq_${index}`,
-    question: q.question || '',
-    options: Array.isArray(q.options) ? q.options : [],
+    question: s.questionText,
+    options,
     subject: q.subject || 'General Knowledge',
-    qType: q.qType || 'standard',
-    assertion: q.assertion || '',
-    reason: q.reason || '',
-    columnI: Array.isArray(q.columnI) ? q.columnI : [],
-    columnII: Array.isArray(q.columnII) ? q.columnII : [],
-    statements: Array.isArray(q.statements) ? q.statements : [],
-    statementLabels: Array.isArray(q.statementLabels) ? q.statementLabels : []
+    qType: s.qType,
+    assertion: s.assertion,
+    reason: s.reason,
+    columnI: s.columnI,
+    columnII: s.columnII,
+    statements: s.statements,
+    statementLabels: s.statementLabels,
+    ...s.meta
   };
 }
 
 function normalizeAdminQuestion(q, index, testId) {
-  const options = Array.isArray(q.options) ? q.options.map(opt => String(opt)) : [];
+  const s = normalizeStructuredFields(q || {});
+  const options = Array.isArray(q.options)
+    ? q.options.map(opt => (opt && typeof opt === 'object' ? String(opt.text ?? opt.label ?? '') : String(opt ?? '')))
+    : [];
   const rawIdx = typeof q.correctIndex === 'number' ? q.correctIndex : parseInt(q.correctIndex, 10) || 0;
   const correctIndex = Math.min(Math.max(rawIdx, 0), Math.max(0, options.length - 1));
   return {
     id: (q.id && String(q.id).trim()) || `sq_${testId}_${index}_${Date.now()}`,
-    question: String(q.question || '').trim(),
+    question: s.questionText,
     options,
     correctIndex,
     explanation: String(q.explanation || '').trim(),
     subject: String(q.subject || 'General Knowledge').trim() || 'General Knowledge',
-    qType: String(q.qType || 'standard').trim(),
-    assertion: String(q.assertion || '').trim(),
-    reason: String(q.reason || '').trim(),
-    columnI: Array.isArray(q.columnI) ? q.columnI.map(String) : [],
-    columnII: Array.isArray(q.columnII) ? q.columnII.map(String) : [],
-    statements: Array.isArray(q.statements) ? q.statements.map(String) : [],
-    statementLabels: Array.isArray(q.statementLabels) ? q.statementLabels.map(String) : []
+    qType: s.qType,
+    assertion: s.assertion,
+    reason: s.reason,
+    columnI: s.columnI,
+    columnII: s.columnII,
+    statements: s.statements,
+    statementLabels: s.statementLabels,
+    ...s.meta
   };
 }
 
@@ -178,35 +293,42 @@ router.get('/current', async (req, res) => {
         let myRank = null;
 
         if (user) {
+          const forceFresh = req.query.fresh === '1';
+          const fetchUserMeta = async () => {
+            const [enrollSnap, subSnap] = await Promise.all([
+              db.collection(COLLECTION).doc(t.id).collection('enrollments').doc(user.uid).get(),
+              db.collection(COLLECTION).doc(t.id).collection('submissions').doc(user.uid).get()
+            ]);
+            let subData = null;
+            if (subSnap.exists) {
+              const sd = subSnap.data() || {};
+              subData = {
+                score: sd.score || 0,
+                maxScore: sd.maxScore || 0,
+                correct: sd.correct || 0,
+                wrong: sd.wrong || 0,
+                skipped: sd.skipped || 0,
+                accuracy: sd.accuracy || 0,
+                timeTakenSeconds: sd.timeTakenSeconds || 0,
+                submittedAt: sd.submittedAt || ''
+              };
+            }
+            return {
+              isEnrolled: enrollSnap.exists,
+              hasSubmitted: subSnap.exists,
+              mySubmission: subData
+            };
+          };
+
+          if (forceFresh) {
+            invalidateCache(`sunday_test_user_${t.id}_${user.uid}`);
+          }
+
           const userMeta = await safeFirestoreQuery(
             `sunday_test_user_${t.id}_${user.uid}`,
-            async () => {
-              const [enrollSnap, subSnap] = await Promise.all([
-                db.collection(COLLECTION).doc(t.id).collection('enrollments').doc(user.uid).get(),
-                db.collection(COLLECTION).doc(t.id).collection('submissions').doc(user.uid).get()
-              ]);
-              let subData = null;
-              if (subSnap.exists) {
-                const sd = subSnap.data() || {};
-                subData = {
-                  score: sd.score || 0,
-                  maxScore: sd.maxScore || 0,
-                  correct: sd.correct || 0,
-                  wrong: sd.wrong || 0,
-                  skipped: sd.skipped || 0,
-                  accuracy: sd.accuracy || 0,
-                  timeTakenSeconds: sd.timeTakenSeconds || 0,
-                  submittedAt: sd.submittedAt || ''
-                };
-              }
-              return {
-                isEnrolled: enrollSnap.exists,
-                hasSubmitted: subSnap.exists,
-                mySubmission: subData
-              };
-            },
+            fetchUserMeta,
             { isEnrolled: false, hasSubmitted: false, mySubmission: null },
-            2 * 60 * 1000
+            30 * 1000
           );
           isEnrolled = Boolean(userMeta?.isEnrolled);
           hasSubmitted = Boolean(userMeta?.hasSubmitted);
@@ -472,8 +594,20 @@ router.post('/:id/submit', verifyFirebaseToken, async (req, res) => {
       }
 
       if (subSnap.exists) {
+        const existingSd = subSnap.data() || {};
         const err = new Error('You have already submitted this Sunday Maha Test.');
-        err.statusCode = 400;
+        err.statusCode = 409;
+        err.alreadySubmitted = true;
+        err.existingSubmission = {
+          score: existingSd.score || 0,
+          maxScore: existingSd.maxScore || 0,
+          correct: existingSd.correct || 0,
+          wrong: existingSd.wrong || 0,
+          skipped: existingSd.skipped || 0,
+          accuracy: existingSd.accuracy || 0,
+          timeTakenSeconds: existingSd.timeTakenSeconds || 0,
+          submittedAt: existingSd.submittedAt || ''
+        };
         throw err;
       }
 
@@ -571,6 +705,14 @@ router.post('/:id/submit', verifyFirebaseToken, async (req, res) => {
     });
   } catch (err) {
     console.error('[Sunday Test Submit Error]:', err.message);
+    if (err.alreadySubmitted) {
+      invalidateCache(`sunday_test_user_${req.params.id}_${req.user.uid}`);
+      return res.status(409).json({
+        error: err.message,
+        alreadySubmitted: true,
+        submission: err.existingSubmission || null
+      });
+    }
     res.status(err.statusCode || 500).json({ error: err.message || 'Failed to submit Sunday Maha Test.' });
   }
 });

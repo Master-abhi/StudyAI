@@ -68,6 +68,10 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ currentUser }) => {
   const [editUsername, setEditUsername] = useState<string>('');
   const [savingProfile, setSavingProfile] = useState<boolean>(false);
 
+  // Orphaned Firestore user docs (docs without matching Firebase Auth account)
+  const [orphanUsers, setOrphanUsers] = useState<Array<{ uid: string; displayName: string; email: string }>>([]);
+  const [cleaningOrphans, setCleaningOrphans] = useState<boolean>(false);
+
     const getApiUrl = (path: string) => {
     const hostname = window.location.hostname;
     const isLocal = hostname === 'localhost' || 
@@ -97,6 +101,18 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ currentUser }) => {
       }
       const data = await res.json();
       setUsers(data);
+
+      try {
+        const orphanRes = await fetch(getApiUrl('/api/admin/users/orphans'), {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (orphanRes.ok) {
+          const orphanJson = await orphanRes.json();
+          setOrphanUsers(Array.isArray(orphanJson.orphans) ? orphanJson.orphans : []);
+        }
+      } catch {
+        // Non-fatal if orphan check fails
+      }
     } catch (err: any) {
       console.error('[Fetch Users Error]:', err);
       setError(err.message || 'Error listing users. Verify admin authentication claims.');
@@ -317,6 +333,28 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ currentUser }) => {
     }
   };
 
+  const handleCleanupOrphans = async () => {
+    if (!currentUser || orphanUsers.length === 0) return;
+    setCleaningOrphans(true);
+    try {
+      const token = await currentUser.getIdToken();
+      const res = await fetch(getApiUrl('/api/admin/users/orphans'), {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (!res.ok) {
+        throw new Error('Failed to clean up orphaned Firestore profiles');
+      }
+      setOrphanUsers([]);
+      await fetchUsers();
+    } catch (err: any) {
+      console.error('[Cleanup Orphans Error]:', err);
+      alert(err.message || 'Failed to clean up orphaned profiles');
+    } finally {
+      setCleaningOrphans(false);
+    }
+  };
+
   // Filter users
   const filteredUsers = users.filter(user => {
     const searchLower = searchQuery.toLowerCase();
@@ -420,6 +458,31 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ currentUser }) => {
           </div>
         </div>
       </div>
+
+      {/* Orphaned Firestore Profiles Alert */}
+      {orphanUsers.length > 0 && (
+        <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5 text-xs">
+            <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <div className="flex flex-col gap-0.5">
+              <span className="font-black text-amber-300">
+                {orphanUsers.length} Orphaned Firestore Profile{orphanUsers.length > 1 ? 's' : ''} Found
+              </span>
+              <span className="text-text-muted">
+                Inka Firebase Auth account delete ho chuka hai, par Firestore me purana document bacha hai ({orphanUsers.map(o => o.displayName || o.uid.slice(0, 6)).join(', ')}).
+              </span>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleCleanupOrphans}
+            disabled={cleaningOrphans}
+            className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-bg-s1 text-[11px] font-black uppercase tracking-wider cursor-pointer transition-colors shrink-0"
+          >
+            {cleaningOrphans ? 'Cleaning...' : `Clean Up (${orphanUsers.length})`}
+          </button>
+        </div>
+      )}
 
       {/* 3. Filters Area */}
       <div className="p-4 bg-bg-s2 border border-border rounded-xl flex flex-col xl:flex-row gap-4 items-stretch xl:items-center justify-between shadow-md">

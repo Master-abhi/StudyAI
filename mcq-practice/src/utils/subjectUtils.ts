@@ -178,6 +178,12 @@ const EXAM_DEFAULT_SYLLABUS_MAP: Record<string, string[]> = {
     'Computer Knowledge', 'General Knowledge', 'CG GK', 'Hindi Language', 
     'English Language', 'Reasoning', 'Aptitude & Maths'
   ],
+  cspdcl_deo: [
+    'CG GK', 'CG History', 'CG Geography', 'CG Culture & Tribes',
+    'CG Polity & Governance', 'CG Economy', 'CG Government Schemes',
+    'Hindi Language', 'Computer Knowledge', 'Reasoning',
+    'Aptitude & Maths', 'English Language', 'Current Affairs'
+  ],
   cgv_accountant: [
     'General Knowledge', 'CG GK', 'Computer Knowledge', 'Hindi Language', 
     'English Language', 'Aptitude & Maths'

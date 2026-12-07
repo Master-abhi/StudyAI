@@ -8,7 +8,7 @@ export const SUPABASE_APK_URL = APP_DOWNLOAD_URL;
 
 // Base app version definitions
 export const CURRENT_APP_VERSION = '1.5';
-export const CURRENT_APP_BUILD = '2';
+export const CURRENT_APP_BUILD = '3';
 
 /**
  * Extract dotted semantic version numbers (e.g. "v1.5", "CG Guru v1.5 (Build 2)" -> [1, 5]).

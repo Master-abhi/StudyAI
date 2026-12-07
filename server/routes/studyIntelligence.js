@@ -451,6 +451,8 @@ router.get('/dashboard', async (req, res) => {
             totalTopicsCount = 4;
           } else if (selectedExamId === 'cgv_master') {
             totalTopicsCount = 385;
+          } else if (selectedExamId === 'cspdcl_deo') {
+            totalTopicsCount = 137;
           } else if (selectedExamId === 'cg_police_si') {
             totalTopicsCount = 1;
           } else {

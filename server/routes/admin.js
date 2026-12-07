@@ -12,6 +12,11 @@ const newsRouter = require('./news');
 const { setInMemoryJobsCache, getCachedJobs, updateJobsCacheInFirestore } = require('../services/jobsService');
 const { isUserPlanActive } = require('../utils/planUtils');
 const { getVisitorStats, getOverviewVisitorSummary } = require('../services/visitorService');
+const {
+  listAllAuthUsers,
+  findOrphanedFirestoreUserDocs,
+  invalidateUserStatsAndRankingCaches
+} = require('../services/userDirectory');
 
 function invalidateTestsAndPoolCache() {
   invalidateCache('tests');
@@ -186,9 +191,14 @@ router.get('/stats', verifyStaffOrAdmin('any'), async (req, res) => {
       } catch (_) {}
 
       try {
-        const usrSnap = await db.collection('users').select('uid').get();
-        usersCount = usrSnap.size;
-      } catch (_) {}
+        const authUsers = await listAllAuthUsers();
+        usersCount = authUsers.length;
+      } catch (_) {
+        try {
+          const usrSnap = await db.collection('users').select('uid').get();
+          usersCount = usrSnap.size;
+        } catch (__) {}
+      }
 
       try {
         const newsSnap = await db.collection('news').doc('cache').get();
@@ -3018,8 +3028,7 @@ router.post('/daily-quizzes', verifyStaffOrAdmin('tests'), async (req, res) => {
 router.get('/users', verifyAdmin, async (req, res) => {
   try {
     // 1. List all users from Firebase Auth
-    const listUsersResult = await authAdmin.listUsers(1000);
-    const authUsers = listUsersResult.users;
+    const authUsers = await listAllAuthUsers();
 
     // 2. Fetch all user documents from Firestore
     const snapshot = await db.collection('users').get();
@@ -3061,6 +3070,49 @@ router.get('/users', verifyAdmin, async (req, res) => {
   } catch (err) {
     console.error('[Admin Get Users Error]:', err.message);
     res.status(500).json({ error: 'Failed to retrieve registered users list.' });
+  }
+});
+
+// GET /api/admin/users/orphans - Lists Firestore user docs with no matching Firebase Auth account
+router.get('/users/orphans', verifyAdmin, async (req, res) => {
+  try {
+    const { orphans } = await findOrphanedFirestoreUserDocs();
+    res.json({ count: orphans.length, orphans });
+  } catch (err) {
+    console.error('[Admin Get Orphan Users Error]:', err.message);
+    res.status(500).json({ error: 'Failed to inspect orphaned user documents.' });
+  }
+});
+
+// DELETE /api/admin/users/orphans - Removes Firestore user docs whose Firebase Auth account no longer exists
+router.delete('/users/orphans', verifyAdmin, async (req, res) => {
+  try {
+    const { orphans } = await findOrphanedFirestoreUserDocs();
+    if (orphans.length === 0) {
+      invalidateUserStatsAndRankingCaches();
+      return res.json({ success: true, deletedCount: 0 });
+    }
+
+    const CHUNK_SIZE = 450;
+    for (let i = 0; i < orphans.length; i += CHUNK_SIZE) {
+      const batch = db.batch();
+      for (const orphan of orphans.slice(i, i + CHUNK_SIZE)) {
+        batch.delete(db.collection('users').doc(orphan.uid));
+      }
+      await batch.commit();
+    }
+
+    invalidateUserStatsAndRankingCaches();
+    await logStaffActivity(req, 'cleanup_orphan_user_docs', {
+      deletedCount: orphans.length,
+      uids: orphans.map((o) => o.uid)
+    });
+
+    console.log(`[Admin Orphan Users Cleanup] Deleted ${orphans.length} orphaned Firestore user doc(s) ✅`);
+    res.json({ success: true, deletedCount: orphans.length });
+  } catch (err) {
+    console.error('[Admin Delete Orphan Users Error]:', err.message);
+    res.status(500).json({ error: 'Failed to clean up orphaned user documents.' });
   }
 });
 
@@ -3212,6 +3264,7 @@ router.post('/users/:uid/profile', verifyAdmin, async (req, res) => {
 
     // Update in Firestore
     await db.collection('users').doc(uid).set(firestoreUpdates, { merge: true });
+    invalidateUserStatsAndRankingCaches(uid);
 
     await logStaffActivity(req, 'admin_update_user_profile', {
       targetUid: uid,
@@ -3258,6 +3311,7 @@ router.post('/users/:uid/email', verifyAdmin, async (req, res) => {
       email: trimmedEmail,
       updatedAt: admin.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
+    invalidateUserStatsAndRankingCaches(uid);
 
     // 3. Log staff/admin activity
     await logStaffActivity(req, 'admin_update_user_email', { targetUid: uid, newEmail: trimmedEmail });
@@ -3288,6 +3342,7 @@ router.delete('/users/:uid', verifyAdmin, async (req, res) => {
 
     // 2. Delete from Firestore users collection
     await db.collection('users').doc(uid).delete();
+    invalidateUserStatsAndRankingCaches(uid);
 
     console.log(`[Admin User Delete] Deleted user account ${uid} permanently ✅`);
     res.json({ success: true, message: 'User deleted successfully' });
