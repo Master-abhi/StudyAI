@@ -1,7 +1,960 @@
 {
-  "lastUpdated": "2026-12-06T17:37:51.746Z",
-  "totalArticles": 211,
+  "lastUpdated": "2026-12-08T02:51:29.902Z",
+  "totalArticles": 216,
   "articles": [
+    {
+      "id": "ba26375e49bb3727bffa847843d26c43",
+      "title": "India's First Advanced Microwave Radiometer and Solar Radiation Station Inaugurated in Jammu",
+      "title_hi": "केंद्रीय मंत्री डॉ. जितेंद्र सिंह ने जम्मू में भारत के पहले उन्नत 'माइक्रोवेव रेडियोमीटर' और सौर विकिरण स्टेशन का किया उद्घाटन",
+      "description": "On December 6, 2026, Union Minister of State (Independent Charge) for Earth Sciences and Science & Technology Dr. Jitendra Singh inaugurated India's first advanced Microwave Radiometer alongside a Solar Radiation Station at the Regional Meteorological Centre (RMC) of the India Meteorological Department (IMD) at Bantalab in Jammu. The Microwave Radiometer provides continuous, real-time vertical profiles of atmospheric temperature and humidity, drastically improving nowcasting of cloudbursts, thunderstorms, heavy rainfall, and dense fog across the vulnerable Himalayan terrain under 'Mission Mausam'. Dr. Singh also noted that India's seismic monitoring network has more than doubled from 86 to 169 stations.",
+      "description_hi": "6 दिसंबर 2026 को केंद्रीय पृथ्वी विज्ञान एवं विज्ञान तथा प्रौद्योगिकी राज्य मंत्री (स्वतंत्र प्रभार) डॉ. जितेंद्र सिंह ने जम्मू के बंतलाब स्थित भारतीय मौसम विज्ञान विभाग (IMD) के क्षेत्रीय मौसम विज्ञान केंद्र (RMC) में भारत के पहले उन्नत 'माइक्रोवेव रेडियोमीटर' (Microwave Radiometer) और एक 'सौर विकिरण स्टेशन' (Solar Radiation Station) का उद्घाटन किया। माइक्रोवेव रेडियोमीटर वायुमंडल के तापमान और आर्द्रता के रीयल-टाइम ऊर्ध्वाधर आंकड़े प्रदान करेगा, जिससे 'मिशन मौसम' (Mission Mausam) के तहत हिमालयी क्षेत्र में बादल फटने, आंधी-तूफान, भारी वर्षा और घने कोहरे की सटीक पूर्व चेतावनी मिल सकेगी। इस अवसर पर मंत्री ने बताया कि देश का भूकंपीय निगरानी नेटवर्क 86 से बढ़कर 169 स्टेशनों तक पहुंच गया है।",
+      "history": "Approved by the Union Cabinet in September 2024 with an outlay of ₹2,000 crore over two years, 'Mission Mausam' aims to make India 'Weather-Ready and Climate-Smart' by upgrading atmospheric observation instruments, Doppler radars, and high-performance computing.",
+      "history_hi": "सितंबर 2024 में केंद्रीय मंत्रिमंडल द्वारा दो वर्षों के लिए ₹2,000 करोड़ के बजट के साथ स्वीकृत 'मिशन मौसम' (Mission Mausam) का लक्ष्य वायुमंडलीय अवलोकन उपकरणों, डॉपलर रडार और उच्च-प्रदर्शन कंप्यूटिंग के माध्यम से भारत को 'वेदर-रेडी और क्लाइमेट-स्मार्ट' बनाना है।",
+      "source": "Ministry of Earth Sciences / IMD / PIB",
+      "category": "science",
+      "state": "CG",
+      "pubDate": "2026-12-08",
+      "date": "2026-12-08",
+      "url": "https://www.pib.gov.in",
+      "examRelevance": "CGPSC Mains Paper 4 - Atmospheric Science, Disaster Early Warning Systems & Mission Mausam",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "category": "Exam-Specific Topics",
+        "summary_en": "On December 6, 2026, Dr. Jitendra Singh inaugurated India's first advanced Microwave Radiometer and a Solar Radiation Station at RMC IMD Bantalab, Jammu under Mission Mausam to boost Himalayan extreme-weather forecasting, noting seismic stations expanded from 86 to 169.",
+        "title_hi": "केंद्रीय मंत्री डॉ. जितेंद्र सिंह ने जम्मू में भारत के पहले उन्नत 'माइक्रोवेव रेडियोमीटर' और सौर विकिरण स्टेशन का किया उद्घाटन",
+        "whyItMatters": "Key December 6, 2026 science & disaster management milestone under Mission Mausam.",
+        "relevanceScore": 97,
+        "history_hi": "पृथ्वी विज्ञान मंत्रालय के ₹2,000 करोड़ के 'मिशन मौसम' कार्यक्रम के अंतर्गत स्थापित अत्याधुनिक उपकरण।",
+        "keyFacts_hi": [
+          "उद्घाटित उपकरण (6 दिसंबर 2026): भारत का पहला उन्नत माइक्रोवेव रेडियोमीटर और सौर विकिरण स्टेशन",
+          "स्थान: क्षेत्रीय मौसम विज्ञान केंद्र (RMC), आईएमडी, बंतलाब, जम्मू",
+          "प्रमुख राष्ट्रीय कार्यक्रम: मिशन मौसम (₹2,000 करोड़ परिव्यय)",
+          "भूकंपीय निगरानी नेटवर्क विस्तार: देश भर में 86 स्टेशनों से बढ़कर 169 स्टेशन हुए"
+        ],
+        "summary_hi": "6 दिसंबर 2026 को डॉ. जितेंद्र सिंह ने आरएमसी आईएमडी बंतलाब (जम्मू) में भारत के पहले उन्नत माइक्रोवेव रेडियोमीटर और सौर विकिरण स्टेशन का उद्घाटन किया, जिससे हिमालयी क्षेत्र में बादल फटने व खराब मौसम का सटीक पूर्वानुमान संभव होगा।",
+        "mcqs": [
+          {
+            "question_en": "Where did Union Minister Dr. Jitendra Singh inaugurate India's first advanced Microwave Radiometer and a Solar Radiation Station on December 6, 2026?",
+            "question_hi": "6 दिसंबर 2026 को केंद्रीय मंत्री डॉ. जितेंद्र सिंह ने भारत के पहले उन्नत 'माइक्रोवेव रेडियोमीटर' और सौर विकिरण स्टेशन का उद्घाटन कहाँ किया?",
+            "options_en": [
+              "Shimla, Himachal Pradesh",
+              "Bantalab, Jammu",
+              "Dehradun, Uttarakhand",
+              "Leh, Ladakh"
+            ],
+            "options_hi": [
+              "शिमला, हिमाचल प्रदेश",
+              "बंतलाब, जम्मू (Bantalab, Jammu)",
+              "देहरादून, उत्तराखंड",
+              "लेह, लद्दाख"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "They were inaugurated at the Regional Meteorological Centre (RMC), IMD, Bantalab in Jammu.",
+            "explanation_hi": "इनका उद्घाटन जम्मू के बंतलाब स्थित क्षेत्रीय मौसम विज्ञान केंद्र (RMC), आईएमडी में किया गया।"
+          },
+          {
+            "question_en": "What primary atmospheric parameters does an advanced Microwave Radiometer continuously measure to improve severe weather forecasting?",
+            "question_hi": "गंभीर मौसम पूर्वानुमान में सुधार हेतु एक उन्नत 'माइक्रोवेव रेडियोमीटर' निरंतर किन प्रमुख वायुमंडलीय मापदंडों को मापता है?",
+            "options_en": [
+              "Ocean salinity and sea currents",
+              "Vertical profiles of atmospheric temperature, humidity, and liquid water content",
+              "Soil pH and nitrogen content",
+              "Underground tectonic magma pressure"
+            ],
+            "options_hi": [
+              "महासागर की लवणता और समुद्री धाराएं",
+              "वायुमंडलीय तापमान, आर्द्रता और तरल जल सामग्री की ऊर्ध्वाधर रूपरेखा (Vertical Profiles)",
+              "मिट्टी का pH और नाइट्रोजन स्तर",
+              "भूमिगत विवर्तनिक मैग्मा दबाव"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "A Microwave Radiometer measures real-time vertical profiles of atmospheric temperature and humidity, aiding cloudburst and fog forecasts.",
+            "explanation_hi": "माइक्रोवेव रेडियोमीटर वायुमंडल में ऊंचाई के साथ तापमान और नमी के सटीक आंकड़े प्रदान कर बादल फटने व कोहरे की भविष्यवाणी में मदद करता है।"
+          },
+          {
+            "question_en": "Under which flagship ₹2,000 crore Ministry of Earth Sciences mission was this advanced weather infrastructure deployed?",
+            "question_hi": "पृथ्वी विज्ञान मंत्रालय के किस ₹2,000 करोड़ के प्रमुख मिशन के तहत यह उन्नत मौसम अवसंरचना स्थापित की गई है?",
+            "options_en": [
+              "Mission Shakti",
+              "Mission Mausam",
+              "Mission Gaganyaan",
+              "Mission Samudrayaan"
+            ],
+            "options_hi": [
+              "मिशन शक्ति",
+              "मिशन मौसम (Mission Mausam)",
+              "मिशन गगनयान",
+              "मिशन समुद्रयान"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Mission Mausam was launched to upgrade India's weather observation and forecasting precision.",
+            "explanation_hi": "भारत में मौसम अवलोकन और पूर्वानुमान प्रणाली के आधुनिकीकरण हेतु 'मिशन मौसम' चलाया जा रहा है।"
+          },
+          {
+            "question_en": "To how many stations has India's national seismic monitoring network expanded according to Dr. Jitendra Singh's December 6, 2026 address?",
+            "question_hi": "6 दिसंबर 2026 को डॉ. जितेंद्र सिंह द्वारा दी गई जानकारी के अनुसार भारत का राष्ट्रीय भूकंपीय निगरानी नेटवर्क बढ़कर कितने स्टेशनों तक पहुंच गया है?",
+            "options_en": [
+              "110 Stations",
+              "135 Stations",
+              "169 Stations",
+              "210 Stations"
+            ],
+            "options_hi": [
+              "110 स्टेशन",
+              "135 स्टेशन",
+              "169 स्टेशन (169 Stations)",
+              "210 स्टेशन"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "India's seismic monitoring network has more than doubled from 86 to 169 stations.",
+            "explanation_hi": "देश का भूकंपीय निगरानी नेटवर्क 86 स्टेशनों से दोगुने से अधिक बढ़कर 169 स्टेशनों तक पहुंच गया है।"
+          },
+          {
+            "question_en": "Which specialized centre under the Ministry of Earth Sciences serves as the nodal agency for earthquake monitoring in India?",
+            "question_hi": "पृथ्वी विज्ञान मंत्रालय के अधीन कौन सा विशेष केंद्र भारत में भूकंप निगरानी के लिए नोडल एजेंसी के रूप में कार्य करता है?",
+            "options_en": [
+              "National Centre for Seismology (NCS)",
+              "Indian National Centre for Ocean Information Services (INCOIS)",
+              "National Centre for Polar and Ocean Research (NCPOR)",
+              "Indian Institute of Tropical Meteorology (IITM)"
+            ],
+            "options_hi": [
+              "राष्ट्रीय भूकंप विज्ञान केंद्र (National Centre for Seismology - NCS)",
+              "भारतीय राष्ट्रीय महासागर सूचना सेवा केंद्र (INCOIS)",
+              "राष्ट्रीय ध्रुवीय एवं समुद्री अनुसंधान केंद्र (NCPOR)",
+              "भारतीय उष्णकटिबंधीय मौसम विज्ञान संस्थान (IITM)"
+            ],
+            "correctIndex": 0,
+            "explanation_en": "The National Centre for Seismology (NCS), New Delhi is the nodal agency for monitoring earthquake activity in India.",
+            "explanation_hi": "नई दिल्ली स्थित राष्ट्रीय भूकंप विज्ञान केंद्र (NCS) देश में भूकंपीय गतिविधियों की निगरानी की नोडल संस्था है।"
+          }
+        ],
+        "history_en": "Deployed under the ₹2,000 crore Mission Mausam initiative managed by the Ministry of Earth Sciences.",
+        "keyFacts_en": [
+          "Equipment Inaugurated (6 Dec 2026): India's First Advanced Microwave Radiometer & Solar Radiation Station",
+          "Venue: Regional Meteorological Centre (RMC), IMD, Bantalab, Jammu",
+          "Flagship Umbrella Programme: Mission Mausam (₹2,000 Crore outlay)",
+          "Seismic Network Expansion: Increased from 86 stations to 169 stations nationwide"
+        ]
+      }
+    },
+    {
+      "id": "b4e961c76436997ac43fb5c8d6edeaa9",
+      "title": "Prime Minister Narendra Modi Inaugurates 'The India Biennale '26' at Purana Qila on Theme 'Tat Tvam Asi'",
+      "title_hi": "प्रधानमंत्री नरेंद्र मोदी ने 7 दिसंबर 2026 को नई दिल्ली के पुराना किला में 'द इंडिया बिएनाले 26' का किया उद्घाटन",
+      "description": "On December 7, 2026, Prime Minister Narendra Modi formally inaugurated 'The India Biennale '26' at the historic Purana Qila in New Delhi. Running from December 4, 2026 to March 21, 2027 across Purana Qila and partner cultural venues in the capital, the landmark international contemporary art and cultural exhibition is anchored on the Upanishadic philosophical theme 'Tat Tvam Asi – You Are That'. Organized by the Ministry of Culture, the Biennale celebrates India's civilizational continuity, indigenous artistic traditions, architectural heritage, and global creative dialogue.",
+      "description_hi": "7 दिसंबर 2026 को प्रधानमंत्री नरेंद्र मोदी ने नई दिल्ली के ऐतिहासिक पुराना किला में अंतरराष्ट्रीय समकालीन कला एवं संस्कृति महोत्सव 'द इंडिया बिएनाले 26' (The India Biennale '26) का औपचारिक उद्घाटन किया। 4 दिसंबर 2026 से 21 मार्च 2027 तक पुराना किला और राजधानी के प्रमुख सांस्कृतिक स्थलों पर आयोजित यह भव्य प्रदर्शनी उपनिषदों के प्रसिद्ध दार्शनिक महावाक्य 'तत् त्वम् असि' (Tat Tvam Asi - तुम ही वह हो) की थीम पर आधारित है। केंद्रीय संस्कृति मंत्रालय द्वारा आयोजित यह आयोजन भारत की सभ्यतागत निरंतरता, स्वदेशी कला परंपराओं और वैश्विक रचनात्मक संवाद को प्रदर्शित करता है।",
+      "history": "Purana Qila (Old Fort) in New Delhi stands on the ancient mound traditionally identified with Indraprastha, featuring monumental 16th-century fortifications built by Mughal Emperor Humayun and Sur ruler Sher Shah Suri. The Mahavakya 'Tat Tvam Asi' originates from the Chandogya Upanishad of the Sama Veda.",
+      "history_hi": "नई दिल्ली का पुराना किला प्राचीन इंद्रप्रस्थ के टीले पर स्थित है, जिसकी भव्य 16वीं शताब्दी की किलेबंदी मुगल बादशाह हुमायूं और सूर शासक शेरशाह सूरी द्वारा कराई गई थी। वहीं दार्शनिक महावाक्य 'तत् त्वम् असि' सामवेद के छांदोग्य उपनिषद से लिया गया है।",
+      "source": "Ministry of Culture / PMO / PIB Delhi",
+      "category": "culture",
+      "state": "CG",
+      "pubDate": "2026-12-08",
+      "date": "2026-12-08",
+      "url": "https://indiabiennale.culture.gov.in",
+      "examRelevance": "CGPSC Prelims & Mains Paper 6 - Indian Art, Cultural Festivals, Upanishadic Philosophy & Monuments",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "summary_en": "PM Narendra Modi inaugurated 'The India Biennale '26' at Purana Qila, New Delhi on December 7, 2026 (running Dec 4, 2026 – Mar 21, 2027), curated around the Upanishadic theme 'Tat Tvam Asi – You Are That'.",
+        "title_hi": "प्रधानमंत्री नरेंद्र मोदी ने 7 दिसंबर 2026 को नई दिल्ली के पुराना किला में 'द इंडिया बिएनाले 26' का किया उद्घाटन",
+        "whyItMatters": "Major December 7, 2026 cultural event inaugurated by the Prime Minister, linking Purana Qila heritage with Upanishadic philosophy.",
+        "relevanceScore": 96,
+        "history_hi": "पुराना किला प्राचीन इंद्रप्रस्थ तथा हुमायूं और शेरशाह सूरी की 16वीं सदी की वास्तुकला के लिए प्रसिद्ध है।",
+        "keyFacts_hi": [
+          "महोत्सव एवं उद्घाटन तिथि: 'द इंडिया बिएनाले 26' (7 दिसंबर 2026 को प्रधानमंत्री द्वारा उद्घाटन)",
+          "मुख्य स्थल एवं अवधि: पुराना किला, नई दिल्ली (4 दिसंबर 2026 – 21 मार्च 2027)",
+          "आधिकारिक थीम: 'तत् त्वम् असि' (Tat Tvam Asi – You Are That)",
+          "आयोजक मंत्रालय: केंद्रीय संस्कृति मंत्रालय, भारत सरकार"
+        ],
+        "summary_hi": "7 दिसंबर 2026 को प्रधानमंत्री नरेंद्र मोदी ने नई दिल्ली के पुराना किला में 'द इंडिया बिएनाले 26' का उद्घाटन किया, जो उपनिषदों की थीम 'तत् त्वम् असि' (Tat Tvam Asi) पर आधारित है।",
+        "mcqs": [
+          {
+            "question_en": "At which historic monument in New Delhi did Prime Minister Narendra Modi inaugurate 'The India Biennale '26' on December 7, 2026?",
+            "question_hi": "7 दिसंबर 2026 को प्रधानमंत्री नरेंद्र मोदी ने नई दिल्ली के किस ऐतिहासिक स्मारक स्थल पर 'द इंडिया बिएनाले 26' का उद्घाटन किया?",
+            "options_en": [
+              "Red Fort",
+              "Purana Qila",
+              "Qutub Minar Complex",
+              "Humayun's Tomb"
+            ],
+            "options_hi": [
+              "लाल किला",
+              "पुराना किला (Purana Qila)",
+              "कुतुब मीनार परिसर",
+              "हुमायूं का मकबरा"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Purana Qila in New Delhi serves as the principal venue for The India Biennale '26.",
+            "explanation_hi": "नई दिल्ली स्थित पुराना किला 'द इंडिया बिएनाले 26' का मुख्य आयोजन स्थल है।"
+          },
+          {
+            "question_en": "What is the Upanishadic theme of 'The India Biennale '26' inaugurated in December 2026?",
+            "question_hi": "दिसंबर 2026 में उद्घाटित 'द इंडिया बिएनाले 26' की उपनिषदों से प्रेरित आधिकारिक थीम क्या है?",
+            "options_en": [
+              "Satyameva Jayate",
+              "Vasudhaiva Kutumbakam",
+              "Tat Tvam Asi – You Are That",
+              "Aham Brahmasmi"
+            ],
+            "options_hi": [
+              "सत्यमेव जयते",
+              "वसुधैव कुटुम्बकम्",
+              "तत् त्वम् असि (Tat Tvam Asi – You Are That)",
+              "अहं ब्रह्मास्मि"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "Drawing inspiration from the Upanishads, the theme is 'Tat Tvam Asi – You Are That'.",
+            "explanation_hi": "उपनिषदों से प्रेरित इस प्रदर्शनी की थीम 'तत् त्वम् असि' (Tat Tvam Asi – You Are That) रखी गई है।"
+          },
+          {
+            "question_en": "From which ancient Vedic Upanishad does the famous philosophical Mahavakya 'Tat Tvam Asi' originate?",
+            "question_hi": "प्रसिद्ध दार्शनिक महावाक्य 'तत् त्वम् असि' (Tat Tvam Asi) किस प्राचीन उपनिषद से लिया गया है?",
+            "options_en": [
+              "Mundaka Upanishad",
+              "Chandogya Upanishad (Sama Veda)",
+              "Brihadaranyaka Upanishad",
+              "Mandukya Upanishad"
+            ],
+            "options_hi": [
+              "मुंडकोपनिषद",
+              "छांदोग्य उपनिषद, सामवेद (Chandogya Upanishad)",
+              "बृहदारण्यक उपनिषद",
+              "मांडूक्य उपनिषद"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "'Tat Tvam Asi' is one of the four Mahavakyas of Vedanta, appearing in the Chandogya Upanishad of the Sama Veda.",
+            "explanation_hi": "'तत् त्वम् असि' वेदांत के चार महावाक्यों में से एक है, जो सामवेद के छांदोग्य उपनिषद में आता है।"
+          },
+          {
+            "question_en": "Which 16th-century Afghan ruler built the iconic Qila-i-Kuhna Mosque and Sher Mandal inside Purana Qila?",
+            "question_hi": "16वीं शताब्दी के किस शासक ने पुराने किले के भीतर प्रसिद्ध 'किला-ए-कुहना मस्जिद' और 'शेर मंडल' का निर्माण कराया था?",
+            "options_en": [
+              "Alauddin Khalji",
+              "Sher Shah Suri",
+              "Firoz Shah Tughlaq",
+              "Akbar"
+            ],
+            "options_hi": [
+              "अलाउद्दीन खिलजी",
+              "शेरशाह सूरी (Sher Shah Suri)",
+              "फिरोज शाह तुगलक",
+              "अकबर"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Sher Shah Suri constructed Qila-i-Kuhna Mosque and Sher Mandal (where Humayun later suffered his fatal fall).",
+            "explanation_hi": "शेरशाह सूरी ने पुराने किले में किला-ए-कुहना मस्जिद और शेर मंडल बनवाया था।"
+          },
+          {
+            "question_en": "Where is India's oldest and largest contemporary art biennale—the Kochi-Muziris Biennale—held?",
+            "question_hi": "भारत का सबसे पुराना और सबसे बड़ा समकालीन कला बिएनाले—'कोच्चि-मुजिरिस बिएनाले'—किस राज्य में आयोजित किया जाता है?",
+            "options_en": [
+              "Goa",
+              "Kerala (Kochi)",
+              "Tamil Nadu",
+              "West Bengal"
+            ],
+            "options_hi": [
+              "गोवा",
+              "केरल / कोच्चि (Kerala)",
+              "तमिलनाडु",
+              "पश्चिम बंगाल"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "The Kochi-Muziris Biennale is held in Kochi, Kerala.",
+            "explanation_hi": "कोच्चि-मुजिरिस बिएनाले केरल के कोच्चि में आयोजित किया जाता है।"
+          }
+        ],
+        "category": "Exam-Specific Topics",
+        "history_en": "Purana Qila is associated with ancient Indraprastha and 16th-century Humayun/Sher Shah Suri architecture.",
+        "keyFacts_en": [
+          "Event & Inauguration Date: The India Biennale '26 inaugurated on 7 December 2026 by PM Narendra Modi",
+          "Principal Venue & Duration: Purana Qila, New Delhi (4 December 2026 – 21 March 2027)",
+          "Official Theme: 'Tat Tvam Asi – You Are That' (drawn from the Upanishads)",
+          "Organising Ministry: Ministry of Culture, Government of India"
+        ]
+      }
+    },
+    {
+      "id": "8248da4428e311de254053dedbd5a9c5",
+      "title": "Ministry of Youth Affairs & Sports Organizes 'Khelo India National Conclave for Sports Academies' in New Delhi",
+      "title_hi": "युवा कार्यक्रम एवं खेल मंत्रालय ने 8 दिसंबर 2026 को नई दिल्ली में 'खेलो इंडिया नेशनल कॉन्क्लेव फॉर स्पोर्ट्स एकेडमीज' का किया आयोजन",
+      "description": "On December 8, 2026, the Ministry of Youth Affairs and Sports organized the 'Khelo India National Conclave for Sports Academies' in New Delhi under the chairmanship of Union Minister of Youth Affairs & Sports Dr. Mansukh Mandaviya, alongside Sports Secretary Hari Ranjan Rao. Bringing together over 200 stakeholders—including representatives of Khelo India Accredited Academies (KIAAs), private high-performance academies, National Sports Federations (NSFs), coaches, State Sports Departments, and CSR partners—the conclave focused on integrating sports science, strength and conditioning, nutrition, injury prevention, anti-doping compliance, and transparent academy grading ahead of India's 2030 Commonwealth Games and 2036 Olympics ambitions.",
+      "description_hi": "8 दिसंबर 2026 को केंद्रीय युवा कार्यक्रम एवं खेल मंत्री डॉ. मनसुख मंडाविया की अध्यक्षता और खेल सचिव हरि रंजन राव की उपस्थिति में नई दिल्ली में 'खेलो इंडिया नेशनल कॉन्क्लेव फॉर स्पोर्ट्स एकेडमीज' का आयोजन किया गया। खेलो इंडिया मान्यता प्राप्त अकादमियों (KIAAs), निजी हाई-परफॉर्मेंस अकादमियों, राष्ट्रीय खेल महासंघों (NSFs), कोचों, राज्य खेल विभागों और सीएसआर भागीदारों के 200 से अधिक प्रतिनिधियों को एक मंच पर लाने वाले इस सम्मेलन में खेल विज्ञान, पोषण, चोट प्रबंधन, डोपिंग-रोधी जागरूकता और अकादमी ग्रेडिंग प्रणाली को सुदृढ़ करने पर गहन मंथन हुआ।",
+      "history": "Launched in 2017–18 to revive sports culture at the grassroots level, the Khelo India Scheme accredits public and private sports academies nationwide (KIAAs) and provides annual financial scholarships of ₹5 lakh per annum to selected Khelo India Athletes.",
+      "history_hi": "जमीनी स्तर पर खेल संस्कृति को पुनर्जीवित करने हेतु 2017–18 में शुरू की गई 'खेलो इंडिया योजना' देश भर की सरकारी और निजी खेल अकादमियों को मान्यता देती है तथा चयनित खेलो इंडिया एथलीटों को प्रतिवर्ष ₹5 लाख की छात्रवृत्ति प्रदान करती है।",
+      "source": "Ministry of Youth Affairs & Sports / DD News / PIB",
+      "category": "sports",
+      "state": "CG",
+      "pubDate": "2026-12-08",
+      "date": "2026-12-08",
+      "url": "https://kheloindia.gov.in",
+      "examRelevance": "CGPSC Prelims & Mains Paper 7 - Sports Governance, Khelo India Scheme & Sports Science Infrastructure",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "summary_en": "On December 8, 2026, Union Sports Minister Dr. Mansukh Mandaviya chaired the 'Khelo India National Conclave for Sports Academies' in New Delhi with 200+ stakeholders to advance sports science, nutrition, anti-doping, and academy accreditation standards.",
+        "title_hi": "युवा कार्यक्रम एवं खेल मंत्रालय ने 8 दिसंबर 2026 को नई दिल्ली में 'खेलो इंडिया नेशनल कॉन्क्लेव फॉर स्पोर्ट्स एकेडमीज' का किया आयोजन",
+        "whyItMatters": "Current December 8, 2026 national sports policy conclave chaired by Dr. Mansukh Mandaviya in New Delhi.",
+        "relevanceScore": 96,
+        "history_hi": "2017–18 में शुरू खेलो इंडिया योजना और टारगेट ओलंपिक पोडियम स्कीम (TOPS) के समन्वय से खिलाड़ियों को तैयार किया जा रहा है।",
+        "keyFacts_hi": [
+          "आयोजन एवं तिथि: खेलो इंडिया नेशनल कॉन्क्लेव फॉर स्पोर्ट्स एकेडमीज (8 दिसंबर 2026, नई दिल्ली)",
+          "अध्यक्षता: केंद्रीय युवा कार्यक्रम एवं खेल मंत्री डॉ. मनसुख मंडाविया",
+          "मुख्य विषय: खेल विज्ञान, स्ट्रेंथ एंड कंडीशनिंग, पोषण, चोट निवारण, डोपिंग-रोधी मानक और अकादमी ग्रेडिंग"
+        ],
+        "summary_hi": "8 दिसंबर 2026 को केंद्रीय खेल मंत्री डॉ. मनसुख मंडाविया की अध्यक्षता में नई दिल्ली में 200 से अधिक हितधारकों के साथ 'खेलो इंडिया नेशनल कॉन्क्लेव फॉर स्पोर्ट्स एकेडमीज' आयोजित हुआ, जिसमें खेल विज्ञान, पोषण, एंटी-डोपिंग और अकादमी ग्रेडिंग पर चर्चा हुई।",
+        "mcqs": [
+          {
+            "question_en": "Who chaired the 'Khelo India National Conclave for Sports Academies' held in New Delhi on December 8, 2026?",
+            "question_hi": "8 दिसंबर 2026 को नई दिल्ली में आयोजित 'खेलो इंडिया नेशनल कॉन्क्लेव फॉर स्पोर्ट्स एकेडमीज' की अध्यक्षता किसने की?",
+            "options_en": [
+              "Anurag Thakur",
+              "Dr. Mansukh Mandaviya",
+              "Kiren Rijiju",
+              "Piyush Goyal"
+            ],
+            "options_hi": [
+              "अनुराग ठाकुर",
+              "डॉ. मनसुख मंडाविया (Dr. Mansukh Mandaviya)",
+              "किरेन रिजिजू",
+              "पीयूष गोयल"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Union Minister of Youth Affairs & Sports Dr. Mansukh Mandaviya chaired the conclave on December 8, 2026.",
+            "explanation_hi": "केंद्रीय युवा कार्यक्रम एवं खेल मंत्री डॉ. मनसुख मंडाविया ने इस सम्मेलन की अध्यक्षता की।"
+          },
+          {
+            "question_en": "What is the annual financial scholarship assistance provided to talented athletes selected under the Khelo India Scheme?",
+            "question_hi": "खेलो इंडिया योजना के तहत चयनित प्रतिभावान खिलाड़ियों को प्रतिवर्ष कितनी वित्तीय छात्रवृत्ति सहायता प्रदान की जाती है?",
+            "options_en": [
+              "₹1 Lakh per annum",
+              "₹2.5 Lakh per annum",
+              "₹5 Lakh per annum (for 8 years)",
+              "₹10 Lakh per annum"
+            ],
+            "options_hi": [
+              "₹1 लाख प्रति वर्ष",
+              "₹2.5 लाख प्रति वर्ष",
+              "₹5 लाख प्रति वर्ष - 8 वर्षों तक (₹5 Lakh per annum)",
+              "₹10 लाख प्रति वर्ष"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "Selected Khelo India Athletes receive annual financial support of ₹5 lakh per year for 8 years.",
+            "explanation_hi": "चयनित खेलो इंडिया एथलीटों को 8 वर्षों तक प्रतिवर्ष ₹5 लाख की छात्रवृत्ति सहायता दी जाती है।"
+          },
+          {
+            "question_en": "Which autonomous statutory body in India is responsible for promoting, coordinating, and monitoring the anti-doping programme in sports?",
+            "question_hi": "भारत में खेलों में डोपिंग-रोधी कार्यक्रम को बढ़ावा देने, समन्वय करने और निगरानी रखने के लिए कौन सी स्वायत्त वैधानिक संस्था जिम्मेदार है?",
+            "options_en": [
+              "Sports Authority of India (SAI)",
+              "National Anti-Doping Agency (NADA)",
+              "Indian Olympic Association (IOA)",
+              "Lakshmibai National Institute of Physical Education"
+            ],
+            "options_hi": [
+              "भारतीय खेल प्राधिकरण (SAI)",
+              "राष्ट्रीय डोपिंग रोधी एजेंसी (NADA)",
+              "भारतीय ओलंपिक संघ (IOA)",
+              "लक्ष्मीबाई राष्ट्रीय शारीरिक शिक्षा संस्थान"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "The National Anti-Doping Agency (NADA), set up in 2005 and governed by the National Anti-Doping Act 2022, oversees anti-doping compliance.",
+            "explanation_hi": "2005 में स्थापित राष्ट्रीय डोपिंग रोधी एजेंसी (NADA) देश में डोपिंग नियंत्रण के लिए जिम्मेदार है।"
+          },
+          {
+            "question_en": "Which flagship scheme of the Ministry of Youth Affairs & Sports provides customized elite training support to India's Olympic and Paralympic medal hopefuls?",
+            "question_hi": "भारत के ओलंपिक और पैरालंपिक पदक दावेदारों को विशेष प्रशिक्षण सहायता प्रदान करने वाली खेल मंत्रालय की प्रमुख योजना का नाम क्या है?",
+            "options_en": [
+              "Fit India Movement",
+              "Target Olympic Podium Scheme (TOPS)",
+              "PM-SHREE",
+              "Nai Roshni Scheme"
+            ],
+            "options_hi": [
+              "फिट इंडिया मूवमेंट",
+              "टारगेट ओलंपिक पोडियम स्कीम (TOPS)",
+              "पीएम-श्री",
+              "नई रोशनी योजना"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Launched in 2014, the Target Olympic Podium Scheme (TOPS) supports India's top Olympic and Paralympic athletes.",
+            "explanation_hi": "2014 में शुरू की गई 'टारगेट ओलंपिक पोडियम स्कीम' (TOPS) शीर्ष ओलंपिक और पैरालंपिक एथलीटों को विश्वस्तरीय सहायता प्रदान करती है।"
+          },
+          {
+            "question_en": "On which date is National Sports Day celebrated annually in India to honour hockey legend Major Dhyan Chand?",
+            "question_hi": "हॉकी के जादूगर मेजर ध्यानचंद की जयंती के उपलक्ष्य में भारत में प्रतिवर्ष 'राष्ट्रीय खेल दिवस' किस तिथि को मनाया जाता है?",
+            "options_en": [
+              "12 January",
+              "21 June",
+              "29 August",
+              "14 November"
+            ],
+            "options_hi": [
+              "12 जनवरी",
+              "21 जून",
+              "29 अगस्त (29 August)",
+              "14 नवंबर"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "National Sports Day is observed annually on August 29 marking the birth anniversary of Major Dhyan Chand.",
+            "explanation_hi": "मेजर ध्यानचंद के जन्मदिवस पर प्रतिवर्ष 29 अगस्त को राष्ट्रीय खेल दिवस मनाया जाता है।"
+          }
+        ],
+        "category": "Exam-Specific Topics",
+        "history_en": "Khelo India Scheme was launched in 2017–18; complemented by the Target Olympic Podium Scheme (TOPS).",
+        "keyFacts_en": [
+          "Event & Date: Khelo India National Conclave for Sports Academies (8 December 2026, New Delhi)",
+          "Chairperson: Union Minister of Youth Affairs & Sports Dr. Mansukh Mandaviya",
+          "Key Focus Areas: Sports science, strength & conditioning, nutrition, injury prevention, anti-doping, and academy grading"
+        ]
+      }
+    },
+    {
+      "id": "7143b8ad8b87db873c87654ee6b65bee",
+      "title": "India and European Union Confirm Signing of Landmark FTA & €93.5 Billion Horizon Europe Pact During PM's Brussels Visit",
+      "title_hi": "16–17 दिसंबर को पीएम मोदी की ब्रुसेल्स यात्रा के दौरान भारत और यूरोपीय संघ ऐतिहासिक मुक्त व्यापार समझौते (FTA) पर करेंगे हस्ताक्षर",
+      "description": "Official diplomatic announcements confirmed that India and the European Union (EU) will formally sign their landmark Free Trade Agreement (FTA) during Prime Minister Narendra Modi's upcoming official visit to Brussels on December 16–17, 2026. Alongside the trade deal, India will sign an agreement joining the European Union's €93.5 billion research and innovation funding programme, 'Horizon Europe 2027', enabling Indian universities, scientists, and startups to co-lead global R&D projects. Both sides will also upgrade the annual India–EU Trade and Technology Council (TTC) to strengthen semiconductor, clean-tech, and digital supply chains.",
+      "description_hi": "आधिकारिक राजनयिक घोषणाओं के अनुसार 16–17 दिसंबर 2026 को प्रधानमंत्री नरेंद्र मोदी की ब्रुसेल्स (बेल्जियम) यात्रा के दौरान भारत और यूरोपीय संघ (EU) ऐतिहासिक 'मुक्त व्यापार समझौते' (FTA) पर औपचारिक हस्ताक्षर करेंगे। इस व्यापार समझौते के साथ ही भारत यूरोपीय संघ के €93.5 अरब के विशाल अनुसंधान एवं नवाचार कार्यक्रम 'होराइजन यूरोप 2027' (Horizon Europe 2027) में शामिल होने के समझौते पर भी हस्ताक्षर करेगा, जिससे भारतीय शोधकर्ताओं और स्टार्टअप्स को वैश्विक अनुसंधान निधि तक सीधी पहुंच मिलेगी। इसके अतिरिक्त दोनों पक्ष वार्षिक 'भारत-यूरोपीय संघ व्यापार और प्रौद्योगिकी परिषद' (TTC) का भी उन्नयन करेंगे।",
+      "history": "Negotiations for a Broad-based Trade and Investment Agreement (BTIA) between India and the EU originally began in 2007, stalled in 2013, and were formally relaunched in June 2022. The India–EU Trade and Technology Council (TTC) was established in 2022—the EU's second such bilateral council after the United States.",
+      "history_hi": "भारत और यूरोपीय संघ के बीच व्यापक व्यापार एवं निवेश समझौते (BTIA) की वार्ता मूल रूप से 2007 में शुरू हुई थी और जून 2022 में इसे पुनः प्रारंभ किया गया था। 2022 में ही अमेरिका के बाद भारत दूसरा देश बना जिसके साथ EU ने व्यापार और प्रौद्योगिकी परिषद (TTC) का गठन किया।",
+      "source": "Ministry of External Affairs / The Hindu / European Commission",
+      "category": "international",
+      "state": "CG",
+      "pubDate": "2026-12-08",
+      "date": "2026-12-08",
+      "url": "https://www.mea.gov.in",
+      "examRelevance": "CGPSC Mains Paper 3 & 5 - India–EU Relations, Free Trade Agreements & Global Research Collaboration",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "category": "Exam-Specific Topics",
+        "summary_en": "India and the EU will sign their landmark Free Trade Agreement during PM Narendra Modi's visit to Brussels on December 16–17, 2026, alongside India joining the €93.5 billion Horizon Europe 2027 research programme and upgrading the Trade and Technology Council.",
+        "title_hi": "16–17 दिसंबर को पीएम मोदी की ब्रुसेल्स यात्रा के दौरान भारत और यूरोपीय संघ ऐतिहासिक मुक्त व्यापार समझौते (FTA) पर करेंगे हस्ताक्षर",
+        "whyItMatters": "Major geopolitical and economic breakthrough announced on December 8, 2026 regarding India–EU FTA, Horizon Europe (€93.5B), and TTC upgrade.",
+        "relevanceScore": 98,
+        "history_hi": "2022 में पुनः शुरू हुई व्यापार वार्ताओं का ऐतिहासिक परिणाम; यूरोपीय संघ भारत के सबसे बड़े व्यापारिक साझेदारों में से एक है।",
+        "keyFacts_hi": [
+          "हस्ताक्षर स्थल एवं तिथि: 16–17 दिसंबर 2026 को प्रधानमंत्री मोदी की ब्रुसेल्स (बेल्जियम) यात्रा",
+          "प्रमुख समझौते: भारत-यूरोपीय संघ मुक्त व्यापार समझौता (FTA) एवं €93.5 अरब का 'होराइजन यूरोप 2027' समझौता",
+          "संस्थागत उन्नयन: वार्षिक भारत-यूरोपीय संघ व्यापार एवं प्रौद्योगिकी परिषद (TTC) का विस्तार"
+        ],
+        "summary_hi": "16–17 दिसंबर 2026 को प्रधानमंत्री मोदी की ब्रुसेल्स यात्रा के दौरान भारत और यूरोपीय संघ ऐतिहासिक मुक्त व्यापार समझौते (FTA) तथा €93.5 अरब के 'होराइजन यूरोप 2027' अनुसंधान कार्यक्रम पर हस्ताक्षर करेंगे और ट्रेड एंड टेक्नोलॉजी काउंसिल का उन्नयन करेंगे।",
+        "mcqs": [
+          {
+            "question_en": "In which European city will India and the European Union sign their landmark Free Trade Agreement during PM Narendra Modi's visit on December 16–17, 2026?",
+            "question_hi": "16–17 दिसंबर 2026 को प्रधानमंत्री नरेंद्र मोदी की यात्रा के दौरान भारत और यूरोपीय संघ किस शहर में ऐतिहासिक मुक्त व्यापार समझौते (FTA) पर हस्ताक्षर करेंगे?",
+            "options_en": [
+              "Paris, France",
+              "Brussels, Belgium",
+              "Berlin, Germany",
+              "Strasbourg, France"
+            ],
+            "options_hi": [
+              "पेरिस, फ्रांस",
+              "ब्रुसेल्स, बेल्जियम (Brussels, Belgium)",
+              "बर्लिन, जर्मनी",
+              "स्ट्रासबर्ग, फ्रांस"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "India and the EU will sign the FTA during PM Modi's visit to Brussels on December 16–17, 2026.",
+            "explanation_hi": "यूरोपीय संघ के मुख्यालय ब्रुसेल्स (बेल्जियम) में इस मुक्त व्यापार समझौते पर हस्ताक्षर किए जाएंगे।"
+          },
+          {
+            "question_en": "What is the name of the European Union's €93.5 billion research and innovation funding programme that India will join during the December 2026 Brussels visit?",
+            "question_hi": "दिसंबर 2026 की ब्रुसेल्स यात्रा के दौरान भारत यूरोपीय संघ के किस €93.5 अरब के अनुसंधान और नवाचार वित्तपोषण कार्यक्रम में शामिल होगा?",
+            "options_en": [
+              "Erasmus Plus",
+              "Horizon Europe 2027",
+              "Copernicus Space",
+              "Galileo Research"
+            ],
+            "options_hi": [
+              "इरास्मस प्लस",
+              "होराइजन यूरोप 2027 (Horizon Europe 2027)",
+              "कोपरनिकस स्पेस",
+              "गैलीलियो रिसर्च"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "India will sign on to the EU's €93.5 billion research funding programme, Horizon Europe 2027.",
+            "explanation_hi": "भारत यूरोपीय संघ के €93.5 अरब के 'होराइजन यूरोप 2027' कार्यक्रम में शामिल होने के समझौते पर हस्ताक्षर करेगा।"
+          },
+          {
+            "question_en": "Which other global power was the only country with which the European Union had established a Trade and Technology Council (TTC) prior to launching the India–EU TTC in 2022?",
+            "question_hi": "2022 में भारत-यूरोपीय संघ व्यापार एवं प्रौद्योगिकी परिषद (TTC) शुरू करने से पूर्व यूरोपीय संघ ने किस एकमात्र देश के साथ TTC की स्थापना की थी?",
+            "options_en": [
+              "Japan",
+              "United States of America",
+              "United Kingdom",
+              "Australia"
+            ],
+            "options_hi": [
+              "जापान",
+              "संयुक्त राज्य अमेरिका (USA)",
+              "यूनाइटेड किंगडम",
+              "ऑस्ट्रेलिया"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "India became only the second partner after the United States to establish a Trade and Technology Council with the EU.",
+            "explanation_hi": "संयुक्त राज्य अमेरिका के बाद भारत दूसरा देश बना जिसके साथ EU ने व्यापार और प्रौद्योगिकी परिषद का गठन किया।"
+          },
+          {
+            "question_en": "How many member states currently constitute the European Union (EU)?",
+            "question_hi": "वर्तमान में यूरोपीय संघ (European Union) में कुल कितने सदस्य देश शामिल हैं?",
+            "options_en": [
+              "25 Member States",
+              "27 Member States",
+              "28 Member States",
+              "30 Member States"
+            ],
+            "options_hi": [
+              "25 सदस्य देश",
+              "27 सदस्य देश (27 Member States)",
+              "28 सदस्य देश",
+              "30 सदस्य देश"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Following the exit of the United Kingdom (Brexit) in 2020, the European Union comprises 27 member countries.",
+            "explanation_hi": "2020 में ब्रिटेन के अलग होने (Brexit) के बाद यूरोपीय संघ में वर्तमान में 27 सदस्य देश हैं।"
+          },
+          {
+            "question_en": "Which historic treaty signed in 1992 formally established the European Union and laid the groundwork for the Euro currency?",
+            "question_hi": "1992 में हस्ताक्षरित किस ऐतिहासिक संधि ने औपचारिक रूप से यूरोपीय संघ की स्थापना की और यूरो मुद्रा की नींव रखी?",
+            "options_en": [
+              "Treaty of Lisbon",
+              "Maastricht Treaty",
+              "Treaty of Versailles",
+              "Schengen Agreement"
+            ],
+            "options_hi": [
+              "लिस्बन संधि",
+              "मास्ट्रिच संधि (Maastricht Treaty)",
+              "वर्साय की संधि",
+              "शेंगेन समझौता"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "The Maastricht Treaty (signed in February 1992, effective November 1993) created the European Union.",
+            "explanation_hi": "मास्ट्रिच संधि (Maastricht Treaty) द्वारा यूरोपीय संघ का गठन किया गया था।"
+          }
+        ],
+        "history_en": "India–EU trade talks resumed in 2022; EU is one of India's largest merchandise trading partners.",
+        "keyFacts_en": [
+          "Signing Event & Dates: PM Narendra Modi's visit to Brussels on 16–17 December 2026",
+          "Core Agreements: India–EU Free Trade Agreement (FTA) & Horizon Europe 2027 Pact (€93.5 Billion R&D Fund)",
+          "Institutional Upgrade: Expansion of the annual India–EU Trade and Technology Council (TTC)"
+        ]
+      }
+    },
+    {
+      "id": "5e5a75bdb0a54c007c624cb666f00852",
+      "title": "Reigning World Champion D. Gukesh Defeats Javokhir Sindarov in Game 11 of 2026 FIDE World Chess Championship",
+      "title_hi": "विश्व शतरंज चैंपियनशिप 2026: 11वीं बाजी में मौजूदा विश्व चैंपियन डी. गुकेश ने जावोखिर सिंदारोव को हराकर वापसी की",
+      "description": "On December 7, 2026, reigning World Chess Champion Gukesh Dommaraju (D. Gukesh) of India staged a thrilling comeback by defeating Uzbek challenger Javokhir Sindarov with the black pieces in Game 11 of the 2026 FIDE World Chess Championship in Geneva, Switzerland. Converting a complex rook endgame in 68 moves, Gukesh handed Sindarov his first loss of the 14-game classical match and narrowed the challenger's lead to 6–5 with three classical games remaining (Games 12, 13, and 14), keeping his title defence firmly alive in the youngest world championship match in chess history.",
+      "description_hi": "7 दिसंबर 2026 को स्विट्जरलैंड के जिनेवा में खेली जा रही 'फिडे विश्व शतरंज चैंपियनशिप 2026' की 11वीं बाजी में भारत के मौजूदा विश्व चैंपियन गुकेश दोम्माराजू (डी. गुकेश) ने काले मोहरों से खेलते हुए उज्बेकिस्तान के चैलेंजर जावोखिर सिंदारोव को पराजित कर शानदार वापसी की। 68 चालों तक चले रोमांचक रुक-एंडगेम में जीत दर्ज कर गुकेश ने 14 बाजियों के इस मुकाबले में सिंदारोव को पहली हार दी और उनकी बढ़त को घटाकर 6–5 कर दिया। शतरंज इतिहास के इस सबसे युवा विश्व खिताबी मुकाबले में अब शेष तीन बाजियां निर्णायक होंगी।",
+      "history": "In December 2024 in Singapore, 18-year-old D. Gukesh defeated Ding Liren (7.5–6.5) to become the youngest undisputed World Chess Champion in history, breaking Garry Kasparov's record, and the second Indian champion after Viswanathan Anand. Javokhir Sindarov became the first player from Uzbekistan to qualify as a World Championship challenger.",
+      "history_hi": "दिसंबर 2024 में सिंगापुर में 18 वर्षीय डी. गुकेश ने डिंग लिरेन को हराकर गैरी कास्पारोव का रिकॉर्ड तोड़ते हुए इतिहास के सबसे युवा निर्विवाद विश्व शतरंज चैंपियन और विश्वनाथन आनंद के बाद दूसरे भारतीय विश्व चैंपियन बनने का गौरव हासिल किया था।",
+      "source": "FIDE / ChessBase India / The Hindu",
+      "category": "sports",
+      "state": "CG",
+      "pubDate": "2026-12-08",
+      "date": "2026-12-08",
+      "url": "https://www.fide.com",
+      "examRelevance": "CGPSC Prelims & Mains Paper 7 - Sports Championships, Chess Milestones & Indian Sporting Icons",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "summary_en": "On December 7, 2026, defending World Chess Champion D. Gukesh defeated Uzbek challenger Javokhir Sindarov with the black pieces in Game 11 of the 2026 FIDE World Chess Championship in Geneva, cutting Sindarov's lead to 6–5 with three classical games left.",
+        "title_hi": "विश्व शतरंज चैंपियनशिप 2026: 11वीं बाजी में मौजूदा विश्व चैंपियन डी. गुकेश ने जावोखिर सिंदारोव को हराकर वापसी की",
+        "whyItMatters": "Major December 7–8, 2026 global sporting highlight featuring India's defending World Champion D. Gukesh in Geneva.",
+        "relevanceScore": 97,
+        "history_hi": "दिसंबर 2024 में सबसे युवा विश्व चैंपियन बने गुकेश; जिनेवा में हो रहा 2026 का मुकाबला शतरंज इतिहास का सबसे युवा खिताबी मैच है।",
+        "keyFacts_hi": [
+          "प्रतियोगिता एवं स्थल: 2026 फिडे विश्व शतरंज चैंपियनशिप, जिनेवा, स्विट्जरलैंड (14 क्लासिकल बाजियां)",
+          "प्रतिद्वंद्वी खिलाड़ी: मौजूदा चैंपियन डी. गुकेश (भारत) बनाम चैलेंजर जावोखिर सिंदारोव (उज्बेकिस्तान)",
+          "11वीं बाजी का परिणाम (7 दिसंबर 2026): डी. गुकेश ने काले मोहरों से जीत दर्ज की; स्कोर 6–5 (सिंदारोव आगे)"
+        ],
+        "summary_hi": "7 दिसंबर 2026 को जिनेवा में खेली जा रही विश्व शतरंज चैंपियनशिप 2026 की 11वीं बाजी में डी. गुकेश ने काले मोहरों से जावोखिर सिंदारोव को हराकर स्कोर 5–6 किया और खिताब बचाने की दौड़ को रोमांचक बना दिया।",
+        "mcqs": [
+          {
+            "question_en": "Against which Grandmaster is India's reigning World Champion D. Gukesh defending his title in the 2026 FIDE World Chess Championship?",
+            "question_hi": "2026 फिडे विश्व शतरंज चैंपियनशिप में भारत के मौजूदा विश्व चैंपियन डी. गुकेश किस ग्रैंडमास्टर के विरुद्ध अपना खिताब बचा रहे हैं?",
+            "options_en": [
+              "Ian Nepomniachtchi",
+              "Javokhir Sindarov (Uzbekistan)",
+              "Fabiano Caruana",
+              "Alireza Firouzja"
+            ],
+            "options_hi": [
+              "इयान नेपोमनियाची",
+              "जावोखिर सिंदारोव, उज्बेकिस्तान (Javokhir Sindarov)",
+              "फैबियानो कारुआना",
+              "अलीरेजा फिरोजा"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "D. Gukesh is defending his crown against Uzbek Grandmaster Javokhir Sindarov, the first World Championship challenger from Uzbekistan.",
+            "explanation_hi": "डी. गुकेश उज्बेकिस्तान के ग्रैंडमास्टर जावोखिर सिंदारोव के खिलाफ खेल रहे हैं, जो विश्व चैंपियनशिप में पहुंचने वाले उज्बेकिस्तान के पहले खिलाड़ी हैं।"
+          },
+          {
+            "question_en": "In which European city is the 2026 FIDE World Chess Championship match being hosted?",
+            "question_hi": "2026 फिडे विश्व शतरंज चैंपियनशिप मुकाबला किस यूरोपीय शहर में आयोजित किया जा रहा है?",
+            "options_en": [
+              "Singapore",
+              "Geneva, Switzerland",
+              "Astana, Kazakhstan",
+              "Reykjavik, Iceland"
+            ],
+            "options_hi": [
+              "सिंगापुर",
+              "जिनेवा, स्विट्जरलैंड (Geneva, Switzerland)",
+              "अस्ताना, कजाकिस्तान",
+              "रेकजाविक, आइसलैंड"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "The 2026 World Chess Championship is being held in Geneva, Switzerland.",
+            "explanation_hi": "2026 विश्व शतरंज चैंपियनशिप का आयोजन स्विट्जरलैंड के जिनेवा में हो रहा है।"
+          },
+          {
+            "question_en": "How many classical games are scheduled in the standard format of the 2026 FIDE World Chess Championship match before tiebreaks?",
+            "question_hi": "टाईब्रेक से पूर्व 2026 फिडे विश्व शतरंज चैंपियनशिप के मानक प्रारूप में कुल कितनी क्लासिकल बाजियां निर्धारित हैं?",
+            "options_en": [
+              "10 Games",
+              "12 Games",
+              "14 Games (First to 7.5 points wins)",
+              "16 Games"
+            ],
+            "options_hi": [
+              "10 बाजियां",
+              "12 बाजियां",
+              "14 बाजियां - पहले 7.5 अंक पाने वाला विजेता (14 Games)",
+              "16 बाजियां"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "The match consists of 14 classical games, with the first player to reach 7.5 points declared World Champion.",
+            "explanation_hi": "इस मुकाबले में कुल 14 क्लासिकल बाजियां होती हैं और सबसे पहले 7.5 अंक हासिल करने वाला खिलाड़ी विश्व चैंपियन बनता है।"
+          },
+          {
+            "question_en": "Which Indian chess legend became India's first Grandmaster in 1988 and a five-time World Chess Champion?",
+            "question_hi": "कौन से भारतीय शतरंज दिग्गज 1988 में भारत के पहले ग्रैंडमास्टर और पांच बार के विश्व शतरंज चैंपियन बने?",
+            "options_en": [
+              "Pentala Harikrishna",
+              "Viswanathan Anand",
+              "R. Praggnanandhaa",
+              "Vidit Gujrathi"
+            ],
+            "options_hi": [
+              "पेंटाला हरिकृष्णा",
+              "विश्वनाथन आनंद (Viswanathan Anand)",
+              "आर. प्रज्ञानानंदा",
+              "विदित गुजराती"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Viswanathan Anand became India's first Grandmaster in 1988 and won five World Championship titles.",
+            "explanation_hi": "विश्वनाथन आनंद 1988 में देश के पहले ग्रैंडमास्टर बने और उन्होंने पांच बार विश्व खिताब जीता।"
+          },
+          {
+            "question_en": "Where is the global headquarters of the International Chess Federation (FIDE) located?",
+            "question_hi": "अंतरराष्ट्रीय शतरंज महासंघ (FIDE) का वैश्विक मुख्यालय कहाँ स्थित है?",
+            "options_en": [
+              "Moscow, Russia",
+              "Lausanne, Switzerland",
+              "Chennai, India",
+              "Vienna, Austria"
+            ],
+            "options_hi": [
+              "मास्को, रूस",
+              "लॉज़ेन, स्विट्जरलैंड (Lausanne, Switzerland)",
+              "चेन्नई, भारत",
+              "वियना, ऑस्ट्रिया"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Founded in Paris in 1924, FIDE is headquartered in Lausanne, Switzerland.",
+            "explanation_hi": "1924 में स्थापित अंतरराष्ट्रीय शतरंज महासंघ (FIDE) का मुख्यालय लॉज़ेन (स्विट्जरलैंड) में है।"
+          }
+        ],
+        "category": "Exam-Specific Topics",
+        "history_en": "D. Gukesh became the youngest World Chess Champion in December 2024; 2026 match in Geneva is the youngest title clash in chess history.",
+        "keyFacts_en": [
+          "Match & Venue: 2026 FIDE World Chess Championship in Geneva, Switzerland (14 Classical Games)",
+          "Players: Defending Champion D. Gukesh (India) vs. Challenger Javokhir Sindarov (Uzbekistan)",
+          "Game 11 Result (7 Dec 2026): D. Gukesh won with Black pieces; Score stands at 6–5 in favour of Sindarov"
+        ]
+      }
+    },
+    {
+      "id": "4b7bcdb5aad22602319a4c60faf924b7",
+      "title": "Armed Forces Flag Day Observed on December 7, 2026; Vice-President C.P. Radhakrishnan Donates Month's Salary",
+      "title_hi": "सशस्त्र सेना झंडा दिवस 2026: 7 दिसंबर को उपराष्ट्रपति सी.पी. राधाकृष्णन ने कोष में दान किया अपना पूरे माह का वेतन",
+      "description": "Armed Forces Flag Day 2026 was observed across India on December 7, 2026, to honour the valour and supreme sacrifice of soldiers, sailors, and airmen who safeguard the nation's frontiers. Marking the occasion at Uprashtrapati Bhavan in New Delhi, Vice-President C.P. Radhakrishnan contributed his entire month's salary to the Armed Forces Flag Day Fund after a Ministry of Defence delegation led by Sukriti Likhi, Secretary, Department of Ex-Servicemen Welfare, pinned the Flag Day lapel pin on him. Funds collected via the Kendriya Sainik Board directly finance the rehabilitation of war widows (Veer Naris), disabled ex-servicemen, and education of martyrs' children.",
+      "description_hi": "7 दिसंबर 2026 को देश की सीमाओं की रक्षा करने वाले थलसेना, नौसेना और वायुसेना के जांबाज सैनिकों के शौर्य और बलिदान को नमन करने हेतु 'सशस्त्र सेना झंडा दिवस 2026' मनाया गया। नई दिल्ली स्थित उपराष्ट्रपति भवन में रक्षा मंत्रालय के पूर्व सैनिक कल्याण विभाग की सचिव सुकृति लिखी के नेतृत्व में आए प्रतिनिधिमंडल द्वारा झंडा दिवस पिन लगाए जाने के पश्चात उपराष्ट्रपति सी.पी. राधाकृष्णन ने 'सशस्त्र सेना झंडा दिवस कोष' (AFFDF) में अपना पूरे एक माह का वेतन दान किया। केंद्रीय सैनिक बोर्ड के माध्यम से एकत्र यह राशि वीर नारियों, दिव्यांग पूर्व सैनिकों के पुनर्वास और शहीदों के बच्चों की शिक्षा पर व्यय की जाती है।",
+      "history": "Following India's independence, a committee set up under Defence Minister Baldev Singh on 28 August 1949 decided to observe December 7 annually as Armed Forces Flag Day by distributing small red, deep-blue, and light-blue flags (representing the Army, Navy, and Air Force) to collect welfare donations from citizens.",
+      "history_hi": "स्वतंत्रता के पश्चात 28 अगस्त 1949 को रक्षा मंत्री सरदार बलदेव सिंह की अध्यक्षता में गठित समिति ने नागरिकों से सैनिक कल्याण हेतु दान एकत्र करने के लिए लाल, गहरे नीले और हल्के नीले रंग के छोटे झंडे वितरित कर प्रतिवर्ष 7 दिसंबर को 'सशस्त्र सेना झंडा दिवस' मनाने का निर्णय लिया था।",
+      "source": "Vice-President's Secretariat / Ministry of Defence / PIB",
+      "category": "defense",
+      "state": "CG",
+      "pubDate": "2026-12-08",
+      "date": "2026-12-08",
+      "url": "https://ksb.gov.in",
+      "examRelevance": "CGPSC Prelims & Mains Paper 3 - Armed Forces Welfare, Ex-Servicemen Institutions & Important National Days",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "summary_en": "On Armed Forces Flag Day (December 7, 2026), Vice-President C.P. Radhakrishnan donated his entire month's salary to the Armed Forces Flag Day Fund after meeting a Ministry of Defence delegation led by Ex-Servicemen Welfare Secretary Sukriti Likhi.",
+        "title_hi": "सशस्त्र सेना झंडा दिवस 2026: 7 दिसंबर को उपराष्ट्रपति सी.पी. राधाकृष्णन ने कोष में दान किया अपना पूरे माह का वेतन",
+        "whyItMatters": "Annual December 7 national observance featuring Vice-President C.P. Radhakrishnan's contribution and Kendriya Sainik Board administration.",
+        "relevanceScore": 96,
+        "history_hi": "7 दिसंबर 1949 से प्रतिवर्ष आयोजित; रक्षा मंत्रालय के पूर्व सैनिक कल्याण विभाग के अधीन केंद्रीय सैनिक बोर्ड द्वारा संचालित।",
+        "keyFacts_hi": [
+          "आयोजन तिथि: 7 दिसंबर 2026 (सशस्त्र सेना झंडा दिवस)",
+          "प्रमुख योगदान: उपराष्ट्रपति सी.पी. राधाकृष्णन ने कोष में अपना पूरे माह का वेतन दान किया",
+          "प्रतिनिधिमंडल प्रमुख: सुकृति लिखी, सचिव, पूर्व सैनिक कल्याण विभाग (रक्षा मंत्रालय)",
+          "प्रशासक निकाय: केंद्रीय सैनिक बोर्ड (Kendriya Sainik Board - KSB)"
+        ],
+        "summary_hi": "7 दिसंबर 2026 को सशस्त्र सेना झंडा दिवस के अवसर पर उपराष्ट्रपति सी.पी. राधाकृष्णन ने अपना पूरे महीने का वेतन सशस्त्र सेना झंडा दिवस कोष में दान किया और नागरिकों से भी योगदान का आह्वान किया।",
+        "mcqs": [
+          {
+            "question_en": "On which date is Armed Forces Flag Day observed annually across India?",
+            "question_hi": "भारत में प्रतिवर्ष 'सशस्त्र सेना झंडा दिवस' (Armed Forces Flag Day) किस तिथि को मनाया जाता है?",
+            "options_en": [
+              "15 January",
+              "8 October",
+              "4 December",
+              "7 December"
+            ],
+            "options_hi": [
+              "15 जनवरी",
+              "8 अक्टूबर",
+              "4 दिसंबर",
+              "7 दिसंबर (7 December)"
+            ],
+            "correctIndex": 3,
+            "explanation_en": "Armed Forces Flag Day has been observed annually on December 7 since 1949.",
+            "explanation_hi": "1949 से प्रतिवर्ष 7 दिसंबर को सशस्त्र सेना झंडा दिवस मनाया जाता है।"
+          },
+          {
+            "question_en": "Which apex body under the Ministry of Defence administers the Armed Forces Flag Day Fund (AFFDF)?",
+            "question_hi": "रक्षा मंत्रालय के अधीन कौन सा शीर्ष निकाय 'सशस्त्र सेना झंडा दिवस कोष' (AFFDF) का प्रशासन करता है?",
+            "options_en": [
+              "Defence Research and Development Organisation (DRDO)",
+              "Kendriya Sainik Board (KSB)",
+              "Border Roads Organisation (BRO)",
+              "National Cadet Corps (NCC)"
+            ],
+            "options_hi": [
+              "रक्षा अनुसंधान एवं विकास संगठन (DRDO)",
+              "केंद्रीय सैनिक बोर्ड (Kendriya Sainik Board - KSB)",
+              "सीमा सड़क संगठन (BRO)",
+              "राष्ट्रीय कैडेट कोर (NCC)"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "The Kendriya Sainik Board (KSB) under the Department of Ex-Servicemen Welfare manages the Armed Forces Flag Day Fund.",
+            "explanation_hi": "पूर्व सैनिक कल्याण विभाग के अधीन केंद्रीय सैनिक बोर्ड (KSB) इस कोष का प्रबंधन करता है।"
+          },
+          {
+            "question_en": "What do the three colours (Red, Deep Blue, and Light Blue) on the Armed Forces Flag Day token flag symbolize?",
+            "question_hi": "सशस्त्र सेना झंडा दिवस के टोकन झंडे पर बने तीन रंग (लाल, गहरा नीला और हल्का नीला) किसका प्रतीक हैं?",
+            "options_en": [
+              "Courage, Peace, and Prosperity",
+              "The three services: Indian Army, Indian Navy, and Indian Air Force",
+              "Mountains, Oceans, and Rivers",
+              "Past, Present, and Future"
+            ],
+            "options_hi": [
+              "साहस, शांति और समृद्धि",
+              "भारतीय सशस्त्र बलों के तीनों अंग: थलसेना (लाल), नौसेना (गहरा नीला) और वायुसेना (हल्का नीला)",
+              "पर्वत, महासागर और नदियां",
+              "भूत, वर्तमान और भविष्य"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Red represents the Indian Army, deep blue represents the Indian Navy, and light blue represents the Indian Air Force.",
+            "explanation_hi": "लाल रंग थलसेना, गहरा नीला रंग नौसेना और हल्का नीला रंग भारतीय वायुसेना का प्रतिनिधित्व करता है।"
+          },
+          {
+            "question_en": "Which other global observance related to civil air transport is also celebrated annually on December 7?",
+            "question_hi": "नागरिक हवाई परिवहन से संबंधित कौन सा अन्य वैश्विक दिवस भी प्रतिवर्ष 7 दिसंबर को मनाया जाता है?",
+            "options_en": [
+              "World Space Day",
+              "International Civil Aviation Day",
+              "World Maritime Day",
+              "World Meteorological Day"
+            ],
+            "options_hi": [
+              "विश्व अंतरिक्ष दिवस",
+              "अंतरराष्ट्रीय नागरिक उड्डयन दिवस (International Civil Aviation Day)",
+              "विश्व समुद्री दिवस",
+              "विश्व मौसम विज्ञान दिवस"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "International Civil Aviation Day is observed on December 7 marking the 1944 Chicago Convention establishing ICAO.",
+            "explanation_hi": "1944 के शिकागो कन्वेंशन की स्मृति में प्रतिवर्ष 7 दिसंबर को अंतरराष्ट्रीय नागरिक उड्डयन दिवस भी मनाया जाता है।"
+          },
+          {
+            "question_en": "In which year was the first Armed Forces Flag Day observed in independent India?",
+            "question_hi": "स्वतंत्र भारत में पहला 'सशस्त्र सेना झंडा दिवस' किस वर्ष मनाया गया था?",
+            "options_en": [
+              "1947",
+              "1949",
+              "1952",
+              "1962"
+            ],
+            "options_hi": [
+              "1947",
+              "1949 (7 दिसंबर 1949)",
+              "1952",
+              "1962"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "The first Armed Forces Flag Day was observed on 7 December 1949.",
+            "explanation_hi": "पहला सशस्त्र सेना झंडा दिवस 7 दिसंबर 1949 को मनाया गया था।"
+          }
+        ],
+        "category": "Exam-Specific Topics",
+        "history_en": "Observed annually since 7 December 1949; administered by the Kendriya Sainik Board under the Department of Ex-Servicemen Welfare.",
+        "keyFacts_en": [
+          "Observance Date: 7 December 2026 (Armed Forces Flag Day)",
+          "Key Gesture: Vice-President C.P. Radhakrishnan contributed his entire month's salary to the Fund",
+          "Delegation Lead: Sukriti Likhi, Secretary, Department of Ex-Servicemen Welfare (MoD)",
+          "Administering Body: Kendriya Sainik Board (KSB)"
+        ]
+      }
+    },
+    {
+      "id": "2c47e18f123c552d2af0acb48f422d81",
+      "title": "Chhattisgarh Assembly Convenes Special Session on December 7–8, 2026 to Ratify Constitution (132nd Amendment) Bill",
+      "title_hi": "छत्तीसगढ़ विधानसभा का विशेष सत्र 7–8 दिसंबर 2026 को आयोजित: संविधान (132वां संशोधन) विधेयक के अनुसमर्थन पर चर्चा",
+      "description": "The Chhattisgarh Legislative Assembly convened a special two-day session on December 7 and 8, 2026, at the new Vidhan Sabha complex in Nava Raipur Atal Nagar to ratify the Constitution (132nd Amendment) Bill, 2026. Passed by the Lok Sabha on December 1 and the Rajya Sabha on December 3, 2026, the amendment operationalizes 33% reservation for women in the Lok Sabha and State Legislative Assemblies (Nari Shakti Vandan Adhiniyam) alongside a 50% expansion of legislative seats prior to the 2029 General Elections. Under the proviso to Article 368(2) of the Indian Constitution, because the bill modifies parliamentary and state legislative representation, it requires formal ratification by the legislatures of at least half (14 out of 28) of the states before receiving Presidential assent.",
+      "description_hi": "छत्तीसगढ़ विधानसभा ने 7 और 8 दिसंबर 2026 को नवा रायपुर अटल नगर स्थित विधानसभा परिसर में 'संविधान (132वां संशोधन) विधेयक, 2026' के अनुसमर्थन (Ratification) हेतु दो दिवसीय विशेष सत्र का आयोजन किया। लोकसभा द्वारा 1 दिसंबर और राज्यसभा द्वारा 3 दिसंबर 2026 को पारित यह संवैधानिक संशोधन 2029 के आम चुनावों से पूर्व लोकसभा और राज्य विधानसभाओं में महिलाओं के लिए 33% आरक्षण (नारी शक्ति वंदन अधिनियम) लागू करने तथा विधायी सीटों में 50% वृद्धि का मार्ग प्रशस्त करता है। भारतीय संविधान के अनुच्छेद 368(2) के प्रावधानों के तहत संघीय ढांचे और विधायी प्रतिनिधित्व में परिवर्तन करने वाले इस विधेयक को राष्ट्रपति की स्वीकृति हेतु भेजे जाने से पूर्व देश के कम से कम आधे (28 में से 14) राज्यों की विधानसभाओं द्वारा अनुसमर्थित किया जाना अनिवार्य है।",
+      "history": "The 106th Constitutional Amendment Act, 2023 (Nari Shakti Vandan Adhiniyam) originally introduced Articles 330A and 332A to reserve one-third of seats for women in the Lok Sabha and State Assemblies, contingent upon the completion of the next delimitation exercise. Chhattisgarh's new Vidhan Sabha building in Nava Raipur was inaugurated in late 2025.",
+      "history_hi": "106वें संविधान संशोधन अधिनियम, 2023 (नारी शक्ति वंदन अधिनियम) द्वारा संविधान में अनुच्छेद 330A और 332A जोड़कर लोकसभा और विधानसभाओं में महिलाओं हेतु एक-तिहाई आरक्षण का प्रावधान किया गया था, जिसे अगले परिसीमन से जोड़ा गया था। नवा रायपुर स्थित छत्तीसगढ़ के नए विधानसभा भवन का लोकार्पण 2025 में हुआ था।",
+      "source": "Chhattisgarh Vidhan Sabha / DPR Chhattisgarh / DD News",
+      "category": "polity",
+      "state": "CG",
+      "pubDate": "2026-12-08",
+      "date": "2026-12-08",
+      "url": "https://cgvidhansabha.gov.in",
+      "examRelevance": "CGPSC Prelims & Mains Paper 3 - State Legislature, Article 368 Ratification & Women's Reservation",
+      "icon": "📰",
+      "lang": "hi",
+      "intelligence": {
+        "summary_en": "Chhattisgarh held a special Legislative Assembly session on December 7–8, 2026 to ratify the Constitution (132nd Amendment) Bill, 2026, which requires approval from at least 14 of 28 state legislatures under Article 368(2) before Presidential assent.",
+        "title_hi": "छत्तीसगढ़ विधानसभा का विशेष सत्र 7–8 दिसंबर 2026 को आयोजित: संविधान (132वां संशोधन) विधेयक के अनुसमर्थन पर चर्चा",
+        "whyItMatters": "Directly connects Chhattisgarh's December 7–8, 2026 special Assembly session with constitutional ratification procedures under Article 368(2).",
+        "relevanceScore": 99,
+        "history_hi": "भारतीय संविधान के अनुच्छेद 368(2) के संघीय अनुसमर्थन प्रावधान के अंतर्गत आयोजित प्रक्रिया।",
+        "keyFacts_hi": [
+          "विशेष सत्र तिथि: 7–8 दिसंबर 2026 (छत्तीसगढ़ विधानसभा)",
+          "विचाराधीन विधेयक: संविधान (132वां संशोधन) विधेयक, 2026 (महिला आरक्षण एवं परिसीमन)",
+          "संवैधानिक अनिवार्यता: अनुच्छेद 368(2) के तहत कम से कम आधे (28 में से 14) राज्यों की विधानसभाओं द्वारा अनुसमर्थन",
+          "छत्तीसगढ़ विधानसभा का अगला शीतकालीन सत्र: 14 दिसंबर 2026 से प्रारंभ"
+        ],
+        "summary_hi": "7–8 दिसंबर 2026 को छत्तीसगढ़ विधानसभा का विशेष सत्र संविधान (132वां संशोधन) विधेयक, 2026 के अनुसमर्थन हेतु आयोजित हुआ; अनुच्छेद 368(2) के तहत इसे राष्ट्रपति की मंजूरी से पूर्व कम से कम 14 राज्यों की विधानसभाओं से पारित होना आवश्यक है।",
+        "mcqs": [
+          {
+            "question_en": "On which dates did the Chhattisgarh Legislative Assembly convene a special session to ratify the Constitution (132nd Amendment) Bill, 2026?",
+            "question_hi": "छत्तीसगढ़ विधानसभा ने 'संविधान (132वां संशोधन) विधेयक, 2026' के अनुसमर्थन हेतु किस तिथि को विशेष सत्र आयोजित किया?",
+            "options_en": [
+              "1–2 December 2026",
+              "4–5 December 2026",
+              "7–8 December 2026",
+              "14–15 December 2026"
+            ],
+            "options_hi": [
+              "1–2 दिसंबर 2026",
+              "4–5 दिसंबर 2026",
+              "7–8 दिसंबर 2026 (7–8 December 2026)",
+              "14–15 दिसंबर 2026"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "Chhattisgarh held a two-day special Assembly session on December 7 and 8, 2026 to ratify the 132nd Amendment Bill.",
+            "explanation_hi": "छत्तीसगढ़ विधानसभा का विशेष सत्र 7 और 8 दिसंबर 2026 को आयोजित किया गया।"
+          },
+          {
+            "question_en": "At least how many state legislatures out of India's 28 states must ratify the Constitution (132nd Amendment) Bill, 2026 before it is presented for Presidential assent?",
+            "question_hi": "राष्ट्रपति की स्वीकृति हेतु भेजे जाने से पूर्व भारत के 28 राज्यों में से कम से कम कितने राज्यों की विधानसभाओं द्वारा इस संशोधन विधेयक का अनुसमर्थन आवश्यक है?",
+            "options_en": [
+              "10 States",
+              "14 States (Not less than one-half)",
+              "19 States (Two-thirds)",
+              "All 28 States"
+            ],
+            "options_hi": [
+              "10 राज्य",
+              "14 राज्य - कम से कम आधे राज्य (14 States)",
+              "19 राज्य (दो-तिहाई)",
+              "सभी 28 राज्य"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Under Article 368(2), constitutional amendments affecting federal representation require ratification by the legislatures of not less than one-half of the states (14 out of 28).",
+            "explanation_hi": "अनुच्छेद 368(2) के तहत कम से कम आधे राज्यों (28 में से 14 विधानसभाओं) का अनुसमर्थन अनिवार्य है।"
+          },
+          {
+            "question_en": "What type of majority is required within a State Legislative Assembly to pass a resolution ratifying a Constitutional Amendment Bill under Article 368(2)?",
+            "question_hi": "अनुच्छेद 368(2) के तहत किसी राज्य विधानसभा में संविधान संशोधन विधेयक के अनुसमर्थन प्रस्ताव को पारित करने के लिए किस प्रकार के बहुमत की आवश्यकता होती है?",
+            "options_en": [
+              "Simple Majority (majority of members present and voting)",
+              "Special Majority (two-thirds of total membership)",
+              "Unanimous consent of all MLAs",
+              "Approval of the State Governor only"
+            ],
+            "options_hi": [
+              "साधारण बहुमत (उपस्थित एवं मतदान करने वाले सदस्यों का बहुमत)",
+              "विशेष बहुमत (कुल सदस्य संख्या का दो-तिहाई)",
+              "सभी विधायकों की सर्वसम्मति",
+              "केवल राज्यपाल की स्वीकृति"
+            ],
+            "correctIndex": 0,
+            "explanation_en": "State legislatures ratify constitutional amendment bills through a resolution passed by a simple majority.",
+            "explanation_hi": "राज्य विधानसभाओं में अनुसमर्थन प्रस्ताव साधारण बहुमत (Simple Majority) से पारित किया जाता है।"
+          },
+          {
+            "question_en": "Which earlier Constitutional Amendment Act of 2023 inserted Articles 330A and 332A providing 33% reservation for women in Lok Sabha and State Assemblies?",
+            "question_hi": "2023 के किस पूर्व संविधान संशोधन अधिनियम द्वारा संविधान में अनुच्छेद 330A और 332A जोड़कर लोकसभा और विधानसभाओं में महिलाओं के लिए 33% आरक्षण का प्रावधान किया गया था?",
+            "options_en": [
+              "104th Constitutional Amendment Act",
+              "105th Constitutional Amendment Act",
+              "106th Constitutional Amendment Act (Nari Shakti Vandan Adhiniyam)",
+              "107th Constitutional Amendment Act"
+            ],
+            "options_hi": [
+              "104वां संविधान संशोधन अधिनियम",
+              "105वां संविधान संशोधन अधिनियम",
+              "106वां संविधान संशोधन अधिनियम (नारी शक्ति वंदन अधिनियम)",
+              "107वां संविधान संशोधन अधिनियम"
+            ],
+            "correctIndex": 2,
+            "explanation_en": "The 106th Constitutional Amendment Act, 2023 (Nari Shakti Vandan Adhiniyam) enacted the 33% women's quota.",
+            "explanation_hi": "106वें संविधान संशोधन अधिनियम, 2023 (नारी शक्ति वंदन अधिनियम) द्वारा महिलाओं को 33% आरक्षण प्रदान किया गया था।"
+          },
+          {
+            "question_en": "Which Article of the Indian Constitution governs the composition and maximum/minimum seat limits of State Legislative Assemblies (Vidhan Sabhas)?",
+            "question_hi": "भारतीय संविधान का कौन सा अनुच्छेद राज्य विधानसभाओं (Vidhan Sabhas) की संरचना और सीटों की सीमा को नियंत्रित करता है?",
+            "options_en": [
+              "Article 168",
+              "Article 170",
+              "Article 172",
+              "Article 176"
+            ],
+            "options_hi": [
+              "अनुच्छेद 168",
+              "अनुच्छेद 170 (Article 170)",
+              "अनुच्छेद 172",
+              "अनुच्छेद 176"
+            ],
+            "correctIndex": 1,
+            "explanation_en": "Article 170 deals with the Composition of the Legislative Assemblies of States.",
+            "explanation_hi": "संविधान का अनुच्छेद 170 राज्यों की विधानसभाओं की संरचना से संबंधित है।"
+          }
+        ],
+        "category": "Exam-Specific Topics",
+        "history_en": "Operates under the federal ratification clause of Article 368(2) of the Constitution of India.",
+        "keyFacts_en": [
+          "Special Session Dates: 7–8 December 2026 (Chhattisgarh Legislative Assembly)",
+          "Bill Under Ratification: Constitution (132nd Amendment) Bill, 2026 (Women's Quota & Delimitation)",
+          "Constitutional Requirement: Ratification by at least half (14 of 28) of State Legislatures under Article 368(2)",
+          "Next Scheduled Winter Session of CG Assembly: Commences 14 December 2026"
+        ]
+      }
+    },
     {
       "id": "d05668188a6435fb074d81db5cff2e8b",
       "title": "RBI 64th MPC Meeting Raises Policy Repo Rate by 50 bps to 6.00%; Upgrades FY27 GDP Growth Forecast to 7.5%",
@@ -277,143 +1230,6 @@
       }
     },
     {
-      "id": "ba26375e49bb3727bffa847843d26c43",
-      "title": "Nation Observes 71st Mahaparinirvan Diwas on December 6, 2026 Paying Homage to Babasaheb Dr. B.R. Ambedkar",
-      "title_hi": "71वां महापरिनिर्वाण दिवस: 6 दिसंबर 2026 को राष्ट्र ने संविधान निर्माता डॉ. बी.आर. अंबेडकर को अर्पित की श्रद्धांजलि",
-      "description": "On December 6, 2026, India observed the 71st Mahaparinirvan Diwas to commemorate the death anniversary of Bharat Ratna Dr. Bhimrao Ramji Ambedkar, the Chief Architect of the Indian Constitution, jurist, economist, and social reformer. President Droupadi Murmu, Vice-President and Rajya Sabha Chairman C.P. Radhakrishnan, Lok Sabha Speaker Om Birla, and Union Ministers paid floral tributes at the statue of Babasaheb at Prerna Sthal in the Parliament House Complex in New Delhi, while lakhs of followers gathered at Chaitya Bhoomi in Dadar, Mumbai.",
-      "description_hi": "6 दिसंबर 2026 को भारतीय संविधान के मुख्य शिल्पी, महान विधिवेत्ता, अर्थशास्त्री और समाज सुधारक भारत रत्न डॉ. भीमराव रामजी अंबेडकर की 71वीं पुण्यतिथि के अवसर पर देश भर में 'महापरिनिर्वाण दिवस' मनाया गया। राष्ट्रपति द्रौपदी मुर्मू, उपराष्ट्रपति एवं राज्यसभा सभापति सी.पी. राधाकृष्णन, लोकसभा अध्यक्ष ओम बिरला और केंद्रीय मंत्रियों ने नई दिल्ली स्थित संसद भवन परिसर के 'प्रेरणा स्थल' में बाबासाहेब की प्रतिमा पर पुष्पांजलि अर्पित की, जबकि मुंबई के दादर स्थित चैत्य भूमि में लाखों अनुयायियों ने उन्हें नमन किया।",
-      "history": "Born on 14 April 1891 in Mhow (now Dr. Ambedkar Nagar, Madhya Pradesh), Dr. B.R. Ambedkar served as Independent India's first Minister of Law and Justice and Chairman of the Constituent Assembly's Drafting Committee. Following his embrace of Buddhism at Deekshabhoomi, Nagpur on 14 October 1956, he passed away on 6 December 1956 in Delhi and was posthumously awarded the Bharat Ratna in 1990.",
-      "history_hi": "14 अप्रैल 1891 को महू (मध्य प्रदेश) में जन्मे डॉ. बी.आर. अंबेडकर स्वतंत्र भारत के प्रथम विधि एवं न्याय मंत्री तथा संविधान की प्रारूप समिति के अध्यक्ष थे। 14 अक्टूबर 1956 को दीक्षाभूमि (नागपुर) में बौद्ध धर्म अपनाने के पश्चात 6 दिसंबर 1956 को दिल्ली में उनका महापरिनिर्वाण हुआ। उन्हें 1990 में मरणोपरांत भारत रत्न से सम्मानित किया गया।",
-      "source": "Rashtrapati Bhavan / Ministry of Social Justice / PIB",
-      "category": "culture",
-      "state": "CG",
-      "pubDate": "2026-12-06",
-      "date": "2026-12-06",
-      "url": "https://www.pib.gov.in",
-      "examRelevance": "CGPSC Prelims & Mains Paper 3 & 6 - Modern Indian History, Social Reformers & Constitutional Heritage",
-      "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "category": "Exam-Specific Topics",
-        "summary_en": "On December 6, 2026, President Droupadi Murmu, Vice-President C.P. Radhakrishnan, and Lok Sabha Speaker Om Birla paid floral tributes to Dr. B.R. Ambedkar at Prerna Sthal, Parliament Complex on his 71st Mahaparinirvan Diwas.",
-        "title_hi": "71वां महापरिनिर्वाण दिवस: 6 दिसंबर 2026 को राष्ट्र ने संविधान निर्माता डॉ. बी.आर. अंबेडकर को अर्पित की श्रद्धांजलि",
-        "whyItMatters": "Annual December 6 national commemoration testing Dr. Ambedkar's literary works, organizations, and constitutional contributions.",
-        "relevanceScore": 97,
-        "history_hi": "6 दिसंबर 1956 को महापरिनिर्वाण हुआ; अंतिम संस्कार दादर (मुंबई) स्थित चैत्य भूमि में किया गया और 1990 में भारत रत्न प्रदान किया गया।",
-        "keyFacts_hi": [
-          "आयोजन तिथि: 6 दिसंबर 2026 (71वां महापरिनिर्वाण दिवस)",
-          "प्रमुख श्रद्धांजलि स्थल: प्रेरणा स्थल (संसद भवन परिसर, नई दिल्ली) और चैत्य भूमि (मुंबई)",
-          "प्रमुख स्थापित संस्थाएं: बहिष्कृत हितकारिणी सभा (1924), इंडिपेंडेंट लेबर पार्टी (1936), शेड्यूल्ड कास्ट्स फेडरेशन (1942)",
-          "प्रमुख रचनाएं: 'एनिहिलेशन ऑफ कास्ट', 'द प्रॉब्लम ऑफ द रुपी: इट्स ओरिजिन एंड इट्स सॉल्यूशन'"
-        ],
-        "summary_hi": "6 दिसंबर 2026 को 71वें महापरिनिर्वाण दिवस पर राष्ट्रपति द्रौपदी मुर्मू, उपराष्ट्रपति सी.पी. राधाकृष्णन और लोकसभा अध्यक्ष ओम बिरला ने संसद परिसर के प्रेरणा स्थल पर डॉ. बी.आर. अंबेडकर को श्रद्धांजलि अर्पित की।",
-        "mcqs": [
-          {
-            "question_en": "Which edition of Mahaparinirvan Diwas was observed across India on December 6, 2026 commemorating Dr. B.R. Ambedkar?",
-            "question_hi": "6 दिसंबर 2026 को डॉ. बी.आर. अंबेडकर की स्मृति में कौन सा महापरिनिर्वाण दिवस मनाया गया?",
-            "options_en": [
-              "68th",
-              "70th",
-              "71st",
-              "75th"
-            ],
-            "options_hi": [
-              "68वां",
-              "70वां",
-              "71वां (71st Mahaparinirvan Diwas)",
-              "75वां"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "December 6, 2026 marked the 71st Mahaparinirvan Diwas of Babasaheb Dr. B.R. Ambedkar (passed away in 1956).",
-            "explanation_hi": "6 दिसंबर 2026 को बाबासाहेब डॉ. बी.आर. अंबेडकर का 71वां महापरिनिर्वाण दिवस मनाया गया।"
-          },
-          {
-            "question_en": "In which year was Dr. B.R. Ambedkar posthumously conferred India's highest civilian award, the Bharat Ratna?",
-            "question_hi": "डॉ. बी.आर. अंबेडकर को किस वर्ष मरणोपरांत देश के सर्वोच्च नागरिक सम्मान 'भारत रत्न' से सम्मानित किया गया था?",
-            "options_en": [
-              "1976",
-              "1985",
-              "1990",
-              "1995"
-            ],
-            "options_hi": [
-              "1976",
-              "1985",
-              "1990 (वर्ष 1990)",
-              "1995"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "Dr. B.R. Ambedkar was posthumously awarded the Bharat Ratna in 1990.",
-            "explanation_hi": "डॉ. अंबेडकर को 1990 में मरणोपरांत भारत रत्न से विभूषित किया गया था।"
-          },
-          {
-            "question_en": "Which landmark treatise authored by Dr. B.R. Ambedkar in 1923 laid the conceptual foundation for the establishment of the Reserve Bank of India (RBI)?",
-            "question_hi": "1923 में डॉ. बी.आर. अंबेडकर द्वारा लिखित किस प्रसिद्ध शोध ग्रंथ ने भारतीय रिजर्व बैंक (RBI) की स्थापना की वैचारिक नींव रखी?",
-            "options_en": [
-              "Planned Economy for India",
-              "The Problem of the Rupee: Its Origin and Its Solution",
-              "Poverty and Un-British Rule in India",
-              "Economic History of India"
-            ],
-            "options_hi": [
-              "प्लान्ड इकोनॉमी फॉर इंडिया",
-              "द प्रॉब्लम ऑफ द रुपी: इट्स ओरिजिन एंड इट्स सॉल्यूशन",
-              "पॉवर्टी एंड अन-ब्रिटिश रूल इन इंडिया",
-              "इकोनॉमिक हिस्ट्री ऑफ इंडिया"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Dr. Ambedkar's doctoral thesis 'The Problem of the Rupee: Its Origin and Its Solution' (1923) guided the Hilton Young Commission in establishing the RBI.",
-            "explanation_hi": "उनकी पुस्तक 'द प्रॉब्लम ऑफ द रुपी' के सिद्धांतों पर हिल्टन यंग कमीशन ने आरबीआई की स्थापना की सिफारिश की थी।"
-          },
-          {
-            "question_en": "Which weekly newspaper was started by Dr. B.R. Ambedkar in 1920 with the assistance of Chhatrapati Shahu Maharaj of Kolhapur?",
-            "question_hi": "कोल्हापुर के छत्रपति शाहू महाराज की सहायता से 1920 में डॉ. बी.आर. अंबेडकर ने किस साप्ताहिक समाचार पत्र की शुरुआत की थी?",
-            "options_en": [
-              "Harijan",
-              "Mooknayak",
-              "Kesari",
-              "Young India"
-            ],
-            "options_hi": [
-              "हरिजन",
-              "मूकनायक (Mooknayak)",
-              "केसरी",
-              "यंग इंडिया"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Dr. Ambedkar launched the Marathi fortnightly 'Mooknayak' (Leader of the Voiceless) in January 1920.",
-            "explanation_hi": "जनवरी 1920 में डॉ. अंबेडकर ने 'मूकनायक' समाचार पत्र का प्रकाशन शुरू किया था।"
-          },
-          {
-            "question_en": "Which Article of the Indian Constitution was described by Dr. B.R. Ambedkar as the 'Heart and Soul of the Constitution'?",
-            "question_hi": "डॉ. बी.आर. अंबेडकर ने भारतीय संविधान के किस अनुच्छेद को 'संविधान का हृदय और आत्मा' (Heart and Soul of the Constitution) कहा था?",
-            "options_en": [
-              "Article 14",
-              "Article 19",
-              "Article 21",
-              "Article 32 (Right to Constitutional Remedies)"
-            ],
-            "options_hi": [
-              "अनुच्छेद 14",
-              "अनुच्छेद 19",
-              "अनुच्छेद 21",
-              "अनुच्छेद 32 - संवैधानिक उपचारों का अधिकार (Article 32)"
-            ],
-            "correctIndex": 3,
-            "explanation_en": "Dr. Ambedkar termed Article 32 (Right to Constitutional Remedies) the very soul and heart of the Constitution.",
-            "explanation_hi": "डॉ. अंबेडकर ने अनुच्छेद 32 (संवैधानिक उपचारों का अधिकार) को संविधान की आत्मा और हृदय कहा था।"
-          }
-        ],
-        "history_en": "Passed away on 6 December 1956; cremated at Chaitya Bhoomi (Mumbai); posthumously conferred Bharat Ratna in 1990.",
-        "keyFacts_en": [
-          "Observance Date: 6 December 2026 (71st Mahaparinirvan Diwas)",
-          "Tribute Venues: Prerna Sthal (Parliament House Complex, New Delhi) & Chaitya Bhoomi (Mumbai)",
-          "Key Organizations Founded: Bahishkrit Hitakarini Sabha (1924), Independent Labour Party (1936), Scheduled Castes Federation (1942)",
-          "Seminal Works: 'Annihilation of Caste', 'The Problem of the Rupee: Its Origin and Its Solution'"
-        ]
-      }
-    },
-    {
       "id": "74d09f98841cdf20affebeaaf0a64a63",
       "title": "Four Cheetah Cubs Born to Botswana-Origin Cheetah 'KOMG 2' at Kuno National Park; India's Total Reaches 66",
       "title_hi": "अंतरराष्ट्रीय चीता दिवस पर कूनो राष्ट्रीय उद्यान में बोत्सवाना से लाई गई मादा चीता 'KOMG 2' ने 4 शावकों को दिया जन्म, भारत में कुल संख्या 66 हुई",
@@ -547,143 +1363,6 @@
           "Origin of Mother Cheetah: Botswana",
           "Total Cheetah Population in India: 66 Cheetahs (including 47 India-born cheetahs)",
           "Protected Area: Kuno National Park (Sheopur & Morena districts, Madhya Pradesh)"
-        ]
-      }
-    },
-    {
-      "id": "7143b8ad8b87db873c87654ee6b65bee",
-      "title": "India and Angola Sign Seven MoUs at 2nd Joint Commission Meeting in New Delhi on December 4, 2026",
-      "title_hi": "नई दिल्ली में दूसरी भारत-अंगोला संयुक्त आयोग बैठक: ऊर्जा, खनिज और डिजिटल सहयोग हेतु 7 समझौतों पर हस्ताक्षर",
-      "description": "On December 4, 2026, External Affairs Minister Dr. S. Jaishankar and Angola's Minister of External Relations Tete Antonio co-chaired the 2nd India–Angola Joint Commission Meeting in New Delhi. Following comprehensive bilateral talks, the two nations signed seven Memoranda of Understanding (MoUs) and agreements spanning hydrocarbons, critical minerals and diamond processing, digital public infrastructure, agricultural cooperation, healthcare, and diplomatic training. The meeting reinforced India's growing economic and South-South development partnership with the Southern African nation.",
-      "description_hi": "4 दिसंबर 2026 को विदेश मंत्री डॉ. एस. जयशंकर और अंगोला के विदेश मंत्री टेटे एंटोनियो ने नई दिल्ली में दूसरी 'भारत-अंगोला संयुक्त आयोग बैठक' (Joint Commission Meeting) की सह-अध्यक्षता की। व्यापक द्विपक्षीय वार्ता के पश्चात दोनों देशों ने हाइड्रोकार्बन ऊर्जा, महत्वपूर्ण खनिजों एवं हीरा प्रसंस्करण, डिजिटल पब्लिक इंफ्रास्ट्रक्चर, कृषि, स्वास्थ्य सेवा और राजनयिक प्रशिक्षण सहित सात समझौता ज्ञापनों (MoUs) पर हस्ताक्षर किए। यह बैठक दक्षिणी अफ्रीकी देश अंगोला के साथ भारत की ऊर्जा सुरक्षा और दक्षिण-दक्षिण सहयोग को नई मजबूती देती है।",
-      "history": "India established diplomatic relations with Angola in 1985 following Angola's independence from Portugal in 1975. Angola is one of Africa's largest crude oil and diamond producers and an important partner in India's energy diversification strategy.",
-      "history_hi": "1975 में पुर्तगाल से अंगोला की स्वतंत्रता के बाद भारत ने 1985 में अंगोला के साथ राजनयिक संबंध स्थापित किए थे। अंगोला अफ्रीका के प्रमुख कच्चे तेल और हीरा उत्पादक देशों में से एक है।",
-      "source": "Ministry of External Affairs (MEA)",
-      "category": "international",
-      "state": "CG",
-      "pubDate": "2026-12-06",
-      "date": "2026-12-06",
-      "url": "https://www.mea.gov.in",
-      "examRelevance": "CGPSC Mains Paper 3 - India–Africa Relations, Energy Security & Bilateral Agreements",
-      "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "summary_en": "India and Angola signed seven MoUs following their 2nd Joint Commission Meeting in New Delhi on December 4, 2026, co-chaired by EAM Dr. S. Jaishankar and Angolan Foreign Minister Tete Antonio.",
-        "title_hi": "नई दिल्ली में दूसरी भारत-अंगोला संयुक्त आयोग बैठक: ऊर्जा, खनिज और डिजिटल सहयोग हेतु 7 समझौतों पर हस्ताक्षर",
-        "whyItMatters": "Recent December 4, 2026 bilateral diplomatic event highlighting India–Africa cooperation and Angola's strategic resources.",
-        "relevanceScore": 95,
-        "history_hi": "1985 में राजनयिक संबंध स्थापित हुए; अंगोला की राजधानी लुआंडा और मुद्रा क्वांजा है।",
-        "keyFacts_hi": [
-          "बैठक एवं तिथि: दूसरी भारत-अंगोला संयुक्त आयोग बैठक, नई दिल्ली (4 दिसंबर 2026)",
-          "सह-अध्यक्ष: विदेश मंत्री डॉ. एस. जयशंकर (भारत) और टेटे एंटोनियो (अंगोला)",
-          "हस्ताक्षरित समझौते: ऊर्जा, खनिज, डिजिटल अवसंरचना, कृषि और स्वास्थ्य क्षेत्र में 7 MoUs",
-          "अंगोला परिचय: राजधानी – लुआंडा; मुद्रा – क्वांजा; तट – अटलांटिक महासागर"
-        ],
-        "summary_hi": "4 दिसंबर 2026 को नई दिल्ली में विदेश मंत्री डॉ. एस. जयशंकर और अंगोला के विदेश मंत्री टेटे एंटोनियो की सह-अध्यक्षता में हुई दूसरी संयुक्त आयोग बैठक में 7 समझौतों पर हस्ताक्षर किए गए।",
-        "mcqs": [
-          {
-            "question_en": "How many MoUs and agreements were signed between India and Angola at their 2nd Joint Commission Meeting in New Delhi on December 4, 2026?",
-            "question_hi": "4 दिसंबर 2026 को नई दिल्ली में दूसरी भारत-अंगोला संयुक्त आयोग बैठक में दोनों देशों के मध्य कितने समझौतों पर हस्ताक्षर किए गए?",
-            "options_en": [
-              "Three",
-              "Five",
-              "Seven",
-              "Ten"
-            ],
-            "options_hi": [
-              "तीन",
-              "पांच",
-              "सात (Seven MoUs)",
-              "दस"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "India and Angola signed seven Memoranda of Understanding (MoUs) and agreements on 4 December 2026.",
-            "explanation_hi": "भारत और अंगोला के बीच 7 समझौता ज्ञापनों (MoUs) पर हस्ताक्षर हुए।"
-          },
-          {
-            "question_en": "What is the capital city of the Southern African nation of Angola?",
-            "question_hi": "दक्षिणी अफ्रीकी देश अंगोला की राजधानी कौन सा शहर है?",
-            "options_en": [
-              "Lusaka",
-              "Luanda",
-              "Maputo",
-              "Windhoek"
-            ],
-            "options_hi": [
-              "लुसाका",
-              "लुआंडा (Luanda)",
-              "मापुटो",
-              "विंडहोक"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Luanda is the capital and largest port city of Angola.",
-            "explanation_hi": "लुआंडा अंगोला की राजधानी और प्रमुख बंदरगाह शहर है।"
-          },
-          {
-            "question_en": "Along which ocean does the western coastline of Angola lie?",
-            "question_hi": "अंगोला की पश्चिमी तटरेखा किस महासागर के किनारे स्थित है?",
-            "options_en": [
-              "Indian Ocean",
-              "Atlantic Ocean",
-              "Pacific Ocean",
-              "Southern Ocean"
-            ],
-            "options_hi": [
-              "हिंद महासागर",
-              "अटलांटिक महासागर (Atlantic Ocean)",
-              "प्रशांत महासागर",
-              "दक्षिणी महासागर"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Angola lies on the southwestern Atlantic coast of Africa.",
-            "explanation_hi": "अंगोला अफ्रीका के दक्षिण-पश्चिमी अटलांटिक महासागर तट पर स्थित है।"
-          },
-          {
-            "question_en": "What is the official currency of Angola?",
-            "question_hi": "अंगोला की आधिकारिक मुद्रा का नाम क्या है?",
-            "options_en": [
-              "Rand",
-              "Kwacha",
-              "Kwanza",
-              "Naira"
-            ],
-            "options_hi": [
-              "रैंड",
-              "क्वाचा",
-              "क्वांजा (Kwanza)",
-              "नायरा"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "The Kwanza is the official currency of Angola.",
-            "explanation_hi": "क्वांजा (Kwanza) अंगोला की आधिकारिक मुद्रा है।"
-          },
-          {
-            "question_en": "Which major continental grouping representing 55 African nations was admitted as a permanent member of the G20 during India's presidency in 2023?",
-            "question_hi": "2023 में भारत की अध्यक्षता के दौरान 55 अफ्रीकी देशों का प्रतिनिधित्व करने वाले किस प्रमुख संगठन को G20 का स्थायी सदस्य बनाया गया था?",
-            "options_en": [
-              "ECOWAS",
-              "African Union (AU)",
-              "SADC",
-              "COMESA"
-            ],
-            "options_hi": [
-              "इकोवास (ECOWAS)",
-              "अफ्रीकी संघ (African Union - AU)",
-              "सैडेक (SADC)",
-              "कोमेसा (COMESA)"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "The African Union (AU) became a permanent G20 member at the New Delhi G20 Summit in September 2023.",
-            "explanation_hi": "सितंबर 2023 के नई दिल्ली शिखर सम्मेलन में अफ्रीकी संघ (AU) को G20 का स्थायी सदस्य शामिल किया गया था।"
-          }
-        ],
-        "category": "Exam-Specific Topics",
-        "history_en": "Diplomatic relations established in 1985; Angola's capital is Luanda and its currency is the Kwanza.",
-        "keyFacts_en": [
-          "Event & Date: 2nd India–Angola Joint Commission Meeting in New Delhi (4 December 2026)",
-          "Co-Chairs: EAM Dr. S. Jaishankar (India) and Tete Antonio (Angola)",
-          "Agreements Signed: 7 MoUs across energy, minerals, DPI, agriculture, and health",
-          "Country Profile: Capital – Luanda; Currency – Angolan Kwanza; Coastline – Atlantic Ocean"
         ]
       }
     },
@@ -2750,126 +3429,7 @@
       "url": "https://unfccc.int",
       "examRelevance": "CGPSC Mains Paper 4 - International Climate Negotiations, UNFCCC, Paris Agreement & Just Transition",
       "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "category": "Exam-Specific Topics",
-        "summary_en": "COP31 concluded in Antalya, Turkey (Nov 9–22, 2026) under Australia–Turkey co-presidency, operationalizing the Just Transition Mechanism, transitioning the Adaptation Fund to the Paris Agreement, and launching the Antalya AI Pledge.",
-        "title_hi": "अंताल्या (तुर्की) में संयुक्त राष्ट्र जलवायु शिखर सम्मेलन 'COP31' संपन्न, जस्ट ट्रांजिशन तंत्र को मिली मंजूरी",
-        "whyItMatters": "Top global environmental event of November 2026; tests COP31 host/co-presidency, outcomes, and COP32 host.",
-        "relevanceScore": 98,
-        "history_hi": "1994 में लागू UNFCCC के तहत पहला जलवायु सम्मेलन (COP1) 1995 में बर्लिन में हुआ था।",
-        "keyFacts_hi": [
-          "सम्मेलन एवं स्थल: COP31, अंताल्या, तुर्की (9–22 नवंबर 2026)",
-          "सह-अध्यक्षता: ऑस्ट्रेलिया और तुर्की",
-          "प्रमुख परिणाम: जस्ट ट्रांजिशन तंत्र लागू; अनुकूलन कोष विशेष रूप से पेरिस समझौते हेतु समर्पित",
-          "स्वैच्छिक पहल व अगला मेजबान: 35by35 विद्युतीकरण प्रतिज्ञा, अंताल्या एआई प्रतिज्ञा; COP32 इथियोपिया में होगा"
-        ],
-        "summary_hi": "9 से 22 नवंबर 2026 तक ऑस्ट्रेलिया-तुर्की की सह-अध्यक्षता में अंताल्या में COP31 संपन्न हुआ, जिसमें जस्ट ट्रांजिशन तंत्र लागू करने और अनुकूलन कोष को पेरिस समझौते के अधीन लाने का निर्णय लिया गया।",
-        "mcqs": [
-          {
-            "question_en": "In which city was the UN Climate Change Conference 'COP31' held from November 9 to 22, 2026?",
-            "question_hi": "9 से 22 नवंबर 2026 तक संयुक्त राष्ट्र जलवायु परिवर्तन सम्मेलन 'COP31' किस शहर में आयोजित किया गया?",
-            "options_en": [
-              "Belém, Brazil",
-              "Antalya, Turkey",
-              "Baku, Azerbaijan",
-              "Adelaide, Australia"
-            ],
-            "options_hi": [
-              "बेलेम, ब्राजील",
-              "अंताल्या, तुर्की (Antalya, Turkey)",
-              "बाकू, अजरबैजान",
-              "एडिलेड, ऑस्ट्रेलिया"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "COP31 took place in Antalya, Turkey from 9 to 22 November 2026.",
-            "explanation_hi": "COP31 का आयोजन 9 से 22 नवंबर 2026 तक तुर्की के अंताल्या शहर में किया गया।"
-          },
-          {
-            "question_en": "Which two countries served as Co-Presidents of the COP31 UN Climate Summit in November 2026?",
-            "question_hi": "नवंबर 2026 में आयोजित COP31 जलवायु शिखर सम्मेलन की सह-अध्यक्षता किन दो देशों ने की?",
-            "options_en": [
-              "Brazil and UAE",
-              "Australia and Turkey",
-              "India and France",
-              "Germany and South Africa"
-            ],
-            "options_hi": [
-              "ब्राजील और यूएई",
-              "ऑस्ट्रेलिया और तुर्की (Australia and Turkey)",
-              "भारत और फ्रांस",
-              "जर्मनी और दक्षिण अफ्रीका"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Australia and Turkey shared the co-presidency of COP31 in Antalya.",
-            "explanation_hi": "ऑस्ट्रेलिया और तुर्की ने संयुक्त रूप से COP31 की सह-अध्यक्षता संभाली।"
-          },
-          {
-            "question_en": "Which African nation is scheduled to host the next UN Climate Summit 'COP32'?",
-            "question_hi": "आगामी संयुक्त राष्ट्र जलवायु शिखर सम्मेलन 'COP32' की मेजबानी किस अफ्रीकी देश द्वारा की जाएगी?",
-            "options_en": [
-              "Kenya",
-              "Ethiopia",
-              "Egypt",
-              "South Africa"
-            ],
-            "options_hi": [
-              "केन्या",
-              "इथियोपिया (Ethiopia)",
-              "मिस्र",
-              "दक्षिण अफ्रीका"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Ethiopia is designated as the host nation for COP32.",
-            "explanation_hi": "आगामी जलवायु सम्मेलन COP32 की मेजबानी इथियोपिया करेगा।"
-          },
-          {
-            "question_en": "What key decision was taken at COP31 regarding the governance of the global 'Adaptation Fund'?",
-            "question_hi": "COP31 में वैश्विक 'अनुकूलन कोष' (Adaptation Fund) के संचालन के संबंध में क्या महत्वपूर्ण निर्णय लिया गया?",
-            "options_en": [
-              "It was permanently abolished",
-              "It was transitioned to exclusively serve the Paris Agreement",
-              "It was merged with the World Bank gold reserve",
-              "It was restricted to European nations only"
-            ],
-            "options_hi": [
-              "इसे स्थायी रूप से समाप्त कर दिया गया",
-              "इसे विशेष रूप से पेरिस समझौते (Paris Agreement) की सेवा हेतु परिवर्तित किया गया",
-              "इसे विश्व बैंक के स्वर्ण भंडार में मिला दिया गया",
-              "इसे केवल यूरोपीय देशों तक सीमित कर दिया गया"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Parties agreed to transition the Adaptation Fund to exclusively serve the Paris Agreement.",
-            "explanation_hi": "अनुकूलन कोष को विशेष रूप से पेरिस समझौते के तहत संचालित करने का निर्णय लिया गया।"
-          },
-          {
-            "question_en": "According to the UNEP Emissions Gap Report 2026 released ahead of COP31, what global warming level is projected by 2100 under current policies?",
-            "question_hi": "COP31 से पूर्व जारी यूएनईपी (UNEP) उत्सर्जन अंतराल रिपोर्ट 2026 के अनुसार वर्तमान नीतियों के जारी रहने पर वर्ष 2100 तक वैश्विक तापमान में कितनी वृद्धि अनुमानित है?",
-            "options_en": [
-              "1.5°C",
-              "2.0°C",
-              "2.8°C",
-              "4.5°C"
-            ],
-            "options_hi": [
-              "1.5°C",
-              "2.0°C",
-              "2.8°C",
-              "4.5°C"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "UNEP's Emissions Gap Report 2026 warned that continuation of current policies leads to 2.8°C warming by 2100.",
-            "explanation_hi": "रिपोर्ट में चेतावनी दी गई है कि वर्तमान नीतियों के जारी रहने पर 2100 तक तापमान 2.8°C तक बढ़ सकता है।"
-          }
-        ],
-        "history_en": "UNFCCC entered into force in 1994; COP1 was held in Berlin in 1995.",
-        "keyFacts_en": [
-          "Summit & Host: COP31 in Antalya, Turkey (9–22 November 2026)",
-          "Co-Presidency: Australia and Turkey",
-          "Key Outcomes: Just Transition Mechanism operationalized; Adaptation Fund transitioned to Paris Agreement",
-          "Voluntary Pledges & Next Host: 35by35 Electrification Pledge, Antalya AI Pledge; COP32 in Ethiopia"
-        ]
-      }
+      "lang": "hi"
     },
     {
       "id": "840ec7c140d332b61cdfeb307c916c7e",
@@ -2887,126 +3447,7 @@
       "url": "https://khadya.cg.nic.in",
       "examRelevance": "CGPSC Prelims & Mains Paper 5 - Agriculture, MSP Procurement & Rural Economy of CG",
       "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "category": "Exam-Specific Topics",
-        "summary_en": "Chhattisgarh began Kharif 2026–27 paddy procurement on November 15, 2026 (until Jan 31, 2027) at ₹3,100/quintal up to 21 quintals/acre across 3,100 centres for 27.5 lakh registered farmers.",
-        "title_hi": "छत्तीसगढ़ में खरीफ विपणन वर्ष 2026–27 हेतु ₹3,100 प्रति क्विंटल की दर से समर्थन मूल्य पर धान खरीदी शुरू",
-        "whyItMatters": "High-frequency CGPSC question covering exact procurement dates, per-acre ceiling, effective price, and digital governance apps.",
-        "relevanceScore": 99,
-        "history_hi": "छत्तीसगढ़ राज्य सहकारी विपणन संघ (MARKFED) और कृषक उन्नति योजना के समन्वय से संचालित।",
-        "keyFacts_hi": [
-          "खरीदी अवधि: 15 नवंबर 2026 से 31 जनवरी 2027 तक",
-          "प्रभावी मूल्य एवं सीमा: ₹3,100 प्रति क्विंटल; अधिकतम 21 क्विंटल प्रति एकड़",
-          "अधोसंरचना: कुल 3,100 उपार्जन केंद्र (360 नए केंद्र) एवं ~27.5 लाख पंजीकृत किसान",
-          "डिजिटल व्यवस्था: 'टोकन तुंहर हाथ' मोबाइल ऐप और बायोमेट्रिक प्रमाणीकरण"
-        ],
-        "summary_hi": "15 नवंबर 2026 से 31 जनवरी 2027 तक छत्तीसगढ़ में 3,100 केंद्रों पर 27.5 लाख किसानों से 21 क्विंटल प्रति एकड़ की सीमा तक ₹3,100 प्रति क्विंटल की दर से धान खरीदी शुरू हुई।",
-        "mcqs": [
-          {
-            "question_en": "From which date did paddy procurement for Kharif Marketing Season 2026–27 commence in Chhattisgarh?",
-            "question_hi": "छत्तीसगढ़ में खरीफ विपणन वर्ष 2026–27 के लिए समर्थन मूल्य पर धान खरीदी किस तिथि से प्रारंभ हुई?",
-            "options_en": [
-              "1 November 2026",
-              "15 November 2026",
-              "1 December 2026",
-              "15 December 2026"
-            ],
-            "options_hi": [
-              "1 नवंबर 2026",
-              "15 नवंबर 2026",
-              "1 दिसंबर 2026",
-              "15 दिसंबर 2026"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Paddy procurement started on November 15, 2026, and runs until January 31, 2027.",
-            "explanation_hi": "धान खरीदी 15 नवंबर 2026 से प्रारंभ होकर 31 जनवरी 2027 तक चलेगी।"
-          },
-          {
-            "question_en": "What is the effective price per quintal paid to paddy farmers in Chhattisgarh under Krishak Unnati Yojana?",
-            "question_hi": "छत्तीसगढ़ में कृषक उन्नति योजना के तहत किसानों को धान का प्रति क्विंटल कितना प्रभावी मूल्य दिया जा रहा है?",
-            "options_en": [
-              "₹2,300",
-              "₹2,800",
-              "₹3,100",
-              "₹3,500"
-            ],
-            "options_hi": [
-              "₹2,300",
-              "₹2,800",
-              "₹3,100",
-              "₹3,500"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "Farmers receive ₹3,100 per quintal inclusive of MSP and input subsidy differential.",
-            "explanation_hi": "किसानों को एमएसपी और इनपुट सब्सिडी अंतर मिलाकर ₹3,100 प्रति क्विंटल का भुगतान किया जाता है।"
-          },
-          {
-            "question_en": "What is the maximum per-acre paddy procurement limit fixed by the Chhattisgarh Government?",
-            "question_hi": "छत्तीसगढ़ सरकार द्वारा किसानों से प्रति एकड़ अधिकतम कितने क्विंटल धान की खरीदी की जाती है?",
-            "options_en": [
-              "15 Quintals",
-              "18 Quintals",
-              "21 Quintals",
-              "25 Quintals"
-            ],
-            "options_hi": [
-              "15 क्विंटल",
-              "18 क्विंटल",
-              "21 क्विंटल",
-              "25 क्विंटल"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "The state government procures up to 21 quintals of paddy per acre.",
-            "explanation_hi": "राज्य सरकार प्रति एकड़ अधिकतम 21 क्विंटल धान की खरीदी करती है।"
-          },
-          {
-            "question_en": "What is the name of the official mobile app used by Chhattisgarh farmers to book online tokens for selling paddy?",
-            "question_hi": "छत्तीसगढ़ के किसानों द्वारा धान बेचने हेतु ऑनलाइन टोकन बुक करने के लिए किस मोबाइल ऐप का उपयोग किया जाता है?",
-            "options_en": [
-              "Kisan Rath",
-              "Token Tunhar Hath",
-              "Dhan Mitra",
-              "Mandi Setu"
-            ],
-            "options_hi": [
-              "किसान रथ",
-              "टोकन तुंहर हाथ (Token Tunhar Hath)",
-              "धान मित्र",
-              "मंडी सेतु"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Farmers use the 'Token Tunhar Hath' app to generate digital tokens for procurement centres.",
-            "explanation_hi": "किसान 'टोकन तुंहर हाथ' ऐप के माध्यम से घर बैठे उपार्जन केंद्र का टोकन प्राप्त करते हैं।"
-          },
-          {
-            "question_en": "How many total procurement centres are operational in Chhattisgarh during the 2026–27 paddy procurement season?",
-            "question_hi": "2026–27 के धान खरीदी सत्र में छत्तीसगढ़ में कुल कितने उपार्जन केंद्र संचालित किए जा रहे हैं?",
-            "options_en": [
-              "2,450 Centres",
-              "2,740 Centres",
-              "3,100 Centres",
-              "3,500 Centres"
-            ],
-            "options_hi": [
-              "2,450 केंद्र",
-              "2,740 केंद्र",
-              "3,100 केंद्र",
-              "3,500 केंद्र"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "A total of 3,100 procurement centres are operational, including 360 newly established centres.",
-            "explanation_hi": "360 नए केंद्रों को जोड़कर कुल 3,100 उपार्जन केंद्रों पर धान खरीदी की जा रही है।"
-          }
-        ],
-        "history_en": "Supported by Chhattisgarh's cooperative marketing federation (MARKFED) and Krishak Unnati Yojana.",
-        "keyFacts_en": [
-          "Procurement Window: 15 November 2026 to 31 January 2027",
-          "Effective Price & Limit: ₹3,100 per quintal; maximum 21 quintals per acre",
-          "Infrastructure: 3,100 procurement centres (360 new centres added) & ~27.5 lakh farmers",
-          "Digital Platform: 'Token Tunhar Hath' mobile app and biometric authentication"
-        ]
-      }
+      "lang": "hi"
     },
     {
       "id": "768158b3fa171b9746e8ea4c8c6ec693",
@@ -3024,124 +3465,7 @@
       "url": "https://www.indiapost.gov.in",
       "examRelevance": "CGPSC Prelims & Mains Paper 5 - Rural Infrastructure, White Revolution & Public Sector Modernization",
       "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "summary_en": "On November 25, 2026, the Cabinet approved ₹1,141 crore to continue the Postal Operations scheme, while National Milk Day 2026 was celebrated in Patna on November 26 honoring Dr. Verghese Kurien.",
-        "title_hi": "केंद्रीय मंत्रिमंडल ने ₹1,141 करोड़ की 'पोस्टल ऑपरेशंस' योजना को दी मंजूरी; पटना में मनाया गया राष्ट्रीय दुग्ध दिवस 2026",
-        "whyItMatters": "Combines the November 25, 2026 Cabinet decision on Postal Operations with National Milk Day 2026 (Nov 26) in Patna.",
-        "relevanceScore": 95,
-        "history_hi": "1970 में शुरू 'ऑपरेशन फ्लड' ने भारत को विश्व का सबसे बड़ा दुग्ध उत्पादक राष्ट्र बनाया।",
-        "keyFacts_hi": [
-          "पोस्टल ऑपरेशंस योजना परिव्यय: ₹1,141 करोड़ (25 नवंबर 2026 को स्वीकृत)",
-          "राष्ट्रीय दुग्ध दिवस 2026 स्थल: पटना, बिहार (26 नवंबर 2026)",
-          "सम्मानित व्यक्तित्व: डॉ. वर्गीज कुरियन (भारत की श्वेत क्रांति के जनक)"
-        ],
-        "summary_hi": "25 नवंबर 2026 को मंत्रिमंडल ने ₹1,141 करोड़ की पोस्टल ऑपरेशंस योजना को स्वीकृति दी, तथा 26 नवंबर को डॉ. वर्गीज कुरियन की जयंती पर पटना में राष्ट्रीय दुग्ध दिवस 2026 मनाया गया।",
-        "mcqs": [
-          {
-            "question_en": "What financial outlay was approved by the Union Cabinet on November 25, 2026 for the continuation of the Central Sector Scheme 'Postal Operations'?",
-            "question_hi": "25 नवंबर 2026 को केंद्रीय मंत्रिमंडल द्वारा केंद्रीय क्षेत्र की योजना 'पोस्टल ऑपरेशंस' को जारी रखने हेतु कितना परिव्यय स्वीकृत किया गया?",
-            "options_en": [
-              "₹650 Crore",
-              "₹1,141 Crore",
-              "₹2,014 Crore",
-              "₹3,500 Crore"
-            ],
-            "options_hi": [
-              "₹650 करोड़",
-              "₹1,141 करोड़",
-              "₹2,014 करोड़",
-              "₹3,500 करोड़"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "The Union Cabinet sanctioned ₹1,141 crore for continuing the Postal Operations scheme.",
-            "explanation_hi": "पोस्टल ऑपरेशंस योजना के लिए ₹1,141 करोड़ का बजट मंजूर किया गया है।"
-          },
-          {
-            "question_en": "In which city was the national celebration of 'National Milk Day 2026' held on November 26, 2026?",
-            "question_hi": "26 नवंबर 2026 को 'राष्ट्रीय दुग्ध दिवस 2026' का राष्ट्रीय समारोह किस शहर में आयोजित किया गया?",
-            "options_en": [
-              "Anand, Gujarat",
-              "Patna, Bihar",
-              "Karnal, Haryana",
-              "Raipur, Chhattisgarh"
-            ],
-            "options_hi": [
-              "आनंद, गुजरात",
-              "पटना, बिहार (Patna, Bihar)",
-              "करनाल, हरियाणा",
-              "रायपुर, छत्तीसगढ़"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "National Milk Day 2026 was celebrated in Patna, Bihar, with the launch of major dairy and livestock projects.",
-            "explanation_hi": "राष्ट्रीय दुग्ध दिवस 2026 का मुख्य आयोजन पटना (बिहार) में किया गया।"
-          },
-          {
-            "question_en": "Whose birth anniversary is commemorated annually on November 26 as National Milk Day in India?",
-            "question_hi": "भारत में प्रतिवर्ष 26 नवंबर को किस महान व्यक्तित्व की जयंती 'राष्ट्रीय दुग्ध दिवस' के रूप में मनाई जाती है?",
-            "options_en": [
-              "Dr. M.S. Swaminathan",
-              "Dr. Verghese Kurien",
-              "Dr. Hiralal Chaudhuri",
-              "Dr. Sam Pitroda"
-            ],
-            "options_hi": [
-              "डॉ. एम.एस. स्वामीनाथन",
-              "डॉ. वर्गीज कुरियन (Dr. Verghese Kurien)",
-              "डॉ. हीरालाल चौधरी",
-              "डॉ. सैम पित्रोदा"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "National Milk Day honours Dr. Verghese Kurien, the Father of the White Revolution in India.",
-            "explanation_hi": "यह दिवस भारत में श्वेत क्रांति के जनक डॉ. वर्गीज कुरियन की जयंती पर मनाया जाता है।"
-          },
-          {
-            "question_en": "What was the historic dairy development programme launched in 1970 by the National Dairy Development Board (NDDB) under Dr. Kurien?",
-            "question_hi": "डॉ. कुरियन के नेतृत्व में राष्ट्रीय डेयरी विकास बोर्ड (NDDB) द्वारा 1970 में शुरू किए गए ऐतिहासिक दुग्ध विकास कार्यक्रम का नाम क्या था?",
-            "options_en": [
-              "Operation Green",
-              "Operation Flood",
-              "Operation Blue",
-              "Operation Golden"
-            ],
-            "options_hi": [
-              "ऑपरेशन ग्रीन",
-              "ऑपरेशन फ्लड (Operation Flood)",
-              "ऑपरेशन ब्लू",
-              "ऑपरेशन गोल्डन"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Operation Flood (1970–1996) transformed India from a milk-deficient nation into the world's largest milk producer.",
-            "explanation_hi": "1970 में शुरू हुए 'ऑपरेशन फ्लड' ने भारत को विश्व का सबसे बड़ा दुग्ध उत्पादक देश बना दिया।"
-          },
-          {
-            "question_en": "What is India's global rank in total milk production?",
-            "question_hi": "कुल दुग्ध उत्पादन में विश्व भर में भारत का कौन सा स्थान है?",
-            "options_en": [
-              "First (Rank 1)",
-              "Second",
-              "Third",
-              "Fourth"
-            ],
-            "options_hi": [
-              "पहला (Rank 1)",
-              "दूसरा",
-              "तीसरा",
-              "चौथा"
-            ],
-            "correctIndex": 0,
-            "explanation_en": "India is the world's largest milk producer, contributing roughly 24–25% of global milk output.",
-            "explanation_hi": "भारत विश्व का सबसे बड़ा दुग्ध उत्पादक देश है (वैश्विक उत्पादन का लगभग 24–25%)।"
-          }
-        ],
-        "category": "Exam-Specific Topics",
-        "history_en": "Operation Flood launched in 1970 made India the world's largest milk producer.",
-        "keyFacts_en": [
-          "Postal Operations Scheme Outlay: ₹1,141 Crore (Approved Nov 25, 2026)",
-          "National Milk Day 2026 Venue: Patna, Bihar (26 November 2026)",
-          "Personality Honoured: Dr. Verghese Kurien (Father of India's White Revolution)"
-        ]
-      }
+      "lang": "hi"
     },
     {
       "id": "37886140ae6c0f7a29b8b2246c0f3c46",
@@ -3159,126 +3483,7 @@
       "url": "https://legislative.gov.in",
       "examRelevance": "CGPSC Prelims & Mains Paper 3 - Indian Constitution, Constituent Assembly & Eighth Schedule",
       "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "summary_en": "On Constitution Day (November 26, 2026), the Ministry of Law and Justice released the updated edition of the Indian Constitution in all 22 Eighth Schedule languages.",
-        "title_hi": "संविधान दिवस 2026: 26 नवंबर को 22 अनुसूचित भाषाओं में भारतीय संविधान का अद्यतन संस्करण जारी",
-        "whyItMatters": "Core constitutional polity event combining November 26 history with multilingual release across all 22 Eighth Schedule languages.",
-        "relevanceScore": 98,
-        "history_hi": "26 नवंबर 1949 को अंगीकृत; 2015 में इस तिथि को आधिकारिक संविधान दिवस घोषित किया गया।",
-        "keyFacts_hi": [
-          "आयोजन तिथि: 26 नवंबर 2026 (अंगीकरण की 77वीं वर्षगांठ)",
-          "प्रमुख प्रकाशन: 8वीं अनुसूची की सभी 22 भाषाओं में संविधान का अद्यतन संस्करण जारी",
-          "जारीकर्ता मंत्रालय: केंद्रीय विधि एवं न्याय मंत्रालय",
-          "प्रारूप समिति अध्यक्ष: डॉ. भीमराव अंबेडकर (29 अगस्त 1947 को गठित)"
-        ],
-        "summary_hi": "26 नवंबर 2026 को संविधान दिवस के अवसर पर विधि एवं न्याय मंत्रालय ने 8वीं अनुसूची की सभी 22 भाषाओं में भारतीय संविधान का अद्यतन संस्करण प्रकाशित किया।",
-        "mcqs": [
-          {
-            "question_en": "In how many languages was the updated edition of the Constitution of India released on Constitution Day, November 26, 2026?",
-            "question_hi": "26 नवंबर 2026 को संविधान दिवस के अवसर पर भारत के संविधान का अद्यतन संस्करण कितनी भाषाओं में जारी किया गया?",
-            "options_en": [
-              "14 Languages",
-              "18 Languages",
-              "22 Scheduled Languages",
-              "25 Languages"
-            ],
-            "options_hi": [
-              "14 भाषाएं",
-              "18 भाषाएं",
-              "सभी 22 अनुसूचित भाषाएं (22 Scheduled Languages)",
-              "25 भाषाएं"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "The Ministry of Law and Justice released the updated Constitution in all 22 languages of the Eighth Schedule.",
-            "explanation_hi": "विधि और न्याय मंत्रालय ने 8वीं अनुसूची की सभी 22 भाषाओं में संविधान का अद्यतन संस्करण जारी किया।"
-          },
-          {
-            "question_en": "In which year did the Government of India officially notify November 26 as 'Constitution Day' (Samvidhan Diwas)?",
-            "question_hi": "भारत सरकार ने किस वर्ष आधिकारिक तौर पर 26 नवंबर को 'संविधान दिवस' (Samvidhan Diwas) घोषित किया था?",
-            "options_en": [
-              "2010",
-              "2014",
-              "2015",
-              "2019"
-            ],
-            "options_hi": [
-              "2010",
-              "2014",
-              "2015",
-              "2019"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "November 26 was declared Constitution Day in 2015 during the 125th birth anniversary year of Dr. B.R. Ambedkar.",
-            "explanation_hi": "2015 में डॉ. बी.आर. अंबेडकर की 125वीं जयंती के अवसर पर 26 नवंबर को संविधान दिवस घोषित किया गया था।"
-          },
-          {
-            "question_en": "Which provisions of the Indian Constitution came into immediate force on November 26, 1949 itself?",
-            "question_hi": "भारतीय संविधान के कौन से प्रावधान 26 नवंबर 1949 को ही तत्काल प्रभाव से लागू हो गए थे?",
-            "options_en": [
-              "Fundamental Rights and DPSP",
-              "Citizenship, Elections, Provisional Parliament, and Temporary Provisions",
-              "Emergency Provisions only",
-              "Supreme Court Writ Jurisdiction only"
-            ],
-            "options_hi": [
-              "मौलिक अधिकार और नीति निदेशक तत्व",
-              "नागरिकता, निर्वाचन, अंतरिम संसद और अस्थायी प्रावधान (अनुच्छेद 5, 6, 7, 8, 9, 60, 324 आदि)",
-              "केवल आपातकालीन प्रावधान",
-              "केवल सर्वोच्च न्यायालय का क्षेत्राधिकार"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Provisions relating to citizenship, elections, provisional parliament, and temporary rules took effect immediately on 26 November 1949.",
-            "explanation_hi": "नागरिकता, चुनाव और अंतरिम संसद से जुड़े 16 अनुच्छेद 26 नवंबर 1949 को ही लागू हो गए थे।"
-          },
-          {
-            "question_en": "Who served as the Constitutional Advisor to the Constituent Assembly of India?",
-            "question_hi": "भारत की संविधान सभा के संवैधानिक सलाहकार (Constitutional Advisor) कौन थे?",
-            "options_en": [
-              "K.M. Munshi",
-              "Sir B.N. Rau",
-              "Alladi Krishnaswami Ayyar",
-              "H.C. Mookherjee"
-            ],
-            "options_hi": [
-              "के.एम. मुंशी",
-              "सर बी.एन. राव (Sir B.N. Rau)",
-              "अल्लादि कृष्णास्वामी अय्यर",
-              "एच.सी. मुखर्जी"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Sir Benegal Narsing Rau (B.N. Rau) served as the Constitutional Advisor to the Constituent Assembly.",
-            "explanation_hi": "सर बी.एन. राव (बेनेगल नरसिंह राव) संविधान सभा के संवैधानिक सलाहकार थे।"
-          },
-          {
-            "question_en": "Which Constitutional Amendment Act added Bodo, Dogri, Maithili, and Santhali to the Eighth Schedule of the Constitution?",
-            "question_hi": "किस संविधान संशोधन अधिनियम द्वारा बोडो, डोगरी, मैथिली और संथाली भाषाओं को संविधान की 8वीं अनुसूची में जोड़ा गया?",
-            "options_en": [
-              "21st Amendment Act, 1967",
-              "71st Amendment Act, 1992",
-              "92nd Amendment Act, 2003",
-              "96th Amendment Act, 2011"
-            ],
-            "options_hi": [
-              "21वां संशोधन अधिनियम, 1967",
-              "71वां संशोधन अधिनियम, 1992",
-              "92वां संशोधन अधिनियम, 2003 (92nd Amendment Act)",
-              "96वां संशोधन अधिनियम, 2011"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "The 92nd Amendment Act of 2003 added Bodo, Dogri, Maithili, and Santhali, bringing the total to 22 languages.",
-            "explanation_hi": "92वें संविधान संशोधन अधिनियम, 2003 द्वारा बोडो, डोगरी, मैथिली और संथाली को जोड़कर भाषाओं की संख्या 22 की गई।"
-          }
-        ],
-        "category": "Exam-Specific Topics",
-        "history_en": "Adopted on 26 Nov 1949; November 26 was designated as Samvidhan Diwas in 2015.",
-        "keyFacts_en": [
-          "Observance Date: 26 November 2026 (77th Anniversary of Adoption)",
-          "Key Release: Updated Constitution published in all 22 Eighth Schedule languages",
-          "Issuing Ministry: Ministry of Law and Justice (Legislative Department)",
-          "Chairman of Drafting Committee: Dr. B.R. Ambedkar (appointed 29 August 1947)"
-        ]
-      }
+      "lang": "hi"
     },
     {
       "id": "34f5a2a5096a79e31e91e134c4438f87",
@@ -3296,126 +3501,7 @@
       "url": "https://rural.gov.in",
       "examRelevance": "CGPSC Mains Paper 5 & 6 - Women Empowerment, SHGs (DAY-NRLM) & Legal Aid Institutions (NALSA)",
       "icon": "📰",
-      "lang": "hi",
-      "intelligence": {
-        "summary_en": "On November 25, 2026, 'Nayi Chetna 5.0' was launched under DAY-NRLM with a four-party MoU among Rural Development, WCD, Dept of Justice, and NALSA to pilot the Violence-Free Village Initiative in 9 States/UTs.",
-        "title_hi": "केंद्रीय मंत्रियों ने 'नई चेतना 5.0: पहल बदलाव की' अभियान लॉन्च किया, हिंसा-मुक्त गांव हेतु चतुष्पक्षीय समझौता",
-        "whyItMatters": "Key November 25, 2026 social welfare launch linking SHG mobilization with rural legal aid via NALSA and Tele-Law.",
-        "relevanceScore": 96,
-        "history_hi": "2011 में शुरू दीनदयाल अंत्योदय योजना - राष्ट्रीय ग्रामीण आजीविका मिशन (DAY-NRLM) के तहत संचालित।",
-        "keyFacts_hi": [
-          "अभियान शुभारंभ: 'नई चेतना 5.0: पहल बदलाव की' (25 नवंबर 2026)",
-          "चार मुख्य विषय: पहचान, परिसंपत्ति निर्माण, गतिशीलता और अवैतनिक देखभाल कार्यों का पुनर्वितरण",
-          "चतुष्पक्षीय समझौता: ग्रामीण विकास विभाग, महिला एवं बाल विकास मंत्रालय, न्याय विभाग और नालसा (NALSA)",
-          "पायलट विस्तार: 9 राज्यों और केंद्रशासित प्रदेशों में हिंसा-मुक्त ग्राम पहल"
-        ],
-        "summary_hi": "25 नवंबर 2026 को नई चेतना 5.0 अभियान शुरू हुआ तथा हिंसा-मुक्त गांव पहल हेतु ग्रामीण विकास, महिला एवं बाल विकास, न्याय विभाग और नालसा (NALSA) ने चतुष्पक्षीय समझौता किया।",
-        "mcqs": [
-          {
-            "question_en": "Which flagship rural livelihoods mission leads the 'Nayi Chetna 5.0: Pahal Badlaav Ki' campaign launched on November 25, 2026?",
-            "question_hi": "25 नवंबर 2026 को शुरू किए गए 'नई चेतना 5.0: पहल बदलाव की' अभियान का नेतृत्व किस मिशन द्वारा किया जा रहा है?",
-            "options_en": [
-              "MGNREGA",
-              "DAY-NRLM (National Rural Livelihoods Mission)",
-              "PM-KISAN",
-              "Swachh Bharat Mission"
-            ],
-            "options_hi": [
-              "मनरेगा",
-              "दीनदयाल अंत्योदय योजना - राष्ट्रीय ग्रामीण आजीविका मिशन (DAY-NRLM)",
-              "पीएम-किसान",
-              "स्वच्छ भारत मिशन"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Led by DAY-NRLM, the campaign mobilizes rural Self-Help Groups (SHGs) across India.",
-            "explanation_hi": "DAY-NRLM के नेतृत्व में स्वयं सहायता समूहों (SHGs) की महिलाएं इस अभियान को संचालित कर रही हैं।"
-          },
-          {
-            "question_en": "Which four institutions signed the quadrilateral agreement on the 'Violence-Free Village Initiative' on November 25, 2026?",
-            "question_hi": "25 नवंबर 2026 को 'हिंसा-मुक्त ग्राम पहल' हेतु किन चार संस्थाओं ने चतुष्पक्षीय समझौते पर हस्ताक्षर किए?",
-            "options_en": [
-              "RBI, SEBI, IRDAI, and PFRDA",
-              "Dept of Rural Development, Ministry of WCD, Dept of Justice, and NALSA",
-              "NITI Aayog, UGC, NCERT, and AICTE",
-              "Ministry of Home, Defence, Finance, and External Affairs"
-            ],
-            "options_hi": [
-              "आरबीआई, सेबी, इरडा और पीएफआरडीए",
-              "ग्रामीण विकास विभाग, महिला एवं बाल विकास मंत्रालय, न्याय विभाग और नालसा (NALSA)",
-              "नीति आयोग, यूजीसी, एनसीईआरटी और एआईसीटीई",
-              "गृह, रक्षा, वित्त और विदेश मंत्रालय"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "The MoU was signed by Rural Development, Women & Child Development, Department of Justice, and NALSA.",
-            "explanation_hi": "यह समझौता ग्रामीण विकास विभाग, महिला एवं बाल विकास मंत्रालय, न्याय विभाग और नालसा के बीच हुआ।"
-          },
-          {
-            "question_en": "Which Article of the Indian Constitution provides for 'Equal Justice and Free Legal Aid', forming the constitutional basis of NALSA?",
-            "question_hi": "भारतीय संविधान का कौन सा अनुच्छेद 'समान न्याय और निःशुल्क विधिक सहायता' का प्रावधान करता है, जो नालसा (NALSA) का संवैधानिक आधार है?",
-            "options_en": [
-              "Article 32",
-              "Article 39A",
-              "Article 44",
-              "Article 50"
-            ],
-            "options_hi": [
-              "अनुच्छेद 32",
-              "अनुच्छेद 39A (Article 39A)",
-              "अनुच्छेद 44",
-              "अनुच्छेद 50"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "Article 39A (added by the 42nd Amendment Act, 1976) mandates free legal aid, implemented through the Legal Services Authorities Act, 1987.",
-            "explanation_hi": "42वें संविधान संशोधन (1976) द्वारा जोड़ा गया अनुच्छेद 39A निःशुल्क विधिक सहायता सुनिश्चित करता है।"
-          },
-          {
-            "question_en": "On which date is the 'International Day for the Elimination of Violence against Women' observed annually by the UN?",
-            "question_hi": "संयुक्त राष्ट्र द्वारा प्रतिवर्ष 'महिलाओं के विरुद्ध हिंसा उन्मूलन हेतु अंतरराष्ट्रीय दिवस' किस तिथि को मनाया जाता है?",
-            "options_en": [
-              "8 March",
-              "11 October",
-              "25 November",
-              "10 December"
-            ],
-            "options_hi": [
-              "8 मार्च",
-              "11 अक्टूबर",
-              "25 नवंबर (25 November)",
-              "10 दिसंबर"
-            ],
-            "correctIndex": 2,
-            "explanation_en": "November 25 is observed globally as the International Day for the Elimination of Violence against Women.",
-            "explanation_hi": "प्रतिवर्ष 25 नवंबर को महिलाओं के विरुद्ध हिंसा के उन्मूलन हेतु अंतरराष्ट्रीय दिवस मनाया जाता है।"
-          },
-          {
-            "question_en": "In how many States and Union Territories will the Violence-Free Village Initiative be initially piloted?",
-            "question_hi": "हिंसा-मुक्त ग्राम पहल को प्रारंभिक चरण में कितने राज्यों और केंद्रशासित प्रदेशों में पायलट प्रोजेक्ट के रूप में लागू किया जाएगा?",
-            "options_en": [
-              "5 States/UTs",
-              "9 States/UTs",
-              "14 States/UTs",
-              "28 States"
-            ],
-            "options_hi": [
-              "5 राज्य/केंद्रशासित प्रदेश",
-              "9 राज्य/केंद्रशासित प्रदेश (9 States/UTs)",
-              "14 राज्य/केंद्रशासित प्रदेश",
-              "28 राज्य"
-            ],
-            "correctIndex": 1,
-            "explanation_en": "The initiative will initially be piloted across nine States and Union Territories.",
-            "explanation_hi": "इसे प्रारंभ में नौ राज्यों और केंद्रशासित प्रदेशों में पायलट आधार पर शुरू किया जाएगा।"
-          }
-        ],
-        "category": "Exam-Specific Topics",
-        "history_en": "Operates under DAY-NRLM (restructured from Swarnjayanti Gram Swarozgar Yojana in 2011).",
-        "keyFacts_en": [
-          "Campaign Launch: 'Nayi Chetna 5.0: Pahal Badlaav Ki' on 25 November 2026",
-          "Four Core Themes: Identity, Assetization, Mobility, and Redistribution of Unpaid Care Work",
-          "Quadrilateral MoU Signatories: Dept of Rural Development, MoWCD, Dept of Justice, and NALSA",
-          "Pilot Scope: Violence-Free Village Initiative across 9 States and Union Territories"
-        ]
-      }
+      "lang": "hi"
     },
     {
       "id": "19d13ade4c894030a063ada080da19cd",

@@ -1,0 +1,1 @@
+import{t as e}from"./AdminSyllabus-Ca2CZXCs.js";export default e();

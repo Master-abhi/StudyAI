@@ -118,9 +118,10 @@ interface NewsTabProps {
   initialArticle?: any;
   onClearInitialArticle?: () => void;
   onOpenAuth?: () => void;
+  onArticleRead?: (articleTitle: string) => void;
 }
 
-export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialArticle, onClearInitialArticle, onOpenAuth }) => {
+export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialArticle, onClearInitialArticle, onOpenAuth, onArticleRead }) => {
   const [activeSubTab, setActiveSubTab] = useState<'hub' | 'capsules' | 'analytics' | 'saved'>('hub');
   
   // Hub states
@@ -369,16 +370,24 @@ export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialA
     setCurrentQuizIdx(0);
     setOpenTime(Date.now());
 
-    // Track article read for daily tasks locally (synced during regular user sync)
-    try {
-      const todayKey = new Date().toISOString().split('T')[0];
-      const readStored = JSON.parse(localStorage.getItem(`cg_read_articles_${todayKey}`) || '[]');
-      if (!readStored.includes(article.title)) {
-        const updated = [...readStored, article.title];
-        localStorage.setItem(`cg_read_articles_${todayKey}`, JSON.stringify(updated));
+    // Track article read for daily tasks locally and sync with parent/backend
+    const articleKey = (article.title || article.title_hi || '').trim();
+    if (articleKey) {
+      if (onArticleRead) {
+        onArticleRead(articleKey);
+      } else {
+        try {
+          const todayKey = new Date().toISOString().split('T')[0];
+          const parsed = JSON.parse(localStorage.getItem(`cg_read_articles_${todayKey}`) || '[]');
+          const readStored = Array.isArray(parsed) ? parsed : [];
+          if (!readStored.includes(articleKey)) {
+            const updated = [...readStored, articleKey];
+            localStorage.setItem(`cg_read_articles_${todayKey}`, JSON.stringify(updated));
+          }
+        } catch (e) {
+          console.warn(e);
+        }
       }
-    } catch (e) {
-      console.warn(e);
     }
 
     // Instant Optimization: Check if pre-generated intelligence is attached directly to the article

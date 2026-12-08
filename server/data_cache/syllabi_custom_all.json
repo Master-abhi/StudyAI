@@ -5897,5 +5897,1771 @@
       }
     ],
     "updatedAt": "2026-10-24T16:28:57.174Z"
+  },
+  {
+    "id": "cspdcl_deo",
+    "name": "CSPDCL/CSPTCL/CSPGCL DEO",
+    "fullName": "CSPDCL Data Entry Operator (DEO) Recruitment Exam",
+    "icon": "⚡",
+    "stage": "Prelims",
+    "daysRemaining": 365,
+    "totalMarks": 100,
+    "subjects": [
+      {
+        "id": "cspdcl_cg_gk",
+        "name": "Chhattisgarh General Knowledge (छत्तीसगढ़ सामान्य ज्ञान)",
+        "weightage": 25,
+        "importance": "Highest",
+        "pyqFrequency": "Highest Priority (25 Qs)",
+        "isCgSpecific": true,
+        "chapters": [
+          {
+            "id": "cspdcl_cg_ch_1",
+            "name": "छत्तीसगढ़ का इतिहास एवं स्वतंत्रता आंदोलन",
+            "topics": [
+              {
+                "id": "cg_hist_1",
+                "name": "Prehistoric Chhattisgarh",
+                "nameHi": "प्रागैतिहासिक छत्तीसगढ़",
+                "subtopics": [
+                  "शैलचित्र",
+                  "पुरातात्विक साक्ष्य",
+                  "प्रमुख स्थल"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_hist_2",
+                "name": "Ancient Chhattisgarh",
+                "nameHi": "प्राचीन छत्तीसगढ़",
+                "subtopics": [
+                  "दक्षिण कोसल",
+                  "प्राचीन राजवंश",
+                  "सांस्कृतिक विकास"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_hist_5",
+                "name": "Panduvanshi Dynasty",
+                "nameHi": "पाण्डुवंश",
+                "subtopics": [
+                  "शासक",
+                  "सिरपुर",
+                  "धार्मिक योगदान"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_hist_7",
+                "name": "Kalchuri Dynasty",
+                "nameHi": "कलचुरी वंश",
+                "subtopics": [
+                  "रत्नपुर शाखा",
+                  "रायपुर शाखा",
+                  "सांस्कृतिक योगदान"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_hist_9",
+                "name": "Maratha Rule",
+                "nameHi": "मराठा शासन",
+                "subtopics": [
+                  "भोंसले शासन",
+                  "प्रशासन",
+                  "राजस्व व्यवस्था"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_hist_10",
+                "name": "British Rule in Chhattisgarh",
+                "nameHi": "छत्तीसगढ़ में ब्रिटिश शासन",
+                "subtopics": [
+                  "ब्रिटिश प्रशासन",
+                  "राजनीतिक परिवर्तन"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_hist_11",
+                "name": "1857 Revolt in Chhattisgarh",
+                "nameHi": "1857 का विद्रोह एवं छत्तीसगढ़",
+                "subtopics": [
+                  "वीर नारायण सिंह",
+                  "स्थानीय आंदोलन"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_hist_12",
+                "name": "Freedom Movement",
+                "nameHi": "स्वतंत्रता आंदोलन",
+                "subtopics": [
+                  "असहयोग आंदोलन",
+                  "भारत छोड़ो आंदोलन",
+                  "स्थानीय योगदान"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_hist_13",
+                "name": "Formation of Chhattisgarh State",
+                "nameHi": "छत्तीसगढ़ राज्य का गठन",
+                "subtopics": [
+                  "राज्य आंदोलन",
+                  "1 नवम्बर 2000",
+                  "प्रमुख व्यक्तित्व"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              }
+            ]
+          },
+          {
+            "id": "cspdcl_cg_ch_2",
+            "name": "छत्तीसगढ़ का भूगोल, जलवायु एवं वन",
+            "topics": [
+              {
+                "id": "cg_geo_1",
+                "name": "Location and Boundaries",
+                "nameHi": "स्थिति एवं सीमाएँ",
+                "subtopics": [
+                  "अक्षांश",
+                  "देशांतर",
+                  "पड़ोसी राज्य"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_geo_2",
+                "name": "Physiographic Divisions",
+                "nameHi": "भौतिक विभाजन",
+                "subtopics": [
+                  "मैदानी क्षेत्र",
+                  "पठारी क्षेत्र",
+                  "पर्वतीय क्षेत्र"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_geo_3",
+                "name": "Major Rivers",
+                "nameHi": "प्रमुख नदियाँ",
+                "subtopics": [
+                  "महानदी",
+                  "शिवनाथ",
+                  "इंद्रावती",
+                  "हसदेव",
+                  "अरपा"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_geo_4",
+                "name": "River Projects",
+                "nameHi": "नदी घाटी परियोजनाएँ",
+                "subtopics": [
+                  "हसदेव बांगो",
+                  "गंगरेल",
+                  "मिनीमाता परियोजना"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_geo_5",
+                "name": "Climate",
+                "nameHi": "जलवायु",
+                "subtopics": [
+                  "मानसून",
+                  "तापमान",
+                  "वर्षा"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_geo_6",
+                "name": "Soil Types",
+                "nameHi": "मिट्टी के प्रकार",
+                "subtopics": [
+                  "काली मिट्टी",
+                  "लाल मिट्टी",
+                  "दोमट मिट्टी"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_geo_7",
+                "name": "Forest Resources",
+                "nameHi": "वन संसाधन",
+                "subtopics": [
+                  "वन क्षेत्र",
+                  "प्रमुख वृक्ष",
+                  "लघु वनोपज"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_geo_8",
+                "name": "National Parks",
+                "nameHi": "राष्ट्रीय उद्यान",
+                "subtopics": [
+                  "इंद्रावती",
+                  "कांगेर घाटी",
+                  "गुरु घासीदास"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              }
+            ]
+          },
+          {
+            "id": "cspdcl_cg_ch_3",
+            "name": "छत्तीसगढ़ की जनजातियाँ, लोक कला एवं संस्कृति",
+            "topics": [
+              {
+                "id": "cg_cul_1",
+                "name": "Major Tribes",
+                "nameHi": "प्रमुख जनजातियाँ",
+                "subtopics": [
+                  "गोंड",
+                  "बैगा",
+                  "हल्बा",
+                  "उरांव",
+                  "कंवर"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_cul_2",
+                "name": "Special Tribal Groups",
+                "nameHi": "विशेष पिछड़ी जनजातियाँ",
+                "subtopics": [
+                  "अबूझमाड़िया",
+                  "कमार",
+                  "पहाड़ी कोरवा"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_cul_3",
+                "name": "Folk Dances",
+                "nameHi": "लोकनृत्य",
+                "subtopics": [
+                  "पंथी",
+                  "राऊत नाचा",
+                  "सुआ",
+                  "करमा"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_cul_4",
+                "name": "Folk Songs",
+                "nameHi": "लोकगीत",
+                "subtopics": [
+                  "ददरिया",
+                  "सुआ गीत",
+                  "करमा गीत"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_cul_5",
+                "name": "Festivals",
+                "nameHi": "त्यौहार",
+                "subtopics": [
+                  "हरेली",
+                  "पोला",
+                  "तीजा",
+                  "छेरछेरा"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_cul_6",
+                "name": "Fairs",
+                "nameHi": "मेले",
+                "subtopics": [
+                  "राजिम कुंभ",
+                  "बस्तर दशहरा",
+                  "मड़ई"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              }
+            ]
+          },
+          {
+            "id": "cspdcl_cg_ch_4",
+            "name": "अर्थव्यवस्था, ऊर्जा, प्रशासन एवं छत्तीसगढ़ समसामयिकी",
+            "topics": [
+              {
+                "id": "cg_eco_1",
+                "name": "Agriculture",
+                "nameHi": "कृषि",
+                "subtopics": [
+                  "धान उत्पादन",
+                  "फसलें",
+                  "कृषि योजनाएँ"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_eco_2",
+                "name": "Industries",
+                "nameHi": "उद्योग",
+                "subtopics": [
+                  "इस्पात उद्योग",
+                  "सीमेंट उद्योग",
+                  "विद्युत उद्योग"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_eco_3",
+                "name": "Energy Resources",
+                "nameHi": "ऊर्जा संसाधन",
+                "subtopics": [
+                  "ताप विद्युत",
+                  "जल विद्युत",
+                  "सौर ऊर्जा"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_eco_4",
+                "name": "Districts and Divisions",
+                "nameHi": "जिले एवं संभाग",
+                "subtopics": [
+                  "सभी जिले",
+                  "सभी संभाग"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_eco_5",
+                "name": "Panchayati Raj",
+                "nameHi": "पंचायती राज",
+                "subtopics": [
+                  "त्रिस्तरीय व्यवस्था",
+                  "ग्राम पंचायत",
+                  "जनपद पंचायत",
+                  "जिला पंचायत"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "cg_eco_6",
+                "name": "Government Schemes",
+                "nameHi": "राज्य सरकार की योजनाएँ",
+                "subtopics": [
+                  "महतारी वंदन",
+                  "कृषि योजनाएँ",
+                  "शिक्षा योजनाएँ"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "ca_cg_1",
+                "name": "State Government Schemes",
+                "nameHi": "राज्य सरकार की योजनाएँ",
+                "subtopics": [
+                  "महतारी वंदन योजना",
+                  "कृषि योजनाएँ",
+                  "युवा योजनाएँ"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "ca_cg_2",
+                "name": "State Budget",
+                "nameHi": "छत्तीसगढ़ बजट",
+                "subtopics": [
+                  "मुख्य घोषणाएँ",
+                  "राजस्व",
+                  "व्यय"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "ca_cg_4",
+                "name": "Chhattisgarh Current Events",
+                "nameHi": "छत्तीसगढ़ की वर्तमान घटनाएँ",
+                "subtopics": [
+                  "नई परियोजनाएँ",
+                  "उद्योग",
+                  "पुरस्कार",
+                  "खेल"
+                ],
+                "importanceScore": 10,
+                "hasStudyNotes": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cspdcl_hindi",
+        "name": "General Hindi (सामान्य हिंदी)",
+        "weightage": 20,
+        "importance": "High",
+        "pyqFrequency": "High Priority (20 Qs)",
+        "isCgSpecific": false,
+        "chapters": [
+          {
+            "id": "cspdcl_hin_ch_1",
+            "name": "वर्ण विचार, संधि, समास एवं उपसर्ग-प्रत्यय",
+            "topics": [
+              {
+                "id": "hin_varn_1",
+                "name": "Hindi Alphabet",
+                "nameHi": "हिंदी वर्णमाला",
+                "subtopics": [
+                  "स्वर",
+                  "व्यंजन",
+                  "अयोगवाह"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_varn_2",
+                "name": "Vowel and Consonant Classification",
+                "nameHi": "स्वर एवं व्यंजन वर्गीकरण",
+                "subtopics": [
+                  "ह्रस्व",
+                  "दीर्घ",
+                  "स्पर्श",
+                  "ऊष्म"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_varn_3",
+                "name": "Pronunciation and Phonetics",
+                "nameHi": "उच्चारण एवं ध्वनि",
+                "subtopics": [
+                  "उच्चारण नियम",
+                  "ध्वनि परिवर्तन"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_sandhi_1",
+                "name": "Swar Sandhi",
+                "nameHi": "स्वर संधि",
+                "subtopics": [
+                  "दीर्घ",
+                  "गुण",
+                  "वृद्धि",
+                  "यण"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_sandhi_2",
+                "name": "Vyanjan Sandhi",
+                "nameHi": "व्यंजन संधि",
+                "subtopics": [
+                  "व्यंजन परिवर्तन"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_sandhi_3",
+                "name": "Visarga Sandhi",
+                "nameHi": "विसर्ग संधि",
+                "subtopics": [
+                  "विसर्ग परिवर्तन"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_samas_1",
+                "name": "Tatpurush Samas",
+                "nameHi": "तत्पुरुष समास",
+                "subtopics": [
+                  "कर्म",
+                  "करण",
+                  "सम्प्रदान"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_samas_2",
+                "name": "Dwandwa Samas",
+                "nameHi": "द्वंद्व समास",
+                "subtopics": [
+                  "समाहार",
+                  "इतरेतर"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_samas_3",
+                "name": "Bahuvrihi Samas",
+                "nameHi": "बहुव्रीहि समास",
+                "subtopics": [
+                  "उदाहरण आधारित प्रश्न"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_samas_4",
+                "name": "Avyayibhav Samas",
+                "nameHi": "अव्ययीभाव समास",
+                "subtopics": [
+                  "रचना",
+                  "पहचान"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_up_1",
+                "name": "Prefixes",
+                "nameHi": "उपसर्ग",
+                "subtopics": [
+                  "संस्कृत उपसर्ग",
+                  "हिंदी उपसर्ग"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_up_2",
+                "name": "Suffixes",
+                "nameHi": "प्रत्यय",
+                "subtopics": [
+                  "कृत प्रत्यय",
+                  "तद्धित प्रत्यय"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              }
+            ]
+          },
+          {
+            "id": "cspdcl_hin_ch_2",
+            "name": "शब्द विचार, शब्द भंडार एवं मुहावरे-लोकोक्तियाँ",
+            "topics": [
+              {
+                "id": "hin_shabd_1",
+                "name": "Tatsam and Tadbhav",
+                "nameHi": "तत्सम एवं तद्भव",
+                "subtopics": [
+                  "शब्द पहचान"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_shabd_2",
+                "name": "Deshaj and Videshaj Words",
+                "nameHi": "देशज एवं विदेशी शब्द",
+                "subtopics": [
+                  "अरबी",
+                  "फारसी",
+                  "अंग्रेजी मूल"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_shabd_3",
+                "name": "Rudh, Yogik and Yogarudh",
+                "nameHi": "रूढ़, यौगिक एवं योगरूढ़",
+                "subtopics": [
+                  "शब्द वर्गीकरण"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_vocab_1",
+                "name": "Synonyms",
+                "nameHi": "पर्यायवाची शब्द",
+                "subtopics": [
+                  "एकार्थी",
+                  "अनेकार्थी पर्याय"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_vocab_2",
+                "name": "Antonyms",
+                "nameHi": "विलोम शब्द",
+                "subtopics": [
+                  "तत्सम विलोम",
+                  "प्रचलित विलोम"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_vocab_3",
+                "name": "One Word Substitution",
+                "nameHi": "अनेक शब्दों के लिए एक शब्द",
+                "subtopics": [
+                  "प्रशासनिक",
+                  "साहित्यिक"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_vocab_4",
+                "name": "Homonyms",
+                "nameHi": "अनेकार्थी शब्द",
+                "subtopics": [
+                  "अर्थ भेद"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_idiom_1",
+                "name": "Idioms",
+                "nameHi": "मुहावरे",
+                "subtopics": [
+                  "अर्थ",
+                  "प्रयोग"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_idiom_2",
+                "name": "Proverbs",
+                "nameHi": "लोकोक्तियाँ",
+                "subtopics": [
+                  "अर्थ",
+                  "संदर्भ"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              }
+            ]
+          },
+          {
+            "id": "cspdcl_hin_ch_3",
+            "name": "व्याकरण एवं वाक्य-वर्तनी अशुद्धि शोधन",
+            "topics": [
+              {
+                "id": "hin_gram_1",
+                "name": "Noun",
+                "nameHi": "संज्ञा",
+                "subtopics": [
+                  "भेद",
+                  "उपयोग"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_gram_2",
+                "name": "Pronoun",
+                "nameHi": "सर्वनाम",
+                "subtopics": [
+                  "भेद"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_gram_3",
+                "name": "Adjective",
+                "nameHi": "विशेषण",
+                "subtopics": [
+                  "भेद"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_gram_4",
+                "name": "Verb",
+                "nameHi": "क्रिया",
+                "subtopics": [
+                  "सकर्मक",
+                  "अकर्मक"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_gram_5",
+                "name": "Tense",
+                "nameHi": "काल",
+                "subtopics": [
+                  "वर्तमान",
+                  "भूत",
+                  "भविष्य"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_gram_6",
+                "name": "Voice",
+                "nameHi": "वाच्य",
+                "subtopics": [
+                  "कर्तृवाच्य",
+                  "कर्मवाच्य"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_sent_1",
+                "name": "Sentence Correction",
+                "nameHi": "वाक्य शुद्धि",
+                "subtopics": [
+                  "व्याकरणिक त्रुटि",
+                  "अर्थगत त्रुटि"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "hin_sent_2",
+                "name": "Spelling Correction",
+                "nameHi": "वर्तनी शुद्धि",
+                "subtopics": [
+                  "सामान्य त्रुटियाँ"
+                ],
+                "importanceScore": 9,
+                "hasStudyNotes": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cspdcl_computer",
+        "name": "Computer Knowledge (कंप्यूटर ज्ञान)",
+        "weightage": 15,
+        "importance": "Medium",
+        "pyqFrequency": "Medium Priority (15 Qs)",
+        "isCgSpecific": false,
+        "chapters": [
+          {
+            "id": "cspdcl_comp_ch_1",
+            "name": "कंप्यूटर मूल बातें, हार्डवेयर एवं ऑपरेटिंग सिस्टम",
+            "topics": [
+              {
+                "id": "comp_basic_1",
+                "name": "Introduction to Computers",
+                "nameHi": "कंप्यूटर का परिचय",
+                "subtopics": [
+                  "Definition",
+                  "Characteristics",
+                  "Applications"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_basic_2",
+                "name": "History of Computers",
+                "nameHi": "कंप्यूटर का इतिहास",
+                "subtopics": [
+                  "Abacus",
+                  "Charles Babbage",
+                  "ENIAC"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_basic_3",
+                "name": "Generations of Computers",
+                "nameHi": "कंप्यूटर की पीढ़ियाँ",
+                "subtopics": [
+                  "First Generation",
+                  "Second Generation",
+                  "Third Generation",
+                  "Fourth Generation",
+                  "Fifth Generation"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_basic_4",
+                "name": "Types of Computers",
+                "nameHi": "कंप्यूटर के प्रकार",
+                "subtopics": [
+                  "Micro Computer",
+                  "Mini Computer",
+                  "Mainframe",
+                  "Super Computer"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_hw_1",
+                "name": "Input Devices",
+                "nameHi": "इनपुट डिवाइस",
+                "subtopics": [
+                  "Keyboard",
+                  "Mouse",
+                  "Scanner",
+                  "MICR",
+                  "OCR",
+                  "OMR"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_hw_2",
+                "name": "Output Devices",
+                "nameHi": "आउटपुट डिवाइस",
+                "subtopics": [
+                  "Monitor",
+                  "Printer",
+                  "Plotter",
+                  "Speaker"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_hw_3",
+                "name": "CPU and Memory",
+                "nameHi": "CPU एवं मेमोरी",
+                "subtopics": [
+                  "ALU",
+                  "CU",
+                  "Registers",
+                  "Cache Memory"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_hw_4",
+                "name": "Storage Devices",
+                "nameHi": "संग्रहण उपकरण",
+                "subtopics": [
+                  "Hard Disk",
+                  "SSD",
+                  "CD/DVD",
+                  "Pen Drive"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_sw_1",
+                "name": "Software Fundamentals",
+                "nameHi": "सॉफ्टवेयर की मूल बातें",
+                "subtopics": [
+                  "System Software",
+                  "Application Software"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_sw_2",
+                "name": "Operating System",
+                "nameHi": "ऑपरेटिंग सिस्टम",
+                "subtopics": [
+                  "Windows",
+                  "Linux",
+                  "Android"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_sw_3",
+                "name": "Functions of Operating System",
+                "nameHi": "ऑपरेटिंग सिस्टम के कार्य",
+                "subtopics": [
+                  "Memory Management",
+                  "Process Management",
+                  "File Management"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              }
+            ]
+          },
+          {
+            "id": "cspdcl_comp_ch_2",
+            "name": "MS Office, इंटरनेट, ई-मेल एवं साइबर सुरक्षा",
+            "topics": [
+              {
+                "id": "comp_office_1",
+                "name": "MS Word",
+                "nameHi": "एमएस वर्ड",
+                "subtopics": [
+                  "Formatting",
+                  "Tables",
+                  "Mail Merge"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_office_2",
+                "name": "MS Excel",
+                "nameHi": "एमएस एक्सेल",
+                "subtopics": [
+                  "Formulas",
+                  "Functions",
+                  "Charts",
+                  "Sorting"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_office_3",
+                "name": "MS PowerPoint",
+                "nameHi": "एमएस पावरपॉइंट",
+                "subtopics": [
+                  "Slides",
+                  "Animations",
+                  "Presentation"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_office_4",
+                "name": "MS Access",
+                "nameHi": "एमएस एक्सेस",
+                "subtopics": [
+                  "Database",
+                  "Tables",
+                  "Queries"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_net_1",
+                "name": "Internet Basics",
+                "nameHi": "इंटरनेट की मूल बातें",
+                "subtopics": [
+                  "WWW",
+                  "Web Browser",
+                  "Search Engine"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_net_2",
+                "name": "Networking",
+                "nameHi": "नेटवर्किंग",
+                "subtopics": [
+                  "LAN",
+                  "MAN",
+                  "WAN"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_net_4",
+                "name": "Email",
+                "nameHi": "ई-मेल",
+                "subtopics": [
+                  "Email Structure",
+                  "CC",
+                  "BCC",
+                  "Attachments"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_cyber_1",
+                "name": "Cyber Security Basics",
+                "nameHi": "साइबर सुरक्षा की मूल बातें",
+                "subtopics": [
+                  "Cyber Threats",
+                  "Cyber Attacks"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_cyber_2",
+                "name": "Malware",
+                "nameHi": "मैलवेयर",
+                "subtopics": [
+                  "Virus",
+                  "Worm",
+                  "Trojan",
+                  "Ransomware"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_exam_1",
+                "name": "Computer Abbreviations",
+                "nameHi": "कंप्यूटर संक्षिप्त रूप",
+                "subtopics": [
+                  "CPU",
+                  "RAM",
+                  "ROM",
+                  "USB",
+                  "URL"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "comp_exam_2",
+                "name": "Important Full Forms",
+                "nameHi": "महत्वपूर्ण फुल फॉर्म",
+                "subtopics": [
+                  "WWW",
+                  "HTTP",
+                  "SMTP",
+                  "HTML"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cspdcl_reasoning",
+        "name": "General Mental Ability / Reasoning (सामान्य मानसिक योग्यता)",
+        "weightage": 15,
+        "importance": "Medium",
+        "pyqFrequency": "Medium Priority (15 Qs)",
+        "isCgSpecific": false,
+        "chapters": [
+          {
+            "id": "cspdcl_reas_ch_1",
+            "name": "शाब्दिक एवं तार्किक तर्कशक्ति",
+            "topics": [
+              {
+                "id": "reas_ser_1",
+                "name": "Number Series",
+                "nameHi": "संख्या श्रेणी",
+                "subtopics": [
+                  "Missing Number",
+                  "Wrong Number",
+                  "Pattern Based Series"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_ser_2",
+                "name": "Alphabet Series",
+                "nameHi": "अक्षर श्रेणी",
+                "subtopics": [
+                  "Letter Pattern",
+                  "Mixed Series"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_ser_3",
+                "name": "Alphanumeric Series",
+                "nameHi": "अल्फान्यूमेरिक श्रेणी",
+                "subtopics": [
+                  "Number-Letter Combination",
+                  "Position Analysis"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_ana_1",
+                "name": "Analogy",
+                "nameHi": "समानता",
+                "subtopics": [
+                  "Word Analogy",
+                  "Number Analogy",
+                  "Letter Analogy"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_ana_2",
+                "name": "Classification",
+                "nameHi": "वर्गीकरण",
+                "subtopics": [
+                  "Odd One Out",
+                  "Group Identification"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_cd_1",
+                "name": "Letter Coding",
+                "nameHi": "अक्षर कोडिंग",
+                "subtopics": [
+                  "Direct Coding",
+                  "Reverse Coding"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_cd_2",
+                "name": "Number Coding",
+                "nameHi": "संख्या कोडिंग",
+                "subtopics": [
+                  "Mathematical Coding"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_br_1",
+                "name": "Blood Relations",
+                "nameHi": "रक्त संबंध",
+                "subtopics": [
+                  "Family Tree",
+                  "Generation Problems"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_dir_1",
+                "name": "Direction Sense",
+                "nameHi": "दिशा ज्ञान",
+                "subtopics": [
+                  "North-South-East-West",
+                  "Turning Problems"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_rank_1",
+                "name": "Ranking Test",
+                "nameHi": "रैंकिंग परीक्षण",
+                "subtopics": [
+                  "Left-Right Ranking",
+                  "Top-Bottom Ranking"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_seat_1",
+                "name": "Linear Seating Arrangement",
+                "nameHi": "रेखीय बैठक व्यवस्था",
+                "subtopics": [
+                  "Single Row",
+                  "Double Row"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_syl_1",
+                "name": "Syllogism",
+                "nameHi": "न्याय निगमन",
+                "subtopics": [
+                  "Venn Method",
+                  "Logical Conclusions"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              }
+            ]
+          },
+          {
+            "id": "cspdcl_reas_ch_2",
+            "name": "गैर-शाब्दिक एवं विश्लेषणात्मक तर्क",
+            "topics": [
+              {
+                "id": "reas_nv_1",
+                "name": "Mirror Image",
+                "nameHi": "दर्पण प्रतिबिंब",
+                "subtopics": [
+                  "Vertical Mirror",
+                  "Horizontal Mirror"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_nv_2",
+                "name": "Water Image",
+                "nameHi": "जल प्रतिबिंब",
+                "subtopics": [
+                  "Reflection Based"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_nv_3",
+                "name": "Paper Folding",
+                "nameHi": "कागज मोड़ना",
+                "subtopics": [
+                  "Punching Patterns"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_nv_5",
+                "name": "Embedded Figures",
+                "nameHi": "अंतर्निहित आकृतियाँ",
+                "subtopics": [
+                  "Shape Detection"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_dm_1",
+                "name": "Decision Making",
+                "nameHi": "निर्णय क्षमता",
+                "subtopics": [
+                  "Situational Judgement",
+                  "Administrative Decisions"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "reas_adv_1",
+                "name": "Logical Reasoning",
+                "nameHi": "तार्किक तर्क",
+                "subtopics": [
+                  "Deductive Reasoning",
+                  "Inductive Reasoning"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cspdcl_maths",
+        "name": "General Mathematics (सामान्य गणित)",
+        "weightage": 15,
+        "importance": "Medium",
+        "pyqFrequency": "Medium Priority (15 Qs)",
+        "isCgSpecific": false,
+        "chapters": [
+          {
+            "id": "cspdcl_math_ch_1",
+            "name": "संख्या पद्धति एवं अंकगणित",
+            "topics": [
+              {
+                "id": "math_ns_1",
+                "name": "Number System Basics",
+                "nameHi": "संख्या पद्धति की मूल अवधारणाएँ",
+                "subtopics": [
+                  "प्राकृतिक संख्या",
+                  "पूर्ण संख्या",
+                  "पूर्णांक",
+                  "परिमेय संख्या",
+                  "अपरिमेय संख्या"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_ns_2",
+                "name": "Divisibility Rules",
+                "nameHi": "विभाज्यता के नियम",
+                "subtopics": [
+                  "2,3,4,5,6,8,9,11 के नियम"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_ns_3",
+                "name": "LCM and HCF",
+                "nameHi": "लघुत्तम समापवर्त्य एवं महत्तम समापवर्तक",
+                "subtopics": [
+                  "LCM",
+                  "HCF",
+                  "प्रयोग आधारित प्रश्न"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_ns_5",
+                "name": "Simplification",
+                "nameHi": "सरलीकरण",
+                "subtopics": [
+                  "BODMAS",
+                  "Fraction",
+                  "Decimal"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_ar_1",
+                "name": "Percentage",
+                "nameHi": "प्रतिशत",
+                "subtopics": [
+                  "Percentage Conversion",
+                  "Increase & Decrease"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_ar_2",
+                "name": "Profit and Loss",
+                "nameHi": "लाभ एवं हानि",
+                "subtopics": [
+                  "Cost Price",
+                  "Selling Price",
+                  "Profit Percentage"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_ar_3",
+                "name": "Discount",
+                "nameHi": "बट्टा",
+                "subtopics": [
+                  "Marked Price",
+                  "Successive Discount"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_ratio_1",
+                "name": "Ratio",
+                "nameHi": "अनुपात",
+                "subtopics": [
+                  "Simple Ratio",
+                  "Compound Ratio"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_ratio_2",
+                "name": "Proportion",
+                "nameHi": "समानुपात",
+                "subtopics": [
+                  "Direct Proportion",
+                  "Inverse Proportion"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_ratio_3",
+                "name": "Average",
+                "nameHi": "औसत",
+                "subtopics": [
+                  "Simple Average",
+                  "Weighted Average"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              }
+            ]
+          },
+          {
+            "id": "cspdcl_math_ch_2",
+            "name": "ब्याज, समय-दूरी, क्षेत्रमिति एवं डेटा व्याख्या",
+            "topics": [
+              {
+                "id": "math_si_1",
+                "name": "Simple Interest",
+                "nameHi": "साधारण ब्याज",
+                "subtopics": [
+                  "Principal",
+                  "Rate",
+                  "Time"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_si_2",
+                "name": "Compound Interest",
+                "nameHi": "चक्रवृद्धि ब्याज",
+                "subtopics": [
+                  "Annual CI",
+                  "Half Yearly CI"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_si_3",
+                "name": "Time and Work",
+                "nameHi": "समय एवं कार्य",
+                "subtopics": [
+                  "Efficiency",
+                  "Work Distribution"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_tsd_1",
+                "name": "Speed Time Distance",
+                "nameHi": "समय, चाल एवं दूरी",
+                "subtopics": [
+                  "Average Speed",
+                  "Relative Speed"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_tsd_2",
+                "name": "Trains",
+                "nameHi": "रेलगाड़ी",
+                "subtopics": [
+                  "Crossing Problems",
+                  "Platform Problems"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_men_1",
+                "name": "2D Mensuration",
+                "nameHi": "समतल क्षेत्रमिति",
+                "subtopics": [
+                  "Square",
+                  "Rectangle",
+                  "Triangle",
+                  "Circle"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_men_2",
+                "name": "3D Mensuration",
+                "nameHi": "ठोस क्षेत्रमिति",
+                "subtopics": [
+                  "Cube",
+                  "Cuboid",
+                  "Cylinder",
+                  "Cone",
+                  "Sphere"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_di_1",
+                "name": "Statistics",
+                "nameHi": "सांख्यिकी",
+                "subtopics": [
+                  "Mean",
+                  "Median",
+                  "Mode"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "math_di_2",
+                "name": "Data Interpretation",
+                "nameHi": "डेटा व्याख्या",
+                "subtopics": [
+                  "Table DI",
+                  "Bar Graph",
+                  "Pie Chart",
+                  "Line Graph"
+                ],
+                "importanceScore": 7,
+                "hasStudyNotes": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cspdcl_english",
+        "name": "General English (सामान्य अंग्रेजी)",
+        "weightage": 10,
+        "importance": "Low",
+        "pyqFrequency": "Low Priority (10 Qs)",
+        "isCgSpecific": false,
+        "chapters": [
+          {
+            "id": "cspdcl_eng_ch_1",
+            "name": "Grammar, Tenses, Voice & Narration",
+            "topics": [
+              {
+                "id": "eng_gram_1",
+                "name": "Parts of Speech",
+                "nameHi": "शब्द भेद",
+                "subtopics": [
+                  "Noun",
+                  "Pronoun",
+                  "Verb",
+                  "Adjective",
+                  "Adverb",
+                  "Preposition",
+                  "Conjunction",
+                  "Interjection"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_gram_2",
+                "name": "Articles",
+                "nameHi": "Articles",
+                "subtopics": [
+                  "A",
+                  "An",
+                  "The"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_gram_3",
+                "name": "Determiners",
+                "nameHi": "निर्धारक",
+                "subtopics": [
+                  "Some",
+                  "Any",
+                  "Much",
+                  "Many"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_tense_1",
+                "name": "Present Tense",
+                "nameHi": "वर्तमान काल",
+                "subtopics": [
+                  "Simple",
+                  "Continuous",
+                  "Perfect",
+                  "Perfect Continuous"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_tense_2",
+                "name": "Past Tense",
+                "nameHi": "भूतकाल",
+                "subtopics": [
+                  "Simple",
+                  "Continuous",
+                  "Perfect",
+                  "Perfect Continuous"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_tense_3",
+                "name": "Future Tense",
+                "nameHi": "भविष्य काल",
+                "subtopics": [
+                  "Simple",
+                  "Continuous",
+                  "Perfect",
+                  "Perfect Continuous"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_verb_1",
+                "name": "Subject Verb Agreement",
+                "nameHi": "कर्ता-क्रिया सामंजस्य",
+                "subtopics": [
+                  "Singular Subjects",
+                  "Plural Subjects"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_voice_1",
+                "name": "Active and Passive Voice",
+                "nameHi": "कर्तृवाच्य एवं कर्मवाच्य",
+                "subtopics": [
+                  "Tense Based Voice",
+                  "Modal Voice"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_voice_2",
+                "name": "Direct and Indirect Speech",
+                "nameHi": "प्रत्यक्ष एवं अप्रत्यक्ष कथन",
+                "subtopics": [
+                  "Statements",
+                  "Questions",
+                  "Commands",
+                  "Exclamations"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              }
+            ]
+          },
+          {
+            "id": "cspdcl_eng_ch_2",
+            "name": "Vocabulary, Error Detection & Comprehension",
+            "topics": [
+              {
+                "id": "eng_vocab_1",
+                "name": "Synonyms",
+                "nameHi": "समानार्थी शब्द",
+                "subtopics": [
+                  "Word Meaning"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_vocab_2",
+                "name": "Antonyms",
+                "nameHi": "विलोम शब्द",
+                "subtopics": [
+                  "Opposite Words"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_vocab_3",
+                "name": "One Word Substitution",
+                "nameHi": "अनेक शब्दों के लिए एक शब्द",
+                "subtopics": [
+                  "Common Exam Words"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_idiom_1",
+                "name": "Idioms",
+                "nameHi": "मुहावरे",
+                "subtopics": [
+                  "Meaning",
+                  "Usage"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_err_1",
+                "name": "Grammatical Errors",
+                "nameHi": "व्याकरण संबंधी त्रुटियाँ",
+                "subtopics": [
+                  "Tense Error",
+                  "Agreement Error",
+                  "Article Error"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_err_2",
+                "name": "Sentence Improvement",
+                "nameHi": "वाक्य सुधार",
+                "subtopics": [
+                  "Best Alternative"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_use_2",
+                "name": "Spellings",
+                "nameHi": "वर्तनी",
+                "subtopics": [
+                  "Frequently Asked Words"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              },
+              {
+                "id": "eng_comp_1",
+                "name": "Passage Comprehension",
+                "nameHi": "गद्यांश आधारित प्रश्न",
+                "subtopics": [
+                  "Factual Questions",
+                  "Inference Questions",
+                  "Vocabulary Questions"
+                ],
+                "importanceScore": 5,
+                "hasStudyNotes": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-12-07T16:06:59.086Z"
   }
 ]

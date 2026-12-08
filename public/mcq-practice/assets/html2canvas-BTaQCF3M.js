@@ -1,1 +1,0 @@
-import{t as e}from"./AdminSyllabus-GdlfTfNG.js";export default e();

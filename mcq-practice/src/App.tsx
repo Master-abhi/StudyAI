@@ -1154,6 +1154,37 @@ export default function App() {
   }, [activeTab, currentUser, isGuest]);
 
   // Helper to clear all session states and localStorage keys
+  const getTodayKey = () => new Date().toISOString().split('T')[0];
+
+  const getLocalReadArticles = (dateKey: string): string[] => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(`cg_read_articles_${dateKey}`) || '[]');
+      return Array.isArray(parsed)
+        ? parsed.filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
+        : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const [readArticlesState, setReadArticlesState] = useState<{ date: string; titles: string[] }>(() => {
+    const todayKey = getTodayKey();
+    return { date: todayKey, titles: getLocalReadArticles(todayKey) };
+  });
+
+  const mergeServerReadArticles = (serverDate: unknown, serverArticles: unknown) => {
+    const todayKey = getTodayKey();
+    const localList = getLocalReadArticles(todayKey);
+    const serverList =
+      serverDate === todayKey && Array.isArray(serverArticles)
+        ? serverArticles.filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
+        : [];
+    const merged = Array.from(new Set([...localList, ...serverList]));
+    localStorage.setItem(`cg_read_articles_${todayKey}`, JSON.stringify(merged));
+    setReadArticlesState({ date: todayKey, titles: merged });
+    return { todayKey, localList, serverList, merged };
+  };
+
   const clearSessionStates = () => {
     setXp(0);
     setStreak(0);
@@ -1168,6 +1199,7 @@ export default function App() {
     setHasSelectedExamThisSession(false);
     setActiveExamId('cgv_master');
     setActiveTab('home');
+    setReadArticlesState({ date: getTodayKey(), titles: [] });
 
     const keysToRemove = [
       'examprep_points',
@@ -1189,7 +1221,12 @@ export default function App() {
       if (
         key.startsWith('cg_syllabus_progress_') ||
         key.startsWith('examprep_progress_') ||
-        key.startsWith('cg_chat_history_')
+        key.startsWith('cg_chat_history_') ||
+        key.startsWith('cg_read_articles_') ||
+        key.startsWith('cg_topic_completed_') ||
+        key.startsWith('cg_topic_revised_') ||
+        key.startsWith('cg_qs_solved_') ||
+        key.startsWith('cg_daily_bonus_claimed_')
       ) {
         localStorage.removeItem(key);
       }
@@ -1522,12 +1559,8 @@ export default function App() {
                 if (data.topicProgress && typeof data.topicProgress === 'object') {
                   setTopicProgress(prev => ({ ...prev, ...data.topicProgress }));
                 }
-                const todayKey = new Date().toISOString().split('T')[0];
-                if (data.readArticlesDate === todayKey && Array.isArray(data.readArticlesToday)) {
-                  localStorage.setItem(`cg_read_articles_${todayKey}`, JSON.stringify(data.readArticlesToday));
-                } else if (data.readArticlesDate && data.readArticlesDate !== todayKey) {
-                  localStorage.setItem(`cg_read_articles_${todayKey}`, JSON.stringify([]));
-                }
+                const todayKey = getTodayKey();
+                mergeServerReadArticles(data.readArticlesDate, data.readArticlesToday);
                 if (data.completedTasksDate === todayKey && data.completedTasksToday && typeof data.completedTasksToday === 'object') {
                   if (data.completedTasksToday.completedTopic) {
                     localStorage.setItem(`cg_topic_completed_${todayKey}`, 'true');
@@ -1654,11 +1687,27 @@ export default function App() {
           setTestHistory(profileData.testResults || []);
           setTypingResults(profileData.typingResults || []);
           setUserMobile(profileData.mobile || '');
-          const todayKey = new Date().toISOString().split('T')[0];
-          if (profileData.readArticlesDate === todayKey && Array.isArray(profileData.readArticlesToday)) {
-            localStorage.setItem(`cg_read_articles_${todayKey}`, JSON.stringify(profileData.readArticlesToday));
-          } else if (profileData.readArticlesDate && profileData.readArticlesDate !== todayKey) {
-            localStorage.setItem(`cg_read_articles_${todayKey}`, JSON.stringify([]));
+          const todayKey = getTodayKey();
+          const { serverList: serverReadList, merged: mergedReadList } = mergeServerReadArticles(
+            profileData.readArticlesDate,
+            profileData.readArticlesToday
+          );
+          if (mergedReadList.length > 0 && (profileData.readArticlesDate !== todayKey || mergedReadList.length > serverReadList.length)) {
+            syncUserDataDirectly({
+              readArticlesToday: mergedReadList,
+              readArticlesDate: todayKey
+            });
+            fetch(getApiUrl('/api/user/sync'), {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+              },
+              body: JSON.stringify({
+                readArticlesToday: mergedReadList,
+                readArticlesDate: todayKey
+              })
+            }).catch(err => console.warn('[Read Articles Sync] Failed:', err));
           }
           if (profileData.completedTasksDate === todayKey && profileData.completedTasksToday && typeof profileData.completedTasksToday === 'object') {
             if (profileData.completedTasksToday.completedTopic) {
@@ -2969,9 +3018,48 @@ export default function App() {
     }
   };
 
+  const handleArticleRead = async (articleTitle: string) => {
+    const cleanTitle = (articleTitle || '').trim();
+    if (!cleanTitle) return;
+
+    const todayKey = getTodayKey();
+    const existing = getLocalReadArticles(todayKey);
+    if (existing.includes(cleanTitle)) {
+      setReadArticlesState({ date: todayKey, titles: existing });
+      return;
+    }
+
+    const updated = [...existing, cleanTitle];
+    localStorage.setItem(`cg_read_articles_${todayKey}`, JSON.stringify(updated));
+    setReadArticlesState({ date: todayKey, titles: updated });
+
+    if (currentUser && !isGuest) {
+      syncUserDataDirectly({
+        readArticlesToday: updated,
+        readArticlesDate: todayKey
+      });
+      try {
+        const token = await currentUser.getIdToken();
+        await fetch(getApiUrl('/api/user/sync'), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            readArticlesToday: updated,
+            readArticlesDate: todayKey
+          })
+        });
+      } catch (err) {
+        console.warn('[Article Read Sync Error]:', err);
+      }
+    }
+  };
+
   // Automatically award daily bonus XP when all 5 daily tasks are completed
   useEffect(() => {
-    const todayKey = new Date().toISOString().split('T')[0];
+    const todayKey = getTodayKey();
     const bonusClaimedKey = `cg_daily_bonus_claimed_${todayKey}`;
     if (dailyBonusAwardedRef.current === todayKey || localStorage.getItem(bonusClaimedKey) === 'true') {
       return;
@@ -2992,7 +3080,7 @@ export default function App() {
       h.mode === 'mock' && h.timestamp && h.timestamp.split('T')[0] === todayKey
     );
 
-    const readArticlesToday = JSON.parse(localStorage.getItem(`cg_read_articles_${todayKey}`) || '[]');
+    const readArticlesToday = readArticlesState.date === todayKey ? readArticlesState.titles : getLocalReadArticles(todayKey);
     const isTask4Done = Array.isArray(readArticlesToday) && readArticlesToday.length >= 3;
 
     const isTask5Done = Object.values(topicProgress || {}).some((tp: any) => 
@@ -3003,10 +3091,12 @@ export default function App() {
     if (isTask1Done && isTask2Done && isTask3Done && isTask4Done && isTask5Done) {
       handleClaimDailyBonus(20);
     }
-  }, [testHistory, topicProgress, xp]);
+  }, [testHistory, topicProgress, xp, readArticlesState]);
 
   // Render tab modules
   const renderTabContent = () => {
+    const todayKey = getTodayKey();
+    const readArticlesTodayList = readArticlesState.date === todayKey ? readArticlesState.titles : getLocalReadArticles(todayKey);
     switch (activeTab) {
       case 'home':
         return (
@@ -3039,6 +3129,7 @@ export default function App() {
               setActiveTab('news');
             }}
             onClaimDailyBonus={handleClaimDailyBonus}
+            readArticlesToday={readArticlesTodayList}
           />
         );
       case 'practice':
@@ -3102,6 +3193,7 @@ export default function App() {
             initialArticle={initialSelectedArticle}
             onClearInitialArticle={() => setInitialSelectedArticle(null)}
             onOpenAuth={() => setAuthModalOpen(true)}
+            onArticleRead={handleArticleRead}
             onAskAi={(promptText) => {
               if (!currentUser || isGuest) {
                 setAuthModalOpen(true);

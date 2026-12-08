@@ -26,6 +26,7 @@ interface DashboardTabProps {
   getApiUrl: (path: string) => string;
   onSelectArticle?: (article: any) => void;
   onClaimDailyBonus?: (amount: number) => void;
+  readArticlesToday?: string[];
 }
 
 export const DashboardTab: React.FC<DashboardTabProps> = ({
@@ -47,7 +48,8 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
   onOpenAuth,
   getApiUrl,
   onSelectArticle,
-  onClaimDailyBonus
+  onClaimDailyBonus,
+  readArticlesToday
 }) => {
   const [showExamSelector, setShowExamSelector] = useState<boolean>(false);
   const [articles, setArticles] = useState<any[]>([]);
@@ -167,8 +169,15 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
   );
 
   // Task 4: Read at least 3 News Articles from Current Date
-  const readArticlesToday = JSON.parse(localStorage.getItem(`cg_read_articles_${todayKey}`) || '[]');
-  const task4ProgressCount = Array.isArray(readArticlesToday) ? Math.min(3, readArticlesToday.length) : 0;
+  let localReadArticles: string[] = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem(`cg_read_articles_${todayKey}`) || '[]');
+    if (Array.isArray(parsed)) {
+      localReadArticles = parsed.filter((t): t is string => typeof t === 'string' && t.trim().length > 0);
+    }
+  } catch {}
+  const effectiveReadArticles = Array.from(new Set([...(readArticlesToday || []), ...localReadArticles]));
+  const task4ProgressCount = Math.min(3, effectiveReadArticles.length);
   const isTask4Done = task4ProgressCount >= 3;
 
   // Task 5: Revise a Topic Studied on a Previous Date

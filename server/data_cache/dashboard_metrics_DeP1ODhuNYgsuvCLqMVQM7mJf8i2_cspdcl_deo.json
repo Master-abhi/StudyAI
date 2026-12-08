@@ -1,38 +1,38 @@
 {
   "metrics": {
-    "readinessScore": 15,
-    "completionRate": 0,
-    "averageMastery": 0,
-    "averageAccuracy": 70,
+    "readinessScore": 18,
+    "completionRate": 0.73,
+    "averageMastery": 1.33,
+    "averageAccuracy": 75,
     "revisionCoverage": 5.11,
     "consistencyIndex": 10,
-    "completedCount": 0,
+    "completedCount": 1,
     "weakCount": 0,
     "totalTopics": 137,
     "weeklyMcqVolume": [
-      0,
       0,
       10,
       0,
       0,
       0,
-      0
+      0,
+      20
     ]
   },
   "weeklyMcqVolume": [
-    0,
     0,
     10,
     0,
     0,
     0,
-    0
+    0,
+    20
   ],
   "predictions": {
-    "qualificationProbability": 0.23,
-    "predictedScore": 56,
-    "predictedRank": 41001,
-    "completionForecastDate": "2027-04-23T03:04:27.788Z"
+    "qualificationProbability": 0.25,
+    "predictedScore": 60,
+    "predictedRank": 38001,
+    "completionForecastDate": "2027-09-06T17:29:44.697Z"
   },
   "profileClassification": "practice_focused",
   "dailyStudyPlan": {
@@ -46,28 +46,93 @@
       }
     ]
   },
-  "masteries": [],
+  "masteries": [
+    {
+      "averageResponseTimeMs": 84300,
+      "topicId": "Mixed Topics",
+      "examId": "cspdcl_deo",
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress",
+      "totalMcqsAttempted": 2,
+      "lastUpdated": {
+        "_seconds": 1796715527,
+        "_nanoseconds": 174000000
+      },
+      "masteryScore": 34,
+      "mcqsCorrect": 1,
+      "accuracy": 50
+    },
+    {
+      "topicId": "cg_hist_1",
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "videosWatchedCount": 3,
+      "masteryScore": 43,
+      "examId": "cspdcl_deo",
+      "subjectId": "cspdcl_cg_gk",
+      "notesReadCount": 12,
+      "lastUpdated": {
+        "_seconds": 1796712620,
+        "_nanoseconds": 401000000
+      },
+      "revisionCount": 7,
+      "status": "Revised"
+    },
+    {
+      "videosWatchedCount": 1,
+      "topicId": "cg_hist_2",
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "masteryScore": 35,
+      "revisionCount": 1,
+      "lastUpdated": {
+        "_seconds": 1796710539,
+        "_nanoseconds": 810000000
+      },
+      "notesReadCount": 2,
+      "examId": "cspdcl_deo",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress"
+    },
+    {
+      "averageResponseTimeMs": 38800,
+      "topicId": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",
+      "examId": "cspdcl_deo",
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress",
+      "totalMcqsAttempted": 2,
+      "masteryScore": 70,
+      "mcqsCorrect": 2,
+      "accuracy": 100,
+      "lastUpdated": {
+        "_seconds": 1796710974,
+        "_nanoseconds": 591000000
+      }
+    }
+  ],
   "spacedRepetitions": [
     {
       "easeFactor": 2.5,
       "topicId": "cg_hist_1",
       "forgettingProbability": 0.1,
       "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
-      "subjectId": "cgv_master_sub_0",
       "lastUpdated": {
-        "_seconds": 1789350830,
-        "_nanoseconds": 105000000
+        "_seconds": 1796712620,
+        "_nanoseconds": 401000000
       },
       "nextRevisionDate": {
-        "_seconds": 1814669629,
-        "_nanoseconds": 615000000
+        "_seconds": 1860011419,
+        "_nanoseconds": 927000000
       },
-      "repetitionCount": 6,
-      "halfLifeHours": 7033,
+      "repetitionCount": 7,
+      "halfLifeHours": 17583,
       "lastRevisionDate": {
-        "_seconds": 1789350830,
-        "_nanoseconds": 105000000
-      }
+        "_seconds": 1796712620,
+        "_nanoseconds": 401000000
+      },
+      "subjectId": "cspdcl_cg_gk"
     },
     {
       "easeFactor": 2.5,
