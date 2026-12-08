@@ -568,7 +568,7 @@ JSON Schema:
       "question_en": "High-quality exam-style multiple choice question based on the article in English. Include 5 questions in total.",
       "question_hi": "High-quality exam-style multiple choice question in Hindi (Devanagari script).",
       "options_en": ["Option A", "Option B", "Option C", "Option D"],
-      "options_hi": ["विकल्प A", "विकल्प B", "विकल्प C", "विकल्प D"],
+      "options_hi": ["शुद्ध हिंदी विकल्प A", "शुद्ध हिंदी विकल्प B", "शुद्ध हिंदी विकल्प C", "शुद्ध हिंदी विकल्प D"],
       "correctIndex": 0,
       "explanation_en": "Detailed explanation in English of why this option is correct, and why others are incorrect.",
       "explanation_hi": "Detailed explanation in Hindi (Devanagari script) of why this option is correct, and why others are incorrect.",
@@ -581,7 +581,8 @@ JSON Schema:
 CRITICAL LANGUAGE & ENCODING RULES:
 1. ALWAYS use pure Devanagari Unicode characters for Hindi text.
 2. NEVER mix similar-looking Cyrillic characters (such as д, а, н, т, е, к, м, р, у, о, etc.) inside Devanagari words. Doing so will break formatting.
-3. The response must be a single JSON object. No extra words, no markdown blocks.`;
+3. STRICTLY FORBIDDEN IN options_hi: NEVER add English translations, transliterations, or extra clarifications in parentheses (like "(Purana Qila)", "(169 Stations)", "(27 Member States)", "(Second)") ONLY to the correct option or to Hindi options. All 4 options in options_hi MUST be pure Hindi in uniform length and formatting style so the answer cannot be guessed visually. Also distribute correctIndex evenly across 0, 1, 2, 3.
+4. The response must be a single JSON object. No extra words, no markdown blocks.`;
 
   const prompt = `Analyze and generate exam intelligence for:
 Title: "${title}"

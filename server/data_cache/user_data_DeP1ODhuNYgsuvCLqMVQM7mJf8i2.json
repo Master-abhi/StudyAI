@@ -37,13 +37,6 @@
   "plan": "paid",
   "mobile": "8839671352",
   "mobileVerified": false,
-  "readArticlesDate": "2026-09-21",
-  "readArticlesToday": [
-    "Centre Accelerates Implementation of PM-JANMAN Scheme for PVTG Welfare",
-    "Union Home Ministry Codifies 'PRAHAAR' National Counter-Terrorism Strategy",
-    "Chhattisgarh Launches 'E-Ret Sangwari' Portal to Provide Free Sand for PMAY-G Beneficiaries",
-    "Chhattisgarh Krishak Unnati Yojana Provides ₹15,000 Per Acre Incentive for Crop Diversification"
-  ],
   "planDuration": "6_months",
   "orderId": "order_Tlrla8q2RLpfY0",
   "paymentId": "pay_TlrpH3BhfLalxq",
@@ -6735,8 +6728,295 @@
     "count": 1,
     "lastDate": "2026-12-08"
   },
-  "mcqsSolved": 463,
+  "readArticlesDate": "2026-12-08",
+  "mcqsSolved": 473,
   "testResults": [
+    {
+      "date": "2026-12-08T17:44:28.952Z",
+      "timestamp": "2026-12-08T17:44:28.952Z",
+      "exam": "cspdcl_deo",
+      "subject": "प्रागैतिहासिक छत्तीसगढ़ - Test 02",
+      "mode": "mock",
+      "score": 7,
+      "correct": 7,
+      "wrong": 1,
+      "skipped": 2,
+      "total": 10,
+      "percent": 70,
+      "questions": [
+        {
+          "id": "q_test_1789307011827_0",
+          "question": "कांकेर जिले के चारामा क्षेत्र स्थित 'गोटीटोला' एवं 'उड़कुड़ा' के शैलचित्रों ने हाल के वर्षों में अंतरराष्ट्रीय स्तर पर किस विशिष्ट आकृति के कारण पुरातत्ववेत्ताओं का ध्यान आकर्षित किया?",
+          "options": [
+            "विशालकाय समुद्री जहाजों के रेखांकन",
+            "उड़नतश्तरी (UFO) एवं अंतरिक्ष यात्री (एलियन) जैसी रहस्यमयी मानवाकृतियाँ",
+            "अशोक कालीन ब्राह्मी लिपि के शिलालेख",
+            "रोमन कालीन व्यापारिक सिक्के"
+          ],
+          "correctIndex": 1,
+          "explanation": "कांकेर जिले के चारामा तहसील अंतर्गत गोटीटोला और उड़कुड़ा की गुफाओं में बने प्रागैतिहासिक शैलचित्रों में हेलमेट पहने और उड़नतश्तरी जैसी मानवाकृतियों का अंकन मिला है, जिसे पुरातत्ववेत्ताओं ने आदिमानव की विशिष्ट कल्पनाशीलता माना है।",
+          "subject": "CG GS",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2021-2025",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_1789307011827_1",
+          "question": "बस्तर की माड़िया जनजाति में मृतक की स्मृति में विशाल प्रस्तर स्तंभ गाड़ने की जो जीवित महापाषाणिक परंपरा आज भी प्रचलित है, उसे स्थानीय बोली में क्या कहा जाता है?",
+          "options": [
+            "उरस्कल (हनागट्टा)",
+            "घोटुल",
+            "पेड़ा",
+            "सिरहा"
+          ],
+          "correctIndex": 0,
+          "explanation": "दक्षिण बस्तर की गोंड एवं माड़िया जनजातियों में महापाषाण काल की परंपरा जीवित रूप में पाई जाती है, जहाँ मृतक की याद में सड़क किनारे विशाल पाषाण स्तंभ गाड़े जाते हैं, जिन्हें 'उरस्कल' या 'हनागट्टा' कहा जाता है।",
+          "subject": "CG GS",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2020-2025",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_1789307011827_2",
+          "question": "छत्तीसगढ़ की महानदी घाटी एवं रायगढ़ बेसिन में प्राप्त पुरापाषाण कालीन औजार (हस्तकुठार, स्क्रैपर आदि) मुख्य रूप से किस प्रकार के पत्थरों से निर्मित पाए गए हैं?",
+          "options": [
+            "क्वार्ट्जाइट (Quartzite), चर्ट (Chert) एवं जैस्पर",
+            "बलुआ पत्थर एवं संगमरमर",
+            "केवल ग्रेनाइट एवं बेसाल्ट",
+            "बॉक्साइट एवं डोलोमाइट"
+          ],
+          "correctIndex": 0,
+          "explanation": "छत्तीसगढ़ के प्रागैतिहासिक आदिमानव ने कठोर क्वार्ट्जाइट (स्फटिक), चर्ट, जैस्पर और कैल्सेडोनी पत्थरों को तराश कर कोर एवं शल्क आधारित औजार बनाए थे।",
+          "subject": "CG GS",
+          "difficulty": "hard",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2020-2024",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_1789307011827_3",
+          "question": "प्रागैतिहासिक स्थलों को उनके वर्तमान जिलों से सुमेलित कीजिए-\n\n| कॉलम-I | कॉलम-II |\n| :--- | :--- |\n| (a) कर्मागढ़ | (I) बालोद |\n| (b) करहीभदर | (II) रायगढ़ |\n| (c) उड़कुड़ा | (III) सरगुजा |\n| (d) कुलझरिया | (IV) कांकेर |",
+          "options": [
+            "a-II, b-I, c-IV, d-III",
+            "a-I, b-II, c-III, d-IV",
+            "a-II, b-IV, c-I, d-III",
+            "a-IV, b-III, c-II, d-I"
+          ],
+          "correctIndex": 0,
+          "explanation": "कर्मागढ़ (रायगढ़), करहीभदर (बालोद), उड़कुड़ा (कांकेर), तथा कुलझरिया शैलचित्र स्थल (सरगुजा संभाग) में स्थित है।",
+          "subject": "CG GS",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2021-2025",
+          "expectedIn2026": true,
+          "qType": "match_column",
+          "columnI": [
+            "(a) कर्मागढ़",
+            "(b) करहीभदर",
+            "(c) उड़कुड़ा",
+            "(d) कुलझरिया"
+          ],
+          "columnII": [
+            "(I) बालोद",
+            "(II) रायगढ़",
+            "(III) सरगुजा",
+            "(IV) कांकेर"
+          ]
+        },
+        {
+          "id": "q_test_1789307011827_4",
+          "question": "निर्देश - नीचे दिए गए कथन [As] और कारण [R] के लिए सही विकल्प चुनिए-\n\n**कथन [As] :** छत्तीसगढ़ की गुफाओं में बने प्रागैतिहासिक शैलचित्र सहस्राब्दियों बाद भी आज तक अमिट और सुरक्षित बने हुए हैं।\n\n**कारण [R] :** आदिमानव ने हेमेटाइट (लौह ऑक्साइड/गेरू) में पशु चर्बी, वानस्पतिक रस व खनिज द्रव्यों का मिश्रण कर रंग तैयार किया था, जो प्रस्तर की सतह पर रासायनिक रूप से स्थायी हो गया।",
+          "options": [
+            "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।",
+            "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+            "[As] सत्य है, लेकिन [R] असत्य है।",
+            "[As] असत्य है, लेकिन [R] सत्य है।"
+          ],
+          "correctIndex": 0,
+          "explanation": "प्राकृतिक हेमेटाइट खनिज और पशु चर्बी/पेड़ के गोंद के मिश्रण ने क्वार्ट्जाइट चट्टानों की सतह पर ऑक्सीकरण प्रक्रिया के जरिए एक स्थायी परत बनाई, जिससे ये शैलचित्र वर्षा और धूप के बावजूद अमिट रहे।",
+          "subject": "CG GS",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2020-2025",
+          "expectedIn2026": true,
+          "qType": "assertion_reason",
+          "assertion": "छत्तीसगढ़ की गुफाओं में बने प्रागैतिहासिक शैलचित्र सहस्राब्दियों बाद भी आज तक अमिट और सुरक्षित बने हुए हैं।",
+          "reason": "आदिमानव ने हेमेटाइट (लौह ऑक्साइड/गेरू) में पशु चर्बी, वानस्पतिक रस व खनिज द्रव्यों का मिश्रण कर रंग तैयार किया था, जो प्रस्तर की सतह पर रासायनिक रूप से स्थायी हो गया।"
+        },
+        {
+          "id": "q_test_1789307011827_5",
+          "question": "छत्तीसगढ़ के पाषाण कालीन पुरातात्विक अन्वेषणों के संदर्भ में कौन-से कथन सत्य हैं?\n\n(P1) वर्ष 1918 में भारतीय पुरातत्व सर्वेक्षण (ASI) के मनोरंजन घोष ने सिंघनपुर का विस्तृत सर्वेक्षण किया था।\n(P2) रायगढ़ जिले के 'उसाकोठी' और 'बेनीपाट' से भी प्रागैतिहासिक शैलचित्र प्राप्त हुए हैं।\n(P3) छत्तीसगढ़ के प्रागैतिहासिक शैलचित्रों में मानव केवल शिकार करते हुए दिखाया गया है, नृत्य करते हुए नहीं।\n(P4) धनपुर (गौरेला-पेंड्रा-मरवाही) से उत्तर पाषाण कालीन फलक एवं ब्लेड उपकरण मिले हैं।",
+          "options": [
+            "केवल P1, P2 और P4",
+            "P1, P2, P3 और P4 सभी",
+            "केवल P1 और P2",
+            "केवल P2 और P3"
+          ],
+          "correctIndex": 0,
+          "explanation": "ओंगना और बसनाझर जैसी गुफाओं में मानवाकृतियों को हाथ पकड़कर कतारबद्ध समूह नृत्य करते हुए भी चित्रित किया गया है, अतः कथन P3 असत्य है।",
+          "subject": "CG GS",
+          "difficulty": "hard",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2021-2025",
+          "expectedIn2026": true,
+          "qType": "multi_statement",
+          "statements": [
+            "वर्ष 1918 में भारतीय पुरातत्व सर्वेक्षण (ASI) के मनोरंजन घोष ने सिंघनपुर का विस्तृत सर्वेक्षण किया था।",
+            "रायगढ़ जिले के 'उसाकोठी' और 'बेनीपाट' से भी प्रागैतिहासिक शैलचित्र प्राप्त हुए हैं।",
+            "छत्तीसगढ़ के प्रागैतिहासिक शैलचित्रों में मानव केवल शिकार करते हुए दिखाया गया है, नृत्य करते हुए नहीं।",
+            "धनपुर (गौरेला-पेंड्रा-मरवाही) से उत्तर पाषाण कालीन फलक एवं ब्लेड उपकरण मिले हैं।"
+          ],
+          "statementLabels": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        {
+          "id": "q_test_1789307011827_6",
+          "question": "बालोद जिले के 'मुजगाहन' और 'पिपरीछेड़ी' पुरातात्विक स्थलों से मिले महापाषाण युगीन अवशेषों की प्रकृति क्या है?",
+          "options": [
+            "बौद्ध कालीन स्तूप",
+            "शव विसर्जन समाधियाँ एवं डोलमेन (Dolmen / प्रस्तर संपुट)",
+            "लोहे गलाने की मौर्यकालीन भट्ठियाँ",
+            "ताम्र पाषाणिक बस्तियाँ"
+          ],
+          "correctIndex": 1,
+          "explanation": "मुजगाहन, पिपरीछेड़ी, सोरर और चिरचारी से प्राप्त अवशेष महापाषाण कालीन समाधियाँ (Megalithic Burials) हैं, जिनमें डोलमेन और पाषाण घेरे प्रमुख हैं।",
+          "subject": "CG GS",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2019-2024",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_1789307011827_7",
+          "question": "आदिमानव द्वारा प्रयुक्त पाषाण औजारों की निर्माण तकनीक को प्राचीनतम से नवीनतम कालक्रम में व्यवस्थित करें-\n\n(T1) कोर तकनीक द्वारा निर्मित भारी हस्तकुठार व विदारिणी (हैंडएक्स व क्लीवर)\n(T2) बारीक माइक्रोलिथ्स (लघु ज्यामितीय फलक व खुर्चनी)\n(T3) ब्लेड एवं ब्यूरिन उपकरण (शल्क आधारित परिष्कृत धार)\n(T4) घर्षित, पॉलिशदार एवं छिद्रित पाषाण सेल्ट (कुल्हाड़ी) व सिल-लोढ़ा",
+          "options": [
+            "T1 → T2 → T3 → T4",
+            "T1 → T3 → T2 → T4",
+            "T4 → T3 → T2 → T1",
+            "T2 → T1 → T3 → T4"
+          ],
+          "correctIndex": 1,
+          "explanation": "तकनीकी विकासक्रम: पूर्व पाषाण काल (कोर/हैंडएक्स - T1) → उत्तर पाषाण काल (ब्लेड/ब्यूरिन - T3) → मध्य पाषाण काल (माइक्रोलिथ - T2) → नव पाषाण काल (पॉलिशदार सेल्ट - T4)।",
+          "subject": "CG GS",
+          "difficulty": "hard",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2021-2025",
+          "expectedIn2026": true,
+          "qType": "ordering",
+          "statements": [
+            "कोर तकनीक द्वारा निर्मित भारी हस्तकुठार व विदारिणी (हैंडएक्स व क्लीवर)",
+            "बारीक माइक्रोलिथ्स (लघु ज्यामितीय फलक व खुर्चनी)",
+            "ब्लेड एवं ब्यूरिन उपकरण (शल्क आधारित परिष्कृत धार)",
+            "घर्षित, पॉलिशदार एवं छिद्रित पाषाण सेल्ट (कुल्हाड़ी) व सिल-लोढ़ा"
+          ],
+          "statementLabels": [
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ]
+        },
+        {
+          "id": "q_test_1789307011827_8",
+          "question": "रायगढ़ जिले के किस प्रसिद्ध शैलचित्र स्थल से भालू, जंगली सुअर और चीतल के शिकार के सर्वाधिक विस्तृत दृश्यों का अंकन मिलता है?",
+          "options": [
+            "कर्मागढ़",
+            "सोनबर्सा",
+            "टेरम",
+            "गिधा"
+          ],
+          "correctIndex": 0,
+          "explanation": "कर्मागढ़ (रायगढ़) शैलचित्रों का विशाल संकेंद्रण स्थल है, जहाँ वन्यजीवों जैसे जंगली सुअर, भालू, चीतल और वनभैंसों के सामूहिक आखेट के जीवंत दृश्य मिलते हैं।",
+          "subject": "CG GS",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2020-2024",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_1789307011827_9",
+          "question": "छत्तीसगढ़ के सरगुजा संभाग में स्थित प्रागैतिहासिक शैलचित्र स्थल 'गाड़ामाड़ा' और 'ओंगना' (रायगढ़ सीमावर्ती) के चित्रों में किस पशु का अंकन प्रमुखता से पाया जाता है?",
+          "options": [
+            "हाथी और बारहसिंगा",
+            "जिराफ",
+            "ऊँट",
+            "गैंडा"
+          ],
+          "correctIndex": 0,
+          "explanation": "सरगुजा व रायगढ़ के उत्तरी वनांचल स्थित शैलचित्रों में आदिमानव द्वारा वनों में पाए जाने वाले हाथियों के झुंड, बारहसिंगा और हिरणों का अंकन प्रमुखता से किया गया है।",
+          "subject": "CG GS",
+          "difficulty": "easy",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2019-2024",
+          "expectedIn2026": true,
+          "qType": "standard"
+        }
+      ],
+      "userAnswers": [
+        null,
+        0,
+        0,
+        0,
+        0,
+        null,
+        1,
+        0,
+        0,
+        0
+      ],
+      "testId": "test_1789307011827"
+    },
     {
       "date": "2026-12-08T07:38:34.703Z",
       "timestamp": "2026-12-08T07:38:34.703Z",
@@ -17148,26 +17428,18 @@
       "percent": 40,
       "questions": [],
       "userAnswers": []
-    },
-    {
-      "date": "2026-06-02T16:14:56.553Z",
-      "timestamp": "2026-06-02T16:14:56.553Z",
-      "exam": "cgv_patwari",
-      "subject": "",
-      "mode": "pyq",
-      "score": 7,
-      "correct": 7,
-      "wrong": 0,
-      "skipped": 0,
-      "total": 10,
-      "percent": 70,
-      "questions": [],
-      "userAnswers": []
     }
   ],
-  "points": 550,
+  "points": 596,
+  "readArticlesToday": [
+    "Ministry of Youth Affairs & Sports Organizes 'Khelo India National Conclave for Sports Academies' in New Delhi",
+    "Prime Minister Narendra Modi Inaugurates 'The India Biennale '26' at Purana Qila on Theme 'Tat Tvam Asi'",
+    "India's First Advanced Microwave Radiometer and Solar Radiation Station Inaugurated in Jammu",
+    "Armed Forces Flag Day Observed on December 7, 2026; Vice-President C.P. Radhakrishnan Donates Month's Salary",
+    "Four Cheetah Cubs Born to Botswana-Origin Cheetah 'KOMG 2' at Kuno National Park; India's Total Reaches 66"
+  ],
   "updatedAt": {
-    "_seconds": 1796716313,
-    "_nanoseconds": 565000000
+    "_seconds": 1796752461,
+    "_nanoseconds": 39000000
   }
 }

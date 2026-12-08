@@ -2,6 +2,7 @@ const { db } = require('../firebase-admin');
 const fs = require('fs');
 const path = require('path');
 const { resolveCacheDir } = require('../utils/planUtils');
+const { sanitizeNewsArticle, sanitizeNewsIntelligence } = require('../utils/newsMcqSanitizer');
 
 const NEWS_DOC = db.collection('news').doc('cache');
 const LOCAL_CACHE_PATH = path.join(resolveCacheDir(path.join(__dirname, '../cache'), 'news'), 'news-cache.json');
@@ -17,6 +18,7 @@ try {
     const raw = fs.readFileSync(LOCAL_CACHE_PATH, 'utf-8');
     const parsed = JSON.parse(raw);
     if (parsed && Array.isArray(parsed.articles) && parsed.articles.length > 0) {
+      parsed.articles = parsed.articles.map(sanitizeNewsArticle);
       inMemoryNewsCache = parsed;
       // Keep lastNewsFetchTime = 0 so the first request still refreshes from Firestore
       lastNewsFetchTime = 0;
@@ -29,12 +31,15 @@ try {
 
 function setInMemoryNewsCache(data) {
   if (data && typeof data === 'object') {
-    inMemoryNewsCache = data;
+    const cleanData = Array.isArray(data.articles)
+      ? { ...data, articles: data.articles.map(sanitizeNewsArticle) }
+      : data;
+    inMemoryNewsCache = cleanData;
     lastNewsFetchTime = Date.now();
     try {
       const cacheDir = path.dirname(LOCAL_CACHE_PATH);
       if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
-      fs.writeFileSync(LOCAL_CACHE_PATH, JSON.stringify(data, null, 2), 'utf-8');
+      fs.writeFileSync(LOCAL_CACHE_PATH, JSON.stringify(cleanData, null, 2), 'utf-8');
     } catch (_) {}
   }
 }
@@ -197,7 +202,7 @@ async function updateNewsCacheInFirestore() {
       examRelevance: art.examRelevance || true,
       icon: art.icon || '📰',
       lang: art.lang || 'hi',
-      intelligence: art.intelligence || null,
+      intelligence: art.intelligence ? sanitizeNewsIntelligence(art.intelligence) : null,
       createdAt: art.createdAt || null
     }));
 

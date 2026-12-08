@@ -3,6 +3,7 @@ const { db } = require('../firebase-admin');
 const claudeService = require('./claude');
 const groqService = require('./groq');
 const geminiService = require('./gemini');
+const { sanitizeNewsIntelligence } = require('../utils/newsMcqSanitizer');
 
 const CONFIG_DOC = db.collection('config').doc('app');
 
@@ -304,7 +305,7 @@ async function generateNewsIntelligence(title, description, category, source) {
     if (match) {
       jsonText = match[0].trim();
     }
-    return JSON.parse(jsonText);
+    return sanitizeNewsIntelligence(JSON.parse(jsonText));
   } catch (err) {
     console.error('[generateNewsIntelligence] Error generating news intelligence:', err.message);
     if (responseText) {

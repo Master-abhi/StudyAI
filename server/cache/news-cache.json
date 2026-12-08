@@ -45,13 +45,21 @@
             ],
             "options_hi": [
               "शिमला, हिमाचल प्रदेश",
-              "बंतलाब, जम्मू (Bantalab, Jammu)",
+              "बंतलाब, जम्मू",
               "देहरादून, उत्तराखंड",
               "लेह, लद्दाख"
             ],
             "correctIndex": 1,
             "explanation_en": "They were inaugurated at the Regional Meteorological Centre (RMC), IMD, Bantalab in Jammu.",
-            "explanation_hi": "इनका उद्घाटन जम्मू के बंतलाब स्थित क्षेत्रीय मौसम विज्ञान केंद्र (RMC), आईएमडी में किया गया।"
+            "explanation_hi": "इनका उद्घाटन जम्मू के बंतलाब स्थित क्षेत्रीय मौसम विज्ञान केंद्र (RMC), आईएमडी में किया गया।",
+            "question": "Where did Union Minister Dr. Jitendra Singh inaugurate India's first advanced Microwave Radiometer and a Solar Radiation Station on December 6, 2026?",
+            "options": [
+              "Shimla, Himachal Pradesh",
+              "Bantalab, Jammu",
+              "Dehradun, Uttarakhand",
+              "Leh, Ladakh"
+            ],
+            "explanation": "They were inaugurated at the Regional Meteorological Centre (RMC), IMD, Bantalab in Jammu."
           },
           {
             "question_en": "What primary atmospheric parameters does an advanced Microwave Radiometer continuously measure to improve severe weather forecasting?",
@@ -64,13 +72,21 @@
             ],
             "options_hi": [
               "महासागर की लवणता और समुद्री धाराएं",
-              "वायुमंडलीय तापमान, आर्द्रता और तरल जल सामग्री की ऊर्ध्वाधर रूपरेखा (Vertical Profiles)",
+              "वायुमंडलीय तापमान, आर्द्रता और तरल जल सामग्री की ऊर्ध्वाधर रूपरेखा",
               "मिट्टी का pH और नाइट्रोजन स्तर",
               "भूमिगत विवर्तनिक मैग्मा दबाव"
             ],
             "correctIndex": 1,
             "explanation_en": "A Microwave Radiometer measures real-time vertical profiles of atmospheric temperature and humidity, aiding cloudburst and fog forecasts.",
-            "explanation_hi": "माइक्रोवेव रेडियोमीटर वायुमंडल में ऊंचाई के साथ तापमान और नमी के सटीक आंकड़े प्रदान कर बादल फटने व कोहरे की भविष्यवाणी में मदद करता है।"
+            "explanation_hi": "माइक्रोवेव रेडियोमीटर वायुमंडल में ऊंचाई के साथ तापमान और नमी के सटीक आंकड़े प्रदान कर बादल फटने व कोहरे की भविष्यवाणी में मदद करता है।",
+            "question": "What primary atmospheric parameters does an advanced Microwave Radiometer continuously measure to improve severe weather forecasting?",
+            "options": [
+              "Ocean salinity and sea currents",
+              "Vertical profiles of atmospheric temperature, humidity, and liquid water content",
+              "Soil pH and nitrogen content",
+              "Underground tectonic magma pressure"
+            ],
+            "explanation": "A Microwave Radiometer measures real-time vertical profiles of atmospheric temperature and humidity, aiding cloudburst and fog forecasts."
           },
           {
             "question_en": "Under which flagship ₹2,000 crore Ministry of Earth Sciences mission was this advanced weather infrastructure deployed?",
@@ -83,13 +99,21 @@
             ],
             "options_hi": [
               "मिशन शक्ति",
-              "मिशन मौसम (Mission Mausam)",
+              "मिशन मौसम",
               "मिशन गगनयान",
               "मिशन समुद्रयान"
             ],
             "correctIndex": 1,
             "explanation_en": "Mission Mausam was launched to upgrade India's weather observation and forecasting precision.",
-            "explanation_hi": "भारत में मौसम अवलोकन और पूर्वानुमान प्रणाली के आधुनिकीकरण हेतु 'मिशन मौसम' चलाया जा रहा है।"
+            "explanation_hi": "भारत में मौसम अवलोकन और पूर्वानुमान प्रणाली के आधुनिकीकरण हेतु 'मिशन मौसम' चलाया जा रहा है।",
+            "question": "Under which flagship ₹2,000 crore Ministry of Earth Sciences mission was this advanced weather infrastructure deployed?",
+            "options": [
+              "Mission Shakti",
+              "Mission Mausam",
+              "Mission Gaganyaan",
+              "Mission Samudrayaan"
+            ],
+            "explanation": "Mission Mausam was launched to upgrade India's weather observation and forecasting precision."
           },
           {
             "question_en": "To how many stations has India's national seismic monitoring network expanded according to Dr. Jitendra Singh's December 6, 2026 address?",
@@ -103,12 +127,20 @@
             "options_hi": [
               "110 स्टेशन",
               "135 स्टेशन",
-              "169 स्टेशन (169 Stations)",
+              "169 स्टेशन",
               "210 स्टेशन"
             ],
             "correctIndex": 2,
             "explanation_en": "India's seismic monitoring network has more than doubled from 86 to 169 stations.",
-            "explanation_hi": "देश का भूकंपीय निगरानी नेटवर्क 86 स्टेशनों से दोगुने से अधिक बढ़कर 169 स्टेशनों तक पहुंच गया है।"
+            "explanation_hi": "देश का भूकंपीय निगरानी नेटवर्क 86 स्टेशनों से दोगुने से अधिक बढ़कर 169 स्टेशनों तक पहुंच गया है।",
+            "question": "To how many stations has India's national seismic monitoring network expanded according to Dr. Jitendra Singh's December 6, 2026 address?",
+            "options": [
+              "110 Stations",
+              "135 Stations",
+              "169 Stations",
+              "210 Stations"
+            ],
+            "explanation": "India's seismic monitoring network has more than doubled from 86 to 169 stations."
           },
           {
             "question_en": "Which specialized centre under the Ministry of Earth Sciences serves as the nodal agency for earthquake monitoring in India?",
@@ -120,14 +152,22 @@
               "Indian Institute of Tropical Meteorology (IITM)"
             ],
             "options_hi": [
-              "राष्ट्रीय भूकंप विज्ञान केंद्र (National Centre for Seismology - NCS)",
+              "राष्ट्रीय भूकंप विज्ञान केंद्र (NCS)",
               "भारतीय राष्ट्रीय महासागर सूचना सेवा केंद्र (INCOIS)",
               "राष्ट्रीय ध्रुवीय एवं समुद्री अनुसंधान केंद्र (NCPOR)",
               "भारतीय उष्णकटिबंधीय मौसम विज्ञान संस्थान (IITM)"
             ],
             "correctIndex": 0,
             "explanation_en": "The National Centre for Seismology (NCS), New Delhi is the nodal agency for monitoring earthquake activity in India.",
-            "explanation_hi": "नई दिल्ली स्थित राष्ट्रीय भूकंप विज्ञान केंद्र (NCS) देश में भूकंपीय गतिविधियों की निगरानी की नोडल संस्था है।"
+            "explanation_hi": "नई दिल्ली स्थित राष्ट्रीय भूकंप विज्ञान केंद्र (NCS) देश में भूकंपीय गतिविधियों की निगरानी की नोडल संस्था है।",
+            "question": "Which specialized centre under the Ministry of Earth Sciences serves as the nodal agency for earthquake monitoring in India?",
+            "options": [
+              "National Centre for Seismology (NCS)",
+              "Indian National Centre for Ocean Information Services (INCOIS)",
+              "National Centre for Polar and Ocean Research (NCPOR)",
+              "Indian Institute of Tropical Meteorology (IITM)"
+            ],
+            "explanation": "The National Centre for Seismology (NCS), New Delhi is the nodal agency for monitoring earthquake activity in India."
           }
         ],
         "history_en": "Deployed under the ₹2,000 crore Mission Mausam initiative managed by the Ministry of Earth Sciences.",
@@ -181,13 +221,21 @@
             ],
             "options_hi": [
               "लाल किला",
-              "पुराना किला (Purana Qila)",
+              "पुराना किला",
               "कुतुब मीनार परिसर",
               "हुमायूं का मकबरा"
             ],
             "correctIndex": 1,
             "explanation_en": "Purana Qila in New Delhi serves as the principal venue for The India Biennale '26.",
-            "explanation_hi": "नई दिल्ली स्थित पुराना किला 'द इंडिया बिएनाले 26' का मुख्य आयोजन स्थल है।"
+            "explanation_hi": "नई दिल्ली स्थित पुराना किला 'द इंडिया बिएनाले 26' का मुख्य आयोजन स्थल है।",
+            "question": "At which historic monument in New Delhi did Prime Minister Narendra Modi inaugurate 'The India Biennale '26' on December 7, 2026?",
+            "options": [
+              "Red Fort",
+              "Purana Qila",
+              "Qutub Minar Complex",
+              "Humayun's Tomb"
+            ],
+            "explanation": "Purana Qila in New Delhi serves as the principal venue for The India Biennale '26."
           },
           {
             "question_en": "What is the Upanishadic theme of 'The India Biennale '26' inaugurated in December 2026?",
@@ -201,12 +249,20 @@
             "options_hi": [
               "सत्यमेव जयते",
               "वसुधैव कुटुम्बकम्",
-              "तत् त्वम् असि (Tat Tvam Asi – You Are That)",
+              "तत् त्वम् असि",
               "अहं ब्रह्मास्मि"
             ],
             "correctIndex": 2,
             "explanation_en": "Drawing inspiration from the Upanishads, the theme is 'Tat Tvam Asi – You Are That'.",
-            "explanation_hi": "उपनिषदों से प्रेरित इस प्रदर्शनी की थीम 'तत् त्वम् असि' (Tat Tvam Asi – You Are That) रखी गई है।"
+            "explanation_hi": "उपनिषदों से प्रेरित इस प्रदर्शनी की थीम 'तत् त्वम् असि' (Tat Tvam Asi – You Are That) रखी गई है।",
+            "question": "What is the Upanishadic theme of 'The India Biennale '26' inaugurated in December 2026?",
+            "options": [
+              "Satyameva Jayate",
+              "Vasudhaiva Kutumbakam",
+              "Tat Tvam Asi – You Are That",
+              "Aham Brahmasmi"
+            ],
+            "explanation": "Drawing inspiration from the Upanishads, the theme is 'Tat Tvam Asi – You Are That'."
           },
           {
             "question_en": "From which ancient Vedic Upanishad does the famous philosophical Mahavakya 'Tat Tvam Asi' originate?",
@@ -219,13 +275,21 @@
             ],
             "options_hi": [
               "मुंडकोपनिषद",
-              "छांदोग्य उपनिषद, सामवेद (Chandogya Upanishad)",
+              "छांदोग्य उपनिषद, सामवेद",
               "बृहदारण्यक उपनिषद",
               "मांडूक्य उपनिषद"
             ],
             "correctIndex": 1,
             "explanation_en": "'Tat Tvam Asi' is one of the four Mahavakyas of Vedanta, appearing in the Chandogya Upanishad of the Sama Veda.",
-            "explanation_hi": "'तत् त्वम् असि' वेदांत के चार महावाक्यों में से एक है, जो सामवेद के छांदोग्य उपनिषद में आता है।"
+            "explanation_hi": "'तत् त्वम् असि' वेदांत के चार महावाक्यों में से एक है, जो सामवेद के छांदोग्य उपनिषद में आता है।",
+            "question": "From which ancient Vedic Upanishad does the famous philosophical Mahavakya 'Tat Tvam Asi' originate?",
+            "options": [
+              "Mundaka Upanishad",
+              "Chandogya Upanishad (Sama Veda)",
+              "Brihadaranyaka Upanishad",
+              "Mandukya Upanishad"
+            ],
+            "explanation": "'Tat Tvam Asi' is one of the four Mahavakyas of Vedanta, appearing in the Chandogya Upanishad of the Sama Veda."
           },
           {
             "question_en": "Which 16th-century Afghan ruler built the iconic Qila-i-Kuhna Mosque and Sher Mandal inside Purana Qila?",
@@ -238,13 +302,21 @@
             ],
             "options_hi": [
               "अलाउद्दीन खिलजी",
-              "शेरशाह सूरी (Sher Shah Suri)",
+              "शेरशाह सूरी",
               "फिरोज शाह तुगलक",
               "अकबर"
             ],
             "correctIndex": 1,
             "explanation_en": "Sher Shah Suri constructed Qila-i-Kuhna Mosque and Sher Mandal (where Humayun later suffered his fatal fall).",
-            "explanation_hi": "शेरशाह सूरी ने पुराने किले में किला-ए-कुहना मस्जिद और शेर मंडल बनवाया था।"
+            "explanation_hi": "शेरशाह सूरी ने पुराने किले में किला-ए-कुहना मस्जिद और शेर मंडल बनवाया था।",
+            "question": "Which 16th-century Afghan ruler built the iconic Qila-i-Kuhna Mosque and Sher Mandal inside Purana Qila?",
+            "options": [
+              "Alauddin Khalji",
+              "Sher Shah Suri",
+              "Firoz Shah Tughlaq",
+              "Akbar"
+            ],
+            "explanation": "Sher Shah Suri constructed Qila-i-Kuhna Mosque and Sher Mandal (where Humayun later suffered his fatal fall)."
           },
           {
             "question_en": "Where is India's oldest and largest contemporary art biennale—the Kochi-Muziris Biennale—held?",
@@ -257,13 +329,21 @@
             ],
             "options_hi": [
               "गोवा",
-              "केरल / कोच्चि (Kerala)",
+              "केरल / कोच्चि",
               "तमिलनाडु",
               "पश्चिम बंगाल"
             ],
             "correctIndex": 1,
             "explanation_en": "The Kochi-Muziris Biennale is held in Kochi, Kerala.",
-            "explanation_hi": "कोच्चि-मुजिरिस बिएनाले केरल के कोच्चि में आयोजित किया जाता है।"
+            "explanation_hi": "कोच्चि-मुजिरिस बिएनाले केरल के कोच्चि में आयोजित किया जाता है।",
+            "question": "Where is India's oldest and largest contemporary art biennale—the Kochi-Muziris Biennale—held?",
+            "options": [
+              "Goa",
+              "Kerala (Kochi)",
+              "Tamil Nadu",
+              "West Bengal"
+            ],
+            "explanation": "The Kochi-Muziris Biennale is held in Kochi, Kerala."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -317,13 +397,21 @@
             ],
             "options_hi": [
               "अनुराग ठाकुर",
-              "डॉ. मनसुख मंडाविया (Dr. Mansukh Mandaviya)",
+              "डॉ. मनसुख मंडाविया",
               "किरेन रिजिजू",
               "पीयूष गोयल"
             ],
             "correctIndex": 1,
             "explanation_en": "Union Minister of Youth Affairs & Sports Dr. Mansukh Mandaviya chaired the conclave on December 8, 2026.",
-            "explanation_hi": "केंद्रीय युवा कार्यक्रम एवं खेल मंत्री डॉ. मनसुख मंडाविया ने इस सम्मेलन की अध्यक्षता की।"
+            "explanation_hi": "केंद्रीय युवा कार्यक्रम एवं खेल मंत्री डॉ. मनसुख मंडाविया ने इस सम्मेलन की अध्यक्षता की।",
+            "question": "Who chaired the 'Khelo India National Conclave for Sports Academies' held in New Delhi on December 8, 2026?",
+            "options": [
+              "Anurag Thakur",
+              "Dr. Mansukh Mandaviya",
+              "Kiren Rijiju",
+              "Piyush Goyal"
+            ],
+            "explanation": "Union Minister of Youth Affairs & Sports Dr. Mansukh Mandaviya chaired the conclave on December 8, 2026."
           },
           {
             "question_en": "What is the annual financial scholarship assistance provided to talented athletes selected under the Khelo India Scheme?",
@@ -337,12 +425,20 @@
             "options_hi": [
               "₹1 लाख प्रति वर्ष",
               "₹2.5 लाख प्रति वर्ष",
-              "₹5 लाख प्रति वर्ष - 8 वर्षों तक (₹5 Lakh per annum)",
+              "₹5 लाख प्रति वर्ष - 8 वर्षों तक",
               "₹10 लाख प्रति वर्ष"
             ],
             "correctIndex": 2,
             "explanation_en": "Selected Khelo India Athletes receive annual financial support of ₹5 lakh per year for 8 years.",
-            "explanation_hi": "चयनित खेलो इंडिया एथलीटों को 8 वर्षों तक प्रतिवर्ष ₹5 लाख की छात्रवृत्ति सहायता दी जाती है।"
+            "explanation_hi": "चयनित खेलो इंडिया एथलीटों को 8 वर्षों तक प्रतिवर्ष ₹5 लाख की छात्रवृत्ति सहायता दी जाती है।",
+            "question": "What is the annual financial scholarship assistance provided to talented athletes selected under the Khelo India Scheme?",
+            "options": [
+              "₹1 Lakh per annum",
+              "₹2.5 Lakh per annum",
+              "₹5 Lakh per annum (for 8 years)",
+              "₹10 Lakh per annum"
+            ],
+            "explanation": "Selected Khelo India Athletes receive annual financial support of ₹5 lakh per year for 8 years."
           },
           {
             "question_en": "Which autonomous statutory body in India is responsible for promoting, coordinating, and monitoring the anti-doping programme in sports?",
@@ -361,7 +457,15 @@
             ],
             "correctIndex": 1,
             "explanation_en": "The National Anti-Doping Agency (NADA), set up in 2005 and governed by the National Anti-Doping Act 2022, oversees anti-doping compliance.",
-            "explanation_hi": "2005 में स्थापित राष्ट्रीय डोपिंग रोधी एजेंसी (NADA) देश में डोपिंग नियंत्रण के लिए जिम्मेदार है।"
+            "explanation_hi": "2005 में स्थापित राष्ट्रीय डोपिंग रोधी एजेंसी (NADA) देश में डोपिंग नियंत्रण के लिए जिम्मेदार है।",
+            "question": "Which autonomous statutory body in India is responsible for promoting, coordinating, and monitoring the anti-doping programme in sports?",
+            "options": [
+              "Sports Authority of India (SAI)",
+              "National Anti-Doping Agency (NADA)",
+              "Indian Olympic Association (IOA)",
+              "Lakshmibai National Institute of Physical Education"
+            ],
+            "explanation": "The National Anti-Doping Agency (NADA), set up in 2005 and governed by the National Anti-Doping Act 2022, oversees anti-doping compliance."
           },
           {
             "question_en": "Which flagship scheme of the Ministry of Youth Affairs & Sports provides customized elite training support to India's Olympic and Paralympic medal hopefuls?",
@@ -374,13 +478,21 @@
             ],
             "options_hi": [
               "फिट इंडिया मूवमेंट",
-              "टारगेट ओलंपिक पोडियम स्कीम (TOPS)",
+              "टारगेट ओलंपिक पोडियम स्कीम",
               "पीएम-श्री",
               "नई रोशनी योजना"
             ],
             "correctIndex": 1,
             "explanation_en": "Launched in 2014, the Target Olympic Podium Scheme (TOPS) supports India's top Olympic and Paralympic athletes.",
-            "explanation_hi": "2014 में शुरू की गई 'टारगेट ओलंपिक पोडियम स्कीम' (TOPS) शीर्ष ओलंपिक और पैरालंपिक एथलीटों को विश्वस्तरीय सहायता प्रदान करती है।"
+            "explanation_hi": "2014 में शुरू की गई 'टारगेट ओलंपिक पोडियम स्कीम' (TOPS) शीर्ष ओलंपिक और पैरालंपिक एथलीटों को विश्वस्तरीय सहायता प्रदान करती है।",
+            "question": "Which flagship scheme of the Ministry of Youth Affairs & Sports provides customized elite training support to India's Olympic and Paralympic medal hopefuls?",
+            "options": [
+              "Fit India Movement",
+              "Target Olympic Podium Scheme (TOPS)",
+              "PM-SHREE",
+              "Nai Roshni Scheme"
+            ],
+            "explanation": "Launched in 2014, the Target Olympic Podium Scheme (TOPS) supports India's top Olympic and Paralympic athletes."
           },
           {
             "question_en": "On which date is National Sports Day celebrated annually in India to honour hockey legend Major Dhyan Chand?",
@@ -394,12 +506,20 @@
             "options_hi": [
               "12 जनवरी",
               "21 जून",
-              "29 अगस्त (29 August)",
+              "29 अगस्त",
               "14 नवंबर"
             ],
             "correctIndex": 2,
             "explanation_en": "National Sports Day is observed annually on August 29 marking the birth anniversary of Major Dhyan Chand.",
-            "explanation_hi": "मेजर ध्यानचंद के जन्मदिवस पर प्रतिवर्ष 29 अगस्त को राष्ट्रीय खेल दिवस मनाया जाता है।"
+            "explanation_hi": "मेजर ध्यानचंद के जन्मदिवस पर प्रतिवर्ष 29 अगस्त को राष्ट्रीय खेल दिवस मनाया जाता है।",
+            "question": "On which date is National Sports Day celebrated annually in India to honour hockey legend Major Dhyan Chand?",
+            "options": [
+              "12 January",
+              "21 June",
+              "29 August",
+              "14 November"
+            ],
+            "explanation": "National Sports Day is observed annually on August 29 marking the birth anniversary of Major Dhyan Chand."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -453,13 +573,21 @@
             ],
             "options_hi": [
               "पेरिस, फ्रांस",
-              "ब्रुसेल्स, बेल्जियम (Brussels, Belgium)",
+              "ब्रुसेल्स, बेल्जियम",
               "बर्लिन, जर्मनी",
               "स्ट्रासबर्ग, फ्रांस"
             ],
             "correctIndex": 1,
             "explanation_en": "India and the EU will sign the FTA during PM Modi's visit to Brussels on December 16–17, 2026.",
-            "explanation_hi": "यूरोपीय संघ के मुख्यालय ब्रुसेल्स (बेल्जियम) में इस मुक्त व्यापार समझौते पर हस्ताक्षर किए जाएंगे।"
+            "explanation_hi": "यूरोपीय संघ के मुख्यालय ब्रुसेल्स (बेल्जियम) में इस मुक्त व्यापार समझौते पर हस्ताक्षर किए जाएंगे।",
+            "question": "In which European city will India and the European Union sign their landmark Free Trade Agreement during PM Narendra Modi's visit on December 16–17, 2026?",
+            "options": [
+              "Paris, France",
+              "Brussels, Belgium",
+              "Berlin, Germany",
+              "Strasbourg, France"
+            ],
+            "explanation": "India and the EU will sign the FTA during PM Modi's visit to Brussels on December 16–17, 2026."
           },
           {
             "question_en": "What is the name of the European Union's €93.5 billion research and innovation funding programme that India will join during the December 2026 Brussels visit?",
@@ -472,13 +600,21 @@
             ],
             "options_hi": [
               "इरास्मस प्लस",
-              "होराइजन यूरोप 2027 (Horizon Europe 2027)",
+              "होराइजन यूरोप 2027",
               "कोपरनिकस स्पेस",
               "गैलीलियो रिसर्च"
             ],
             "correctIndex": 1,
             "explanation_en": "India will sign on to the EU's €93.5 billion research funding programme, Horizon Europe 2027.",
-            "explanation_hi": "भारत यूरोपीय संघ के €93.5 अरब के 'होराइजन यूरोप 2027' कार्यक्रम में शामिल होने के समझौते पर हस्ताक्षर करेगा।"
+            "explanation_hi": "भारत यूरोपीय संघ के €93.5 अरब के 'होराइजन यूरोप 2027' कार्यक्रम में शामिल होने के समझौते पर हस्ताक्षर करेगा।",
+            "question": "What is the name of the European Union's €93.5 billion research and innovation funding programme that India will join during the December 2026 Brussels visit?",
+            "options": [
+              "Erasmus Plus",
+              "Horizon Europe 2027",
+              "Copernicus Space",
+              "Galileo Research"
+            ],
+            "explanation": "India will sign on to the EU's €93.5 billion research funding programme, Horizon Europe 2027."
           },
           {
             "question_en": "Which other global power was the only country with which the European Union had established a Trade and Technology Council (TTC) prior to launching the India–EU TTC in 2022?",
@@ -491,13 +627,21 @@
             ],
             "options_hi": [
               "जापान",
-              "संयुक्त राज्य अमेरिका (USA)",
+              "संयुक्त राज्य अमेरिका",
               "यूनाइटेड किंगडम",
               "ऑस्ट्रेलिया"
             ],
             "correctIndex": 1,
             "explanation_en": "India became only the second partner after the United States to establish a Trade and Technology Council with the EU.",
-            "explanation_hi": "संयुक्त राज्य अमेरिका के बाद भारत दूसरा देश बना जिसके साथ EU ने व्यापार और प्रौद्योगिकी परिषद का गठन किया।"
+            "explanation_hi": "संयुक्त राज्य अमेरिका के बाद भारत दूसरा देश बना जिसके साथ EU ने व्यापार और प्रौद्योगिकी परिषद का गठन किया।",
+            "question": "Which other global power was the only country with which the European Union had established a Trade and Technology Council (TTC) prior to launching the India–EU TTC in 2022?",
+            "options": [
+              "Japan",
+              "United States of America",
+              "United Kingdom",
+              "Australia"
+            ],
+            "explanation": "India became only the second partner after the United States to establish a Trade and Technology Council with the EU."
           },
           {
             "question_en": "How many member states currently constitute the European Union (EU)?",
@@ -510,13 +654,21 @@
             ],
             "options_hi": [
               "25 सदस्य देश",
-              "27 सदस्य देश (27 Member States)",
+              "27 सदस्य देश",
               "28 सदस्य देश",
               "30 सदस्य देश"
             ],
             "correctIndex": 1,
             "explanation_en": "Following the exit of the United Kingdom (Brexit) in 2020, the European Union comprises 27 member countries.",
-            "explanation_hi": "2020 में ब्रिटेन के अलग होने (Brexit) के बाद यूरोपीय संघ में वर्तमान में 27 सदस्य देश हैं।"
+            "explanation_hi": "2020 में ब्रिटेन के अलग होने (Brexit) के बाद यूरोपीय संघ में वर्तमान में 27 सदस्य देश हैं।",
+            "question": "How many member states currently constitute the European Union (EU)?",
+            "options": [
+              "25 Member States",
+              "27 Member States",
+              "28 Member States",
+              "30 Member States"
+            ],
+            "explanation": "Following the exit of the United Kingdom (Brexit) in 2020, the European Union comprises 27 member countries."
           },
           {
             "question_en": "Which historic treaty signed in 1992 formally established the European Union and laid the groundwork for the Euro currency?",
@@ -529,13 +681,21 @@
             ],
             "options_hi": [
               "लिस्बन संधि",
-              "मास्ट्रिच संधि (Maastricht Treaty)",
+              "मास्ट्रिच संधि",
               "वर्साय की संधि",
               "शेंगेन समझौता"
             ],
             "correctIndex": 1,
             "explanation_en": "The Maastricht Treaty (signed in February 1992, effective November 1993) created the European Union.",
-            "explanation_hi": "मास्ट्रिच संधि (Maastricht Treaty) द्वारा यूरोपीय संघ का गठन किया गया था।"
+            "explanation_hi": "मास्ट्रिच संधि (Maastricht Treaty) द्वारा यूरोपीय संघ का गठन किया गया था।",
+            "question": "Which historic treaty signed in 1992 formally established the European Union and laid the groundwork for the Euro currency?",
+            "options": [
+              "Treaty of Lisbon",
+              "Maastricht Treaty",
+              "Treaty of Versailles",
+              "Schengen Agreement"
+            ],
+            "explanation": "The Maastricht Treaty (signed in February 1992, effective November 1993) created the European Union."
           }
         ],
         "history_en": "India–EU trade talks resumed in 2022; EU is one of India's largest merchandise trading partners.",
@@ -587,13 +747,21 @@
             ],
             "options_hi": [
               "इयान नेपोमनियाची",
-              "जावोखिर सिंदारोव, उज्बेकिस्तान (Javokhir Sindarov)",
+              "जावोखिर सिंदारोव, उज्बेकिस्तान",
               "फैबियानो कारुआना",
               "अलीरेजा फिरोजा"
             ],
             "correctIndex": 1,
             "explanation_en": "D. Gukesh is defending his crown against Uzbek Grandmaster Javokhir Sindarov, the first World Championship challenger from Uzbekistan.",
-            "explanation_hi": "डी. गुकेश उज्बेकिस्तान के ग्रैंडमास्टर जावोखिर सिंदारोव के खिलाफ खेल रहे हैं, जो विश्व चैंपियनशिप में पहुंचने वाले उज्बेकिस्तान के पहले खिलाड़ी हैं।"
+            "explanation_hi": "डी. गुकेश उज्बेकिस्तान के ग्रैंडमास्टर जावोखिर सिंदारोव के खिलाफ खेल रहे हैं, जो विश्व चैंपियनशिप में पहुंचने वाले उज्बेकिस्तान के पहले खिलाड़ी हैं।",
+            "question": "Against which Grandmaster is India's reigning World Champion D. Gukesh defending his title in the 2026 FIDE World Chess Championship?",
+            "options": [
+              "Ian Nepomniachtchi",
+              "Javokhir Sindarov (Uzbekistan)",
+              "Fabiano Caruana",
+              "Alireza Firouzja"
+            ],
+            "explanation": "D. Gukesh is defending his crown against Uzbek Grandmaster Javokhir Sindarov, the first World Championship challenger from Uzbekistan."
           },
           {
             "question_en": "In which European city is the 2026 FIDE World Chess Championship match being hosted?",
@@ -606,13 +774,21 @@
             ],
             "options_hi": [
               "सिंगापुर",
-              "जिनेवा, स्विट्जरलैंड (Geneva, Switzerland)",
+              "जिनेवा, स्विट्जरलैंड",
               "अस्ताना, कजाकिस्तान",
               "रेकजाविक, आइसलैंड"
             ],
             "correctIndex": 1,
             "explanation_en": "The 2026 World Chess Championship is being held in Geneva, Switzerland.",
-            "explanation_hi": "2026 विश्व शतरंज चैंपियनशिप का आयोजन स्विट्जरलैंड के जिनेवा में हो रहा है।"
+            "explanation_hi": "2026 विश्व शतरंज चैंपियनशिप का आयोजन स्विट्जरलैंड के जिनेवा में हो रहा है।",
+            "question": "In which European city is the 2026 FIDE World Chess Championship match being hosted?",
+            "options": [
+              "Singapore",
+              "Geneva, Switzerland",
+              "Astana, Kazakhstan",
+              "Reykjavik, Iceland"
+            ],
+            "explanation": "The 2026 World Chess Championship is being held in Geneva, Switzerland."
           },
           {
             "question_en": "How many classical games are scheduled in the standard format of the 2026 FIDE World Chess Championship match before tiebreaks?",
@@ -626,12 +802,20 @@
             "options_hi": [
               "10 बाजियां",
               "12 बाजियां",
-              "14 बाजियां - पहले 7.5 अंक पाने वाला विजेता (14 Games)",
+              "14 बाजियां - पहले 7.5 अंक पाने वाला विजेता",
               "16 बाजियां"
             ],
             "correctIndex": 2,
             "explanation_en": "The match consists of 14 classical games, with the first player to reach 7.5 points declared World Champion.",
-            "explanation_hi": "इस मुकाबले में कुल 14 क्लासिकल बाजियां होती हैं और सबसे पहले 7.5 अंक हासिल करने वाला खिलाड़ी विश्व चैंपियन बनता है।"
+            "explanation_hi": "इस मुकाबले में कुल 14 क्लासिकल बाजियां होती हैं और सबसे पहले 7.5 अंक हासिल करने वाला खिलाड़ी विश्व चैंपियन बनता है।",
+            "question": "How many classical games are scheduled in the standard format of the 2026 FIDE World Chess Championship match before tiebreaks?",
+            "options": [
+              "10 Games",
+              "12 Games",
+              "14 Games (First to 7.5 points wins)",
+              "16 Games"
+            ],
+            "explanation": "The match consists of 14 classical games, with the first player to reach 7.5 points declared World Champion."
           },
           {
             "question_en": "Which Indian chess legend became India's first Grandmaster in 1988 and a five-time World Chess Champion?",
@@ -644,13 +828,21 @@
             ],
             "options_hi": [
               "पेंटाला हरिकृष्णा",
-              "विश्वनाथन आनंद (Viswanathan Anand)",
+              "विश्वनाथन आनंद",
               "आर. प्रज्ञानानंदा",
               "विदित गुजराती"
             ],
             "correctIndex": 1,
             "explanation_en": "Viswanathan Anand became India's first Grandmaster in 1988 and won five World Championship titles.",
-            "explanation_hi": "विश्वनाथन आनंद 1988 में देश के पहले ग्रैंडमास्टर बने और उन्होंने पांच बार विश्व खिताब जीता।"
+            "explanation_hi": "विश्वनाथन आनंद 1988 में देश के पहले ग्रैंडमास्टर बने और उन्होंने पांच बार विश्व खिताब जीता।",
+            "question": "Which Indian chess legend became India's first Grandmaster in 1988 and a five-time World Chess Champion?",
+            "options": [
+              "Pentala Harikrishna",
+              "Viswanathan Anand",
+              "R. Praggnanandhaa",
+              "Vidit Gujrathi"
+            ],
+            "explanation": "Viswanathan Anand became India's first Grandmaster in 1988 and won five World Championship titles."
           },
           {
             "question_en": "Where is the global headquarters of the International Chess Federation (FIDE) located?",
@@ -663,13 +855,21 @@
             ],
             "options_hi": [
               "मास्को, रूस",
-              "लॉज़ेन, स्विट्जरलैंड (Lausanne, Switzerland)",
+              "लॉज़ेन, स्विट्जरलैंड",
               "चेन्नई, भारत",
               "वियना, ऑस्ट्रिया"
             ],
             "correctIndex": 1,
             "explanation_en": "Founded in Paris in 1924, FIDE is headquartered in Lausanne, Switzerland.",
-            "explanation_hi": "1924 में स्थापित अंतरराष्ट्रीय शतरंज महासंघ (FIDE) का मुख्यालय लॉज़ेन (स्विट्जरलैंड) में है।"
+            "explanation_hi": "1924 में स्थापित अंतरराष्ट्रीय शतरंज महासंघ (FIDE) का मुख्यालय लॉज़ेन (स्विट्जरलैंड) में है।",
+            "question": "Where is the global headquarters of the International Chess Federation (FIDE) located?",
+            "options": [
+              "Moscow, Russia",
+              "Lausanne, Switzerland",
+              "Chennai, India",
+              "Vienna, Austria"
+            ],
+            "explanation": "Founded in Paris in 1924, FIDE is headquartered in Lausanne, Switzerland."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -725,11 +925,19 @@
               "15 जनवरी",
               "8 अक्टूबर",
               "4 दिसंबर",
-              "7 दिसंबर (7 December)"
+              "7 दिसंबर"
             ],
             "correctIndex": 3,
             "explanation_en": "Armed Forces Flag Day has been observed annually on December 7 since 1949.",
-            "explanation_hi": "1949 से प्रतिवर्ष 7 दिसंबर को सशस्त्र सेना झंडा दिवस मनाया जाता है।"
+            "explanation_hi": "1949 से प्रतिवर्ष 7 दिसंबर को सशस्त्र सेना झंडा दिवस मनाया जाता है।",
+            "question": "On which date is Armed Forces Flag Day observed annually across India?",
+            "options": [
+              "15 January",
+              "8 October",
+              "4 December",
+              "7 December"
+            ],
+            "explanation": "Armed Forces Flag Day has been observed annually on December 7 since 1949."
           },
           {
             "question_en": "Which apex body under the Ministry of Defence administers the Armed Forces Flag Day Fund (AFFDF)?",
@@ -742,13 +950,21 @@
             ],
             "options_hi": [
               "रक्षा अनुसंधान एवं विकास संगठन (DRDO)",
-              "केंद्रीय सैनिक बोर्ड (Kendriya Sainik Board - KSB)",
+              "केंद्रीय सैनिक बोर्ड (KSB)",
               "सीमा सड़क संगठन (BRO)",
               "राष्ट्रीय कैडेट कोर (NCC)"
             ],
             "correctIndex": 1,
             "explanation_en": "The Kendriya Sainik Board (KSB) under the Department of Ex-Servicemen Welfare manages the Armed Forces Flag Day Fund.",
-            "explanation_hi": "पूर्व सैनिक कल्याण विभाग के अधीन केंद्रीय सैनिक बोर्ड (KSB) इस कोष का प्रबंधन करता है।"
+            "explanation_hi": "पूर्व सैनिक कल्याण विभाग के अधीन केंद्रीय सैनिक बोर्ड (KSB) इस कोष का प्रबंधन करता है।",
+            "question": "Which apex body under the Ministry of Defence administers the Armed Forces Flag Day Fund (AFFDF)?",
+            "options": [
+              "Defence Research and Development Organisation (DRDO)",
+              "Kendriya Sainik Board (KSB)",
+              "Border Roads Organisation (BRO)",
+              "National Cadet Corps (NCC)"
+            ],
+            "explanation": "The Kendriya Sainik Board (KSB) under the Department of Ex-Servicemen Welfare manages the Armed Forces Flag Day Fund."
           },
           {
             "question_en": "What do the three colours (Red, Deep Blue, and Light Blue) on the Armed Forces Flag Day token flag symbolize?",
@@ -767,7 +983,15 @@
             ],
             "correctIndex": 1,
             "explanation_en": "Red represents the Indian Army, deep blue represents the Indian Navy, and light blue represents the Indian Air Force.",
-            "explanation_hi": "लाल रंग थलसेना, गहरा नीला रंग नौसेना और हल्का नीला रंग भारतीय वायुसेना का प्रतिनिधित्व करता है।"
+            "explanation_hi": "लाल रंग थलसेना, गहरा नीला रंग नौसेना और हल्का नीला रंग भारतीय वायुसेना का प्रतिनिधित्व करता है।",
+            "question": "What do the three colours (Red, Deep Blue, and Light Blue) on the Armed Forces Flag Day token flag symbolize?",
+            "options": [
+              "Courage, Peace, and Prosperity",
+              "The three services: Indian Army, Indian Navy, and Indian Air Force",
+              "Mountains, Oceans, and Rivers",
+              "Past, Present, and Future"
+            ],
+            "explanation": "Red represents the Indian Army, deep blue represents the Indian Navy, and light blue represents the Indian Air Force."
           },
           {
             "question_en": "Which other global observance related to civil air transport is also celebrated annually on December 7?",
@@ -780,13 +1004,21 @@
             ],
             "options_hi": [
               "विश्व अंतरिक्ष दिवस",
-              "अंतरराष्ट्रीय नागरिक उड्डयन दिवस (International Civil Aviation Day)",
+              "अंतरराष्ट्रीय नागरिक उड्डयन दिवस",
               "विश्व समुद्री दिवस",
               "विश्व मौसम विज्ञान दिवस"
             ],
             "correctIndex": 1,
             "explanation_en": "International Civil Aviation Day is observed on December 7 marking the 1944 Chicago Convention establishing ICAO.",
-            "explanation_hi": "1944 के शिकागो कन्वेंशन की स्मृति में प्रतिवर्ष 7 दिसंबर को अंतरराष्ट्रीय नागरिक उड्डयन दिवस भी मनाया जाता है।"
+            "explanation_hi": "1944 के शिकागो कन्वेंशन की स्मृति में प्रतिवर्ष 7 दिसंबर को अंतरराष्ट्रीय नागरिक उड्डयन दिवस भी मनाया जाता है।",
+            "question": "Which other global observance related to civil air transport is also celebrated annually on December 7?",
+            "options": [
+              "World Space Day",
+              "International Civil Aviation Day",
+              "World Maritime Day",
+              "World Meteorological Day"
+            ],
+            "explanation": "International Civil Aviation Day is observed on December 7 marking the 1944 Chicago Convention establishing ICAO."
           },
           {
             "question_en": "In which year was the first Armed Forces Flag Day observed in independent India?",
@@ -805,7 +1037,15 @@
             ],
             "correctIndex": 1,
             "explanation_en": "The first Armed Forces Flag Day was observed on 7 December 1949.",
-            "explanation_hi": "पहला सशस्त्र सेना झंडा दिवस 7 दिसंबर 1949 को मनाया गया था।"
+            "explanation_hi": "पहला सशस्त्र सेना झंडा दिवस 7 दिसंबर 1949 को मनाया गया था।",
+            "question": "In which year was the first Armed Forces Flag Day observed in independent India?",
+            "options": [
+              "1947",
+              "1949",
+              "1952",
+              "1962"
+            ],
+            "explanation": "The first Armed Forces Flag Day was observed on 7 December 1949."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -861,12 +1101,20 @@
             "options_hi": [
               "1–2 दिसंबर 2026",
               "4–5 दिसंबर 2026",
-              "7–8 दिसंबर 2026 (7–8 December 2026)",
+              "7–8 दिसंबर 2026",
               "14–15 दिसंबर 2026"
             ],
             "correctIndex": 2,
             "explanation_en": "Chhattisgarh held a two-day special Assembly session on December 7 and 8, 2026 to ratify the 132nd Amendment Bill.",
-            "explanation_hi": "छत्तीसगढ़ विधानसभा का विशेष सत्र 7 और 8 दिसंबर 2026 को आयोजित किया गया।"
+            "explanation_hi": "छत्तीसगढ़ विधानसभा का विशेष सत्र 7 और 8 दिसंबर 2026 को आयोजित किया गया।",
+            "question": "On which dates did the Chhattisgarh Legislative Assembly convene a special session to ratify the Constitution (132nd Amendment) Bill, 2026?",
+            "options": [
+              "1–2 December 2026",
+              "4–5 December 2026",
+              "7–8 December 2026",
+              "14–15 December 2026"
+            ],
+            "explanation": "Chhattisgarh held a two-day special Assembly session on December 7 and 8, 2026 to ratify the 132nd Amendment Bill."
           },
           {
             "question_en": "At least how many state legislatures out of India's 28 states must ratify the Constitution (132nd Amendment) Bill, 2026 before it is presented for Presidential assent?",
@@ -879,13 +1127,21 @@
             ],
             "options_hi": [
               "10 राज्य",
-              "14 राज्य - कम से कम आधे राज्य (14 States)",
+              "14 राज्य - कम से कम आधे राज्य",
               "19 राज्य (दो-तिहाई)",
               "सभी 28 राज्य"
             ],
             "correctIndex": 1,
             "explanation_en": "Under Article 368(2), constitutional amendments affecting federal representation require ratification by the legislatures of not less than one-half of the states (14 out of 28).",
-            "explanation_hi": "अनुच्छेद 368(2) के तहत कम से कम आधे राज्यों (28 में से 14 विधानसभाओं) का अनुसमर्थन अनिवार्य है।"
+            "explanation_hi": "अनुच्छेद 368(2) के तहत कम से कम आधे राज्यों (28 में से 14 विधानसभाओं) का अनुसमर्थन अनिवार्य है।",
+            "question": "At least how many state legislatures out of India's 28 states must ratify the Constitution (132nd Amendment) Bill, 2026 before it is presented for Presidential assent?",
+            "options": [
+              "10 States",
+              "14 States (Not less than one-half)",
+              "19 States (Two-thirds)",
+              "All 28 States"
+            ],
+            "explanation": "Under Article 368(2), constitutional amendments affecting federal representation require ratification by the legislatures of not less than one-half of the states (14 out of 28)."
           },
           {
             "question_en": "What type of majority is required within a State Legislative Assembly to pass a resolution ratifying a Constitutional Amendment Bill under Article 368(2)?",
@@ -904,7 +1160,15 @@
             ],
             "correctIndex": 0,
             "explanation_en": "State legislatures ratify constitutional amendment bills through a resolution passed by a simple majority.",
-            "explanation_hi": "राज्य विधानसभाओं में अनुसमर्थन प्रस्ताव साधारण बहुमत (Simple Majority) से पारित किया जाता है।"
+            "explanation_hi": "राज्य विधानसभाओं में अनुसमर्थन प्रस्ताव साधारण बहुमत (Simple Majority) से पारित किया जाता है।",
+            "question": "What type of majority is required within a State Legislative Assembly to pass a resolution ratifying a Constitutional Amendment Bill under Article 368(2)?",
+            "options": [
+              "Simple Majority (majority of members present and voting)",
+              "Special Majority (two-thirds of total membership)",
+              "Unanimous consent of all MLAs",
+              "Approval of the State Governor only"
+            ],
+            "explanation": "State legislatures ratify constitutional amendment bills through a resolution passed by a simple majority."
           },
           {
             "question_en": "Which earlier Constitutional Amendment Act of 2023 inserted Articles 330A and 332A providing 33% reservation for women in Lok Sabha and State Assemblies?",
@@ -923,7 +1187,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "The 106th Constitutional Amendment Act, 2023 (Nari Shakti Vandan Adhiniyam) enacted the 33% women's quota.",
-            "explanation_hi": "106वें संविधान संशोधन अधिनियम, 2023 (नारी शक्ति वंदन अधिनियम) द्वारा महिलाओं को 33% आरक्षण प्रदान किया गया था।"
+            "explanation_hi": "106वें संविधान संशोधन अधिनियम, 2023 (नारी शक्ति वंदन अधिनियम) द्वारा महिलाओं को 33% आरक्षण प्रदान किया गया था।",
+            "question": "Which earlier Constitutional Amendment Act of 2023 inserted Articles 330A and 332A providing 33% reservation for women in Lok Sabha and State Assemblies?",
+            "options": [
+              "104th Constitutional Amendment Act",
+              "105th Constitutional Amendment Act",
+              "106th Constitutional Amendment Act (Nari Shakti Vandan Adhiniyam)",
+              "107th Constitutional Amendment Act"
+            ],
+            "explanation": "The 106th Constitutional Amendment Act, 2023 (Nari Shakti Vandan Adhiniyam) enacted the 33% women's quota."
           },
           {
             "question_en": "Which Article of the Indian Constitution governs the composition and maximum/minimum seat limits of State Legislative Assemblies (Vidhan Sabhas)?",
@@ -936,13 +1208,21 @@
             ],
             "options_hi": [
               "अनुच्छेद 168",
-              "अनुच्छेद 170 (Article 170)",
+              "अनुच्छेद 170",
               "अनुच्छेद 172",
               "अनुच्छेद 176"
             ],
             "correctIndex": 1,
             "explanation_en": "Article 170 deals with the Composition of the Legislative Assemblies of States.",
-            "explanation_hi": "संविधान का अनुच्छेद 170 राज्यों की विधानसभाओं की संरचना से संबंधित है।"
+            "explanation_hi": "संविधान का अनुच्छेद 170 राज्यों की विधानसभाओं की संरचना से संबंधित है।",
+            "question": "Which Article of the Indian Constitution governs the composition and maximum/minimum seat limits of State Legislative Assemblies (Vidhan Sabhas)?",
+            "options": [
+              "Article 168",
+              "Article 170",
+              "Article 172",
+              "Article 176"
+            ],
+            "explanation": "Article 170 deals with the Composition of the Legislative Assemblies of States."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -1003,7 +1283,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "The MPC voted by a 5–1 majority to raise the policy repo rate by 50 basis points from 5.50% to 6.00%.",
-            "explanation_hi": "एमपीसी ने 5–1 के बहुमत से रेपो दर को 50 आधार अंक बढ़ाकर 6.00% कर दिया है।"
+            "explanation_hi": "एमपीसी ने 5–1 के बहुमत से रेपो दर को 50 आधार अंक बढ़ाकर 6.00% कर दिया है।",
+            "question": "To what level did the RBI's Monetary Policy Committee raise the Policy Repo Rate at its 64th meeting on December 4, 2026?",
+            "options": [
+              "5.50%",
+              "5.75%",
+              "6.00%",
+              "6.25%"
+            ],
+            "explanation": "The MPC voted by a 5–1 majority to raise the policy repo rate by 50 basis points from 5.50% to 6.00%."
           },
           {
             "question_en": "What are the adjusted Standing Deposit Facility (SDF) rate and Marginal Standing Facility (MSF) rate respectively following the December 2026 MPC decision?",
@@ -1016,13 +1304,21 @@
             ],
             "options_hi": [
               "5.50% और 6.00%",
-              "5.75% और 6.25% (SDF 5.75% और MSF 6.25%)",
+              "5.75% और 6.25%",
               "6.00% और 6.50%",
               "5.25% और 5.75%"
             ],
             "correctIndex": 1,
             "explanation_en": "With Repo at 6.00%, the SDF rate stands at 5.75% and the MSF rate and Bank Rate stand at 6.25%.",
-            "explanation_hi": "रेपो दर 6.00% होने के साथ ही SDF दर 5.75% तथा MSF दर और बैंक दर 6.25% हो गई है।"
+            "explanation_hi": "रेपो दर 6.00% होने के साथ ही SDF दर 5.75% तथा MSF दर और बैंक दर 6.25% हो गई है।",
+            "question": "What are the adjusted Standing Deposit Facility (SDF) rate and Marginal Standing Facility (MSF) rate respectively following the December 2026 MPC decision?",
+            "options": [
+              "5.50% and 6.00%",
+              "5.75% and 6.25%",
+              "6.00% and 6.50%",
+              "5.25% and 5.75%"
+            ],
+            "explanation": "With Repo at 6.00%, the SDF rate stands at 5.75% and the MSF rate and Bank Rate stand at 6.25%."
           },
           {
             "question_en": "To what figure did the RBI upgrade India's real GDP growth projection for Financial Year 2026–27 (FY27) in December 2026?",
@@ -1041,7 +1337,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "The RBI raised its FY27 real GDP growth projection from 7.1% to 7.5%, supported by 7.9% growth in Q2.",
-            "explanation_hi": "दूसरी तिमाही में 7.9% जीडीपी वृद्धि के आधार पर आरबीआई ने FY27 का वृद्धि अनुमान 7.1% से बढ़ाकर 7.5% कर दिया है।"
+            "explanation_hi": "दूसरी तिमाही में 7.9% जीडीपी वृद्धि के आधार पर आरबीआई ने FY27 का वृद्धि अनुमान 7.1% से बढ़ाकर 7.5% कर दिया है।",
+            "question": "To what figure did the RBI upgrade India's real GDP growth projection for Financial Year 2026–27 (FY27) in December 2026?",
+            "options": [
+              "7.0%",
+              "7.1%",
+              "7.5%",
+              "8.0%"
+            ],
+            "explanation": "The RBI raised its FY27 real GDP growth projection from 7.1% to 7.5%, supported by 7.9% growth in Q2."
           },
           {
             "question_en": "What policy stance was retained by the Monetary Policy Committee at its December 2026 meeting?",
@@ -1053,14 +1357,22 @@
               "Unconditional Easing"
             ],
             "options_hi": [
-              "समायोजनकारी रुख (Accommodative)",
-              "कैलिब्रेटेड टाइटनिंग (Calibrated Tightening)",
+              "समायोजनकारी रुख",
+              "कैलिब्रेटेड टाइटनिंग",
               "समायोजन की वापसी",
               "बिना शर्त ढील"
             ],
             "correctIndex": 1,
             "explanation_en": "The MPC retained the stance of 'calibrated tightening' by a 5–1 vote.",
-            "explanation_hi": "एमपीसी ने 5–1 के बहुमत से 'कैलिब्रेटेड टाइटनिंग' के रुख को जारी रखने का फैसला किया।"
+            "explanation_hi": "एमपीसी ने 5–1 के बहुमत से 'कैलिब्रेटेड टाइटनिंग' के रुख को जारी रखने का फैसला किया।",
+            "question": "What policy stance was retained by the Monetary Policy Committee at its December 2026 meeting?",
+            "options": [
+              "Accommodative Stance",
+              "Calibrated Tightening",
+              "Withdrawal of Accommodation",
+              "Unconditional Easing"
+            ],
+            "explanation": "The MPC retained the stance of 'calibrated tightening' by a 5–1 vote."
           },
           {
             "question_en": "What major capital market liberalization did the RBI announce in December 2026 for NRIs and Overseas Citizens of India (OCIs)?",
@@ -1073,13 +1385,21 @@
             ],
             "options_hi": [
               "भारतीय म्यूचुअल फंड खरीदने पर प्रतिबंध",
-              "सभी FPI-योग्य कॉर्पोरेट ऋण प्रतिभूतियों (Corporate Debt) में बिना किसी निवेश सीमा के निवेश की अनुमति",
+              "सभी FPI-योग्य कॉर्पोरेट ऋण प्रतिभूतियों में बिना किसी निवेश सीमा के निवेश की अनुमति",
               "एनआरआई जमा पर 50% अनिवार्य कर",
               "एनआरई बैंक खातों को बंद करना"
             ],
             "correctIndex": 1,
             "explanation_en": "NRIs and OCIs are now permitted to invest in all FPI-eligible corporate debt securities without any investment limits.",
-            "explanation_hi": "एनआरआई और ओसीआई निवेशकों को सभी FPI-योग्य कॉर्पोरेट बॉन्ड्स में बिना किसी निवेश सीमा के निवेश की छूट दी गई है।"
+            "explanation_hi": "एनआरआई और ओसीआई निवेशकों को सभी FPI-योग्य कॉर्पोरेट बॉन्ड्स में बिना किसी निवेश सीमा के निवेश की छूट दी गई है।",
+            "question": "What major capital market liberalization did the RBI announce in December 2026 for NRIs and Overseas Citizens of India (OCIs)?",
+            "options": [
+              "Ban on purchasing Indian mutual funds",
+              "Permission to invest in all FPI-eligible corporate debt securities without any investment limits",
+              "Mandatory 50% tax on NRI deposits",
+              "Closure of NRE bank accounts"
+            ],
+            "explanation": "NRIs and OCIs are now permitted to invest in all FPI-eligible corporate debt securities without any investment limits."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -1134,13 +1454,21 @@
             ],
             "options_hi": [
               "मिट्टी की देखभाल: मापें, निगरानी करें, प्रबंधन करें",
-              "टैकल सॉइल कॉम्पैक्शन, बूस्ट फूड प्रोडक्शन (Tackle Soil Compaction, Boost Food Production)",
+              "टैकल सॉइल कॉम्पैक्शन, बूस्ट फूड प्रोडक्शन",
               "मिट्टी: जहां से भोजन शुरू होता है",
               "मिट्टी को जीवित रखें, मृदा जैव विविधता की रक्षा करें"
             ],
             "correctIndex": 1,
             "explanation_en": "The official FAO theme for World Soil Day 2026 was 'Tackle Soil Compaction, Boost Food Production'.",
-            "explanation_hi": "विश्व मृदा दिवस 2026 की थीम 'Tackle Soil Compaction, Boost Food Production' रखी गई थी।"
+            "explanation_hi": "विश्व मृदा दिवस 2026 की थीम 'Tackle Soil Compaction, Boost Food Production' रखी गई थी।",
+            "question": "What was the official global theme of World Soil Day observed on December 5, 2026?",
+            "options": [
+              "Caring for Soils: Measure, Monitor, Manage",
+              "Tackle Soil Compaction, Boost Food Production",
+              "Soils: Where Food Begins",
+              "Keep Soil Alive, Protect Soil Biodiversity"
+            ],
+            "explanation": "The official FAO theme for World Soil Day 2026 was 'Tackle Soil Compaction, Boost Food Production'."
           },
           {
             "question_en": "From which town in Rajasthan was India's nationwide Soil Health Card (SHC) Scheme launched on February 19, 2015?",
@@ -1153,13 +1481,21 @@
             ],
             "options_hi": [
               "जोधपुर",
-              "सूरतगढ़, श्रीगंगानगर (Suratgarh)",
+              "सूरतगढ़, श्रीगंगानगर",
               "उदयपुर",
               "कोटा"
             ],
             "correctIndex": 1,
             "explanation_en": "Prime Minister Narendra Modi launched the Soil Health Card scheme at Suratgarh, Rajasthan on 19 February 2015.",
-            "explanation_hi": "प्रधानमंत्री नरेंद्र मोदी ने 19 फरवरी 2015 को राजस्थान के सूरतगढ़ से मृदा स्वास्थ्य कार्ड योजना लॉन्च की थी।"
+            "explanation_hi": "प्रधानमंत्री नरेंद्र मोदी ने 19 फरवरी 2015 को राजस्थान के सूरतगढ़ से मृदा स्वास्थ्य कार्ड योजना लॉन्च की थी।",
+            "question": "From which town in Rajasthan was India's nationwide Soil Health Card (SHC) Scheme launched on February 19, 2015?",
+            "options": [
+              "Jodhpur",
+              "Suratgarh (Sri Ganganagar)",
+              "Udaipur",
+              "Kota"
+            ],
+            "explanation": "Prime Minister Narendra Modi launched the Soil Health Card scheme at Suratgarh, Rajasthan on 19 February 2015."
           },
           {
             "question_en": "How many soil fertility and chemical parameters are tested to generate a Soil Health Card for Indian farmers?",
@@ -1173,12 +1509,20 @@
             "options_hi": [
               "6 मानक",
               "9 मानक",
-              "12 मानक (12 Parameters)",
+              "12 मानक",
               "16 मानक"
             ],
             "correctIndex": 2,
             "explanation_en": "A Soil Health Card assesses 12 parameters: N, P, K (Macro), S (Secondary), Zn, Fe, Cu, Mn, Bo (Micro), plus pH, EC, and Organic Carbon.",
-            "explanation_hi": "मृदा स्वास्थ्य कार्ड में कुल 12 मानकों (NPK, सल्फर, 5 सूक्ष्म पोषक तत्व तथा pH, EC और जैविक कार्बन) की जांच होती है।"
+            "explanation_hi": "मृदा स्वास्थ्य कार्ड में कुल 12 मानकों (NPK, सल्फर, 5 सूक्ष्म पोषक तत्व तथा pH, EC और जैविक कार्बन) की जांच होती है।",
+            "question": "How many soil fertility and chemical parameters are tested to generate a Soil Health Card for Indian farmers?",
+            "options": [
+              "6 Parameters",
+              "9 Parameters",
+              "12 Parameters",
+              "16 Parameters"
+            ],
+            "explanation": "A Soil Health Card assesses 12 parameters: N, P, K (Macro), S (Secondary), Zn, Fe, Cu, Mn, Bo (Micro), plus pH, EC, and Organic Carbon."
           },
           {
             "question_en": "What is the ideal agronomic Nitrogen-Phosphorus-Potassium (NPK) fertilizer application ratio generally recommended for balanced Indian soils?",
@@ -1197,7 +1541,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "The standard ideal NPK fertilizer ratio for Indian soils is 4 : 2 : 1.",
-            "explanation_hi": "भारतीय मिट्टी में उर्वरकों के संतुलित उपयोग का आदर्श NPK अनुपात 4 : 2 : 1 माना जाता है।"
+            "explanation_hi": "भारतीय मिट्टी में उर्वरकों के संतुलित उपयोग का आदर्श NPK अनुपात 4 : 2 : 1 माना जाता है।",
+            "question": "What is the ideal agronomic Nitrogen-Phosphorus-Potassium (NPK) fertilizer application ratio generally recommended for balanced Indian soils?",
+            "options": [
+              "1 : 1 : 1",
+              "2 : 1 : 1",
+              "4 : 2 : 1",
+              "6 : 3 : 1"
+            ],
+            "explanation": "The standard ideal NPK fertilizer ratio for Indian soils is 4 : 2 : 1."
           },
           {
             "question_en": "Which soil type covers the largest geographical area in Chhattisgarh (over 50%), known locally as 'Matasi'?",
@@ -1210,13 +1562,21 @@
             ],
             "options_hi": [
               "काली मिट्टी (कन्हार)",
-              "लाल-पीली मिट्टी (मटासी - Red-Yellow Soil)",
+              "लाल-पीली मिट्टी (मटासी)",
               "लैटेराइट मिट्टी (भाठा)",
               "जलोढ़ मिट्टी (कछारी)"
             ],
             "correctIndex": 1,
             "explanation_en": "Red-Yellow soil (Matasi) covers over 50–55% of Chhattisgarh and is well-suited for paddy cultivation.",
-            "explanation_hi": "लाल-पीली मिट्टी (मटासी) छत्तीसगढ़ के लगभग 50–55% हिस्से में पाई जाती है जो धान की खेती के लिए उपयुक्त है।"
+            "explanation_hi": "लाल-पीली मिट्टी (मटासी) छत्तीसगढ़ के लगभग 50–55% हिस्से में पाई जाती है जो धान की खेती के लिए उपयुक्त है।",
+            "question": "Which soil type covers the largest geographical area in Chhattisgarh (over 50%), known locally as 'Matasi'?",
+            "options": [
+              "Black Soil (Kanhar)",
+              "Red-Yellow Soil (Matasi)",
+              "Laterite Soil (Bhata)",
+              "Alluvial Soil (Kachhari)"
+            ],
+            "explanation": "Red-Yellow soil (Matasi) covers over 50–55% of Chhattisgarh and is well-suited for paddy cultivation."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -1273,12 +1633,20 @@
             "options_hi": [
               "47 चीते",
               "54 चीते",
-              "66 चीते (66 Cheetahs)",
+              "66 चीते",
               "75 चीते"
             ],
             "correctIndex": 2,
             "explanation_en": "India's total cheetah count reached 66, including 47 India-born cheetahs, on 4 December 2026.",
-            "explanation_hi": "चार नए शावकों के जन्म के साथ भारत में चीतों की कुल संख्या 66 (जिनमें 47 भारत में जन्मे हैं) हो गई है।"
+            "explanation_hi": "चार नए शावकों के जन्म के साथ भारत में चीतों की कुल संख्या 66 (जिनमें 47 भारत में जन्मे हैं) हो गई है।",
+            "question": "To what figure did India's total cheetah population rise on December 4, 2026 following the birth of four cubs to Botswana-origin cheetah 'KOMG 2' at Kuno National Park?",
+            "options": [
+              "47 Cheetahs",
+              "54 Cheetahs",
+              "66 Cheetahs",
+              "75 Cheetahs"
+            ],
+            "explanation": "India's total cheetah count reached 66, including 47 India-born cheetahs, on 4 December 2026."
           },
           {
             "question_en": "From which African nation was female cheetah 'KOMG 2' translocated to Kuno National Park?",
@@ -1292,12 +1660,20 @@
             "options_hi": [
               "नामीबिया",
               "दक्षिण अफ्रीका",
-              "बोत्सवाना (Botswana)",
+              "बोत्सवाना",
               "केन्या"
             ],
             "correctIndex": 2,
             "explanation_en": "Female cheetah KOMG 2 was translocated from Botswana.",
-            "explanation_hi": "मादा चीता KOMG 2 को बोत्सवाना से कूनो राष्ट्रीय उद्यान लाया गया था।"
+            "explanation_hi": "मादा चीता KOMG 2 को बोत्सवाना से कूनो राष्ट्रीय उद्यान लाया गया था।",
+            "question": "From which African nation was female cheetah 'KOMG 2' translocated to Kuno National Park?",
+            "options": [
+              "Namibia",
+              "South Africa",
+              "Botswana",
+              "Kenya"
+            ],
+            "explanation": "Female cheetah KOMG 2 was translocated from Botswana."
           },
           {
             "question_en": "On which date is 'International Cheetah Day' observed globally every year?",
@@ -1311,12 +1687,20 @@
             "options_hi": [
               "29 जुलाई",
               "17 सितंबर",
-              "4 दिसंबर (4 December)",
+              "4 दिसंबर",
               "3 मार्च"
             ],
             "correctIndex": 2,
             "explanation_en": "International Cheetah Day is observed annually on December 4 (while International Tiger Day is July 29).",
-            "explanation_hi": "प्रतिवर्ष 4 दिसंबर को अंतरराष्ट्रीय चीता दिवस मनाया जाता है (जबकि 29 जुलाई को अंतरराष्ट्रीय बाघ दिवस होता है)।"
+            "explanation_hi": "प्रतिवर्ष 4 दिसंबर को अंतरराष्ट्रीय चीता दिवस मनाया जाता है (जबकि 29 जुलाई को अंतरराष्ट्रीय बाघ दिवस होता है)।",
+            "question": "On which date is 'International Cheetah Day' observed globally every year?",
+            "options": [
+              "29 July",
+              "17 September",
+              "4 December",
+              "3 March"
+            ],
+            "explanation": "International Cheetah Day is observed annually on December 4 (while International Tiger Day is July 29)."
           },
           {
             "question_en": "In which region of present-day Chhattisgarh were the last three wild Asiatic cheetahs recorded in India hunted in 1947 before the species was declared extinct in 1952?",
@@ -1329,13 +1713,21 @@
             ],
             "options_hi": [
               "बस्तर",
-              "कोरिया (Koriya)",
+              "कोरिया",
               "धमतरी",
               "रायगढ़"
             ],
             "correctIndex": 1,
             "explanation_en": "The last three recorded Asiatic cheetahs in India were shot in 1947 in the Koriya princely state (now Koriya district, Chhattisgarh).",
-            "explanation_hi": "1947 में भारत के अंतिम तीन एशियाई चीतों का शिकार तत्कालीन कोरिया रियासत (वर्तमान कोरिया जिला, छत्तीसगढ़) में हुआ था।"
+            "explanation_hi": "1947 में भारत के अंतिम तीन एशियाई चीतों का शिकार तत्कालीन कोरिया रियासत (वर्तमान कोरिया जिला, छत्तीसगढ़) में हुआ था।",
+            "question": "In which region of present-day Chhattisgarh were the last three wild Asiatic cheetahs recorded in India hunted in 1947 before the species was declared extinct in 1952?",
+            "options": [
+              "Bastar",
+              "Koriya (Sal forests of Koriya)",
+              "Dhamtari",
+              "Raigarh"
+            ],
+            "explanation": "The last three recorded Asiatic cheetahs in India were shot in 1947 in the Koriya princely state (now Koriya district, Chhattisgarh)."
           },
           {
             "question_en": "Which wildlife sanctuary in Madhya Pradesh has been developed as the second alternative habitat for cheetahs under Project Cheetah?",
@@ -1348,13 +1740,21 @@
             ],
             "options_hi": [
               "नौरादेही वन्यजीव अभयारण्य",
-              "गांधी सागर वन्यजीव अभयारण्य (Gandhi Sagar)",
+              "गांधी सागर वन्यजीव अभयारण्य",
               "रातापानी वन्यजीव अभयारण्य",
               "बोरी वन्यजीव अभयारण्य"
             ],
             "correctIndex": 1,
             "explanation_en": "Gandhi Sagar Wildlife Sanctuary in Mandsaur/Neemuch districts of MP is the second cheetah home.",
-            "explanation_hi": "मध्य प्रदेश के मंदसौर/नीमच जिलों में स्थित गांधी सागर अभयारण्य को चीतों का दूसरा घर बनाया गया है।"
+            "explanation_hi": "मध्य प्रदेश के मंदसौर/नीमच जिलों में स्थित गांधी सागर अभयारण्य को चीतों का दूसरा घर बनाया गया है।",
+            "question": "Which wildlife sanctuary in Madhya Pradesh has been developed as the second alternative habitat for cheetahs under Project Cheetah?",
+            "options": [
+              "Nauradehi Wildlife Sanctuary",
+              "Gandhi Sagar Wildlife Sanctuary",
+              "Ratapani Wildlife Sanctuary",
+              "Bori Wildlife Sanctuary"
+            ],
+            "explanation": "Gandhi Sagar Wildlife Sanctuary in Mandsaur/Neemuch districts of MP is the second cheetah home."
           }
         ],
         "history_en": "Project Cheetah launched on 17 September 2022; Gandhi Sagar Wildlife Sanctuary is developed as the second cheetah home.",
@@ -1409,13 +1809,21 @@
             ],
             "options_hi": [
               "ऑपरेशन विजय",
-              "ऑपरेशन ट्राइडेंट (Operation Trident)",
+              "ऑपरेशन ट्राइडेंट",
               "ऑपरेशन मेघदूत",
               "ऑपरेशन कैक्टस"
             ],
             "correctIndex": 1,
             "explanation_en": "Indian Navy Day on December 4 celebrates the success of Operation Trident on Karachi Harbour in 1971.",
-            "explanation_hi": "4 दिसंबर 1971 को कराची बंदरगाह पर किए गए 'ऑपरेशन ट्राइडेंट' की सफलता के उपलक्ष्य में नौसेना दिवस मनाया जाता है।"
+            "explanation_hi": "4 दिसंबर 1971 को कराची बंदरगाह पर किए गए 'ऑपरेशन ट्राइडेंट' की सफलता के उपलक्ष्य में नौसेना दिवस मनाया जाता है।",
+            "question": "Which decisive naval operation conducted during the 1971 Indo-Pakistan War is commemorated annually on December 4 as Indian Navy Day?",
+            "options": [
+              "Operation Vijay",
+              "Operation Trident",
+              "Operation Meghdoot",
+              "Operation Cactus"
+            ],
+            "explanation": "Indian Navy Day on December 4 celebrates the success of Operation Trident on Karachi Harbour in 1971."
           },
           {
             "question_en": "From which ancient Indian scripture is the official motto of the Indian Navy, 'Sham No Varunah', derived?",
@@ -1428,13 +1836,21 @@
             ],
             "options_hi": [
               "मुंडकोपनिषद",
-              "तैत्तिरीय उपनिषद (Taittiriya Upanishad)",
+              "तैत्तिरीय उपनिषद",
               "कठोपनिषद",
               "भगवद्गीता"
             ],
             "correctIndex": 1,
             "explanation_en": "'Sham No Varunah' (May Varuna, the Lord of the Waters, be auspicious unto us) is derived from the Taittiriya Upanishad.",
-            "explanation_hi": "'शं नो वरुणः' (वरुण देव हमारे लिए मंगलकारी हों) तैत्तिरीय उपनिषद से लिया गया है।"
+            "explanation_hi": "'शं नो वरुणः' (वरुण देव हमारे लिए मंगलकारी हों) तैत्तिरीय उपनिषद से लिया गया है।",
+            "question": "From which ancient Indian scripture is the official motto of the Indian Navy, 'Sham No Varunah', derived?",
+            "options": [
+              "Mundaka Upanishad",
+              "Taittiriya Upanishad",
+              "Katha Upanishad",
+              "Bhagavad Gita"
+            ],
+            "explanation": "'Sham No Varunah' (May Varuna, the Lord of the Waters, be auspicious unto us) is derived from the Taittiriya Upanishad."
           },
           {
             "question_en": "Where did the Western Naval Command host the grand operational demonstration and Beating Retreat ceremony for Navy Day 2026?",
@@ -1447,13 +1863,21 @@
             ],
             "options_hi": [
               "मरीना बीच, चेन्नई",
-              "गेटवे ऑफ इंडिया, मुंबई (Gateway of India, Mumbai)",
+              "गेटवे ऑफ इंडिया, मुंबई",
               "आरके बीच, विशाखापट्टनम",
               "फोर्ट कोच्चि, केरल"
             ],
             "correctIndex": 1,
             "explanation_en": "Navy Day 2026 was celebrated at the historic Gateway of India in Mumbai.",
-            "explanation_hi": "नौसेना दिवस 2026 का मुख्य समारोह मुंबई के ऐतिहासिक गेटवे ऑफ इंडिया पर आयोजित किया गया।"
+            "explanation_hi": "नौसेना दिवस 2026 का मुख्य समारोह मुंबई के ऐतिहासिक गेटवे ऑफ इंडिया पर आयोजित किया गया।",
+            "question": "Where did the Western Naval Command host the grand operational demonstration and Beating Retreat ceremony for Navy Day 2026?",
+            "options": [
+              "Marina Beach, Chennai",
+              "Gateway of India, Mumbai",
+              "RK Beach, Visakhapatnam",
+              "Fort Kochi, Kerala"
+            ],
+            "explanation": "Navy Day 2026 was celebrated at the historic Gateway of India in Mumbai."
           },
           {
             "question_en": "How many Rafale-Marine (Rafale-M) carrier-borne fighter jets is India acquiring from France for the Indian Navy's aircraft carriers?",
@@ -1466,13 +1890,21 @@
             ],
             "options_hi": [
               "18 विमान",
-              "26 विमान (26 Aircraft)",
+              "26 विमान",
               "36 विमान",
               "42 विमान"
             ],
             "correctIndex": 1,
             "explanation_en": "India signed an Inter-Governmental Agreement with France to acquire 26 Rafale-Marine jets.",
-            "explanation_hi": "भारत और फ्रांस के बीच 26 राफेल-मरीन विमानों की खरीद हेतु अंतर-सरकारी समझौता हुआ है।"
+            "explanation_hi": "भारत और फ्रांस के बीच 26 राफेल-मरीन विमानों की खरीद हेतु अंतर-सरकारी समझौता हुआ है।",
+            "question": "How many Rafale-Marine (Rafale-M) carrier-borne fighter jets is India acquiring from France for the Indian Navy's aircraft carriers?",
+            "options": [
+              "18 Aircraft",
+              "26 Aircraft",
+              "36 Aircraft",
+              "42 Aircraft"
+            ],
+            "explanation": "India signed an Inter-Governmental Agreement with France to acquire 26 Rafale-Marine jets."
           },
           {
             "question_en": "Who is revered as the 'Father of the Indian Navy' for establishing a formidable coastal naval fleet in the 17th century?",
@@ -1485,13 +1917,21 @@
             ],
             "options_hi": [
               "कान्होजी आंग्रे",
-              "छत्रपति शिवाजी महाराज (Chhatrapati Shivaji Maharaj)",
+              "छत्रपति शिवाजी महाराज",
               "राजराज चोल प्रथम",
               "मार्तंड वर्मा"
             ],
             "correctIndex": 1,
             "explanation_en": "Chhatrapati Shivaji Maharaj is celebrated as the Father of the Indian Navy for building naval forts and fleets along the Konkan coast.",
-            "explanation_hi": "कोंकण तट पर समुद्री किले और नौसेना बेड़ा बनाने के कारण छत्रपति शिवाजी महाराज को भारतीय नौसेना का जनक कहा जाता है।"
+            "explanation_hi": "कोंकण तट पर समुद्री किले और नौसेना बेड़ा बनाने के कारण छत्रपति शिवाजी महाराज को भारतीय नौसेना का जनक कहा जाता है।",
+            "question": "Who is revered as the 'Father of the Indian Navy' for establishing a formidable coastal naval fleet in the 17th century?",
+            "options": [
+              "Kanhoji Angre",
+              "Chhatrapati Shivaji Maharaj",
+              "Raja Raja Chola I",
+              "Marthanda Varma"
+            ],
+            "explanation": "Chhatrapati Shivaji Maharaj is celebrated as the Father of the Indian Navy for building naval forts and fleets along the Konkan coast."
           }
         ],
         "history_en": "Navy Motto: 'Sham No Varunah' (May the Lord of the Waters be auspicious unto us), derived from the Taittiriya Upanishad.",
@@ -1546,12 +1986,20 @@
             "options_hi": [
               "35 करोड़ कार्ड",
               "42 करोड़ कार्ड",
-              "50 करोड़ कार्ड (50 Crore Cards)",
+              "50 करोड़ कार्ड",
               "65 करोड़ कार्ड"
             ],
             "correctIndex": 2,
             "explanation_en": "AB PM-JAY crossed the historic milestone of 50 crore Ayushman Cards on 6 December 2026.",
-            "explanation_hi": "AB PM-JAY ने 6 दिसंबर 2026 को 50 करोड़ आयुष्मान कार्ड बनाने का कीर्तिमान स्थापित किया।"
+            "explanation_hi": "AB PM-JAY ने 6 दिसंबर 2026 को 50 करोड़ आयुष्मान कार्ड बनाने का कीर्तिमान स्थापित किया।",
+            "question": "What historic milestone in Ayushman Card generation was achieved by AB PM-JAY as announced on December 6, 2026?",
+            "options": [
+              "35 Crore Cards",
+              "42 Crore Cards",
+              "50 Crore Cards",
+              "65 Crore Cards"
+            ],
+            "explanation": "AB PM-JAY crossed the historic milestone of 50 crore Ayushman Cards on 6 December 2026."
           },
           {
             "question_en": "Approximately what percentage of total Ayushman Cards created under AB PM-JAY are held by women?",
@@ -1570,7 +2018,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "Women account for nearly 49.4% of all Ayushman Cards generated nationwide.",
-            "explanation_hi": "कुल आयुष्मान कार्डों में लगभग 49.4% हिस्सेदारी महिलाओं की है।"
+            "explanation_hi": "कुल आयुष्मान कार्डों में लगभग 49.4% हिस्सेदारी महिलाओं की है।",
+            "question": "Approximately what percentage of total Ayushman Cards created under AB PM-JAY are held by women?",
+            "options": [
+              "33.5%",
+              "41.2%",
+              "49.4%",
+              "58.0%"
+            ],
+            "explanation": "Women account for nearly 49.4% of all Ayushman Cards generated nationwide."
           },
           {
             "question_en": "Which five states lead the nation in Ayushman Card generation according to the December 2026 release?",
@@ -1589,7 +2045,15 @@
             ],
             "correctIndex": 0,
             "explanation_en": "Uttar Pradesh, West Bengal, Madhya Pradesh, Maharashtra, and Bihar lead in Ayushman Card creation.",
-            "explanation_hi": "उत्तर प्रदेश, पश्चिम बंगाल, मध्य प्रदेश, महाराष्ट्र और बिहार आयुष्मान कार्ड बनाने में अग्रणी राज्य हैं।"
+            "explanation_hi": "उत्तर प्रदेश, पश्चिम बंगाल, मध्य प्रदेश, महाराष्ट्र और बिहार आयुष्मान कार्ड बनाने में अग्रणी राज्य हैं।",
+            "question": "Which five states lead the nation in Ayushman Card generation according to the December 2026 release?",
+            "options": [
+              "Uttar Pradesh, West Bengal, Madhya Pradesh, Maharashtra, and Bihar",
+              "Gujarat, Rajasthan, Tamil Nadu, Kerala, and Karnataka",
+              "Punjab, Haryana, Odisha, Assam, and Jharkhand",
+              "Chhattisgarh, Telangana, Andhra Pradesh, Delhi, and Uttarakhand"
+            ],
+            "explanation": "Uttar Pradesh, West Bengal, Madhya Pradesh, Maharashtra, and Bihar lead in Ayushman Card creation."
           },
           {
             "question_en": "Which apex autonomous body is responsible for implementing Ayushman Bharat PM-JAY at the national level?",
@@ -1608,7 +2072,15 @@
             ],
             "correctIndex": 1,
             "explanation_en": "The National Health Authority (NHA) is the apex body responsible for implementing AB PM-JAY and the Ayushman Bharat Digital Mission.",
-            "explanation_hi": "राष्ट्रीय स्वास्थ्य प्राधिकरण (NHA) देश में AB PM-JAY के कार्यान्वयन का शीर्ष निकाय है।"
+            "explanation_hi": "राष्ट्रीय स्वास्थ्य प्राधिकरण (NHA) देश में AB PM-JAY के कार्यान्वयन का शीर्ष निकाय है।",
+            "question": "Which apex autonomous body is responsible for implementing Ayushman Bharat PM-JAY at the national level?",
+            "options": [
+              "Indian Council of Medical Research (ICMR)",
+              "National Health Authority (NHA)",
+              "Medical Council of India",
+              "Food Safety and Standards Authority of India"
+            ],
+            "explanation": "The National Health Authority (NHA) is the apex body responsible for implementing AB PM-JAY and the Ayushman Bharat Digital Mission."
           },
           {
             "question_en": "What is the minimum age criterion for senior citizens to avail free universal health coverage under the expanded AB PM-JAY Vay Vandana scheme irrespective of income?",
@@ -1622,12 +2094,20 @@
             "options_hi": [
               "60 वर्ष",
               "65 वर्ष",
-              "70 वर्ष और उससे अधिक (70 Years and above)",
+              "70 वर्ष और उससे अधिक",
               "75 वर्ष और उससे अधिक"
             ],
             "correctIndex": 2,
             "explanation_en": "All senior citizens aged 70 years and above are covered under AB PM-JAY regardless of socio-economic status.",
-            "explanation_hi": "70 वर्ष या उससे अधिक आयु के सभी वरिष्ठ नागरिकों को आय सीमा के बिना इस योजना में शामिल किया गया है।"
+            "explanation_hi": "70 वर्ष या उससे अधिक आयु के सभी वरिष्ठ नागरिकों को आय सीमा के बिना इस योजना में शामिल किया गया है।",
+            "question": "What is the minimum age criterion for senior citizens to avail free universal health coverage under the expanded AB PM-JAY Vay Vandana scheme irrespective of income?",
+            "options": [
+              "60 Years",
+              "65 Years",
+              "70 Years and above",
+              "75 Years and above"
+            ],
+            "explanation": "All senior citizens aged 70 years and above are covered under AB PM-JAY regardless of socio-economic status."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -1683,13 +2163,21 @@
             ],
             "options_hi": [
               "पीएसएलवी-C58",
-              "जीएसएलवी-F18 (GSLV-F18)",
+              "जीएसएलवी-F18",
               "एलवीएम3-M5",
               "एसएसएलवी-D3"
             ],
             "correctIndex": 1,
             "explanation_en": "NVS-03 was launched aboard GSLV-F18 from Satish Dhawan Space Centre, Sriharikota on 30 October 2026.",
-            "explanation_hi": "NVS-03 का प्रक्षेपण श्रीहरिकोटा से GSLV-F18 रॉकेट द्वारा किया गया था।"
+            "explanation_hi": "NVS-03 का प्रक्षेपण श्रीहरिकोटा से GSLV-F18 रॉकेट द्वारा किया गया था।",
+            "question": "Which launch vehicle was used by ISRO to place the NVS-03 navigation satellite into orbit?",
+            "options": [
+              "PSLV-C58",
+              "GSLV-F18",
+              "LVM3-M5",
+              "SSLV-D3"
+            ],
+            "explanation": "NVS-03 was launched aboard GSLV-F18 from Satish Dhawan Space Centre, Sriharikota on 30 October 2026."
           },
           {
             "question_en": "At which orbital longitude slot has ISRO's NVS-03 navigation satellite been operationalized?",
@@ -1703,12 +2191,20 @@
             "options_hi": [
               "55.0° पूर्व",
               "83.0° पूर्व",
-              "111.75° पूर्व (111.75° East)",
+              "111.75° पूर्व",
               "129.5° पूर्व"
             ],
             "correctIndex": 2,
             "explanation_en": "NVS-03 is stationed and operational at the 111.75° East orbital slot.",
-            "explanation_hi": "NVS-03 उपग्रह 111.75° पूर्व कक्षीय स्थान पर स्थापित होकर कार्य कर रहा है।"
+            "explanation_hi": "NVS-03 उपग्रह 111.75° पूर्व कक्षीय स्थान पर स्थापित होकर कार्य कर रहा है।",
+            "question": "At which orbital longitude slot has ISRO's NVS-03 navigation satellite been operationalized?",
+            "options": [
+              "55.0° East",
+              "83.0° East",
+              "111.75° East",
+              "129.5° East"
+            ],
+            "explanation": "NVS-03 is stationed and operational at the 111.75° East orbital slot."
           },
           {
             "question_en": "Which new frequency band introduced in second-generation NVS satellites enables seamless compatibility with civilian smartphones and wearables?",
@@ -1720,14 +2216,22 @@
               "UHF Band"
             ],
             "options_hi": [
-              "एल1 बैंड (L1 Band)",
+              "एल1 बैंड",
               "एक्स-बैंड",
               "केए-बैंड",
               "यूएचएफ बैंड"
             ],
             "correctIndex": 0,
             "explanation_en": "Second-generation NVS satellites carry L1 band signals in addition to L5 and S bands for wider civilian adoption.",
-            "explanation_hi": "दूसरी पीढ़ी के NVS उपग्रहों में L5 और S बैंड के साथ L1 बैंड जोड़ा गया है ताकि नागरिक उपकरणों में उपयोग बढ़ सके।"
+            "explanation_hi": "दूसरी पीढ़ी के NVS उपग्रहों में L5 और S बैंड के साथ L1 बैंड जोड़ा गया है ताकि नागरिक उपकरणों में उपयोग बढ़ सके।",
+            "question": "Which new frequency band introduced in second-generation NVS satellites enables seamless compatibility with civilian smartphones and wearables?",
+            "options": [
+              "L1 Band",
+              "X-Band",
+              "Ka-Band",
+              "UHF Band"
+            ],
+            "explanation": "Second-generation NVS satellites carry L1 band signals in addition to L5 and S bands for wider civilian adoption."
           },
           {
             "question_en": "Which chemical element is used in the indigenous space-qualified atomic clocks onboard NVS satellites?",
@@ -1740,13 +2244,21 @@
             ],
             "options_hi": [
               "सीजियम",
-              "रूबिडियम (Rubidium)",
+              "रूबिडियम",
               "यूरेनियम",
               "थोरियम"
             ],
             "correctIndex": 1,
             "explanation_en": "ISRO's Space Applications Centre (SAC) Ahmedabad developed the indigenous Rubidium atomic clock for NVS satellites.",
-            "explanation_hi": "अहमदाबाद स्थित अंतरिक्ष अनुप्रयोग केंद्र (SAC) द्वारा निर्मित स्वदेशी रूबिडियम परमाणु घड़ी का उपयोग किया गया है।"
+            "explanation_hi": "अहमदाबाद स्थित अंतरिक्ष अनुप्रयोग केंद्र (SAC) द्वारा निर्मित स्वदेशी रूबिडियम परमाणु घड़ी का उपयोग किया गया है।",
+            "question": "Which chemical element is used in the indigenous space-qualified atomic clocks onboard NVS satellites?",
+            "options": [
+              "Cesium",
+              "Rubidium",
+              "Uranium",
+              "Thorium"
+            ],
+            "explanation": "ISRO's Space Applications Centre (SAC) Ahmedabad developed the indigenous Rubidium atomic clock for NVS satellites."
           },
           {
             "question_en": "Up to what distance beyond India's territorial borders does the NavIC regional navigation constellation provide primary coverage?",
@@ -1760,12 +2272,20 @@
             "options_hi": [
               "500 किमी",
               "1,000 किमी",
-              "1,500 किमी (1,500 km)",
+              "1,500 किमी",
               "3,500 किमी"
             ],
             "correctIndex": 2,
             "explanation_en": "NavIC covers the Indian landmass and a region extending up to 1,500 km around it.",
-            "explanation_hi": "नाविक संपूर्ण भारत तथा भारतीय सीमा से 1,500 किलोमीटर आगे तक सटीक कवरेज देता है।"
+            "explanation_hi": "नाविक संपूर्ण भारत तथा भारतीय सीमा से 1,500 किलोमीटर आगे तक सटीक कवरेज देता है।",
+            "question": "Up to what distance beyond India's territorial borders does the NavIC regional navigation constellation provide primary coverage?",
+            "options": [
+              "500 km",
+              "1,000 km",
+              "1,500 km",
+              "3,500 km"
+            ],
+            "explanation": "NavIC covers the Indian landmass and a region extending up to 1,500 km around it."
           }
         ],
         "history_en": "NavIC constellation consists of 7 operational satellites in Geostationary (GEO) and Geosynchronous (GSO) orbits.",
@@ -1825,7 +2345,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "India achieved a 60.6% decline in new HIV infections and an 89.1% drop in AIDS-related deaths since 2010.",
-            "explanation_hi": "2010 के बाद से भारत में नए एचआईवी संक्रमणों में 60.6% और एड्स से मौतों में 89.1% की गिरावट आई है।"
+            "explanation_hi": "2010 के बाद से भारत में नए एचआईवी संक्रमणों में 60.6% और एड्स से मौतों में 89.1% की गिरावट आई है।",
+            "question": "According to Ministry of Health data released on World AIDS Day 2026, by what percentages have new HIV infections and AIDS-related deaths declined in India since 2010?",
+            "options": [
+              "40.0% and 65.0%",
+              "50.2% and 75.4%",
+              "60.6% and 89.1%",
+              "72.0% and 95.0%"
+            ],
+            "explanation": "India achieved a 60.6% decline in new HIV infections and an 89.1% drop in AIDS-related deaths since 2010."
           },
           {
             "question_en": "What do the three '95's in the global 'UNAIDS 95-95-95 Targets' represent?",
@@ -1838,13 +2366,21 @@
             ],
             "options_hi": [
               "95% टीकाकरण, 95% अस्पताल बिस्तर, 95% एम्बुलेंस",
-              "HIV संक्रमित 95% लोगों को अपनी स्थिति का ज्ञान हो, 95% को एंटीरेट्रोवाइरल थेरेपी (ART) मिले और 95% में वायरल सप्रेशन प्राप्त हो",
+              "HIV संक्रमित 95% लोगों को अपनी स्थिति का ज्ञान हो, 95% को एंटीरेट्रोवाइरल थेरेपी मिले और 95% में वायरल सप्रेशन प्राप्त हो",
               "95% बजट आवंटन, 95% ग्रामीण क्लिनिक, 95% डॉक्टर",
               "मलेरिया, टीबी और डेंगू में 95% कमी"
             ],
             "correctIndex": 1,
             "explanation_en": "The 95-95-95 targets aim for 95% diagnosis, 95% on Antiretroviral Therapy (ART), and 95% viral suppression.",
-            "explanation_hi": "95-95-95 का लक्ष्य 95% जांच/पहचान, 95% को एआरटी उपचार और 95% में वायरस नियंत्रण सुनिश्चित करना है।"
+            "explanation_hi": "95-95-95 का लक्ष्य 95% जांच/पहचान, 95% को एआरटी उपचार और 95% में वायरस नियंत्रण सुनिश्चित करना है।",
+            "question": "What do the three '95's in the global 'UNAIDS 95-95-95 Targets' represent?",
+            "options": [
+              "95% vaccination, 95% hospital beds, 95% free ambulances",
+              "95% of people living with HIV know their status, 95% of diagnosed receive ART, and 95% on ART achieve viral suppression",
+              "95% budget allocation, 95% rural clinics, 95% doctors",
+              "95% reduction in malaria, TB, and dengue"
+            ],
+            "explanation": "The 95-95-95 targets aim for 95% diagnosis, 95% on Antiretroviral Therapy (ART), and 95% viral suppression."
           },
           {
             "question_en": "Which standard immunological screening test is primarily used for the initial detection of HIV antibodies in blood?",
@@ -1857,13 +2393,21 @@
             ],
             "options_hi": [
               "विडाल टेस्ट",
-              "एलिसा टेस्ट (ELISA Test)",
+              "एलिसा टेस्ट",
               "मॉन्टौक्स टेस्ट",
               "शिक टेस्ट"
             ],
             "correctIndex": 1,
             "explanation_en": "ELISA is the primary screening test for HIV antibodies, confirmed by Western Blot or NAAT.",
-            "explanation_hi": "एलिसा (ELISA) परीक्षण एचआईवी संक्रमण की प्रारंभिक जांच के लिए उपयोग किया जाता है।"
+            "explanation_hi": "एलिसा (ELISA) परीक्षण एचआईवी संक्रमण की प्रारंभिक जांच के लिए उपयोग किया जाता है।",
+            "question": "Which standard immunological screening test is primarily used for the initial detection of HIV antibodies in blood?",
+            "options": [
+              "Widal Test",
+              "ELISA Test (Enzyme-Linked Immunosorbent Assay)",
+              "Mantoux Test",
+              "Schick Test"
+            ],
+            "explanation": "ELISA is the primary screening test for HIV antibodies, confirmed by Western Blot or NAAT."
           },
           {
             "question_en": "Which specific human immune cells are primarily targeted and destroyed by the Human Immunodeficiency Virus (HIV)?",
@@ -1876,13 +2420,21 @@
             ],
             "options_hi": [
               "लाल रक्त कोशिकाएं (RBC)",
-              "सीडी4+ हेल्पर टी-लिम्फोसाइट्स (CD4+ Helper T-Cells)",
+              "सीडी4+ हेल्पर टी-लिम्फोसाइट्स",
               "प्लेटलेट्स",
               "न्यूरॉन्स"
             ],
             "correctIndex": 1,
             "explanation_en": "HIV is a retrovirus that attacks CD4+ T-lymphocytes, progressively weakening the body's immune system.",
-            "explanation_hi": "HIV एक रेट्रोवायरस है जो शरीर की प्रतिरक्षा प्रणाली की CD4+ हेल्पर टी-कोशिकाओं को नष्ट करता है।"
+            "explanation_hi": "HIV एक रेट्रोवायरस है जो शरीर की प्रतिरक्षा प्रणाली की CD4+ हेल्पर टी-कोशिकाओं को नष्ट करता है।",
+            "question": "Which specific human immune cells are primarily targeted and destroyed by the Human Immunodeficiency Virus (HIV)?",
+            "options": [
+              "Red Blood Cells (Erythrocytes)",
+              "CD4+ Helper T-Lymphocytes (White Blood Cells)",
+              "Platelets (Thrombocytes)",
+              "Neurons"
+            ],
+            "explanation": "HIV is a retrovirus that attacks CD4+ T-lymphocytes, progressively weakening the body's immune system."
           },
           {
             "question_en": "In which year was the National AIDS Control Organisation (NACO) established by the Government of India?",
@@ -1901,7 +2453,15 @@
             ],
             "correctIndex": 1,
             "explanation_en": "NACO was set up in 1992 under the Ministry of Health and Family Welfare.",
-            "explanation_hi": "स्वास्थ्य एवं परिवार कल्याण मंत्रालय के तहत 1992 में NACO की स्थापना हुई थी।"
+            "explanation_hi": "स्वास्थ्य एवं परिवार कल्याण मंत्रालय के तहत 1992 में NACO की स्थापना हुई थी।",
+            "question": "In which year was the National AIDS Control Organisation (NACO) established by the Government of India?",
+            "options": [
+              "1986",
+              "1992",
+              "2000",
+              "2007"
+            ],
+            "explanation": "NACO was set up in 1992 under the Ministry of Health and Family Welfare."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -1962,7 +2522,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "Parliament passed the Constitution (132nd Amendment) Bill, 2026 along with the Delimitation (Second) Bill, 2026.",
-            "explanation_hi": "संसद ने परिसीमन (द्वितीय) विधेयक 2026 के साथ संविधान (132वां संशोधन) विधेयक, 2026 पारित किया।"
+            "explanation_hi": "संसद ने परिसीमन (द्वितीय) विधेयक 2026 के साथ संविधान (132वां संशोधन) विधेयक, 2026 पारित किया।",
+            "question": "Which Constitutional Amendment Bill was passed by Parliament in December 2026 to expand legislative seats by 50% and operationalize women's reservation?",
+            "options": [
+              "Constitution (128th Amendment) Bill",
+              "Constitution (130th Amendment) Bill",
+              "Constitution (132nd Amendment) Bill, 2026",
+              "Constitution (135th Amendment) Bill"
+            ],
+            "explanation": "Parliament passed the Constitution (132nd Amendment) Bill, 2026 along with the Delimitation (Second) Bill, 2026."
           },
           {
             "question_en": "Under the Delimitation (Second) Bill, 2026, to what figures will Chhattisgarh's Vidhan Sabha and Lok Sabha seats increase respectively?",
@@ -1975,13 +2543,21 @@
             ],
             "options_hi": [
               "120 विधानसभा और 15 लोकसभा सीटें",
-              "135 विधानसभा और 17 लोकसभा सीटें (135 Assembly & 17 Lok Sabha)",
+              "135 विधानसभा और 17 लोकसभा सीटें",
               "150 विधानसभा और 20 लोकसभा सीटें",
               "110 विधानसभा और 14 लोकसभा सीटें"
             ],
             "correctIndex": 1,
             "explanation_en": "A 50% increase raises Chhattisgarh's Assembly seats from 90 to 135 and Lok Sabha seats from 11 to 17 (16.5 rounded up).",
-            "explanation_hi": "50% वृद्धि के साथ छत्तीसगढ़ विधानसभा की सीटें 90 से बढ़कर 135 और लोकसभा सीटें 11 से बढ़कर 17 हो जाएंगी।"
+            "explanation_hi": "50% वृद्धि के साथ छत्तीसगढ़ विधानसभा की सीटें 90 से बढ़कर 135 और लोकसभा सीटें 11 से बढ़कर 17 हो जाएंगी।",
+            "question": "Under the Delimitation (Second) Bill, 2026, to what figures will Chhattisgarh's Vidhan Sabha and Lok Sabha seats increase respectively?",
+            "options": [
+              "120 Assembly and 15 Lok Sabha seats",
+              "135 Assembly and 17 Lok Sabha seats",
+              "150 Assembly and 20 Lok Sabha seats",
+              "110 Assembly and 14 Lok Sabha seats"
+            ],
+            "explanation": "A 50% increase raises Chhattisgarh's Assembly seats from 90 to 135 and Lok Sabha seats from 11 to 17 (16.5 rounded up)."
           },
           {
             "question_en": "Until which year does the Constitution (132nd Amendment) Bill, 2026 freeze the relative share of states in Lok Sabha seats?",
@@ -2000,7 +2576,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "The relative share of each state in the Lok Sabha will remain frozen at current proportions until 2051.",
-            "explanation_hi": "राज्यों की सापेक्ष हिस्सेदारी को वर्ष 2051 तक वर्तमान अनुपात में स्थिर रखा गया है।"
+            "explanation_hi": "राज्यों की सापेक्ष हिस्सेदारी को वर्ष 2051 तक वर्तमान अनुपात में स्थिर रखा गया है।",
+            "question": "Until which year does the Constitution (132nd Amendment) Bill, 2026 freeze the relative share of states in Lok Sabha seats?",
+            "options": [
+              "2031",
+              "2041",
+              "2051",
+              "2071"
+            ],
+            "explanation": "The relative share of each state in the Lok Sabha will remain frozen at current proportions until 2051."
           },
           {
             "question_en": "What will be the total strength of the Lok Sabha after the 50% seat expansion enacted under the 2026 Delimitation legislation?",
@@ -2014,12 +2598,20 @@
             "options_hi": [
               "750 सीटें",
               "800 सीटें",
-              "824 सीटें (824 Seats)",
+              "824 सीटें",
               "888 सीटें"
             ],
             "correctIndex": 2,
             "explanation_en": "With a 50% expansion across states and UTs (rounding up odd numbers), Lok Sabha strength rises from 543 to 824 seats.",
-            "explanation_hi": "सभी राज्यों और केंद्रशासित प्रदेशों में 50% वृद्धि (विषम संख्याओं को पूर्णांकित करने) के बाद लोकसभा सीटें 543 से बढ़कर 824 हो जाएंगी।"
+            "explanation_hi": "सभी राज्यों और केंद्रशासित प्रदेशों में 50% वृद्धि (विषम संख्याओं को पूर्णांकित करने) के बाद लोकसभा सीटें 543 से बढ़कर 824 हो जाएंगी।",
+            "question": "What will be the total strength of the Lok Sabha after the 50% seat expansion enacted under the 2026 Delimitation legislation?",
+            "options": [
+              "750 Seats",
+              "800 Seats",
+              "824 Seats",
+              "888 Seats"
+            ],
+            "explanation": "With a 50% expansion across states and UTs (rounding up odd numbers), Lok Sabha strength rises from 543 to 824 seats."
           },
           {
             "question_en": "Under which Article of the Constitution of India is a Constitutional Amendment Bill passed by a special majority of Parliament?",
@@ -2033,12 +2625,20 @@
             "options_hi": [
               "अनुच्छेद 352",
               "अनुच्छेद 356",
-              "अनुच्छेद 368 (Article 368)",
+              "अनुच्छेद 368",
               "अनुच्छेद 370"
             ],
             "correctIndex": 2,
             "explanation_en": "Article 368 governs the procedure for amending the Constitution, requiring a two-thirds majority of members present and voting plus ratification by half of the states for federal provisions.",
-            "explanation_hi": "अनुच्छेद 368 संविधान संशोधन की प्रक्रिया का प्रावधान करता है (संघीय प्रावधानों हेतु आधे राज्यों के अनुसमर्थन सहित)।"
+            "explanation_hi": "अनुच्छेद 368 संविधान संशोधन की प्रक्रिया का प्रावधान करता है (संघीय प्रावधानों हेतु आधे राज्यों के अनुसमर्थन सहित)।",
+            "question": "Under which Article of the Constitution of India is a Constitutional Amendment Bill passed by a special majority of Parliament?",
+            "options": [
+              "Article 352",
+              "Article 356",
+              "Article 368",
+              "Article 370"
+            ],
+            "explanation": "Article 368 governs the procedure for amending the Constitution, requiring a two-thirds majority of members present and voting plus ratification by half of the states for federal provisions."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -2094,13 +2694,21 @@
             ],
             "options_hi": [
               "पंचकूला",
-              "पुणे (Pune, Maharashtra)",
+              "पुणे",
               "बेंगलुरु",
               "गुवाहाटी"
             ],
             "correctIndex": 1,
             "explanation_en": "Pune, Maharashtra will host IISF 2026 for the very first time from 21 to 24 December 2026.",
-            "explanation_hi": "महाराष्ट्र का पुणे शहर पहली बार 21 से 24 दिसंबर 2026 तक IISF की मेजबानी करेगा।"
+            "explanation_hi": "महाराष्ट्र का पुणे शहर पहली बार 21 से 24 दिसंबर 2026 तक IISF की मेजबानी करेगा।",
+            "question": "Which Indian city will host the 12th edition of the India International Science Festival (IISF 2026) from December 21 to 24, 2026?",
+            "options": [
+              "Panchkula",
+              "Pune",
+              "Bengaluru",
+              "Guwahati"
+            ],
+            "explanation": "Pune, Maharashtra will host IISF 2026 for the very first time from 21 to 24 December 2026."
           },
           {
             "question_en": "What is the official theme of the 12th India International Science Festival (IISF 2026)?",
@@ -2113,13 +2721,21 @@
             ],
             "options_hi": [
               "साइंस फॉर सस्टेनेबल फ्यूचर",
-              "भारत का विज्ञान, विश्व का भविष्य (Bharat Ka Vigyan, Vishv Ka Bhavishya)",
+              "भारत का विज्ञान, विश्व का भविष्य",
               "इनोवेशन फॉर विकसित भारत",
               "ग्लोबल टेक्नोलॉजी अलायंस"
             ],
             "correctIndex": 1,
             "explanation_en": "IISF 2026 is themed 'Bharat Ka Vigyan, Vishv Ka Bhavishya' with the motto 'One Nation, One Science Festival'.",
-            "explanation_hi": "IISF 2026 की थीम 'भारत का विज्ञान, विश्व का भविष्य' रखी गई है।"
+            "explanation_hi": "IISF 2026 की थीम 'भारत का विज्ञान, विश्व का भविष्य' रखी गई है।",
+            "question": "What is the official theme of the 12th India International Science Festival (IISF 2026)?",
+            "options": [
+              "Science for Sustainable Future",
+              "Bharat Ka Vigyan, Vishv Ka Bhavishya",
+              "Innovation for Viksit Bharat",
+              "Global Technology Alliance"
+            ],
+            "explanation": "IISF 2026 is themed 'Bharat Ka Vigyan, Vishv Ka Bhavishya' with the motto 'One Nation, One Science Festival'."
           },
           {
             "question_en": "Which government department is serving as the nodal lead organizing department for IISF 2026 alongside Vijnana Bharati (VIBHA)?",
@@ -2134,11 +2750,19 @@
               "अंतरिक्ष विभाग (ISRO)",
               "जैव प्रौद्योगिकी विभाग (DBT)",
               "परमाणु ऊर्जा विभाग (DAE)",
-              "दूरसंचार विभाग (DoT)"
+              "दूरसंचार विभाग"
             ],
             "correctIndex": 1,
             "explanation_en": "The Department of Biotechnology (DBT) is the lead organizing ministry department for IISF 2026.",
-            "explanation_hi": "जैव प्रौद्योगिकी विभाग (DBT) IISF 2026 का मुख्य नोडल आयोजक विभाग है।"
+            "explanation_hi": "जैव प्रौद्योगिकी विभाग (DBT) IISF 2026 का मुख्य नोडल आयोजक विभाग है।",
+            "question": "Which government department is serving as the nodal lead organizing department for IISF 2026 alongside Vijnana Bharati (VIBHA)?",
+            "options": [
+              "Department of Space (ISRO)",
+              "Department of Biotechnology (DBT)",
+              "Department of Atomic Energy (DAE)",
+              "Department of Telecommunications (DoT)"
+            ],
+            "explanation": "The Department of Biotechnology (DBT) is the lead organizing ministry department for IISF 2026."
           },
           {
             "question_en": "In which year was the very first India International Science Festival (IISF) organized?",
@@ -2157,7 +2781,15 @@
             ],
             "correctIndex": 1,
             "explanation_en": "The inaugural IISF was held in December 2015 at IIT Delhi.",
-            "explanation_hi": "प्रथम IISF दिसंबर 2015 में आईआईटी दिल्ली में आयोजित किया गया था।"
+            "explanation_hi": "प्रथम IISF दिसंबर 2015 में आईआईटी दिल्ली में आयोजित किया गया था।",
+            "question": "In which year was the very first India International Science Festival (IISF) organized?",
+            "options": [
+              "2012",
+              "2015",
+              "2018",
+              "2020"
+            ],
+            "explanation": "The inaugural IISF was held in December 2015 at IIT Delhi."
           },
           {
             "question_en": "Where is the National Centre for Cell Science (BRIC-NCCS), the main anchor venue of IISF 2026, located?",
@@ -2170,13 +2802,21 @@
             ],
             "options_hi": [
               "मुंबई",
-              "पुणे (Pune)",
+              "पुणे",
               "हैदराबाद",
               "लखनऊ"
             ],
             "correctIndex": 1,
             "explanation_en": "BRIC-NCCS is a premier autonomous biotechnology research institute located in Pune, Maharashtra.",
-            "explanation_hi": "BRIC-NCCS पुणे (महाराष्ट्र) में स्थित एक प्रमुख स्वायत्त जैव प्रौद्योगिकी शोध संस्थान है।"
+            "explanation_hi": "BRIC-NCCS पुणे (महाराष्ट्र) में स्थित एक प्रमुख स्वायत्त जैव प्रौद्योगिकी शोध संस्थान है।",
+            "question": "Where is the National Centre for Cell Science (BRIC-NCCS), the main anchor venue of IISF 2026, located?",
+            "options": [
+              "Mumbai",
+              "Pune",
+              "Hyderabad",
+              "Lucknow"
+            ],
+            "explanation": "BRIC-NCCS is a premier autonomous biotechnology research institute located in Pune, Maharashtra."
           }
         ],
         "history_en": "Instituted in 2015; features 26 thematic programs across 5 Pune research campuses.",
@@ -2236,7 +2876,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "India reached the exact 0.700 threshold in HDR 2026, moving from Medium to High Human Development.",
-            "explanation_hi": "भारत ने 0.700 का मान हासिल कर मध्यम से उच्च मानव विकास श्रेणी में प्रवेश किया है।"
+            "explanation_hi": "भारत ने 0.700 का मान हासिल कर मध्यम से उच्च मानव विकास श्रेणी में प्रवेश किया है।",
+            "question": "What is India's Human Development Index (HDI) value in the UNDP Human Development Report 2026, marking its entry into the High Human Development category?",
+            "options": [
+              "0.685",
+              "0.699",
+              "0.700",
+              "0.725"
+            ],
+            "explanation": "India reached the exact 0.700 threshold in HDR 2026, moving from Medium to High Human Development."
           },
           {
             "question_en": "What is India's global rank out of 193 countries in the UNDP Human Development Report 2026?",
@@ -2249,13 +2897,21 @@
             ],
             "options_hi": [
               "125वां",
-              "127वां (127th)",
+              "127वां",
               "130वां",
               "134वां"
             ],
             "correctIndex": 1,
             "explanation_en": "India ranked 127th out of 193 countries and territories in HDR 2026.",
-            "explanation_hi": "मानव विकास रिपोर्ट 2026 में भारत 193 देशों में 127वें स्थान पर है।"
+            "explanation_hi": "मानव विकास रिपोर्ट 2026 में भारत 193 देशों में 127वें स्थान पर है।",
+            "question": "What is India's global rank out of 193 countries in the UNDP Human Development Report 2026?",
+            "options": [
+              "125th",
+              "127th",
+              "130th",
+              "134th"
+            ],
+            "explanation": "India ranked 127th out of 193 countries and territories in HDR 2026."
           },
           {
             "question_en": "To how many years has India's life expectancy at birth risen according to the UNDP Human Development Report 2026?",
@@ -2269,12 +2925,20 @@
             "options_hi": [
               "69.3 वर्ष",
               "70.8 वर्ष",
-              "72.5 वर्ष (72.5 Years)",
+              "72.5 वर्ष",
               "75.0 वर्ष"
             ],
             "correctIndex": 2,
             "explanation_en": "Life expectancy at birth in India rose from 69.3 years in 2015 to 72.5 years in 2025.",
-            "explanation_hi": "भारत में जन्म के समय जीवन प्रत्याशा 2015 के 69.3 वर्ष से बढ़कर 72.5 वर्ष हो गई है।"
+            "explanation_hi": "भारत में जन्म के समय जीवन प्रत्याशा 2015 के 69.3 वर्ष से बढ़कर 72.5 वर्ष हो गई है।",
+            "question": "To how many years has India's life expectancy at birth risen according to the UNDP Human Development Report 2026?",
+            "options": [
+              "69.3 Years",
+              "70.8 Years",
+              "72.5 Years",
+              "75.0 Years"
+            ],
+            "explanation": "Life expectancy at birth in India rose from 69.3 years in 2015 to 72.5 years in 2025."
           },
           {
             "question_en": "What was the title of the UNDP Human Development Report 2026 released in December 2026?",
@@ -2293,7 +2957,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "HDR 2026 is titled 'Thriving Together: Advancing Human Development on a Shared Path for People and Nature'.",
-            "explanation_hi": "HDR 2026 का शीर्षक 'Thriving Together: Advancing Human Development on a Shared Path for People and Nature' है।"
+            "explanation_hi": "HDR 2026 का शीर्षक 'Thriving Together: Advancing Human Development on a Shared Path for People and Nature' है।",
+            "question": "What was the title of the UNDP Human Development Report 2026 released in December 2026?",
+            "options": [
+              "Uncertain Times, Unsettled Lives",
+              "Breaking the Gridlock: Reimagining Cooperation",
+              "Thriving Together: Advancing Human Development on a Shared Path for People and Nature",
+              "A Matter of Choice: People and Possibilities in the Age of AI"
+            ],
+            "explanation": "HDR 2026 is titled 'Thriving Together: Advancing Human Development on a Shared Path for People and Nature'."
           },
           {
             "question_en": "Which three core dimensions are measured to compute the UNDP Human Development Index (HDI)?",
@@ -2312,7 +2984,15 @@
             ],
             "correctIndex": 1,
             "explanation_en": "HDI is the geometric mean of normalized indices for Health, Education, and Standard of Living.",
-            "explanation_hi": "HDI स्वास्थ्य, शिक्षा और जीवन स्तर के तीन आयामों के सामान्यीकृत सूचकांकों का ज्यामितीय माध्य है।"
+            "explanation_hi": "HDI स्वास्थ्य, शिक्षा और जीवन स्तर के तीन आयामों के सामान्यीकृत सूचकांकों का ज्यामितीय माध्य है।",
+            "question": "Which three core dimensions are measured to compute the UNDP Human Development Index (HDI)?",
+            "options": [
+              "Military power, GDP growth, and Exports",
+              "Health (Life Expectancy), Education (Years of Schooling), and Standard of Living (GNI per capita)",
+              "Urbanization, Forest cover, and Internet speed",
+              "Inflation, Fiscal deficit, and Foreign exchange reserves"
+            ],
+            "explanation": "HDI is the geometric mean of normalized indices for Health, Education, and Standard of Living."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -2368,13 +3048,21 @@
             ],
             "options_hi": [
               "बस्तर",
-              "सारंगढ़-बिलाईगढ़ (Sarangarh-Bilaigarh)",
+              "सारंगढ़-बिलाईगढ़",
               "सरगुजा",
               "धमतरी"
             ],
             "correctIndex": 1,
             "explanation_en": "Chandlidih and Sariya are located in the Sarangarh-Bilaigarh district of Chhattisgarh.",
-            "explanation_hi": "चंदलीडीह और सरिया छत्तीसगढ़ के सारंगढ़-बिलाईगढ़ जिले में स्थित हैं।"
+            "explanation_hi": "चंदलीडीह और सरिया छत्तीसगढ़ के सारंगढ़-बिलाईगढ़ जिले में स्थित हैं।",
+            "question": "In which district of Chhattisgarh is the emerging rural eco-tourism spot 'Chandlidih' located, recently visited by a Portuguese tourist in December 2026?",
+            "options": [
+              "Bastar",
+              "Sarangarh-Bilaigarh",
+              "Surguja",
+              "Dhamtari"
+            ],
+            "explanation": "Chandlidih and Sariya are located in the Sarangarh-Bilaigarh district of Chhattisgarh."
           },
           {
             "question_en": "Who is revered as the founder of the 'Ramnami Samaj' socio-religious reform movement in Chhattisgarh?",
@@ -2387,13 +3075,21 @@
             ],
             "options_hi": [
               "गुरु घासीदास",
-              "परशुराम भारद्वाज (Parasuram Bhardwaj)",
+              "परशुराम भारद्वाज",
               "संत गहिरा गुरु",
               "स्वामी आत्मानंद"
             ],
             "correctIndex": 1,
             "explanation_en": "Parasuram Bhardwaj founded the Ramnami Samaj in the late 19th century in Chhattisgarh.",
-            "explanation_hi": "19वीं सदी के उत्तरार्ध में परशुराम भारद्वाज ने छत्तीसगढ़ में रामनामी समाज की स्थापना की थी।"
+            "explanation_hi": "19वीं सदी के उत्तरार्ध में परशुराम भारद्वाज ने छत्तीसगढ़ में रामनामी समाज की स्थापना की थी।",
+            "question": "Who is revered as the founder of the 'Ramnami Samaj' socio-religious reform movement in Chhattisgarh?",
+            "options": [
+              "Guru Ghasidas",
+              "Parasuram Bhardwaj",
+              "Sant Gahira Guru",
+              "Swami Atmanand"
+            ],
+            "explanation": "Parasuram Bhardwaj founded the Ramnami Samaj in the late 19th century in Chhattisgarh."
           },
           {
             "question_en": "What unique devotional practice characterizes the followers of the Ramnami community in Chhattisgarh?",
@@ -2412,7 +3108,15 @@
             ],
             "correctIndex": 1,
             "explanation_en": "Ramnami devotees tattoo 'Ram' across their bodies and wear shawls inscribed with 'Ram-Ram' and peacock-feather crowns.",
-            "explanation_hi": "रामनामी अनुयायी अपने शरीर पर 'राम' नाम गुदवाते हैं तथा राम-नाम अंकित वस्त्र और मोरमुकुट धारण करते हैं।"
+            "explanation_hi": "रामनामी अनुयायी अपने शरीर पर 'राम' नाम गुदवाते हैं तथा राम-नाम अंकित वस्त्र और मोरमुकुट धारण करते हैं।",
+            "question": "What unique devotional practice characterizes the followers of the Ramnami community in Chhattisgarh?",
+            "options": [
+              "Wearing exclusively black robes",
+              "Tattooing the name 'Ram' on their bodies and wearing shawls printed with 'Ram-Ram'",
+              "Living in underground caves",
+              "Practicing complete silence for life"
+            ],
+            "explanation": "Ramnami devotees tattoo 'Ram' across their bodies and wear shawls inscribed with 'Ram-Ram' and peacock-feather crowns."
           },
           {
             "question_en": "In which year was Sarangarh-Bilaigarh carved out as a separate administrative district of Chhattisgarh?",
@@ -2431,7 +3135,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "Sarangarh-Bilaigarh was inaugurated as Chhattisgarh's 30th district on 3 September 2022.",
-            "explanation_hi": "3 सितंबर 2022 को सारंगढ़-बिलाईगढ़ को छत्तीसगढ़ का 30वां जिला बनाया गया था।"
+            "explanation_hi": "3 सितंबर 2022 को सारंगढ़-बिलाईगढ़ को छत्तीसगढ़ का 30वां जिला बनाया गया था।",
+            "question": "In which year was Sarangarh-Bilaigarh carved out as a separate administrative district of Chhattisgarh?",
+            "options": [
+              "2012",
+              "2020",
+              "2022",
+              "2024"
+            ],
+            "explanation": "Sarangarh-Bilaigarh was inaugurated as Chhattisgarh's 30th district on 3 September 2022."
           },
           {
             "question_en": "Sarangarh-Bilaigarh district falls under which administrative revenue division of Chhattisgarh?",
@@ -2444,13 +3156,21 @@
             ],
             "options_hi": [
               "रायपुर संभाग",
-              "बिलासपुर संभाग (Bilaspur Division)",
+              "बिलासपुर संभाग",
               "दुर्ग संभाग",
               "सरगुजा संभाग"
             ],
             "correctIndex": 1,
             "explanation_en": "Sarangarh-Bilaigarh is part of the Bilaspur administrative division.",
-            "explanation_hi": "सारंगढ़-बिलाईगढ़ जिला बिलासपुर राजस्व संभाग के अंतर्गत आता है।"
+            "explanation_hi": "सारंगढ़-बिलाईगढ़ जिला बिलासपुर राजस्व संभाग के अंतर्गत आता है।",
+            "question": "Sarangarh-Bilaigarh district falls under which administrative revenue division of Chhattisgarh?",
+            "options": [
+              "Raipur Division",
+              "Bilaspur Division",
+              "Durg Division",
+              "Surguja Division"
+            ],
+            "explanation": "Sarangarh-Bilaigarh is part of the Bilaspur administrative division."
           }
         ],
         "history_en": "Ramnami Samaj was founded by Parasuram Bhardwaj in the 1890s; Sarangarh-Bilaigarh became a district in Sept 2022.",
@@ -2505,12 +3225,20 @@
             "options_hi": [
               "₹250.00 करोड़",
               "₹380.50 करोड़",
-              "₹485.20 करोड़ (₹485.20 Crore)",
+              "₹485.20 करोड़",
               "₹750.00 करोड़"
             ],
             "correctIndex": 2,
             "explanation_en": "BIRAC committed ₹485.20 crore across five definitive agreements and four term sheets.",
-            "explanation_hi": "बायरेक ने पांच अंतिम समझौतों और चार टर्म शीट के माध्यम से ₹485.20 करोड़ की सहायता की घोषणा की।"
+            "explanation_hi": "बायरेक ने पांच अंतिम समझौतों और चार टर्म शीट के माध्यम से ₹485.20 करोड़ की सहायता की घोषणा की।",
+            "question": "How much financial support did BIRAC commit to the first cohort of beneficiaries under the ₹1 lakh crore RDI initiative in December 2026?",
+            "options": [
+              "₹250.00 Crore",
+              "₹380.50 Crore",
+              "₹485.20 Crore",
+              "₹750.00 Crore"
+            ],
+            "explanation": "BIRAC committed ₹485.20 crore across five definitive agreements and four term sheets."
           },
           {
             "question_en": "What does the acronym 'BIRAC' stand for under the Department of Biotechnology?",
@@ -2523,13 +3251,21 @@
             ],
             "options_hi": [
               "बायोमेडिकल इनोवेशन एंड रिसर्च एकेडमी",
-              "बायोटेक्नोलॉजी इंडस्ट्री रिसर्च असिस्टेंस काउंसिल (BIRAC)",
+              "बायोटेक्नोलॉजी इंडस्ट्री रिसर्च असिस्टेंस काउंसिल",
               "भारत इंस्टीट्यूट ऑफ रोबोटिक्स एंड एआई",
               "बायो-रिसोर्सेज एंड एग्रीकल्चरल काउंसिल"
             ],
             "correctIndex": 1,
             "explanation_en": "BIRAC stands for Biotechnology Industry Research Assistance Council, established in 2012.",
-            "explanation_hi": "BIRAC का पूर्ण रूप 'बायोटेक्नोलॉजी इंडस्ट्री रिसर्च असिस्टेंस काउंसिल' है।"
+            "explanation_hi": "BIRAC का पूर्ण रूप 'बायोटेक्नोलॉजी इंडस्ट्री रिसर्च असिस्टेंस काउंसिल' है।",
+            "question": "What does the acronym 'BIRAC' stand for under the Department of Biotechnology?",
+            "options": [
+              "Biomedical Innovation and Research Academy",
+              "Biotechnology Industry Research Assistance Council",
+              "Bharat Institute of Robotics and AI",
+              "Bio-Resources and Agricultural Council"
+            ],
+            "explanation": "BIRAC stands for Biotechnology Industry Research Assistance Council, established in 2012."
           },
           {
             "question_en": "What is the total corpus of the national 'Research, Development and Innovation (RDI)' initiative announced by the Government of India?",
@@ -2543,12 +3279,20 @@
             "options_hi": [
               "₹25,000 करोड़",
               "₹50,000 करोड़",
-              "₹1 लाख करोड़ (₹1 Lakh Crore)",
+              "₹1 लाख करोड़",
               "₹2 लाख करोड़"
             ],
             "correctIndex": 2,
             "explanation_en": "The Government established a ₹1 lakh crore RDI fund to provide long-term low/zero-interest financing for private-sector R&D.",
-            "explanation_hi": "निजी क्षेत्र में दीर्घकालिक अनुसंधान व नवाचार को बढ़ावा देने हेतु ₹1 लाख करोड़ का आरडीआई कोष स्थापित किया गया है।"
+            "explanation_hi": "निजी क्षेत्र में दीर्घकालिक अनुसंधान व नवाचार को बढ़ावा देने हेतु ₹1 लाख करोड़ का आरडीआई कोष स्थापित किया गया है।",
+            "question": "What is the total corpus of the national 'Research, Development and Innovation (RDI)' initiative announced by the Government of India?",
+            "options": [
+              "₹25,000 Crore",
+              "₹50,000 Crore",
+              "₹1 Lakh Crore",
+              "₹2 Lakh Crore"
+            ],
+            "explanation": "The Government established a ₹1 lakh crore RDI fund to provide long-term low/zero-interest financing for private-sector R&D."
           },
           {
             "question_en": "Under which Union Ministry does the Department of Biotechnology (DBT) operate?",
@@ -2561,13 +3305,21 @@
             ],
             "options_hi": [
               "स्वास्थ्य एवं परिवार कल्याण मंत्रालय",
-              "विज्ञान एवं प्रौद्योगिकी मंत्रालय (Ministry of Science and Technology)",
+              "विज्ञान एवं प्रौद्योगिकी मंत्रालय",
               "रसायन एवं उर्वरक मंत्रालय",
               "शिक्षा मंत्रालय"
             ],
             "correctIndex": 1,
             "explanation_en": "The Department of Biotechnology functions under the Ministry of Science and Technology.",
-            "explanation_hi": "जैव प्रौद्योगिकी विभाग केंद्रीय विज्ञान एवं प्रौद्योगिकी मंत्रालय के अंतर्गत आता है।"
+            "explanation_hi": "जैव प्रौद्योगिकी विभाग केंद्रीय विज्ञान एवं प्रौद्योगिकी मंत्रालय के अंतर्गत आता है।",
+            "question": "Under which Union Ministry does the Department of Biotechnology (DBT) operate?",
+            "options": [
+              "Ministry of Health and Family Welfare",
+              "Ministry of Science and Technology",
+              "Ministry of Chemicals and Fertilizers",
+              "Ministry of Education"
+            ],
+            "explanation": "The Department of Biotechnology functions under the Ministry of Science and Technology."
           },
           {
             "question_en": "Which flagship scheme implemented by BIRAC provides early-stage seed grants up to ₹50 lakh to young biotech entrepreneurs?",
@@ -2579,14 +3331,22 @@
               "Samarth Scheme"
             ],
             "options_hi": [
-              "बिग योजना (Biotechnology Ignition Grant - BIG)",
+              "बिग योजना",
               "उज्ज्वला अनुदान",
               "पीएम-कुसुम",
               "समर्थ योजना"
             ],
             "correctIndex": 0,
             "explanation_en": "The Biotechnology Ignition Grant (BIG) provides up to ₹50 lakh for proof-of-concept biotech startups.",
-            "explanation_hi": "बायोटेक्नोलॉजी इग्निशन ग्रांट (BIG) शुरुआती चरण के बायोटेक नवाचारों हेतु ₹50 लाख तक का अनुदान प्रदान करती है।"
+            "explanation_hi": "बायोटेक्नोलॉजी इग्निशन ग्रांट (BIG) शुरुआती चरण के बायोटेक नवाचारों हेतु ₹50 लाख तक का अनुदान प्रदान करती है।",
+            "question": "Which flagship scheme implemented by BIRAC provides early-stage seed grants up to ₹50 lakh to young biotech entrepreneurs?",
+            "options": [
+              "BIG (Biotechnology Ignition Grant)",
+              "Ujjwala Grant",
+              "PM-KUSUM",
+              "Samarth Scheme"
+            ],
+            "explanation": "The Biotechnology Ignition Grant (BIG) provides up to ₹50 lakh for proof-of-concept biotech startups."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -2642,12 +3402,20 @@
             "options_hi": [
               "18.5 अरब डॉलर",
               "22.4 अरब डॉलर",
-              "27.1 अरब डॉलर ($27.1 Billion)",
+              "27.1 अरब डॉलर",
               "34.0 अरब डॉलर"
             ],
             "correctIndex": 2,
             "explanation_en": "India's agricultural exports reached $27.1 billion in April–September 2026, registering 4.7% growth.",
-            "explanation_hi": "अप्रैल–सितंबर 2026 के दौरान भारत का कृषि निर्यात 4.7% बढ़कर 27.1 अरब डॉलर पहुंचा।"
+            "explanation_hi": "अप्रैल–सितंबर 2026 के दौरान भारत का कृषि निर्यात 4.7% बढ़कर 27.1 अरब डॉलर पहुंचा।",
+            "question": "What was the total value of India's agricultural exports during April–September 2026 (H1 FY27)?",
+            "options": [
+              "$18.5 Billion",
+              "$22.4 Billion",
+              "$27.1 Billion",
+              "$34.0 Billion"
+            ],
+            "explanation": "India's agricultural exports reached $27.1 billion in April–September 2026, registering 4.7% growth."
           },
           {
             "question_en": "Approximately what percentage of India's agricultural GDP is now contributed by the livestock and fisheries sectors combined?",
@@ -2666,7 +3434,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "Livestock and fisheries now contribute around 40% of agricultural GDP, compared to 30% a decade ago.",
-            "explanation_hi": "एक दशक पहले के 30% की तुलना में अब पशुधन और मत्स्य क्षेत्र कृषि जीडीपी में लगभग 40% योगदान देते हैं।"
+            "explanation_hi": "एक दशक पहले के 30% की तुलना में अब पशुधन और मत्स्य क्षेत्र कृषि जीडीपी में लगभग 40% योगदान देते हैं।",
+            "question": "Approximately what percentage of India's agricultural GDP is now contributed by the livestock and fisheries sectors combined?",
+            "options": [
+              "20%",
+              "30%",
+              "40%",
+              "55%"
+            ],
+            "explanation": "Livestock and fisheries now contribute around 40% of agricultural GDP, compared to 30% a decade ago."
           },
           {
             "question_en": "Which statutory authority under the Ministry of Commerce is mandated to promote marine product exports from India?",
@@ -2685,7 +3461,15 @@
             ],
             "correctIndex": 1,
             "explanation_en": "MPEDA (Marine Products Export Development Authority, headquartered in Kochi) promotes seafood exports.",
-            "explanation_hi": "कोच्चि मुख्यालय वाला 'समुद्री उत्पाद निर्यात विकास प्राधिकरण' (MPEDA) समुद्री निर्यात को बढ़ावा देता है।"
+            "explanation_hi": "कोच्चि मुख्यालय वाला 'समुद्री उत्पाद निर्यात विकास प्राधिकरण' (MPEDA) समुद्री निर्यात को बढ़ावा देता है।",
+            "question": "Which statutory authority under the Ministry of Commerce is mandated to promote marine product exports from India?",
+            "options": [
+              "APEDA",
+              "MPEDA",
+              "TRIFED",
+              "NABARD"
+            ],
+            "explanation": "MPEDA (Marine Products Export Development Authority, headquartered in Kochi) promotes seafood exports."
           },
           {
             "question_en": "What is India's global rank in total fish and aquaculture production?",
@@ -2698,13 +3482,21 @@
             ],
             "options_hi": [
               "पहला",
-              "दूसरा (Second)",
+              "दूसरा",
               "तीसरा",
               "पांचवां"
             ],
             "correctIndex": 1,
             "explanation_en": "India is the world's second-largest fish and aquaculture producer after China.",
-            "explanation_hi": "चीन के बाद भारत दुनिया का दूसरा सबसे बड़ा मछली और जलीय कृषि उत्पादक देश है।"
+            "explanation_hi": "चीन के बाद भारत दुनिया का दूसरा सबसे बड़ा मछली और जलीय कृषि उत्पादक देश है।",
+            "question": "What is India's global rank in total fish and aquaculture production?",
+            "options": [
+              "First",
+              "Second",
+              "Third",
+              "Fifth"
+            ],
+            "explanation": "India is the world's second-largest fish and aquaculture producer after China."
           },
           {
             "question_en": "Which commodity segment recorded the highest export value ($4.5 billion) in India's agricultural export basket during H1 FY27?",
@@ -2717,13 +3509,21 @@
             ],
             "options_hi": [
               "कच्चा कपास",
-              "समुद्री उत्पाद (Marine Products)",
+              "समुद्री उत्पाद",
               "मसाले",
               "चाय और कॉफी"
             ],
             "correctIndex": 1,
             "explanation_en": "Marine product exports led at $4.5 billion, followed by buffalo meat at $3.4 billion.",
-            "explanation_hi": "समुद्री उत्पाद 4.5 अरब डॉलर के साथ शीर्ष पर रहे।"
+            "explanation_hi": "समुद्री उत्पाद 4.5 अरब डॉलर के साथ शीर्ष पर रहे।",
+            "question": "Which commodity segment recorded the highest export value ($4.5 billion) in India's agricultural export basket during H1 FY27?",
+            "options": [
+              "Raw Cotton",
+              "Marine Products",
+              "Spices",
+              "Tea and Coffee"
+            ],
+            "explanation": "Marine product exports led at $4.5 billion, followed by buffalo meat at $3.4 billion."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -2784,7 +3584,15 @@
             ],
             "correctIndex": 1,
             "explanation_en": "According to the PLFS report released in November 2026, the unemployment rate declined marginally to 4.9% in October 2026.",
-            "explanation_hi": "PLFS आंकड़ों के अनुसार अक्टूबर 2026 में भारत की बेरोजगारी दर घटकर 4.9% हो गई।"
+            "explanation_hi": "PLFS आंकड़ों के अनुसार अक्टूबर 2026 में भारत की बेरोजगारी दर घटकर 4.9% हो गई।",
+            "question": "What was India's recorded unemployment rate for October 2026 as per the Periodic Labour Force Survey (PLFS) released in November 2026?",
+            "options": [
+              "3.8%",
+              "4.9%",
+              "5.6%",
+              "6.4%"
+            ],
+            "explanation": "According to the PLFS report released in November 2026, the unemployment rate declined marginally to 4.9% in October 2026."
           },
           {
             "question_en": "Which organization conducts and releases the Periodic Labour Force Survey (PLFS) in India?",
@@ -2797,13 +3605,21 @@
             ],
             "options_hi": [
               "भारतीय रिजर्व बैंक",
-              "राष्ट्रीय सांख्यिकी कार्यालय (NSO)",
+              "राष्ट्रीय सांख्यिकी कार्यालय",
               "नीति आयोग",
               "ईपीएफओ"
             ],
             "correctIndex": 1,
             "explanation_en": "The National Statistics Office (NSO) under MoSPI conducts the Periodic Labour Force Survey.",
-            "explanation_hi": "सांख्यिकी मंत्रालय के अधीन राष्ट्रीय सांख्यिकी कार्यालय (NSO) द्वारा PLFS रिपोर्ट जारी की जाती है।"
+            "explanation_hi": "सांख्यिकी मंत्रालय के अधीन राष्ट्रीय सांख्यिकी कार्यालय (NSO) द्वारा PLFS रिपोर्ट जारी की जाती है।",
+            "question": "Which organization conducts and releases the Periodic Labour Force Survey (PLFS) in India?",
+            "options": [
+              "Reserve Bank of India",
+              "National Statistics Office (NSO)",
+              "NITI Aayog",
+              "EPFO"
+            ],
+            "explanation": "The National Statistics Office (NSO) under MoSPI conducts the Periodic Labour Force Survey."
           },
           {
             "question_en": "In which year was the Periodic Labour Force Survey (PLFS) originally launched in India?",
@@ -2822,7 +3638,15 @@
             ],
             "correctIndex": 1,
             "explanation_en": "PLFS was launched in April 2017 to measure employment and unemployment indicators regularly.",
-            "explanation_hi": "अप्रैल 2017 में रोजगार व बेरोजगारी के नियमित आकलन हेतु PLFS शुरू किया गया था।"
+            "explanation_hi": "अप्रैल 2017 में रोजगार व बेरोजगारी के नियमित आकलन हेतु PLFS शुरू किया गया था।",
+            "question": "In which year was the Periodic Labour Force Survey (PLFS) originally launched in India?",
+            "options": [
+              "2014",
+              "2017",
+              "2019",
+              "2021"
+            ],
+            "explanation": "PLFS was launched in April 2017 to measure employment and unemployment indicators regularly."
           },
           {
             "question_en": "For which eastern state did Union Minister Nitin Gadkari announce National Highway projects worth ₹75,000 crore in November 2026?",
@@ -2835,13 +3659,21 @@
             ],
             "options_hi": [
               "ओडिशा",
-              "पश्चिम बंगाल (West Bengal)",
+              "पश्चिम बंगाल",
               "बिहार",
               "झारखंड"
             ],
             "correctIndex": 1,
             "explanation_en": "Union Minister Nitin Gadkari announced ₹75,000 crore worth of National Highway projects for West Bengal.",
-            "explanation_hi": "केंद्रीय मंत्री नितिन गडकरी ने पश्चिम बंगाल के लिए ₹75,000 करोड़ की राजमार्ग परियोजनाओं की घोषणा की।"
+            "explanation_hi": "केंद्रीय मंत्री नितिन गडकरी ने पश्चिम बंगाल के लिए ₹75,000 करोड़ की राजमार्ग परियोजनाओं की घोषणा की।",
+            "question": "For which eastern state did Union Minister Nitin Gadkari announce National Highway projects worth ₹75,000 crore in November 2026?",
+            "options": [
+              "Odisha",
+              "West Bengal",
+              "Bihar",
+              "Jharkhand"
+            ],
+            "explanation": "Union Minister Nitin Gadkari announced ₹75,000 crore worth of National Highway projects for West Bengal."
           },
           {
             "question_en": "How is the 'Unemployment Rate' mathematically defined in official labour force surveys?",
@@ -2860,7 +3692,15 @@
             ],
             "correctIndex": 1,
             "explanation_en": "Unemployment Rate = (Unemployed Persons / Total Labour Force) × 100.",
-            "explanation_hi": "बेरोजगारी दर कुल श्रम बल (जो काम कर रहे हैं या काम की तलाश में हैं) में से बेरोजगार लोगों का प्रतिशत होती है।"
+            "explanation_hi": "बेरोजगारी दर कुल श्रम बल (जो काम कर रहे हैं या काम की तलाश में हैं) में से बेरोजगार लोगों का प्रतिशत होती है।",
+            "question": "How is the 'Unemployment Rate' mathematically defined in official labour force surveys?",
+            "options": [
+              "Percentage of total population without a government job",
+              "Percentage of persons unemployed among the total persons in the labour force (employed + seeking work)",
+              "Percentage of senior citizens above 60 years",
+              "Percentage of students enrolled in universities"
+            ],
+            "explanation": "Unemployment Rate = (Unemployed Persons / Total Labour Force) × 100."
           }
         ],
         "history_en": "PLFS instituted in 2017 provides Labour Force Participation Rate (LFPR) and Worker Population Ratio (WPR).",
@@ -2918,7 +3758,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "India recorded a 38% reduction in TB mortality since 2015, outperforming the global average.",
-            "explanation_hi": "रिपोर्ट के अनुसार 2015 से अब तक भारत में टीबी से होने वाली मौतों में 38% की कमी दर्ज की गई है।"
+            "explanation_hi": "रिपोर्ट के अनुसार 2015 से अब तक भारत में टीबी से होने वाली मौतों में 38% की कमी दर्ज की गई है।",
+            "question": "According to the WHO Global Tuberculosis Report 2026, by what percentage has TB mortality declined in India since 2015?",
+            "options": [
+              "18%",
+              "25%",
+              "38%",
+              "52%"
+            ],
+            "explanation": "India recorded a 38% reduction in TB mortality since 2015, outperforming the global average."
           },
           {
             "question_en": "Which organization publishes the annual Global Tuberculosis Report?",
@@ -2931,13 +3779,21 @@
             ],
             "options_hi": [
               "यूनिसेफ",
-              "विश्व स्वास्थ्य संगठन (WHO)",
+              "विश्व स्वास्थ्य संगठन",
               "यूएनडीपी",
               "विश्व बैंक"
             ],
             "correctIndex": 1,
             "explanation_en": "The World Health Organization (WHO) publishes the Global Tuberculosis Report annually.",
-            "explanation_hi": "विश्व स्वास्थ्य संगठन (WHO) द्वारा प्रतिवर्ष ग्लोबल टीबी रिपोर्ट जारी की जाती है।"
+            "explanation_hi": "विश्व स्वास्थ्य संगठन (WHO) द्वारा प्रतिवर्ष ग्लोबल टीबी रिपोर्ट जारी की जाती है।",
+            "question": "Which organization publishes the annual Global Tuberculosis Report?",
+            "options": [
+              "UNICEF",
+              "World Health Organization (WHO)",
+              "UNDP",
+              "World Bank"
+            ],
+            "explanation": "The World Health Organization (WHO) publishes the Global Tuberculosis Report annually."
           },
           {
             "question_en": "What is the name of the Indian Government's web-enabled patient management system for TB control?",
@@ -2950,13 +3806,21 @@
             ],
             "options_hi": [
               "ई-संजीवनी",
-              "निक्षय (Ni-kshay)",
+              "निक्षय",
               "आरोग्य सेतु",
               "यू-विन"
             ],
             "correctIndex": 1,
             "explanation_en": "Ni-kshay is the national ICT system for TB patient surveillance and Direct Benefit Transfer.",
-            "explanation_hi": "निक्षय (Ni-kshay) टीबी रोगियों की निगरानी और पोषण सहायता भुगतान हेतु राष्ट्रीय डिजिटल प्रणाली है।"
+            "explanation_hi": "निक्षय (Ni-kshay) टीबी रोगियों की निगरानी और पोषण सहायता भुगतान हेतु राष्ट्रीय डिजिटल प्रणाली है।",
+            "question": "What is the name of the Indian Government's web-enabled patient management system for TB control?",
+            "options": [
+              "e-Sanjeevani",
+              "Ni-kshay",
+              "Arogya Setu",
+              "U-WIN"
+            ],
+            "explanation": "Ni-kshay is the national ICT system for TB patient surveillance and Direct Benefit Transfer."
           },
           {
             "question_en": "Which United Nations Sustainable Development Goal (SDG) target specifically calls for ending the epidemics of AIDS, Tuberculosis, and Malaria by 2030?",
@@ -2969,13 +3833,21 @@
             ],
             "options_hi": [
               "SDG 1.2",
-              "SDG 3.3 (Target 3.3)",
+              "SDG 3.3",
               "SDG 6.1",
               "SDG 13.2"
             ],
             "correctIndex": 1,
             "explanation_en": "SDG Target 3.3 aims to end the epidemics of AIDS, tuberculosis, malaria, and neglected tropical diseases by 2030.",
-            "explanation_hi": "सतत विकास लक्ष्य 3 का लक्ष्य 3.3 वर्ष 2030 तक टीबी और मलेरिया जैसी महामारियों को समाप्त करने से संबंधित है।"
+            "explanation_hi": "सतत विकास लक्ष्य 3 का लक्ष्य 3.3 वर्ष 2030 तक टीबी और मलेरिया जैसी महामारियों को समाप्त करने से संबंधित है।",
+            "question": "Which United Nations Sustainable Development Goal (SDG) target specifically calls for ending the epidemics of AIDS, Tuberculosis, and Malaria by 2030?",
+            "options": [
+              "SDG 1.2",
+              "SDG 3.3",
+              "SDG 6.1",
+              "SDG 13.2"
+            ],
+            "explanation": "SDG Target 3.3 aims to end the epidemics of AIDS, tuberculosis, malaria, and neglected tropical diseases by 2030."
           },
           {
             "question_en": "What type of rapid diagnostic technology has been widely scaled up under NTEP to detect drug-resistant TB in India?",
@@ -2994,7 +3866,15 @@
             ],
             "correctIndex": 0,
             "explanation_en": "Molecular NAAT machines (CBNAAT and TrueNat) provide rapid diagnosis and rifampicin-resistance detection.",
-            "explanation_hi": "आणविक NAAT (CBNAAT और ट्रूनेट) मशीनों से कुछ ही घंटों में टीबी और दवा-प्रतिरोधक क्षमता की पहचान होती है।"
+            "explanation_hi": "आणविक NAAT (CBNAAT और ट्रूनेट) मशीनों से कुछ ही घंटों में टीबी और दवा-प्रतिरोधक क्षमता की पहचान होती है।",
+            "question": "What type of rapid diagnostic technology has been widely scaled up under NTEP to detect drug-resistant TB in India?",
+            "options": [
+              "NAAT (Nucleic Acid Amplification Test)",
+              "ELISA Test",
+              "Widal Test",
+              "ECG"
+            ],
+            "explanation": "Molecular NAAT machines (CBNAAT and TrueNat) provide rapid diagnosis and rifampicin-resistance detection."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -3047,13 +3927,21 @@
             ],
             "options_hi": [
               "45 गेंदें",
-              "52 गेंदें (52 Balls)",
+              "52 गेंदें",
               "68 गेंदें",
               "82 गेंदें"
             ],
             "correctIndex": 1,
             "explanation_en": "Vaibhav Sooryavanshi reached 200 runs in just 52 deliveries, finishing with 204 off 53 balls.",
-            "explanation_hi": "वैभव सूर्यवंशी ने मात्र 52 गेंदों में दोहरा शतक पूरा किया और 53 गेंदों पर 204 रन बनाए।"
+            "explanation_hi": "वैभव सूर्यवंशी ने मात्र 52 गेंदों में दोहरा शतक पूरा किया और 53 गेंदों पर 204 रन बनाए।",
+            "question": "In how many balls did 15-year-old Vaibhav Sooryavanshi reach his world-record double century in men's List A cricket in November 2026?",
+            "options": [
+              "45 Balls",
+              "52 Balls",
+              "68 Balls",
+              "82 Balls"
+            ],
+            "explanation": "Vaibhav Sooryavanshi reached 200 runs in just 52 deliveries, finishing with 204 off 53 balls."
           },
           {
             "question_en": "Whose previous world record of a 103-ball List A double century did Vaibhav Sooryavanshi break?",
@@ -3066,13 +3954,21 @@
             ],
             "options_hi": [
               "ट्रैविस हेड",
-              "चैड बोवेस, न्यूजीलैंड (Chad Bowes)",
+              "चैड बोवेस, न्यूजीलैंड",
               "रोहित शर्मा",
               "क्रिस गेल"
             ],
             "correctIndex": 1,
             "explanation_en": "He shattered New Zealand batter Chad Bowes' October 2024 record of a 103-ball double ton.",
-            "explanation_hi": "उन्होंने न्यूजीलैंड के बल्लेबाज चैड बोवेस के 103 गेंदों वाले विश्व रिकॉर्ड को ध्वस्त किया।"
+            "explanation_hi": "उन्होंने न्यूजीलैंड के बल्लेबाज चैड बोवेस के 103 गेंदों वाले विश्व रिकॉर्ड को ध्वस्त किया।",
+            "question": "Whose previous world record of a 103-ball List A double century did Vaibhav Sooryavanshi break?",
+            "options": [
+              "Travis Head",
+              "Chad Bowes (New Zealand)",
+              "Rohit Sharma",
+              "Chris Gayle"
+            ],
+            "explanation": "He shattered New Zealand batter Chad Bowes' October 2024 record of a 103-ball double ton."
           },
           {
             "question_en": "How many sixes did Vaibhav Sooryavanshi hit during his 204-run List A innings, setting a new world record?",
@@ -3086,12 +3982,20 @@
             "options_hi": [
               "20 छक्के",
               "23 छक्के",
-              "28 छक्के (28 Sixes)",
+              "28 छक्के",
               "32 छक्के"
             ],
             "correctIndex": 2,
             "explanation_en": "He struck 28 sixes, surpassing Australian batter D'Arcy Short's previous List A record of 23 sixes.",
-            "explanation_hi": "उन्होंने 28 छक्के जड़कर ऑस्ट्रेलिया के डार्सी शॉर्ट के 23 छक्कों के पिछले रिकॉर्ड को तोड़ा।"
+            "explanation_hi": "उन्होंने 28 छक्के जड़कर ऑस्ट्रेलिया के डार्सी शॉर्ट के 23 छक्कों के पिछले रिकॉर्ड को तोड़ा।",
+            "question": "How many sixes did Vaibhav Sooryavanshi hit during his 204-run List A innings, setting a new world record?",
+            "options": [
+              "20 Sixes",
+              "23 Sixes",
+              "28 Sixes",
+              "32 Sixes"
+            ],
+            "explanation": "He struck 28 sixes, surpassing Australian batter D'Arcy Short's previous List A record of 23 sixes."
           },
           {
             "question_en": "In how many balls did Sooryavanshi reach his century during the same record-breaking List A innings?",
@@ -3104,13 +4008,21 @@
             ],
             "options_hi": [
               "25 गेंदें",
-              "28 गेंदें (28 Balls)",
+              "28 गेंदें",
               "29 गेंदें",
               "31 गेंदें"
             ],
             "correctIndex": 1,
             "explanation_en": "He reached his century in 28 balls, beating Jake Fraser-McGurk's 29-ball List A world record.",
-            "explanation_hi": "उन्होंने 28 गेंदों में शतक पूरा कर जेक फ्रेजर-मैकगर्क के 29 गेंदों के विश्व रिकॉर्ड को तोड़ा।"
+            "explanation_hi": "उन्होंने 28 गेंदों में शतक पूरा कर जेक फ्रेजर-मैकगर्क के 29 गेंदों के विश्व रिकॉर्ड को तोड़ा।",
+            "question": "In how many balls did Sooryavanshi reach his century during the same record-breaking List A innings?",
+            "options": [
+              "25 Balls",
+              "28 Balls",
+              "29 Balls",
+              "31 Balls"
+            ],
+            "explanation": "He reached his century in 28 balls, beating Jake Fraser-McGurk's 29-ball List A world record."
           },
           {
             "question_en": "From which Indian state does young cricketing prodigy Vaibhav Sooryavanshi hail?",
@@ -3123,13 +4035,21 @@
             ],
             "options_hi": [
               "उत्तर प्रदेश",
-              "बिहार (Bihar)",
+              "बिहार",
               "झारखंड",
               "मध्य प्रदेश"
             ],
             "correctIndex": 1,
             "explanation_en": "Vaibhav Sooryavanshi hails from Samastipur district in Bihar.",
-            "explanation_hi": "वैभव सूर्यवंशी बिहार के समस्तीपुर जिले के रहने वाले हैं।"
+            "explanation_hi": "वैभव सूर्यवंशी बिहार के समस्तीपुर जिले के रहने वाले हैं।",
+            "question": "From which Indian state does young cricketing prodigy Vaibhav Sooryavanshi hail?",
+            "options": [
+              "Uttar Pradesh",
+              "Bihar",
+              "Jharkhand",
+              "Madhya Pradesh"
+            ],
+            "explanation": "Vaibhav Sooryavanshi hails from Samastipur district in Bihar."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -3183,13 +4103,21 @@
             ],
             "options_hi": [
               "गंगटोक",
-              "सोरेंग (Soreng)",
+              "सोरेंग",
               "मंगन",
               "नामची"
             ],
             "correctIndex": 1,
             "explanation_en": "Soreng district in Sikkim was designated as India's first Organic Fisheries Cluster under PMMSY.",
-            "explanation_hi": "सिक्किम के सोरेंग जिले को प्रधानमंत्री मत्स्य संपदा योजना के तहत देश का पहला जैविक मत्स्य क्लस्टर बनाया गया है।"
+            "explanation_hi": "सिक्किम के सोरेंग जिले को प्रधानमंत्री मत्स्य संपदा योजना के तहत देश का पहला जैविक मत्स्य क्लस्टर बनाया गया है।",
+            "question": "Which district in Sikkim was officially declared as India's first 'Organic Fisheries Cluster' in November 2026?",
+            "options": [
+              "Gangtok",
+              "Soreng",
+              "Mangan",
+              "Namchi"
+            ],
+            "explanation": "Soreng district in Sikkim was designated as India's first Organic Fisheries Cluster under PMMSY."
           },
           {
             "question_en": "In which city was the '1st International Maize Conference (IMC 2026)' held in November 2026?",
@@ -3202,13 +4130,21 @@
             ],
             "options_hi": [
               "लुधियाना",
-              "हैदराबाद (Hyderabad)",
+              "हैदराबाद",
               "बेंगलुरु",
               "पटना"
             ],
             "correctIndex": 1,
             "explanation_en": "The 1st International Maize Conference (IMC 2026) commenced in Hyderabad.",
-            "explanation_hi": "प्रथम अंतरराष्ट्रीय मक्का सम्मेलन का आयोजन हैदराबाद में किया गया।"
+            "explanation_hi": "प्रथम अंतरराष्ट्रीय मक्का सम्मेलन का आयोजन हैदराबाद में किया गया।",
+            "question": "In which city was the '1st International Maize Conference (IMC 2026)' held in November 2026?",
+            "options": [
+              "Ludhiana",
+              "Hyderabad",
+              "Bengaluru",
+              "Patna"
+            ],
+            "explanation": "The 1st International Maize Conference (IMC 2026) commenced in Hyderabad."
           },
           {
             "question_en": "What is the total financial outlay of the Pradhan Mantri Matsya Sampada Yojana (PMMSY) launched in 2020?",
@@ -3227,7 +4163,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "PMMSY was launched with a total investment outlay of ₹20,050 crore.",
-            "explanation_hi": "पीएम मत्स्य संपदा योजना का कुल परिव्यय ₹20,050 करोड़ निर्धारित किया गया है।"
+            "explanation_hi": "पीएम मत्स्य संपदा योजना का कुल परिव्यय ₹20,050 करोड़ निर्धारित किया गया है।",
+            "question": "What is the total financial outlay of the Pradhan Mantri Matsya Sampada Yojana (PMMSY) launched in 2020?",
+            "options": [
+              "₹10,000 Crore",
+              "₹15,500 Crore",
+              "₹20,050 Crore",
+              "₹30,000 Crore"
+            ],
+            "explanation": "PMMSY was launched with a total investment outlay of ₹20,050 crore."
           },
           {
             "question_en": "Which Union Territory was declared India's first fully organic Union Territory in 2026?",
@@ -3240,13 +4184,21 @@
             ],
             "options_hi": [
               "पुदुचेरी",
-              "लद्दाख (Ladakh)",
+              "लद्दाख",
               "चंडीगढ़",
               "अंडमान और निकोबार द्वीप समूह"
             ],
             "correctIndex": 1,
             "explanation_en": "Ladakh was declared India's first fully organic Union Territory in 2026 (following Sikkim as the first organic state in 2016).",
-            "explanation_hi": "सिक्किम (2016) के बाद लद्दाख को 2026 में भारत का पहला पूर्ण जैविक केंद्रशासित प्रदेश घोषित किया गया।"
+            "explanation_hi": "सिक्किम (2016) के बाद लद्दाख को 2026 में भारत का पहला पूर्ण जैविक केंद्रशासित प्रदेश घोषित किया गया।",
+            "question": "Which Union Territory was declared India's first fully organic Union Territory in 2026?",
+            "options": [
+              "Puducherry",
+              "Ladakh",
+              "Chandigarh",
+              "Andaman & Nicobar Islands"
+            ],
+            "explanation": "Ladakh was declared India's first fully organic Union Territory in 2026 (following Sikkim as the first organic state in 2016)."
           },
           {
             "question_en": "What is India's global ranking in terms of total cultivated area (acreage) under Maize?",
@@ -3260,12 +4212,20 @@
             "options_hi": [
               "दूसरा",
               "तीसरा",
-              "चौथा (Fourth)",
+              "चौथा",
               "सातवां"
             ],
             "correctIndex": 2,
             "explanation_en": "India ranks 4th globally in maize area and among the top 5–6 producers, contributing 3.3–4% of global output.",
-            "explanation_hi": "भारत मक्का के कुल क्षेत्रफल में विश्व में चौथे स्थान पर है।"
+            "explanation_hi": "भारत मक्का के कुल क्षेत्रफल में विश्व में चौथे स्थान पर है।",
+            "question": "What is India's global ranking in terms of total cultivated area (acreage) under Maize?",
+            "options": [
+              "Second",
+              "Third",
+              "Fourth",
+              "Seventh"
+            ],
+            "explanation": "India ranks 4th globally in maize area and among the top 5–6 producers, contributing 3.3–4% of global output."
           }
         ],
         "category": "Exam-Specific Topics",
@@ -3320,13 +4280,21 @@
             ],
             "options_hi": [
               "नई दिल्ली",
-              "अबू धाबी (Abu Dhabi)",
+              "अबू धाबी",
               "दुबई",
               "मुंबई"
             ],
             "correctIndex": 1,
             "explanation_en": "The 14th JDCC meeting between India and the UAE took place in Abu Dhabi.",
-            "explanation_hi": "भारत और यूएई की 14वीं जेडीसीसी बैठक अबू धाबी में आयोजित हुई।"
+            "explanation_hi": "भारत और यूएई की 14वीं जेडीसीसी बैठक अबू धाबी में आयोजित हुई।",
+            "question": "Where was the 14th India–UAE Joint Defence Cooperation Committee (JDCC) meeting held in November 2026?",
+            "options": [
+              "New Delhi",
+              "Abu Dhabi",
+              "Dubai",
+              "Mumbai"
+            ],
+            "explanation": "The 14th JDCC meeting between India and the UAE took place in Abu Dhabi."
           },
           {
             "question_en": "What is the name of the bilateral naval exercise conducted between the Indian Navy and the UAE Navy?",
@@ -3339,13 +4307,21 @@
             ],
             "options_hi": [
               "नसीम अल बहर",
-              "जायद तलवार (Zayed Talwar)",
+              "जायद तलवार",
               "वरुण",
               "अल मोहेद अल हिंदी"
             ],
             "correctIndex": 1,
             "explanation_en": "'Zayed Talwar' is the bilateral naval exercise between India and the UAE.",
-            "explanation_hi": "'जायद तलवार' भारत और यूएई की नौसेनाओं के बीच होने वाला प्रमुख अभ्यास है।"
+            "explanation_hi": "'जायद तलवार' भारत और यूएई की नौसेनाओं के बीच होने वाला प्रमुख अभ्यास है।",
+            "question": "What is the name of the bilateral naval exercise conducted between the Indian Navy and the UAE Navy?",
+            "options": [
+              "Naseem Al Bahr",
+              "Zayed Talwar",
+              "Varuna",
+              "Al Mohed Al Hindi"
+            ],
+            "explanation": "'Zayed Talwar' is the bilateral naval exercise between India and the UAE."
           },
           {
             "question_en": "Which bilateral army exercise was instituted between India and the UAE in 2024 to enhance desert warfare interoperability?",
@@ -3357,14 +4333,22 @@
               "Dharma Guardian"
             ],
             "options_hi": [
-              "डेजर्ट साइक्लोन (Desert Cyclone)",
+              "डेजर्ट साइक्लोन",
               "अल नजाह",
               "सदा तनसीक",
               "धर्म गार्जियन"
             ],
             "correctIndex": 0,
             "explanation_en": "Exercise 'Desert Cyclone' is conducted between the Indian Army and UAE Land Forces.",
-            "explanation_hi": "'डेजर्ट साइक्लोन' भारतीय सेना और यूएई थलसेना के बीच आयोजित होने वाला सैन्य अभ्यास है।"
+            "explanation_hi": "'डेजर्ट साइक्लोन' भारतीय सेना और यूएई थलसेना के बीच आयोजित होने वाला सैन्य अभ्यास है।",
+            "question": "Which bilateral army exercise was instituted between India and the UAE in 2024 to enhance desert warfare interoperability?",
+            "options": [
+              "Desert Cyclone",
+              "Al Najah",
+              "Sada Tanseeq",
+              "Dharma Guardian"
+            ],
+            "explanation": "Exercise 'Desert Cyclone' is conducted between the Indian Army and UAE Land Forces."
           },
           {
             "question_en": "In which year did the historic India–UAE Comprehensive Economic Partnership Agreement (CEPA) enter into force?",
@@ -3383,7 +4367,15 @@
             ],
             "correctIndex": 2,
             "explanation_en": "The India–UAE CEPA entered into force on May 1, 2022.",
-            "explanation_hi": "भारत-यूएई CEPA 1 मई 2022 से आधिकारिक रूप से प्रभावी हुआ था।"
+            "explanation_hi": "भारत-यूएई CEPA 1 मई 2022 से आधिकारिक रूप से प्रभावी हुआ था।",
+            "question": "In which year did the historic India–UAE Comprehensive Economic Partnership Agreement (CEPA) enter into force?",
+            "options": [
+              "2019",
+              "2020",
+              "2022",
+              "2024"
+            ],
+            "explanation": "The India–UAE CEPA entered into force on May 1, 2022."
           },
           {
             "question_en": "Which strategic maritime strait separating the Persian Gulf from the Gulf of Oman lies along the UAE coastline?",
@@ -3396,13 +4388,21 @@
             ],
             "options_hi": [
               "बाब-अल-मंडेब जलसंधि",
-              "होर्मुज जलसंधि (Strait of Hormuz)",
+              "होर्मुज जलसंधि",
               "मलक्का जलसंधि",
               "पाक जलसंधि"
             ],
             "correctIndex": 1,
             "explanation_en": "The Strait of Hormuz connects the Persian Gulf with the Gulf of Oman and is vital for global energy transit.",
-            "explanation_hi": "होर्मुज जलसंधि फारस की खाड़ी और ओमान की खाड़ी को जोड़ती है जो वैश्विक तेल व्यापार के लिए अत्यंत महत्वपूर्ण है।"
+            "explanation_hi": "होर्मुज जलसंधि फारस की खाड़ी और ओमान की खाड़ी को जोड़ती है जो वैश्विक तेल व्यापार के लिए अत्यंत महत्वपूर्ण है।",
+            "question": "Which strategic maritime strait separating the Persian Gulf from the Gulf of Oman lies along the UAE coastline?",
+            "options": [
+              "Strait of Bab-el-Mandeb",
+              "Strait of Hormuz",
+              "Strait of Malacca",
+              "Palk Strait"
+            ],
+            "explanation": "The Strait of Hormuz connects the Persian Gulf with the Gulf of Oman and is vital for global energy transit."
           }
         ],
         "history_en": "Anchored under the India–UAE Comprehensive Strategic Partnership established in 2017.",

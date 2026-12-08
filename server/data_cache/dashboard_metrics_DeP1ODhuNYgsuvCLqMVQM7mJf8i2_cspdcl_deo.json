@@ -1,9 +1,9 @@
 {
   "metrics": {
-    "readinessScore": 18,
+    "readinessScore": 17,
     "completionRate": 0.73,
-    "averageMastery": 1.33,
-    "averageAccuracy": 75,
+    "averageMastery": 1.28,
+    "averageAccuracy": 66.5,
     "revisionCoverage": 5.11,
     "consistencyIndex": 10,
     "completedCount": 1,
@@ -16,7 +16,7 @@
       0,
       0,
       0,
-      20
+      30
     ]
   },
   "weeklyMcqVolume": [
@@ -26,13 +26,13 @@
     0,
     0,
     0,
-    20
+    30
   ],
   "predictions": {
-    "qualificationProbability": 0.25,
-    "predictedScore": 60,
-    "predictedRank": 38001,
-    "completionForecastDate": "2027-09-06T17:29:44.697Z"
+    "qualificationProbability": 0.24,
+    "predictedScore": 53,
+    "predictedRank": 39001,
+    "completionForecastDate": "2027-09-06T17:54:41.555Z"
   },
   "profileClassification": "practice_focused",
   "dailyStudyPlan": {
@@ -95,21 +95,21 @@
       "status": "In Progress"
     },
     {
-      "averageResponseTimeMs": 38800,
       "topicId": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",
       "examId": "cspdcl_deo",
       "guessingAttemptsCount": 0,
       "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
       "subjectId": "cspdcl_cg_gk",
       "status": "In Progress",
-      "totalMcqsAttempted": 2,
-      "masteryScore": 70,
-      "mcqsCorrect": 2,
-      "accuracy": 100,
+      "mcqsCorrect": 5,
+      "averageResponseTimeMs": 41333,
       "lastUpdated": {
-        "_seconds": 1796710974,
-        "_nanoseconds": 591000000
-      }
+        "_seconds": 1796751866,
+        "_nanoseconds": 626000000
+      },
+      "totalMcqsAttempted": 6,
+      "masteryScore": 63,
+      "accuracy": 83
     }
   ],
   "spacedRepetitions": [

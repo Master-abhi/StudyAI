@@ -10,6 +10,7 @@ import {
   Printer, X, ArrowLeft, ArrowRight
 } from 'lucide-react';
 import { getApiUrl } from '../utils/api';
+import { sanitizeHindiMcqOptions, sanitizeNewsIntelligenceMcqs } from '../utils/newsQuizSanitizer';
 
 export interface CapsuleQuizQuestion {
   articleTitle: string;
@@ -392,7 +393,7 @@ export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialA
 
     // Instant Optimization: Check if pre-generated intelligence is attached directly to the article
     if ((article as any).intelligence) {
-      setIntel((article as any).intelligence);
+      setIntel(sanitizeNewsIntelligenceMcqs((article as any).intelligence));
       setLoadingIntel(false);
       return;
     }
@@ -404,7 +405,7 @@ export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialA
         throw new Error('AI was unable to generate intelligence for this article. Please check later.');
       }
       const data = await res.json();
-      setIntel(data);
+      setIntel(sanitizeNewsIntelligenceMcqs(data));
     } catch (e: any) {
       console.error('[Article Intel Error]:', e);
       setIntelError(e.message || 'Error processing news intelligence.');
@@ -582,17 +583,19 @@ export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialA
     currentList.forEach(art => {
       const mcqs = (art as any).intelligence?.mcqs || (art as any).mcqs || [];
       mcqs.forEach((mcq: any) => {
-        if (mcq.question || mcq.question_hi) {
+        if (mcq.question || mcq.question_en || mcq.question_hi) {
+          const rawOptionsHi = Array.isArray(mcq.options_hi) ? sanitizeHindiMcqOptions(mcq.options_hi) : null;
+          const fallbackOptions = mcq.options || mcq.options_en || rawOptionsHi || [];
           collected.push({
             articleTitle: art.title_hi || art.title,
             category: art.category,
-            question: mcq.question || mcq.question_hi || '',
-            question_hi: mcq.question_hi || mcq.question || '',
-            options: mcq.options || mcq.options_hi || [],
-            options_hi: mcq.options_hi || mcq.options || [],
+            question: mcq.question || mcq.question_en || mcq.question_hi || '',
+            question_hi: mcq.question_hi || mcq.question || mcq.question_en || '',
+            options: fallbackOptions,
+            options_hi: rawOptionsHi || fallbackOptions,
             correctIndex: typeof mcq.correctIndex === 'number' ? mcq.correctIndex : 0,
-            explanation: mcq.explanation || mcq.explanation_hi || '',
-            explanation_hi: mcq.explanation_hi || mcq.explanation || '',
+            explanation: mcq.explanation || mcq.explanation_en || mcq.explanation_hi || '',
+            explanation_hi: mcq.explanation_hi || mcq.explanation || mcq.explanation_en || '',
             difficulty: mcq.difficulty || 'medium'
           });
         }

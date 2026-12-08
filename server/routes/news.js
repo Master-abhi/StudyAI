@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { getCachedNews } = require('../services/newsService');
 const ai = require('../services/aiManager');
+const { sanitizeNewsIntelligence, sanitizeNewsArticle } = require('../utils/newsMcqSanitizer');
 const { admin, db } = require('../firebase-admin');
 const { verifyFirebaseToken, verifyStaffOrAdmin, optionalFirebaseToken } = require('../middleware/verifyFirebaseToken');
 const { aiRateLimiter } = require('../middleware/rateLimiter');
@@ -41,7 +42,7 @@ router.get('/', async (req, res) => {
         let adminArticles = [];
         try {
           const snap = await db.collection('news_articles').orderBy('createdAt', 'desc').limit(500).get();
-          adminArticles = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          adminArticles = snap.docs.map(doc => sanitizeNewsArticle({ id: doc.id, ...doc.data() }));
         } catch (dbErr) {
           console.warn('[Admin News DB read fail]:', dbErr.message);
         }
@@ -125,7 +126,7 @@ router.get('/intelligence', optionalFirebaseToken, aiRateLimiter, async (req, re
     // 1. Check in-memory cache first
     if (intelligenceMemoryCache.has(docId)) {
       res.set('Cache-Control', 'public, max-age=86400, s-maxage=86400');
-      return res.json(intelligenceMemoryCache.get(docId));
+      return res.json(sanitizeNewsIntelligence(intelligenceMemoryCache.get(docId)));
     }
 
     const docRef = db.collection('news_intelligence').doc(docId);
@@ -141,22 +142,23 @@ router.get('/intelligence', optionalFirebaseToken, aiRateLimiter, async (req, re
     }
 
     if (existingData) {
-      intelligenceMemoryCache.set(docId, existingData);
+      const sanitizedExisting = sanitizeNewsIntelligence(existingData);
+      intelligenceMemoryCache.set(docId, sanitizedExisting);
       res.set('Cache-Control', 'public, max-age=86400, s-maxage=86400');
-      return res.json(existingData);
+      return res.json(sanitizedExisting);
     }
 
     console.log(`[News Intelligence] Generating intelligence for: ${title}`);
     const intel = await ai.generateNewsIntelligence(title, description, category, source);
 
-    const fullIntel = {
+    const fullIntel = sanitizeNewsIntelligence({
       ...intel,
       title,
       description: description || '',
       source: source || 'Google News',
       category: category || 'affairs',
       createdAt: new Date().toISOString()
-    };
+    });
 
     intelligenceMemoryCache.set(docId, fullIntel);
 
