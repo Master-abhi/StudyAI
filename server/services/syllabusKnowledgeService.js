@@ -1,9 +1,5 @@
 const { db } = require('../firebase-admin');
-
-// In-memory cache for syllabus notes to minimize Firestore reads and latency
-let notesCache = null;
-let notesCacheTime = 0;
-const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+const { safeSharedCatalogQuery } = require('./firestoreCache');
 
 /**
  * Common Hindi and English stop words to ignore when scoring query relevance
@@ -32,50 +28,49 @@ function tokenize(text) {
  * Loads all topic study notes from Firestore and parses them once into memory
  */
 async function loadAllStudyNotes() {
-  const now = Date.now();
-  if (notesCache && (now - notesCacheTime) < CACHE_TTL_MS) {
-    return notesCache;
-  }
+  return safeSharedCatalogQuery(
+    'study_notes_knowledge_v1',
+    'study_notes_knowledge_all',
+    async () => {
+      const snap = await db.collection('topic_study_notes').get();
+      const parsedList = [];
 
-  try {
-    const snap = await db.collection('topic_study_notes').get();
-    const parsedList = [];
-
-    snap.forEach(doc => {
-      const docData = doc.data() || {};
-      let structured = docData.studyNotes;
-      if (typeof structured === 'string') {
-        try {
-          structured = JSON.parse(structured);
-        } catch (_) {
-          structured = null;
+      snap.forEach(doc => {
+        const docData = doc.data() || {};
+        let structured = docData.studyNotes;
+        if (typeof structured === 'string') {
+          try {
+            structured = JSON.parse(structured);
+          } catch (_) {
+            structured = null;
+          }
         }
-      }
 
-      if (structured && typeof structured === 'object') {
-        parsedList.push({
-          docId: doc.id,
-          examId: docData.examId || '',
-          topicId: docData.topicId || '',
-          title: structured.title || '',
-          titleHi: structured.titleHi || structured.title || '',
-          subject: structured.subject || '',
-          overview: structured.overview || null,
-          chapters: Array.isArray(structured.chapters) ? structured.chapters : [],
-          oneLinerRevision: Array.isArray(structured.oneLinerRevision) ? structured.oneLinerRevision : [],
-          rapidRevision: Array.isArray(structured.rapidRevision) ? structured.rapidRevision : [],
-          confusionBuster: Array.isArray(structured.confusionBuster) ? structured.confusionBuster : []
-        });
-      }
-    });
+        if (structured && typeof structured === 'object') {
+          parsedList.push({
+            docId: doc.id,
+            examId: docData.examId || '',
+            topicId: docData.topicId || '',
+            title: structured.title || '',
+            titleHi: structured.titleHi || structured.title || '',
+            subject: structured.subject || '',
+            overview: structured.overview || null,
+            chapters: Array.isArray(structured.chapters) ? structured.chapters : [],
+            oneLinerRevision: Array.isArray(structured.oneLinerRevision) ? structured.oneLinerRevision : [],
+            rapidRevision: Array.isArray(structured.rapidRevision) ? structured.rapidRevision : [],
+            confusionBuster: Array.isArray(structured.confusionBuster) ? structured.confusionBuster : []
+          });
+        }
+      });
 
-    notesCache = parsedList;
-    notesCacheTime = now;
-    return notesCache;
-  } catch (err) {
-    console.error('[syllabusKnowledgeService] Failed to load topic_study_notes:', err.message);
-    return notesCache || [];
-  }
+      return parsedList;
+    },
+    [],
+    {
+      localTtlMs: 10 * 60 * 1000,
+      sharedTtlMs: 12 * 60 * 60 * 1000
+    }
+  );
 }
 
 /**

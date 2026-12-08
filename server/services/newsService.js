@@ -9,7 +9,7 @@ const LOCAL_CACHE_PATH = path.join(resolveCacheDir(path.join(__dirname, '../cach
 // In-Memory cache to shield Firestore from 50k daily read limit exhaustion
 let inMemoryNewsCache = null;
 let lastNewsFetchTime = 0;
-const NEWS_CACHE_TTL_MS = 2 * 60 * 1000; // 2 minutes cache in memory so updates propagate fast across instances
+const NEWS_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes cache in memory so updates propagate fast across instances
 
 // Immediately load disk cache on module startup so cold starts are never empty
 try {

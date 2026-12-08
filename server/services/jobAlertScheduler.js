@@ -1,4 +1,5 @@
 const { db } = require('../firebase-admin');
+const { invalidateSharedCatalog, isQuotaCooldownActive, markQuotaExceeded } = require('./firestoreCache');
 
 /**
  * Parses date string (e.g. "2026-08-08", "08-08-2026", "2026-08-08T12:00:00Z") into standard YYYY-MM-DD string
@@ -38,15 +39,32 @@ function getTodayIsoDate() {
 }
 
 let lastSchedulerRunTime = 0;
-const MIN_SCAN_INTERVAL_MS = 60 * 60 * 1000; // Run at most once per 60 minutes
+const MIN_SCAN_INTERVAL_MS = 6 * 60 * 60 * 1000; // Run at most once per 6 hours across all instances
 
 /**
  * Runs the automated job deadline alert scan & expired notification cleanup
  */
 async function runJobDeadlineScheduler(force = false) {
-  if (!force && Date.now() - lastSchedulerRunTime < MIN_SCAN_INTERVAL_MS) {
-    console.log('[Job Deadline Scheduler] Scan skipped: already completed within the last hour.');
+  if (!force && (isQuotaCooldownActive() || Date.now() - lastSchedulerRunTime < MIN_SCAN_INTERVAL_MS)) {
+    console.log('[Job Deadline Scheduler] Scan skipped: recently executed or quota shield active.');
     return { success: true, message: 'Scan skipped: already run recently' };
+  }
+
+  // Check shared Firestore lock doc (1 read) so serverless cold starts don't repeatedly scan collections
+  if (!force) {
+    try {
+      const stateDoc = await db.collection('app_cache').doc('job_scheduler_state').get();
+      const lastRunAt = stateDoc.exists ? (Number(stateDoc.data()?.lastRunAt) || 0) : 0;
+      if (Date.now() - lastRunAt < MIN_SCAN_INTERVAL_MS) {
+        lastSchedulerRunTime = lastRunAt;
+        console.log('[Job Deadline Scheduler] Scan skipped via shared state (within 6h window).');
+        return { success: true, message: 'Scan skipped: shared state fresh' };
+      }
+    } catch (lockErr) {
+      if (markQuotaExceeded(lockErr)) {
+        return { success: false, error: 'Quota shield active' };
+      }
+    }
   }
 
   console.log('[Job Deadline Scheduler] Running job deadline alert scan & expired notification cleanup...');
@@ -170,6 +188,10 @@ async function runJobDeadlineScheduler(force = false) {
     }
 
     lastSchedulerRunTime = Date.now();
+    db.collection('app_cache').doc('job_scheduler_state').set({ lastRunAt: lastSchedulerRunTime }).catch(() => {});
+    if (createdAlertsCount > 0 || deletedExpiredCount > 0) {
+      invalidateSharedCatalog('notifications_feed_v1', 'notifications_feed_all');
+    }
     return {
       success: true,
       createdAlertsCount,
@@ -178,6 +200,7 @@ async function runJobDeadlineScheduler(force = false) {
     };
   } catch (err) {
     lastSchedulerRunTime = Date.now();
+    markQuotaExceeded(err);
     if (err.message && (err.message.includes('RESOURCE_EXHAUSTED') || err.message.includes('Quota exceeded') || err.code === 8)) {
       console.warn('[Job Deadline Scheduler] Firestore quota exceeded for today. Scheduler paused gracefully.');
     } else {
@@ -188,20 +211,31 @@ async function runJobDeadlineScheduler(force = false) {
 }
 
 /**
- * Initializes background interval trigger (runs every 1 hour)
+ * Initializes background interval trigger (disabled on serverless cold starts to save reads)
  */
 function initJobAlertScheduler() {
-  console.log('[Job Deadline Scheduler] Initializing automated job deadline scheduler (hourly interval)...');
-  
-  // Run once immediately on startup after 5 seconds delay
+  const isServerless = Boolean(
+    process.env.VERCEL ||
+    process.env.AWS_LAMBDA_FUNCTION_NAME ||
+    process.env.NOW_REGION
+  );
+
+  if (isServerless) {
+    console.log('[Job Deadline Scheduler] Serverless runtime detected; skipping automatic cold-start scan to protect Firestore quota.');
+    return;
+  }
+
+  console.log('[Job Deadline Scheduler] Initializing automated job deadline scheduler (6-hour interval)...');
+
+  // Run once after 15 seconds delay (guarded by 6h shared Firestore state)
   setTimeout(() => {
     runJobDeadlineScheduler().catch(err => console.error('[Job Deadline Scheduler Startup Run Error]:', err));
-  }, 5000);
+  }, 15000);
 
-  // Run every 1 hour (3600000 ms)
+  // Run every 6 hours
   setInterval(() => {
     runJobDeadlineScheduler().catch(err => console.error('[Job Deadline Scheduler Periodic Run Error]:', err));
-  }, 3600000);
+  }, 6 * 60 * 60 * 1000);
 }
 
 module.exports = {

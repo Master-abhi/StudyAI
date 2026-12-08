@@ -750,40 +750,29 @@ export default function App() {
 
   const fetchTabVisibility = async () => {
     try {
-      // Try to fetch directly from Firestore client SDK if available for faster updates
-      const firebase = (window as any).firebase;
-      if (firebase && firebase.auth().currentUser) {
+      const cachedRaw = localStorage.getItem('cg_cached_tab_visibility_v1');
+      const cachedAt = Number(localStorage.getItem('cg_cached_tab_visibility_time_v1') || 0);
+      if (cachedRaw && Date.now() - cachedAt < 10 * 60 * 1000) {
         try {
-          const doc = await firebase.firestore().collection('config').doc('tabs').get();
-          if (doc.exists) {
-            const data = doc.data();
-            if (data && data.visibility) {
-              setTabVisibility(data.visibility);
-              
-              // Redirect if current active tab is hidden
-              const currentTab = activeTab;
-              if (data.visibility[currentTab] === false) {
-                const tabsOrder = ['home', 'practice', 'chat', 'news', 'syllabus', 'profile'];
-                const firstVisible = tabsOrder.find(t => data.visibility[t] !== false);
-                if (firstVisible) {
-                  setActiveTab(firstVisible as any);
-                }
-              }
-              return; // Successfully updated from Firestore
-            }
+          const parsed = JSON.parse(cachedRaw);
+          if (parsed && typeof parsed === 'object') {
+            setTabVisibility(parsed);
+            return;
           }
-        } catch (fsErr) {
-          console.warn('[Firestore Direct Tab Fetch Failed, falling back to API]:', fsErr);
-        }
+        } catch (_) {}
       }
 
-      // Fallback to Server API
+      // Fetch via CDN-cached server API (avoids per-user Firestore reads)
       const res = await fetch(getApiUrl('/api/admin/config/tabs'));
       if (res.ok) {
         const data = await res.json();
         if (data && data.success && data.visibility) {
           setTabVisibility(data.visibility);
-          
+          try {
+            localStorage.setItem('cg_cached_tab_visibility_v1', JSON.stringify(data.visibility));
+            localStorage.setItem('cg_cached_tab_visibility_time_v1', String(Date.now()));
+          } catch (_) {}
+
           // Redirect if current active tab is hidden
           const currentTab = activeTab;
           if (data.visibility[currentTab] === false) {
@@ -802,11 +791,27 @@ export default function App() {
 
   const fetchExamVisibility = async () => {
     try {
+      const cachedRaw = localStorage.getItem('cg_cached_exam_visibility_v1');
+      const cachedAt = Number(localStorage.getItem('cg_cached_exam_visibility_time_v1') || 0);
+      if (cachedRaw && Date.now() - cachedAt < 10 * 60 * 1000) {
+        try {
+          const parsed = JSON.parse(cachedRaw);
+          if (parsed && typeof parsed === 'object') {
+            setExamVisibility(parsed);
+            return;
+          }
+        } catch (_) {}
+      }
+
       const res = await fetch(getApiUrl('/api/admin/config/exams'));
       if (res.ok) {
         const data = await res.json();
         if (data && data.success && data.visibility) {
           setExamVisibility(data.visibility);
+          try {
+            localStorage.setItem('cg_cached_exam_visibility_v1', JSON.stringify(data.visibility));
+            localStorage.setItem('cg_cached_exam_visibility_time_v1', String(Date.now()));
+          } catch (_) {}
         }
       }
     } catch (e) {
@@ -931,21 +936,18 @@ export default function App() {
         } catch (_) {}
       }
 
-      const firebase = (window as any).firebase;
-      if (firebase) {
-        try {
-          const doc = await firebase.firestore().collection('config').doc('branding').get();
-          if (doc.exists) {
-            applyAppUpdateConfig(doc.data());
-            return;
-          }
-        } catch (_) {}
+      const lastBrandingFetch = Number(localStorage.getItem('cg_branding_fetched_at') || 0);
+      if (Date.now() - lastBrandingFetch < 15 * 60 * 1000 && localStorage.getItem('cg_app_update_version') !== null) {
+        return;
       }
 
       const res = await fetch(getApiUrl('/api/admin/config/branding'));
       if (res.ok) {
         const data = await res.json();
         applyAppUpdateConfig(data);
+        try {
+          localStorage.setItem('cg_branding_fetched_at', String(Date.now()));
+        } catch (_) {}
       }
     } catch (_) {}
   };
@@ -1075,54 +1077,18 @@ export default function App() {
         } catch (e) {}
       };
 
-      // 1. Initial API fetch from cached server endpoint
+      // 1. Initial API fetch from CDN/shared-cached server endpoint (avoids direct Firestore listener reads)
       await fetchNotificationsApi();
 
-      // 2. Attach Firestore Realtime Snapshot Listener for instant broadcast delivery
-      let unsubscribeFirestore: (() => void) | null = null;
-      const setupFirestoreListener = () => {
-        try {
-          const firebase = (window as any).firebase;
-          if (firebase && firebase.apps && firebase.apps.length > 0) {
-            const db = firebase.firestore();
-            unsubscribeFirestore = db.collection('notifications')
-              .orderBy('createdAt', 'desc')
-              .limit(20)
-              .onSnapshot(
-                (snapshot: any) => {
-                  if (snapshot && !snapshot.empty) {
-                    const docs = snapshot.docs.map((d: any) => ({
-                      id: d.id,
-                      ...d.data()
-                    }));
-                    processNotifications(docs, true);
-                  }
-                },
-                (err: any) => {
-                  console.warn('[Realtime Firestore Notification Listener Warn]:', err.message);
-                }
-              );
-          }
-        } catch (err) {
-          console.warn('[Setup Realtime Notification Listener Warn]:', err);
-        }
-      };
-
-      setupFirestoreListener();
-
-      // 3. Periodic fallback check every 60 seconds ONLY when realtime listener is disconnected
+      // 2. Gentle periodic refresh every 5 minutes only while tab/app is visible
       const pollInterval = setInterval(() => {
-        if (!unsubscribeFirestore) {
-          setupFirestoreListener();
+        if (typeof document === 'undefined' || document.visibilityState === 'visible') {
           fetchNotificationsApi();
         }
-      }, 60 * 1000);
+      }, 5 * 60 * 1000);
 
       return () => {
         clearInterval(pollInterval);
-        if (unsubscribeFirestore) {
-          try { unsubscribeFirestore(); } catch (_) {}
-        }
         if (appStateListenerSub && typeof appStateListenerSub.remove === 'function') {
           appStateListenerSub.remove();
         }
@@ -1136,31 +1102,12 @@ export default function App() {
     };
   }, []);
 
-  // Fetch initial configs and subscribe to real-time branding updates once on mount
+  // Fetch initial configs once on mount (served via CDN/localStorage cache, no persistent Firestore listener)
   useEffect(() => {
     fetchCustomSyllabi(false);
     fetchTabVisibility();
     fetchExamVisibility();
     fetchAppUpdateConfig();
-
-    const firebase = (window as any).firebase;
-    if (firebase && firebase.firestore) {
-      try {
-        const unsubscribe = firebase.firestore().collection('config').doc('branding').onSnapshot(
-          (doc: any) => {
-            if (doc && doc.exists) {
-              applyAppUpdateConfig(doc.data());
-            }
-          },
-          (err: any) => {
-            console.warn('[Branding Listener Notice]:', err?.message);
-          }
-        );
-        return () => {
-          if (typeof unsubscribe === 'function') unsubscribe();
-        };
-      } catch (_) {}
-    }
   }, []);
 
   // Refresh custom syllabi when entering syllabus or management tabs

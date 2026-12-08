@@ -5,7 +5,8 @@ const ai = require('../services/aiManager');
 const { verifyFirebaseToken } = require('../middleware/verifyFirebaseToken');
 const { aiRateLimiter } = require('../middleware/rateLimiter');
 
-const { safeFirestoreQuery, invalidateCache } = require('../services/firestoreCache');
+const { safeFirestoreQuery } = require('../services/firestoreCache');
+const { getTestsCatalog, invalidateTestsCatalog } = require('../services/sharedCatalogs');
 
 function getCanonicalSubject(rawSubject) {
   if (!rawSubject || typeof rawSubject !== 'string') return 'General Knowledge';
@@ -321,29 +322,8 @@ router.get('/subjects', async (req, res) => {
     const cacheKey = `test_subjects_${examId || 'all'}_${mode || 'all'}_v3`;
 
     const subjects = await safeFirestoreQuery(cacheKey, async () => {
-      // 1. Load full base tests list
-      const testsCacheKey = `tests_base_all_v3`;
-      const allTests = await safeFirestoreQuery(testsCacheKey, async () => {
-        const snapshot = await db.collection('tests').get();
-        return snapshot.docs.map(doc => {
-          const d = doc.data();
-          return {
-            id: d.id || doc.id,
-            title: d.title || '',
-            examId: d.examId,
-            examIds: d.examIds || (d.examId ? [d.examId] : []),
-            examName: d.examName,
-            examNames: d.examNames || (d.examName ? [d.examName] : []),
-            subject: d.subject || 'General Knowledge',
-            mode: d.mode || 'quiz',
-            language: d.language || 'hindi',
-            totalQuestions: d.questions ? d.questions.length : (d.totalQuestions || 0),
-            isDailyQuiz: Boolean(d.isDailyQuiz),
-            quizDate: d.quizDate || '',
-            createdAt: d.createdAt
-          };
-        });
-      }, []);
+      // 1. Load full base tests list from shared 1-doc catalog
+      const allTests = await getTestsCatalog();
 
       // 2. Resolve exam syllabus categories
       const syllabusCategories = await getExamSyllabusCategories(examId, examSubjects);
@@ -397,6 +377,11 @@ router.get('/subjects', async (req, res) => {
       return regularFolders;
     }, []);
 
+    if (req.query.refresh === 'true') {
+      res.set('Cache-Control', 'no-cache');
+    } else {
+      res.set('Cache-Control', 'public, max-age=60, s-maxage=180, stale-while-revalidate=300');
+    }
     res.json(subjects || []);
   } catch (err) {
     console.error('[Get Test Subjects Error]:', err.message);
@@ -411,28 +396,7 @@ router.get('/', async (req, res) => {
     const cacheKey = `tests_${examId || 'all'}_${encodeURIComponent(subject || 'all')}_${mode || 'all'}_v3`;
 
     const tests = await safeFirestoreQuery(cacheKey, async () => {
-      const testsCacheKey = `tests_base_all_v3`;
-      let allTests = await safeFirestoreQuery(testsCacheKey, async () => {
-        const snapshot = await db.collection('tests').get();
-        return snapshot.docs.map(doc => {
-          const d = doc.data();
-          return {
-            id: d.id || doc.id,
-            title: d.title || '',
-            examId: d.examId,
-            examIds: d.examIds || (d.examId ? [d.examId] : []),
-            examName: d.examName,
-            examNames: d.examNames || (d.examName ? [d.examName] : []),
-            subject: d.subject || 'General Knowledge',
-            mode: d.mode || 'quiz',
-            language: d.language || 'hindi',
-            totalQuestions: d.questions ? d.questions.length : (d.totalQuestions || 0),
-            isDailyQuiz: Boolean(d.isDailyQuiz),
-            quizDate: d.quizDate || '',
-            createdAt: d.createdAt
-          };
-        });
-      }, []);
+      let allTests = await getTestsCatalog();
 
       const syllabusCategories = await getExamSyllabusCategories(examId, examSubjects);
 
@@ -501,6 +465,11 @@ router.get('/', async (req, res) => {
       return list;
     }, []);
 
+    if (req.query.refresh === 'true') {
+      res.set('Cache-Control', 'no-cache');
+    } else {
+      res.set('Cache-Control', 'public, max-age=60, s-maxage=180, stale-while-revalidate=300');
+    }
     res.json(tests || []);
   } catch (err) {
     console.error('[Get Tests Error]:', err.message);
@@ -698,11 +667,8 @@ router.post('/generate', verifyFirebaseToken, aiRateLimiter, async (req, res) =>
     await db.collection('tests').doc(testId).set(newTest);
     console.log(`[User Test Gen] Generated and saved test ${testId} ✅`);
 
-    // Invalidate tests caches
-    invalidateCache('tests_base_all_v2');
-    invalidateCache('test_subjects_');
-    invalidateCache('tests_');
-    invalidateCache('topic_tests_catalog');
+    // Invalidate tests caches (including shared Firestore catalog doc)
+    invalidateTestsCatalog();
 
     // Continuously save all generated questions to the 'questions' collection on the server
     const batch = db.batch();

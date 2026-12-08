@@ -7,6 +7,7 @@ const { extractTextFromPDF } = require('../services/syllabusParser');
 const { getActiveAI, setActiveAI, getGeminiConfig, updateAIConfig, generateTest, summarizeNews, translateAndSummarizeNews, generateNewsIntelligence } = require('../services/aiManager');
 const { fetchExamSyllabusContext } = require('../services/syllabusHelper');
 const { safeFirestoreQuery, saveCache, invalidateCache } = require('../services/firestoreCache');
+const { getTestsCatalog, invalidateTestsCatalog, invalidateSyllabiCatalog } = require('../services/sharedCatalogs');
 const { setInMemoryNewsCache, getCachedNews, updateNewsCacheInFirestore } = require('../services/newsService');
 const newsRouter = require('./news');
 const { setInMemoryJobsCache, getCachedJobs, updateJobsCacheInFirestore } = require('../services/jobsService');
@@ -19,12 +20,7 @@ const {
 } = require('../services/userDirectory');
 
 function invalidateTestsAndPoolCache() {
-  invalidateCache('tests');
-  invalidateCache('test_subjects');
-  invalidateCache('topic_tests_catalog');
-  invalidateCache('admin_tests_meta');
-  invalidateCache('pool_stats');
-  invalidateCache('daily_quizzes');
+  invalidateTestsCatalog();
 }
 
 // Helper to sanitize data for Firestore (Firestore strictly forbids nested arrays like table rows: [['a','b'],['c','d']])
@@ -181,13 +177,13 @@ router.get('/stats', verifyStaffOrAdmin('any'), async (req, res) => {
       let articlesCount = 0;
 
       try {
-        const testsSnap = await db.collection('tests').select('id').get();
-        testsCount = testsSnap.size;
+        const testsSnap = await db.collection('tests').count().get();
+        testsCount = testsSnap.data().count || 0;
       } catch (_) {}
 
       try {
-        const matSnap = await db.collection('materials').select('id').get();
-        materialsCount = matSnap.size;
+        const matSnap = await db.collection('materials').count().get();
+        materialsCount = matSnap.data().count || 0;
       } catch (_) {}
 
       try {
@@ -421,6 +417,7 @@ router.get('/config/branding', async (req, res) => {
       defaultBranding,
       30 * 60 * 1000
     );
+    res.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
     return res.json({ success: true, ...defaultBranding, ...(branding || {}) });
   } catch (err) {
     console.error('[Admin Config Branding GET Error]:', err.message);
@@ -521,6 +518,7 @@ router.get('/config/tabs', async (req, res) => {
       defaultVisibility,
       30 * 60 * 1000
     );
+    res.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
     return res.json({ success: true, visibility: { ...defaultVisibility, ...(visibility || {}) } });
   } catch (err) {
     console.error('[Admin Config Tabs GET Error]:', err.message);
@@ -583,6 +581,7 @@ router.get('/config/exams', async (req, res) => {
       {},
       30 * 60 * 1000
     );
+    res.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
     return res.json({ success: true, visibility: visibility || {} });
   } catch (err) {
     console.error('[Admin Config Exams GET Error]:', err.message);
@@ -2534,26 +2533,7 @@ router.get('/tests', verifyStaffOrAdmin('tests'), async (req, res) => {
   try {
     const { examId, limit: limitQuery, offset: offsetQuery, all } = req.query;
 
-    const rawList = await safeFirestoreQuery('admin_tests_meta', async () => {
-      const snapshot = await db.collection('tests').get();
-      return snapshot.docs.map(doc => {
-        const d = doc.data() || {};
-        return {
-          id: d.id || doc.id,
-          title: d.title || '',
-          examId: d.examId || (d.examIds && d.examIds[0]) || '',
-          examIds: d.examIds || (d.examId ? [d.examId] : []),
-          examName: d.examName || (d.examNames && d.examNames[0]) || '',
-          examNames: d.examNames || (d.examName ? [d.examName] : []),
-          subject: d.subject,
-          mode: d.mode,
-          language: d.language,
-          totalQuestions: d.questions ? d.questions.length : (d.totalQuestions || 0),
-          pattern: d.pattern,
-          createdAt: d.createdAt
-        };
-      });
-    }, [], 10 * 60 * 1000);
+    const rawList = await getTestsCatalog();
 
     let list = Array.isArray(rawList) ? [...rawList] : [];
 
@@ -3387,7 +3367,7 @@ router.post('/syllabus/save', verifyStaffOrAdmin('syllabus'), async (req, res) =
 
     console.log(`[Admin Syllabus Save] Saved/updated syllabus config ${exam.id} ✅`);
 
-    invalidateCache('syllabi_custom_all');
+    invalidateSyllabiCatalog();
     await logStaffActivity(req, 'save_syllabus', { id: exam.id, name: exam.name });
 
     res.json({ success: true, exam });
@@ -3534,7 +3514,7 @@ router.post('/syllabus/topic-pdf', verifyStaffOrAdmin('syllabus'), upload.single
     const cleanExamObj = sanitizeForFirestore(examObj);
     await docRef.set(cleanExamObj);
 
-    invalidateCache('syllabi_custom_all');
+    invalidateSyllabiCatalog();
     invalidateCache('topic_pdf');
     invalidateCache(topicId);
     invalidateCache(examId);
@@ -3614,7 +3594,7 @@ router.delete('/syllabus/topic-pdf', verifyStaffOrAdmin('syllabus'), async (req,
       await docRef.set(cleanExamObj);
     }
 
-    invalidateCache('syllabi_custom_all');
+    invalidateSyllabiCatalog();
     invalidateCache('topic_pdf');
     invalidateCache(topicId);
     invalidateCache(examId);
@@ -3696,7 +3676,7 @@ router.post('/syllabus/topic-notes', verifyStaffOrAdmin('syllabus'), async (req,
     const cleanExamObj = sanitizeForFirestore(examObj);
     await docRef.set(cleanExamObj);
 
-    invalidateCache('syllabi_custom_all');
+    invalidateSyllabiCatalog();
     invalidateCache('topic_notes');
     invalidateCache(topicId);
     invalidateCache(examId);
@@ -3796,7 +3776,7 @@ router.delete('/syllabus/topic-notes', verifyStaffOrAdmin('syllabus'), async (re
     }
 
     // 4. Invalidate all memory and disk caches
-    invalidateCache('syllabi_custom_all');
+    invalidateSyllabiCatalog();
     invalidateCache('topic_notes');
     invalidateCache(topicId);
     invalidateCache(examId);
@@ -3820,7 +3800,7 @@ router.delete('/syllabus/:id', verifyStaffOrAdmin('syllabus'), async (req, res, 
     await db.collection('syllabi').doc(id).delete();
     console.log(`[Admin Syllabus Delete] Deleted custom syllabus ${id} ✅`);
 
-    invalidateCache('syllabi_custom_all');
+    invalidateSyllabiCatalog();
     await logStaffActivity(req, 'delete_syllabus', { id });
 
     res.json({ success: true, message: 'Custom syllabus deleted successfully.' });

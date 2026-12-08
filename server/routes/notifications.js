@@ -73,73 +73,36 @@ async function sendFcmPushToAll(title, body, actionUrl = '', notifId = '') {
   }
 }
 
-// Cache configuration to protect Firestore daily read quota (serverless-safe via /tmp)
-const NOTIFS_CACHE_PATH = path.join(resolveCacheDir(path.join(__dirname, '../cache'), 'notifications'), 'notifications-cache.json');
-let inMemoryNotifsCache = null;
-let lastCacheFetchTime = 0;
-const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes cache TTL
+const { safeSharedCatalogQuery, invalidateSharedCatalog, loadCache } = require('../services/firestoreCache');
+const NOTIFS_FEED_DOC = 'notifications_feed_v1';
+const NOTIFS_FEED_KEY = 'notifications_feed_all';
 
-function loadDiskCache() {
-  try {
-    if (fs.existsSync(NOTIFS_CACHE_PATH)) {
-      const raw = fs.readFileSync(NOTIFS_CACHE_PATH, 'utf-8');
-      const data = JSON.parse(raw);
-      if (Array.isArray(data)) return data;
-    }
-  } catch (err) {
-    console.warn('[Notifications Disk Cache Read Warn]:', err.message);
-  }
-  return [];
-}
-
-function saveDiskCache(data) {
-  try {
-    const dir = path.dirname(NOTIFS_CACHE_PATH);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
-    fs.writeFileSync(NOTIFS_CACHE_PATH, JSON.stringify(data, null, 2), 'utf-8');
-  } catch (err) {
-    console.warn('[Notifications Disk Cache Write Warn]:', err.message);
-  }
-}
-
-// GET /api/notifications - Fetch public broadcast notifications (cached)
+// GET /api/notifications - Fetch public broadcast notifications (1-read shared catalog + CDN cached)
 router.get('/', async (req, res) => {
   try {
     const todayStr = getTodayIsoDate();
-    const now = Date.now();
-
-    // Check in-memory cache first to avoid burning Firestore daily read quota
-    if (!inMemoryNotifsCache || (now - lastCacheFetchTime > CACHE_TTL_MS)) {
-      try {
+    const rawList = await safeSharedCatalogQuery(
+      NOTIFS_FEED_DOC,
+      NOTIFS_FEED_KEY,
+      async () => {
         const snap = await db.collection('notifications')
           .orderBy('createdAt', 'desc')
           .limit(50)
           .get();
-          
-        inMemoryNotifsCache = snap.docs.map(doc => ({
+
+        return snap.docs.map(doc => ({
           id: doc.id,
           ...doc.data()
         }));
-        lastCacheFetchTime = now;
-        saveDiskCache(inMemoryNotifsCache);
-      } catch (fsErr) {
-        if (fsErr.code === 8 || (fsErr.message && fsErr.message.includes('RESOURCE_EXHAUSTED'))) {
-          console.warn('[Notifications GET Firestore Warn]: Firestore daily quota exceeded. Falling back to cached notifications.');
-        } else {
-          console.warn('[Notifications GET Firestore Warn]:', fsErr.message);
-        }
-        
-        // If in-memory cache is empty, load from disk cache
-        if (!inMemoryNotifsCache || inMemoryNotifsCache.length === 0) {
-          inMemoryNotifsCache = loadDiskCache();
-        }
+      },
+      [],
+      {
+        localTtlMs: 5 * 60 * 1000,
+        sharedTtlMs: 6 * 60 * 60 * 1000
       }
-    }
+    );
 
-    const rawList = inMemoryNotifsCache || loadDiskCache() || [];
-    const notifications = rawList.filter(notif => {
+    const notifications = (Array.isArray(rawList) ? rawList : []).filter(notif => {
       // Filter out expired job deadline notifications (date < today)
       const lastDate = parseToIsoDate(notif.lastDate || notif.deadline || notif.expiryDate || notif.expiresAt);
       if (lastDate && lastDate < todayStr) {
@@ -148,11 +111,12 @@ router.get('/', async (req, res) => {
       return true;
     });
 
+    res.set('Cache-Control', 'public, max-age=60, s-maxage=180, stale-while-revalidate=300');
     res.json({ success: true, notifications });
   } catch (err) {
     console.error('[Notifications GET Error]:', err.message);
-    const fallback = loadDiskCache();
-    res.json({ success: true, notifications: fallback });
+    const fallback = loadCache(NOTIFS_FEED_KEY, []);
+    res.json({ success: true, notifications: Array.isArray(fallback) ? fallback : [] });
   }
 });
 
@@ -192,11 +156,8 @@ router.post('/admin', verifyStaffOrAdmin('news'), async (req, res) => {
 
     await db.collection('notifications').doc(notifId).set(newNotif);
 
-    // Keep cache updated immediately
-    if (!inMemoryNotifsCache) inMemoryNotifsCache = loadDiskCache();
-    inMemoryNotifsCache.unshift(newNotif);
-    lastCacheFetchTime = Date.now();
-    saveDiskCache(inMemoryNotifsCache);
+    // Invalidate shared 1-doc notifications feed so all serverless instances see it immediately
+    invalidateSharedCatalog(NOTIFS_FEED_DOC, NOTIFS_FEED_KEY);
 
     // Broadcast FCM Push Notification directly to user devices in background
     sendFcmPushToAll(newNotif.title, newNotif.message, newNotif.actionUrl, notifId).catch(() => {});
@@ -239,10 +200,8 @@ router.delete('/admin/:id', verifyStaffOrAdmin('news'), async (req, res) => {
 
     await db.collection('notifications').doc(notifId).delete();
 
-    // Keep cache updated immediately
-    if (!inMemoryNotifsCache) inMemoryNotifsCache = loadDiskCache();
-    inMemoryNotifsCache = inMemoryNotifsCache.filter(n => n.id !== notifId);
-    saveDiskCache(inMemoryNotifsCache);
+    // Invalidate shared 1-doc notifications feed
+    invalidateSharedCatalog(NOTIFS_FEED_DOC, NOTIFS_FEED_KEY);
 
     res.json({ success: true, message: 'Notification deleted successfully.' });
   } catch (err) {

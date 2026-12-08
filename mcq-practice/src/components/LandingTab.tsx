@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { SUPABASE_APK_URL, getApkFilename } from '../constants';
+import { getApiUrl } from '../utils/api';
 
 interface LandingTabProps {
   onStartPractice: () => void;
@@ -75,31 +76,17 @@ export const LandingTab: React.FC<LandingTabProps> = ({
     }
   }, [appUpdateVersion]);
 
-  // Ensure landing page fetches latest branding & app update link even for first-time unauthenticated visitors
+  // Ensure landing page fetches latest branding & app update link via CDN-cached API + localStorage TTL
   useEffect(() => {
     let isMounted = true;
     const fetchDirectConfig = async () => {
       try {
-        const firebase = (window as any).firebase;
-        if (firebase && firebase.firestore) {
-          try {
-            const doc = await firebase.firestore().collection('config').doc('branding').get();
-            if (doc.exists && isMounted) {
-              const data = doc.data();
-              if (data?.appUpdateUrl) {
-                setApkDownloadUrl(data.appUpdateUrl);
-                localStorage.setItem('cg_app_update_url', data.appUpdateUrl);
-              }
-              if (data?.appUpdateVersion) {
-                setApkVersion(data.appUpdateVersion);
-                localStorage.setItem('cg_app_update_version', data.appUpdateVersion);
-              }
-              return;
-            }
-          } catch (_) {}
+        const lastFetch = Number(localStorage.getItem('cg_branding_fetched_at') || 0);
+        if (Date.now() - lastFetch < 15 * 60 * 1000 && localStorage.getItem('cg_app_update_url')) {
+          return;
         }
 
-        const res = await fetch('/api/admin/config/branding');
+        const res = await fetch(getApiUrl('/api/admin/config/branding'));
         if (res.ok && isMounted) {
           const data = await res.json();
           if (data?.appUpdateUrl) {
@@ -110,39 +97,14 @@ export const LandingTab: React.FC<LandingTabProps> = ({
             setApkVersion(data.appUpdateVersion);
             localStorage.setItem('cg_app_update_version', data.appUpdateVersion);
           }
+          try {
+            localStorage.setItem('cg_branding_fetched_at', String(Date.now()));
+          } catch (_) {}
         }
       } catch (_) {}
     };
 
     fetchDirectConfig();
-
-    // Listen to real-time updates from Firestore if available
-    const firebase = (window as any).firebase;
-    if (firebase && firebase.firestore) {
-      try {
-        const unsubscribe = firebase.firestore().collection('config').doc('branding').onSnapshot(
-          (doc: any) => {
-            if (doc && doc.exists && isMounted) {
-              const data = doc.data();
-              if (data?.appUpdateUrl) {
-                setApkDownloadUrl(data.appUpdateUrl);
-                localStorage.setItem('cg_app_update_url', data.appUpdateUrl);
-              }
-              if (data?.appUpdateVersion) {
-                setApkVersion(data.appUpdateVersion);
-                localStorage.setItem('cg_app_update_version', data.appUpdateVersion);
-              }
-            }
-          },
-          () => {}
-        );
-        return () => {
-          isMounted = false;
-          if (typeof unsubscribe === 'function') unsubscribe();
-        };
-      } catch (_) {}
-    }
-
     return () => { isMounted = false; };
   }, []);
 

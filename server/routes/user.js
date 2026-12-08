@@ -667,14 +667,8 @@ router.get('/ranking', async (req, res) => {
         rank = topIdx + 1;
       } else {
         const userPoints = Number(currentUserData?.points) || 0;
-        if (authUidSet) {
-          const higherSnap = await db.collection('users').where('points', '>', userPoints).select('points').get();
-          const higherCount = higherSnap.docs.filter(doc => authUidSet.has(doc.id)).length;
-          rank = Math.min(higherCount + 1, totalUsers);
-        } else {
-          const higherSnap = await db.collection('users').where('points', '>', userPoints).count().get();
-          rank = Math.min((higherSnap.data().count || 0) + 1, totalUsers);
-        }
+        const higherSnap = await db.collection('users').where('points', '>', userPoints).count().get();
+        rank = Math.min((higherSnap.data().count || 0) + 1, totalUsers);
       }
 
       return {
@@ -709,9 +703,9 @@ router.get('/profile/:uid', async (req, res) => {
     const followingList = currentUserDoc.exists ? (currentUserDoc.data().following || []) : [];
     const isFollowing = followingList.includes(uid);
 
-    // Count followers
-    const followersSnapshot = await db.collection('users').where('following', 'array-contains', uid).get();
-    const followersCount = followersSnapshot.size;
+    // Count followers using aggregate count query (1 read per 1,000 index entries instead of N docs)
+    const followersSnapshot = await db.collection('users').where('following', 'array-contains', uid).count().get();
+    const followersCount = followersSnapshot.data().count || 0;
     const followingCount = Array.isArray(data.following) ? data.following.length : 0;
 
     res.json({
@@ -941,6 +935,7 @@ router.get('/badges', async (req, res) => {
       return snapshot.docs.map(doc => doc.data());
     }, defaultBadges);
 
+    res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1200');
     res.json(badges);
   } catch (err) {
     console.error('[Get Badges Error]:', err.message);

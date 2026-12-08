@@ -86,63 +86,85 @@ router.post('/parse', verifyFirebaseToken, aiRateLimiter, upload.single('syllabu
   }
 });
 
-const { safeFirestoreQuery, invalidateCache } = require('../services/firestoreCache');
+const { safeFirestoreQuery, safeSharedCatalogQuery, invalidateCache } = require('../services/firestoreCache');
+const {
+  SYLLABI_CATALOG_DOC,
+  SYLLABI_CATALOG_KEY,
+  getTestsCatalog,
+  invalidateSyllabiCatalog
+} = require('../services/sharedCatalogs');
 
-// GET /api/syllabus/custom - Retrieve all custom syllabi stored in Firestore (cached)
+// GET /api/syllabus/custom - Retrieve all custom syllabi stored in Firestore (1-read shared catalog + CDN cached)
 router.get('/custom', optionalFirebaseToken, async (req, res) => {
   try {
-    res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
     const isStaffOrAdmin = Boolean(req.user && (req.user.admin || req.user.staff));
-    if (isStaffOrAdmin && (req.query.force === 'true' || req.query.refresh === 'true')) {
-      invalidateCache('syllabi_custom_all');
+    const forceBypass = isStaffOrAdmin && (req.query.force === 'true' || req.query.refresh === 'true');
+    if (forceBypass) {
+      invalidateSyllabiCatalog();
     }
-    const syllabi = await safeFirestoreQuery('syllabi_custom_all', async () => {
-      const [snapshot, notesSnap] = await Promise.all([
-        db.collection('syllabi').get(),
-        db.collection('topic_study_notes').select('topicId', 'examId').get()
-      ]);
+    if (forceBypass || isStaffOrAdmin) {
+      res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+    } else {
+      res.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
+    }
 
-      const notesTopicIds = new Set();
-      notesSnap.forEach(d => {
-        const data = d.data() || {};
-        if (data.topicId) notesTopicIds.add(String(data.topicId));
-        notesTopicIds.add(d.id);
-        const idx = d.id.indexOf('_');
-        if (idx !== -1) {
-          notesTopicIds.add(d.id.substring(idx + 1));
-        }
-      });
+    const syllabi = await safeSharedCatalogQuery(
+      SYLLABI_CATALOG_DOC,
+      SYLLABI_CATALOG_KEY,
+      async () => {
+        const [snapshot, notesSnap] = await Promise.all([
+          db.collection('syllabi').get(),
+          db.collection('topic_study_notes').select('topicId', 'examId').get()
+        ]);
 
-      const list = [];
-      snapshot.forEach(doc => {
-        const d = doc.data() || {};
-        const examObj = { id: doc.id, ...d };
-        if (Array.isArray(examObj.subjects)) {
-          examObj.subjects.forEach(sub => {
-            if (Array.isArray(sub.chapters)) {
-              sub.chapters.forEach(chap => {
-                if (Array.isArray(chap.topics)) {
-                  chap.topics.forEach(top => {
-                    if (top && (notesTopicIds.has(String(top.id)) || notesTopicIds.has(`${doc.id}_${top.id}`))) {
-                      top.hasStudyNotes = true;
-                    }
-                  });
-                }
-              });
-            }
-            if (Array.isArray(sub.topics)) {
-              sub.topics.forEach(top => {
-                if (top && (notesTopicIds.has(String(top.id)) || notesTopicIds.has(`${doc.id}_${top.id}`))) {
-                  top.hasStudyNotes = true;
-                }
-              });
-            }
-          });
-        }
-        list.push(examObj);
-      });
-      return list;
-    }, [], 5 * 60 * 1000); // 5-minute cache TTL with instant invalidation on changes
+        const notesTopicIds = new Set();
+        notesSnap.forEach(d => {
+          const data = d.data() || {};
+          if (data.topicId) notesTopicIds.add(String(data.topicId));
+          notesTopicIds.add(d.id);
+          const idx = d.id.indexOf('_');
+          if (idx !== -1) {
+            notesTopicIds.add(d.id.substring(idx + 1));
+          }
+        });
+
+        const list = [];
+        snapshot.forEach(doc => {
+          const d = doc.data() || {};
+          const examObj = { id: doc.id, ...d };
+          if (Array.isArray(examObj.subjects)) {
+            examObj.subjects.forEach(sub => {
+              if (Array.isArray(sub.chapters)) {
+                sub.chapters.forEach(chap => {
+                  if (Array.isArray(chap.topics)) {
+                    chap.topics.forEach(top => {
+                      if (top && (notesTopicIds.has(String(top.id)) || notesTopicIds.has(`${doc.id}_${top.id}`))) {
+                        top.hasStudyNotes = true;
+                      }
+                    });
+                  }
+                });
+              }
+              if (Array.isArray(sub.topics)) {
+                sub.topics.forEach(top => {
+                  if (top && (notesTopicIds.has(String(top.id)) || notesTopicIds.has(`${doc.id}_${top.id}`))) {
+                    top.hasStudyNotes = true;
+                  }
+                });
+              }
+            });
+          }
+          list.push(examObj);
+        });
+        return list;
+      },
+      [],
+      {
+        localTtlMs: 10 * 60 * 1000,
+        sharedTtlMs: 12 * 60 * 60 * 1000,
+        forceRefresh: forceBypass
+      }
+    );
     res.json(syllabi || []);
   } catch (err) {
     console.error('[Get Custom Syllabi Error]:', err.message);
@@ -556,50 +578,8 @@ router.get('/topic-tests', async (req, res) => {
       return res.json({ success: true, tests: [] });
     }
 
-    // 1. Ultra-fast Catalog Loading with in-memory & disk cache (always includes topic metadata via field projection)
-    const rawTests = await safeFirestoreQuery('topic_tests_catalog', async () => {
-      const catalogMap = new Map();
-
-      // Lightweight field projection from Firestore (avoids downloading full questions while preserving topic & pattern metadata)
-      try {
-        const snapshot = await db.collection('tests').select(
-          'id', 'title', 'topic', 'topicId', 'topicIds', 'topicName', 'topicNameHi', 
-          'subject', 'mode', 'examId', 'examIds', 'examName', 'totalQuestions', 
-          'durationMinutes', 'totalMarks', 'createdAt', 'pattern'
-        ).get();
-        snapshot.forEach(doc => {
-          const d = doc.data() || {};
-          const pat = d.pattern || {};
-          const qCount = pat.totalQuestions || d.totalQuestions || (d.questions ? d.questions.length : 10);
-          const rawDur = pat.durationMinutes || d.durationMinutes;
-          const durMins = (rawDur && !(qCount <= 25 && rawDur >= 60))
-            ? rawDur
-            : (qCount <= 10 ? 15 : qCount <= 25 ? Math.round(qCount * 1.5) : (d.mode === 'mock' ? 120 : 15));
-          const marks = pat.totalMarks || d.totalMarks || (d.questions ? d.questions.length : 10);
-
-          catalogMap.set(d.id || doc.id, {
-            id: d.id || doc.id,
-            title: d.title || '',
-            topic: d.topic || d.topicName || d.topicNameHi || d.subTopic || '',
-            topicId: d.topicId || '',
-            topicIds: d.topicIds || [],
-            examId: d.examId || (d.examIds && d.examIds[0]) || '',
-            examIds: d.examIds || (d.examId ? [d.examId] : []),
-            examName: d.examName || '',
-            subject: d.subject || 'General Knowledge',
-            mode: d.mode || 'quiz',
-            totalQuestions: qCount,
-            durationMinutes: durMins,
-            totalMarks: marks,
-            createdAt: d.createdAt || ''
-          });
-        });
-      } catch (dbErr) {
-        console.warn('[topic-tests DB Warning]:', dbErr.message);
-      }
-
-      return Array.from(catalogMap.values());
-    }, [], 30 * 60 * 1000);
+    // 1. Ultra-fast Catalog Loading via shared 1-doc catalog
+    const rawTests = await getTestsCatalog();
 
     const matchingTests = [];
 
@@ -699,6 +679,7 @@ router.get('/topic-tests', async (req, res) => {
     // Sort by highest match score and newest
     matchingTests.sort((a, b) => b.matchScore - a.matchScore);
 
+    res.set('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=600');
     res.json({
       success: true,
       total: matchingTests.length,
