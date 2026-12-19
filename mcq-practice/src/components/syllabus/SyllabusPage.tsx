@@ -95,7 +95,7 @@ export const SyllabusPage: React.FC<SyllabusPageProps> = ({
   const [selectedTopicForTests, setSelectedTopicForTests] = useState<{ topic: Topic; subjectName: string } | null>(null);
 
   // Lectures State
-  const [selectedLectureTopic, setSelectedLectureTopic] = useState<{ topic: Topic; subjectName: string } | null>(null);
+  const [selectedLectureTopic, setSelectedLectureTopic] = useState<{ topic: Topic; subjectName: string; chapterName?: string } | null>(null);
 
   // PDF Notes State
   const [selectedPdfTopic, setSelectedPdfTopic] = useState<Topic | null>(null);
@@ -197,14 +197,14 @@ export const SyllabusPage: React.FC<SyllabusPageProps> = ({
     setSelectedTopicForTests({ topic, subjectName });
   };
 
-  const handleOpenLectures = (topic: Topic, subjectName: string) => {
+  const handleOpenLectures = (topic: Topic, subjectName: string, chapterName?: string) => {
     const fbUser = currentUser || (window as any).firebase?.auth()?.currentUser;
     if (!fbUser) {
       if (onOpenAuth) onOpenAuth();
       else alert('Please log in or sign up to watch video lectures.');
       return;
     }
-    setSelectedLectureTopic({ topic, subjectName });
+    setSelectedLectureTopic({ topic, subjectName, chapterName });
   };
 
   const handleOpenStudyNotes = (topic: Topic, subjectName: string) => {
@@ -785,6 +785,9 @@ export const SyllabusPage: React.FC<SyllabusPageProps> = ({
         topicName={selectedLectureTopic?.topic.name || ''}
         topicNameHi={selectedLectureTopic?.topic.nameHi}
         subjectName={selectedLectureTopic?.subjectName}
+        chapterName={selectedLectureTopic?.chapterName}
+        examName={activeExam?.name}
+        subtopics={selectedLectureTopic?.topic.subtopics}
         currentUser={currentUser}
         onMarkComplete={() => {
           if (selectedLectureTopic) {

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   X, Play, Eye, Clock, CheckCircle, Search, 
   Sparkles, ExternalLink, RefreshCw, Loader2, Video,
-  Pin, RotateCcw
+  Pin, RotateCcw, Maximize2, Minimize2
 } from 'lucide-react';
 import { getApiUrl } from '../../utils/api';
 
@@ -17,6 +17,13 @@ export interface LectureVideo {
   thumbnail: string;
   url: string;
   embedUrl: string;
+  matchScore?: number;
+  relevanceLabel?: 'Best Match' | 'Good Match' | 'Related' | string;
+}
+
+interface SearchSuggestion {
+  label: string;
+  query: string;
 }
 
 interface VideoProgress {
@@ -32,6 +39,9 @@ interface LecturesModalProps {
   topicName: string;
   topicNameHi?: string;
   subjectName?: string;
+  chapterName?: string;
+  examName?: string;
+  subtopics?: string[];
   currentUser?: any;
   onMarkComplete?: () => void;
   isCompleted?: boolean;
@@ -57,6 +67,9 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
   topicName,
   topicNameHi,
   subjectName,
+  chapterName,
+  examName,
+  subtopics,
   currentUser,
   onMarkComplete,
   isCompleted
@@ -66,6 +79,8 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [customSearch, setCustomSearch] = useState<string>('');
+  const [activeSearchQuery, setActiveSearchQuery] = useState<string>('');
+  const [searchSuggestions, setSearchSuggestions] = useState<SearchSuggestion[]>([]);
   
   // Pinning & Topic-scoped Resume states
   const [pinnedVideoIds, setPinnedVideoIds] = useState<string[]>([]);
@@ -74,8 +89,10 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
   // Initial seek position - only set once when selecting a video to prevent iframe reloads/blinking!
   const [videoInitialStartTime, setVideoInitialStartTime] = useState<number>(0);
   const [startAtBeginning, setStartAtBeginning] = useState<boolean>(false);
+  const [isLandscapeFullscreen, setIsLandscapeFullscreen] = useState<boolean>(false);
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const playerContainerRef = useRef<HTMLDivElement>(null);
   const lastSavedSecRef = useRef<number>(0);
   const topicKey = (topicName || topicNameHi || 'default').trim().toLowerCase();
 
@@ -261,18 +278,26 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
   }, [selectedVideo]);
 
   // Fetch lectures
-  const fetchLectures = async (queryOverride?: string) => {
+  const fetchLectures = async (queryOverride?: string, options?: { forceRefresh?: boolean; selectFirst?: boolean }) => {
     try {
       setLoading(true);
       setError(null);
 
+      const effectiveQuery = queryOverride !== undefined ? queryOverride.trim() : customSearch.trim();
       const params = new URLSearchParams();
-      if (queryOverride || customSearch) {
-        params.append('query', queryOverride || customSearch);
-      } else {
-        if (topicName) params.append('topicName', topicName);
-        if (topicNameHi) params.append('topicNameHi', topicNameHi);
-        if (subjectName) params.append('subjectName', subjectName);
+      if (effectiveQuery) {
+        params.append('query', effectiveQuery);
+      }
+      if (topicName) params.append('topicName', topicName);
+      if (topicNameHi) params.append('topicNameHi', topicNameHi);
+      if (subjectName) params.append('subjectName', subjectName);
+      if (chapterName) params.append('chapterName', chapterName);
+      if (examName) params.append('examName', examName);
+      if (Array.isArray(subtopics) && subtopics.length > 0) {
+        params.append('subtopics', subtopics.slice(0, 3).join(','));
+      }
+      if (options?.forceRefresh) {
+        params.append('refresh', 'true');
       }
 
       const headers: Record<string, string> = {};
@@ -293,19 +318,30 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
 
       if (res.ok && data.success && Array.isArray(data.lectures) && data.lectures.length > 0) {
         setLectures(data.lectures);
+        if (data.searchTerm) {
+          setActiveSearchQuery(data.searchTerm);
+        }
+        if (Array.isArray(data.suggestions)) {
+          setSearchSuggestions(data.suggestions);
+        }
 
-        // Auto-select pinned video first, or first lecture if none selected
-        if (!selectedVideo) {
+        // Auto-select top result on explicit new search/refresh, or pinned video on initial open
+        if (options?.selectFirst || !selectedVideo) {
           let currentPins: string[] = [];
           try {
             const raw = localStorage.getItem(`${PINNED_STORAGE_PREFIX}${topicKey}`);
             if (raw) currentPins = JSON.parse(raw);
           } catch {}
 
-          const pinned = data.lectures.find((v: LectureVideo) => currentPins.includes(v.videoId));
+          const pinned = options?.selectFirst
+            ? null
+            : data.lectures.find((v: LectureVideo) => currentPins.includes(v.videoId));
           selectVideo(pinned || data.lectures[0]);
         }
       } else {
+        if (Array.isArray(data.suggestions)) {
+          setSearchSuggestions(data.suggestions);
+        }
         throw new Error(data.error || 'No lecture videos found for this topic.');
       }
     } catch (err: any) {
@@ -321,17 +357,19 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
       setLectures([]);
       setSelectedVideo(null);
       setCustomSearch('');
+      setActiveSearchQuery('');
+      setSearchSuggestions([]);
       setStartAtBeginning(false);
       setVideoInitialStartTime(0);
       loadStoredData();
-      fetchLectures();
+      fetchLectures('', { selectFirst: true });
     }
-  }, [isOpen, topicName]);
+  }, [isOpen, topicName, topicNameHi, subjectName, chapterName]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (customSearch.trim()) {
-      fetchLectures(customSearch.trim());
+      fetchLectures(customSearch.trim(), { selectFirst: true });
     }
   };
 
@@ -343,6 +381,131 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
     return [...pinned, ...unpinned];
   }, [lectures, pinnedVideoIds]);
 
+  const enterLandscapeFullscreen = async () => {
+    setIsLandscapeFullscreen(true);
+    try {
+      const bridge = (window as any)?.AndroidVideoBridge;
+      if (bridge && typeof bridge.setLandscapeFullscreen === 'function') {
+        bridge.setLandscapeFullscreen(true);
+        return;
+      }
+    } catch {}
+
+    try {
+      const el = playerContainerRef.current as any;
+      if (el) {
+        if (el.requestFullscreen) {
+          await el.requestFullscreen();
+        } else if (el.webkitRequestFullscreen) {
+          await el.webkitRequestFullscreen();
+        }
+      }
+    } catch {}
+
+    try {
+      const orientation = (window.screen as any)?.orientation;
+      if (orientation && typeof orientation.lock === 'function') {
+        await orientation.lock('landscape');
+      }
+    } catch {}
+  };
+
+  const exitLandscapeFullscreen = async () => {
+    setIsLandscapeFullscreen(false);
+    try {
+      const bridge = (window as any)?.AndroidVideoBridge;
+      if (bridge && typeof bridge.setLandscapeFullscreen === 'function') {
+        bridge.setLandscapeFullscreen(false);
+      }
+    } catch {}
+
+    try {
+      const doc = document as any;
+      if (doc.fullscreenElement && doc.exitFullscreen) {
+        await doc.exitFullscreen();
+      } else if (doc.webkitFullscreenElement && doc.webkitExitFullscreen) {
+        await doc.webkitExitFullscreen();
+      }
+    } catch {}
+
+    try {
+      const orientation = (window.screen as any)?.orientation;
+      if (orientation && typeof orientation.unlock === 'function') {
+        orientation.unlock();
+      }
+    } catch {}
+  };
+
+  const toggleLandscapeFullscreen = () => {
+    if (isLandscapeFullscreen) {
+      exitLandscapeFullscreen();
+    } else {
+      enterLandscapeFullscreen();
+    }
+  };
+
+  useEffect(() => {
+    const handleFsChange = () => {
+      const doc = document as any;
+      const hasNativeFs = Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+      const bridge = (window as any)?.AndroidVideoBridge;
+      // Only auto-reset on browser fullscreen exit (not when Android bridge manages landscape CSS)
+      if (!hasNativeFs && !bridge) {
+        setIsLandscapeFullscreen(false);
+        try {
+          const orientation = (window.screen as any)?.orientation;
+          if (orientation && typeof orientation.unlock === 'function') {
+            orientation.unlock();
+          }
+        } catch {}
+      }
+    };
+
+    const handleAndroidExit = () => {
+      setIsLandscapeFullscreen(false);
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isLandscapeFullscreen) {
+        exitLandscapeFullscreen();
+      }
+    };
+
+    document.addEventListener('fullscreenchange', handleFsChange);
+    document.addEventListener('webkitfullscreenchange', handleFsChange);
+    window.addEventListener('android-exit-landscape-fullscreen', handleAndroidExit);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFsChange);
+      document.removeEventListener('webkitfullscreenchange', handleFsChange);
+      window.removeEventListener('android-exit-landscape-fullscreen', handleAndroidExit);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isLandscapeFullscreen]);
+
+  useEffect(() => {
+    if (!isOpen && isLandscapeFullscreen) {
+      exitLandscapeFullscreen();
+    }
+  }, [isOpen, isLandscapeFullscreen]);
+
+  useEffect(() => {
+    return () => {
+      try {
+        const bridge = (window as any)?.AndroidVideoBridge;
+        if (bridge && typeof bridge.setLandscapeFullscreen === 'function') {
+          bridge.setLandscapeFullscreen(false);
+        }
+      } catch {}
+      try {
+        const orientation = (window.screen as any)?.orientation;
+        if (orientation && typeof orientation.unlock === 'function') {
+          orientation.unlock();
+        }
+      } catch {}
+    };
+  }, []);
+
   if (!isOpen) return null;
 
   // The embed URL is computed from videoInitialStartTime (fixed per play session, stable during playback)
@@ -351,7 +514,7 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
       ? `&origin=${encodeURIComponent(window.location.origin)}`
       : '';
   const embedUrl = selectedVideo 
-    ? `https://www.youtube-nocookie.com/embed/${selectedVideo.videoId}?autoplay=1&enablejsapi=1&rel=0&playsinline=1${originParam}${videoInitialStartTime > 0 ? `&start=${videoInitialStartTime}` : ''}`
+    ? `https://www.youtube-nocookie.com/embed/${selectedVideo.videoId}?autoplay=1&enablejsapi=1&rel=0&playsinline=1&fs=1${originParam}${videoInitialStartTime > 0 ? `&start=${videoInitialStartTime}` : ''}`
     : '';
 
   return (
@@ -426,24 +589,44 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
             
             {/* Player Stage: Fixed natural height on mobile (shrink-0), flexible on desktop (lg:flex-1) */}
             <div className="shrink-0 lg:flex-1 lg:min-w-0 flex flex-col bg-[#0c0d12] border-b lg:border-b-0 lg:border-r border-border/80">
-              <div className="relative w-full aspect-video bg-black shrink-0 overflow-hidden">
+              <div
+                ref={playerContainerRef}
+                className={
+                  isLandscapeFullscreen
+                    ? 'fixed inset-0 z-[10000] bg-black w-screen h-screen flex items-center justify-center'
+                    : 'relative w-full aspect-video bg-black shrink-0 overflow-hidden'
+                }
+              >
                 {selectedVideo ? (
-                  <iframe
-                    ref={iframeRef}
-                    key={`${selectedVideo.videoId}_${videoInitialStartTime}`}
-                    src={embedUrl}
-                    title={selectedVideo.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    className="w-full h-full border-0"
-                    onLoad={() => {
-                      if (iframeRef.current && iframeRef.current.contentWindow) {
-                        try {
-                          iframeRef.current.contentWindow.postMessage(JSON.stringify({ event: 'listening' }), '*');
-                        } catch (e) {}
-                      }
-                    }}
-                  />
+                  <>
+                    <iframe
+                      ref={iframeRef}
+                      key={`${selectedVideo.videoId}_${videoInitialStartTime}`}
+                      src={embedUrl}
+                      title={selectedVideo.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                      allowFullScreen
+                      className="w-full h-full border-0"
+                      onLoad={() => {
+                        if (iframeRef.current && iframeRef.current.contentWindow) {
+                          try {
+                            iframeRef.current.contentWindow.postMessage(JSON.stringify({ event: 'listening' }), '*');
+                          } catch (e) {}
+                        }
+                      }}
+                    />
+                    {isLandscapeFullscreen && (
+                      <button
+                        type="button"
+                        onClick={exitLandscapeFullscreen}
+                        className="absolute top-3 right-3 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 hover:bg-black/90 text-white border border-white/25 text-xs font-bold shadow-lg cursor-pointer backdrop-blur-sm"
+                        title="Exit Fullscreen"
+                      >
+                        <Minimize2 className="w-3.5 h-3.5" />
+                        <span>Exit</span>
+                      </button>
+                    )}
+                  </>
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-text-muted">
                     {loading ? (
@@ -500,7 +683,7 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                       {/* Resume / Restart Option if video has saved position in this topic */}
                       {videoInitialStartTime > 0 && !startAtBeginning && (
                         <button
@@ -513,6 +696,25 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
                           <span>Start from 0:00</span>
                         </button>
                       )}
+
+                      <button
+                        type="button"
+                        onClick={toggleLandscapeFullscreen}
+                        className="text-[10px] sm:text-[11px] font-bold text-saffron hover:text-bg-s1 hover:bg-saffron flex items-center gap-1 cursor-pointer bg-saffron/10 px-2.5 py-0.5 rounded border border-saffron/30 transition-colors"
+                        title={isLandscapeFullscreen ? 'Exit fullscreen' : 'Watch in landscape fullscreen'}
+                      >
+                        {isLandscapeFullscreen ? (
+                          <>
+                            <Minimize2 className="w-3 h-3" />
+                            <span>Exit Full</span>
+                          </>
+                        ) : (
+                          <>
+                            <Maximize2 className="w-3 h-3" />
+                            <span>Full Screen</span>
+                          </>
+                        )}
+                      </button>
 
                       <a
                         href={selectedVideo.url}
@@ -547,7 +749,7 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
                   </div>
                   <button
                     type="button"
-                    onClick={() => fetchLectures()}
+                    onClick={() => fetchLectures(customSearch.trim(), { forceRefresh: true, selectFirst: true })}
                     disabled={loading}
                     className="p-1.5 sm:p-2 bg-bg-s2 hover:bg-bg-s3 border border-border text-text-muted hover:text-saffron rounded-lg cursor-pointer disabled:opacity-40"
                     title="Refresh Videos"
@@ -555,6 +757,33 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
                     <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                   </button>
                 </form>
+
+                {/* Quick Smart Search Chips */}
+                {searchSuggestions.length > 0 && (
+                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2">
+                    {searchSuggestions.map((chip) => {
+                      const isActive = activeSearchQuery.toLowerCase() === chip.query.toLowerCase();
+                      return (
+                        <button
+                          key={chip.query}
+                          type="button"
+                          disabled={loading}
+                          onClick={() => {
+                            setCustomSearch(chip.query);
+                            fetchLectures(chip.query, { selectFirst: true });
+                          }}
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap border transition-all cursor-pointer shrink-0 disabled:opacity-50 ${
+                            isActive
+                              ? 'bg-saffron text-bg-s1 border-saffron'
+                              : 'bg-bg-s2 text-text-muted border-border hover:text-saffron hover:border-saffron/40'
+                          }`}
+                        >
+                          {chip.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               {/* Playlist Header */}
@@ -576,13 +805,26 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
                 ) : error && lectures.length === 0 ? (
                   <div className="p-4 bg-red-500/10 border border-red-500/20 text-redL rounded-xl text-xs text-center flex flex-col gap-2">
                     <span>{error}</span>
-                    <button
-                      type="button"
-                      onClick={() => fetchLectures()}
-                      className="px-3 py-1 bg-saffron text-bg-s1 rounded font-bold self-center cursor-pointer"
-                    >
-                      Retry Search
-                    </button>
+                    <div className="flex items-center justify-center gap-2 flex-wrap">
+                      <button
+                        type="button"
+                        onClick={() => fetchLectures(customSearch.trim(), { forceRefresh: true, selectFirst: true })}
+                        className="px-3 py-1 bg-saffron text-bg-s1 rounded font-bold cursor-pointer"
+                      >
+                        Retry Search
+                      </button>
+                      <a
+                        href={`https://www.youtube.com/results?search_query=${encodeURIComponent(
+                          customSearch.trim() || `${topicNameHi || topicName} ${examName || 'CGPSC'} lecture`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1 bg-bg-s3 border border-border text-text rounded font-bold inline-flex items-center gap-1 hover:border-saffron/50"
+                      >
+                        <span>Search on YouTube</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
                   </div>
                 ) : (
                   sortedLectures.map((video) => {
@@ -654,9 +896,16 @@ export const LecturesModal: React.FC<LecturesModalProps> = ({
                           </div>
 
                           <div className="flex flex-col gap-0.5 mt-1">
-                            <span className="text-[10px] text-text-muted truncate font-medium">
-                              {video.author}
-                            </span>
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <span className="text-[10px] text-text-muted truncate font-medium">
+                                {video.author}
+                              </span>
+                              {video.relevanceLabel === 'Best Match' && (
+                                <span className="text-[8px] font-black uppercase px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
+                                  Best Match
+                                </span>
+                              )}
+                            </div>
 
                             <div className="flex items-center justify-between text-[9px] text-text-muted">
                               <div className="flex items-center gap-1.5">

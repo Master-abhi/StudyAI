@@ -1,5 +1,4 @@
 const express = require('express');
-const ytSearch = require('yt-search');
 const router = express.Router();
 const multer = require('multer');
 const path = require('path');
@@ -7,8 +6,9 @@ const { extractTextFromPDF } = require('../services/syllabusParser');
 const { parseSyllabus } = require('../services/aiManager');
 const { db } = require('../firebase-admin');
 const { verifyFirebaseToken, optionalFirebaseToken } = require('../middleware/verifyFirebaseToken');
-const { aiRateLimiter } = require('../middleware/rateLimiter');
+const { aiRateLimiter, generalRateLimiter } = require('../middleware/rateLimiter');
 const { createSignedPdfUrl } = require('../services/supabaseStorage');
+const { searchCuratedTopicLectures } = require('../services/lectureSearchService');
 
 // Helper to restore sanitized Firestore data (reconstructing table rows: { __isRow: true, cells: [...] } back to raw arrays)
 function desanitizeFromFirestore(val) {
@@ -426,99 +426,23 @@ router.get('/topic-notes', optionalFirebaseToken, async (req, res) => {
 });
 
 // GET /api/syllabus/topic-lectures - Curated precision YouTube search for exact topics
-router.get('/topic-lectures', verifyFirebaseToken, aiRateLimiter, async (req, res) => {
+router.get('/topic-lectures', verifyFirebaseToken, generalRateLimiter, async (req, res) => {
   try {
-    const { query, topicName, topicNameHi, subjectName, examName } = req.query;
+    const { query, topicName, topicNameHi, subjectName, chapterName, examName, subtopics, refresh } = req.query;
 
-    // 1. Build hyper-focused exact search terms
-    // If the user typed a custom search query, prioritize it
-    let primaryQuery = '';
-    if (query && query.trim()) {
-      primaryQuery = query.trim();
-    } else {
-      // Prioritize Hindi topic name for CGPSC/State exams, combined with exact topic
-      const cleanHi = (topicNameHi || '').trim();
-      const cleanEn = (topicName || '').trim();
-      const cleanSub = (subjectName || '').trim();
-
-      // Precision structure: "छत्तीसगढ़ का इतिहास" + subject + exam
-      const topicPart = cleanHi || cleanEn;
-      const subPart = cleanSub && !topicPart.toLowerCase().includes(cleanSub.toLowerCase()) ? cleanSub : '';
-      primaryQuery = `${topicPart} ${subPart} class lecture`.trim();
-    }
-
-    console.log(`[Syllabus Lectures] Curated Precision Search: "${primaryQuery}"`);
-
-    const searchResult = await ytSearch({ query: primaryQuery, pageStart: 1, pageEnd: 1 });
-    let rawVideos = searchResult.videos || [];
-
-    // If query returned few results and we have Hindi/English alternates, try fallback search
-    if (rawVideos.length < 3 && topicName && topicNameHi) {
-      const altQuery = `${topicName} ${subjectName || ''} lecture`.trim();
-      const altResult = await ytSearch({ query: altQuery, pageStart: 1, pageEnd: 1 });
-      if (altResult.videos && altResult.videos.length > 0) {
-        // Merge without duplicates
-        const seenIds = new Set(rawVideos.map(v => v.videoId));
-        for (const v of altResult.videos) {
-          if (!seenIds.has(v.videoId)) {
-            rawVideos.push(v);
-            seenIds.add(v.videoId);
-          }
-        }
-      }
-    }
-
-    // 2. Curate & Filter Videos:
-    // Remove ultra-short shorts (< 60s) unless no long videos exist
-    // Score videos based on keyword match in title
-    const searchWords = (primaryQuery || '').toLowerCase().split(/\s+/).filter(w => w.length > 2);
-
-    const scoredVideos = rawVideos.map(v => {
-      const titleLower = (v.title || '').toLowerCase();
-      let score = 0;
-
-      // Check keyword occurrences
-      searchWords.forEach(w => {
-        if (titleLower.includes(w)) score += 3;
-      });
-
-      // Bonus for educational terms
-      if (/lecture|class|complete|full|revision|tricks|analysis|marathon/i.test(titleLower)) {
-        score += 2;
-      }
-      // Bonus for substantial duration (longer than 10 mins = comprehensive class)
-      if (v.seconds && v.seconds >= 600) {
-        score += 2;
-      }
-      // Penalize youtube shorts (< 90 seconds)
-      if (v.seconds && v.seconds < 90) {
-        score -= 5;
-      }
-
-      return { ...v, matchScore: score };
+    const payload = await searchCuratedTopicLectures({
+      query,
+      topicName,
+      topicNameHi,
+      subjectName,
+      chapterName,
+      examName,
+      subtopics,
+      forceRefresh: refresh === 'true' || refresh === '1'
     });
 
-    // Sort by best relevancy score
-    scoredVideos.sort((a, b) => b.matchScore - a.matchScore);
-
-    const curatedVideos = scoredVideos.slice(0, 15).map(v => ({
-      videoId: v.videoId,
-      title: v.title,
-      author: v.author?.name || 'Education Channel',
-      duration: v.timestamp || '',
-      views: v.views ? (v.views > 1000000 ? (v.views / 1000000).toFixed(1) + 'M' : v.views > 1000 ? Math.round(v.views / 1000) + 'K' : v.views) : '',
-      ago: v.ago || '',
-      thumbnail: v.thumbnail || `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`,
-      url: `https://www.youtube.com/watch?v=${v.videoId}`,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${v.videoId}?autoplay=1&rel=0`
-    }));
-
-    res.json({
-      success: true,
-      searchTerm: primaryQuery,
-      total: curatedVideos.length,
-      lectures: curatedVideos
-    });
+    console.log(`[Syllabus Lectures] "${payload.searchTerm}" -> ${payload.total} curated videos${payload.fromCache ? ' (cached)' : ''}`);
+    res.json(payload);
   } catch (err) {
     console.error('[Topic Lectures Search Error]:', err.message);
     res.status(500).json({ error: 'Failed to find video lectures.' });

@@ -2,7 +2,7 @@
   "metrics": {
     "readinessScore": 17,
     "completionRate": 0.73,
-    "averageMastery": 1.28,
+    "averageMastery": 1.52,
     "averageAccuracy": 66.5,
     "revisionCoverage": 5.11,
     "consistencyIndex": 10,
@@ -11,28 +11,28 @@
     "totalTopics": 137,
     "weeklyMcqVolume": [
       0,
-      10,
       0,
       0,
       0,
       0,
-      30
+      0,
+      0
     ]
   },
   "weeklyMcqVolume": [
     0,
-    10,
     0,
     0,
     0,
     0,
-    30
+    0,
+    0
   ],
   "predictions": {
     "qualificationProbability": 0.24,
     "predictedScore": 53,
     "predictedRank": 39001,
-    "completionForecastDate": "2027-09-06T17:54:41.555Z"
+    "completionForecastDate": "2027-09-17T06:17:05.967Z"
   },
   "profileClassification": "practice_focused",
   "dailyStudyPlan": {
@@ -63,6 +63,20 @@
       "masteryScore": 34,
       "mcqsCorrect": 1,
       "accuracy": 50
+    },
+    {
+      "topicId": "cg_geo_1",
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "status": "In Progress",
+      "notesReadCount": 4,
+      "videosWatchedCount": 1,
+      "lastUpdated": {
+        "_seconds": 1797656388,
+        "_nanoseconds": 258000000
+      },
+      "examId": "cspdcl_deo",
+      "subjectId": "cspdcl_cg_gk",
+      "masteryScore": 33
     },
     {
       "topicId": "cg_hist_1",

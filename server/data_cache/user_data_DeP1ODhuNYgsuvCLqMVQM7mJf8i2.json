@@ -6728,7 +6728,6 @@
     "count": 1,
     "lastDate": "2026-12-08"
   },
-  "readArticlesDate": "2026-12-08",
   "mcqsSolved": 473,
   "testResults": [
     {
@@ -17432,14 +17431,11 @@
   ],
   "points": 596,
   "readArticlesToday": [
-    "Ministry of Youth Affairs & Sports Organizes 'Khelo India National Conclave for Sports Academies' in New Delhi",
-    "Prime Minister Narendra Modi Inaugurates 'The India Biennale '26' at Purana Qila on Theme 'Tat Tvam Asi'",
-    "India's First Advanced Microwave Radiometer and Solar Radiation Station Inaugurated in Jammu",
-    "Armed Forces Flag Day Observed on December 7, 2026; Vice-President C.P. Radhakrishnan Donates Month's Salary",
-    "Four Cheetah Cubs Born to Botswana-Origin Cheetah 'KOMG 2' at Kuno National Park; India's Total Reaches 66"
+    "11th World Ayurveda Congress & National Arogya Expo 2026 Commences in Bhubaneswar, Odisha"
   ],
+  "readArticlesDate": "2026-12-10",
   "updatedAt": {
-    "_seconds": 1796752461,
-    "_nanoseconds": 39000000
+    "_seconds": 1796883625,
+    "_nanoseconds": 857000000
   }
 }

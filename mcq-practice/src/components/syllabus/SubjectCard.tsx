@@ -15,7 +15,7 @@ interface SubjectCardProps {
   onMarkRevised: (topicId: string) => void;
   onOpenPdf?: (topic: Topic) => void;
   onOpenNotes?: (topic: Topic, subjectName: string) => void;
-  onOpenLectures?: (topic: Topic, subjectName: string) => void;
+  onOpenLectures?: (topic: Topic, subjectName: string, chapterName?: string) => void;
   onOpenPracticeMcqs?: (topic: Topic, subjectName: string) => void;
   onOpen3DMap?: (stateId?: string) => void;
 }
@@ -190,7 +190,7 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({
                     onMarkRevised={onMarkRevised}
                     onOpenPdf={onOpenPdf}
                     onOpenNotes={(t) => onOpenNotes && onOpenNotes(t, subject.name)}
-                    onOpenLectures={(t) => onOpenLectures && onOpenLectures(t, subject.name)}
+                    onOpenLectures={(t) => onOpenLectures && onOpenLectures(t, subject.name, chapter.name)}
                     onOpenPracticeMcqs={(t) => onOpenPracticeMcqs && onOpenPracticeMcqs(t, subject.name)}
                     onOpen3DMap={onOpen3DMap}
                   />
