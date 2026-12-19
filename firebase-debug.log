@@ -1,0 +1,36 @@
+[debug] [2026-12-19T16:22:51.977Z] ----------------------------------------------------------------------
+[debug] [2026-12-19T16:22:51.981Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\hp\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting
+[debug] [2026-12-19T16:22:51.981Z] CLI Version:   15.37.0
+[debug] [2026-12-19T16:22:51.982Z] Platform:      win32
+[debug] [2026-12-19T16:22:51.982Z] Node Version:  v24.15.0
+[debug] [2026-12-19T16:22:51.982Z] Detected Agent: unknown
+[debug] [2026-12-19T16:22:51.982Z] Time:          Sat Dec 19 2026 21:52:51 GMT+0530 (India Standard Time)
+[debug] [2026-12-19T16:22:51.982Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-19T16:22:58.571Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-19T16:22:58.572Z] > authorizing via signed-in user (a8hi.sao@gmail.com)
+[debug] [2026-12-19T16:22:58.573Z] [iam] checking project cg-guru for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-12-19T16:22:58.609Z] Checked if tokens are valid: false, expires at: 1797665336527
+[debug] [2026-12-19T16:22:58.609Z] Checked if tokens are valid: false, expires at: 1797665336527
+[debug] [2026-12-19T16:22:58.610Z] > refreshing access token with scopes: []
+[debug] [2026-12-19T16:22:58.616Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-19T16:22:58.617Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-19T16:22:59.051Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-12-19T16:22:59.052Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-19T16:22:59.066Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/cg-guru:testIamPermissions [none]
+[debug] [2026-12-19T16:22:59.066Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/cg-guru:testIamPermissions  x-goog-user-project=cg-guru
+[debug] [2026-12-19T16:22:59.067Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/cg-guru:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-19T16:23:00.838Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/cg-guru:testIamPermissions 200
+[debug] [2026-12-19T16:23:00.838Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/cg-guru:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-19T16:23:00.841Z] Checked if tokens are valid: true, expires at: 1797700978052
+[debug] [2026-12-19T16:23:00.841Z] Checked if tokens are valid: true, expires at: 1797700978052
+[debug] [2026-12-19T16:23:00.842Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/cg-guru [none]
+[debug] [2026-12-19T16:23:01.558Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/cg-guru 200
+[debug] [2026-12-19T16:23:01.558Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/cg-guru {"projectId":"cg-guru","projectNumber":"166390114183","displayName":"cg guru","name":"projects/cg-guru","resources":{"hostingSite":"cg-guru","realtimeDatabaseInstance":"cg-guru-default-rtdb"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_2aeda049-6e96-4b4f-9e61-fc2debd21e3f"}
+[info] 
+[info] === Deploying to 'cg-guru'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-12-19T16:23:01.568Z] Checked if tokens are valid: true, expires at: 1797700978052
+[debug] [2026-12-19T16:23:01.568Z] Checked if tokens are valid: true, expires at: 1797700978052
+[debug] [2026-12-19T16:23:01.568Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/cg-guru/sites/cg-guru [none]

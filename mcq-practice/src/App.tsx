@@ -57,7 +57,7 @@ import {
 import { getApiUrl } from './utils/api';
 
 // Instant Home Dashboard Component
-import { DashboardTab } from './components/DashboardTab';
+import { DashboardTab, type DailyTasksState } from './components/DashboardTab';
 
 // Lazy Loaded Secondary Tabs for instant startup & code splitting
 const PracticeTab = lazy(() => import('./components/PracticeTab').then(m => ({ default: m.PracticeTab })));
@@ -1167,22 +1167,275 @@ export default function App() {
     }
   };
 
+  const getLocalDailyTasks = (dateKey: string): DailyTasksState => {
+    let qsSolved = 0;
+    try {
+      qsSolved = Math.max(0, Number(localStorage.getItem(`cg_qs_solved_${dateKey}`) || 0) || 0);
+    } catch {}
+    return {
+      date: dateKey,
+      qsSolved,
+      completedTopic: Boolean(localStorage.getItem(`cg_topic_completed_${dateKey}`)),
+      mockTestDone: Boolean(localStorage.getItem(`cg_mock_done_${dateKey}`)),
+      revisedTopic: Boolean(localStorage.getItem(`cg_topic_revised_${dateKey}`)),
+      readArticles: getLocalReadArticles(dateKey),
+      bonusClaimed: Boolean(localStorage.getItem(`cg_daily_bonus_claimed_${dateKey}`))
+    };
+  };
+
+  const persistDailyTasksToLocal = (state: DailyTasksState) => {
+    const dateKey = state.date;
+    try {
+      if (state.qsSolved > 0) {
+        localStorage.setItem(`cg_qs_solved_${dateKey}`, String(state.qsSolved));
+      }
+      if (state.completedTopic) {
+        localStorage.setItem(`cg_topic_completed_${dateKey}`, 'true');
+      }
+      if (state.mockTestDone) {
+        localStorage.setItem(`cg_mock_done_${dateKey}`, 'true');
+      }
+      if (state.revisedTopic) {
+        localStorage.setItem(`cg_topic_revised_${dateKey}`, 'true');
+      }
+      if (state.bonusClaimed) {
+        localStorage.setItem(`cg_daily_bonus_claimed_${dateKey}`, 'true');
+      }
+      localStorage.setItem(`cg_read_articles_${dateKey}`, JSON.stringify(state.readArticles));
+    } catch {}
+  };
+
+  const extractServerDailyTasks = (data: any, dateKey: string): DailyTasksState => {
+    const dt = (data && data.dailyTasks && typeof data.dailyTasks === 'object') ? data.dailyTasks : {};
+    const legacyTasks = (data && data.completedTasksDate === dateKey && data.completedTasksToday && typeof data.completedTasksToday === 'object')
+      ? data.completedTasksToday
+      : {};
+    const serverReadArticles =
+      data && data.readArticlesDate === dateKey && Array.isArray(data.readArticlesToday)
+        ? data.readArticlesToday.filter((t: unknown): t is string => typeof t === 'string' && t.trim().length > 0)
+        : [];
+    const dtQs = dt.qsSolvedDate === dateKey ? Math.max(0, Number(dt.qsSolvedCount) || 0) : 0;
+    const legacyQs = Math.max(0, Number(legacyTasks.qsSolved) || 0);
+    return {
+      date: dateKey,
+      qsSolved: Math.max(dtQs, legacyQs),
+      completedTopic: dt.completedTopicDate === dateKey || Boolean(legacyTasks.completedTopic),
+      mockTestDone: dt.mockTestDate === dateKey || Boolean(legacyTasks.mockTestDone),
+      revisedTopic: dt.revisedTopicDate === dateKey || Boolean(legacyTasks.revisedTopic),
+      readArticles: Array.from(new Set(serverReadArticles)),
+      bonusClaimed: dt.bonusClaimedDate === dateKey || Boolean(legacyTasks.bonusClaimed)
+    };
+  };
+
+  const mergeDailyTasksStates = (a: DailyTasksState, b: DailyTasksState, dateKey: string): DailyTasksState => {
+    const left = a.date === dateKey ? a : { date: dateKey, qsSolved: 0, completedTopic: false, mockTestDone: false, revisedTopic: false, readArticles: [], bonusClaimed: false };
+    const right = b.date === dateKey ? b : { date: dateKey, qsSolved: 0, completedTopic: false, mockTestDone: false, revisedTopic: false, readArticles: [], bonusClaimed: false };
+    return {
+      date: dateKey,
+      qsSolved: Math.max(left.qsSolved || 0, right.qsSolved || 0),
+      completedTopic: Boolean(left.completedTopic || right.completedTopic),
+      mockTestDone: Boolean(left.mockTestDone || right.mockTestDone),
+      revisedTopic: Boolean(left.revisedTopic || right.revisedTopic),
+      readArticles: Array.from(new Set([...(left.readArticles || []), ...(right.readArticles || [])])),
+      bonusClaimed: Boolean(left.bonusClaimed || right.bonusClaimed)
+    };
+  };
+
+  const [dailyTasksState, setDailyTasksState] = useState<DailyTasksState>(() => getLocalDailyTasks(getTodayKey()));
+  const [dailyTasksReady, setDailyTasksReady] = useState<boolean>(false);
+  const dailyTasksSyncedUidRef = useRef<string | null>(null);
+  const realtimeUserDocAppliedRef = useRef<string | null>(null);
+  const dailyBonusAwardedRef = useRef<string | null>(null);
+
   const [readArticlesState, setReadArticlesState] = useState<{ date: string; titles: string[] }>(() => {
     const todayKey = getTodayKey();
     return { date: todayKey, titles: getLocalReadArticles(todayKey) };
   });
 
-  const mergeServerReadArticles = (serverDate: unknown, serverArticles: unknown) => {
+  const applyDailyTasksMerged = (incoming: DailyTasksState, dateKey: string) => {
+    const local = getLocalDailyTasks(dateKey);
+    const baseMerged = mergeDailyTasksStates(local, incoming, dateKey);
+    persistDailyTasksToLocal(baseMerged);
+    setReadArticlesState({ date: dateKey, titles: baseMerged.readArticles });
+    setDailyTasksState(prev => {
+      const next = mergeDailyTasksStates(prev, baseMerged, dateKey);
+      persistDailyTasksToLocal(next);
+      return next;
+    });
+    return baseMerged;
+  };
+
+  const buildDailyTasksApiPayload = (state: DailyTasksState, extraQsDelta?: number) => {
+    const dateKey = state.date;
+    const dailyTasksPayload: Record<string, any> = {};
+    if (state.qsSolved > 0 || (extraQsDelta && extraQsDelta > 0)) {
+      dailyTasksPayload.qsSolvedDate = dateKey;
+      dailyTasksPayload.qsSolvedCount = state.qsSolved;
+      if (extraQsDelta && extraQsDelta > 0) {
+        dailyTasksPayload.qsSolvedDelta = extraQsDelta;
+      }
+    }
+    if (state.completedTopic) dailyTasksPayload.completedTopicDate = dateKey;
+    if (state.mockTestDone) dailyTasksPayload.mockTestDate = dateKey;
+    if (state.revisedTopic) dailyTasksPayload.revisedTopicDate = dateKey;
+    if (state.bonusClaimed) dailyTasksPayload.bonusClaimedDate = dateKey;
+
+    const completedTasksTodayPayload: Record<string, any> = {};
+    if (state.completedTopic) completedTasksTodayPayload.completedTopic = true;
+    if (state.mockTestDone) completedTasksTodayPayload.mockTestDone = true;
+    if (state.revisedTopic) completedTasksTodayPayload.revisedTopic = true;
+    if (state.bonusClaimed) completedTasksTodayPayload.bonusClaimed = true;
+    if (state.qsSolved > 0) completedTasksTodayPayload.qsSolved = state.qsSolved;
+
+    const payload: Record<string, any> = {};
+    if (Object.keys(dailyTasksPayload).length > 0) {
+      payload.dailyTasks = dailyTasksPayload;
+    }
+    if (Object.keys(completedTasksTodayPayload).length > 0) {
+      payload.completedTasksDate = dateKey;
+      payload.completedTasksToday = completedTasksTodayPayload;
+    }
+    if (state.readArticles.length > 0) {
+      payload.readArticlesDate = dateKey;
+      payload.readArticlesToday = state.readArticles;
+    }
+    return payload;
+  };
+
+  const recordDailyTaskUpdate = async (patch: {
+    qsSolvedDelta?: number;
+    completedTopic?: boolean;
+    mockTestDone?: boolean;
+    revisedTopic?: boolean;
+    readArticleTitle?: string;
+    bonusClaimed?: boolean;
+  }) => {
     const todayKey = getTodayKey();
-    const localList = getLocalReadArticles(todayKey);
-    const serverList =
-      serverDate === todayKey && Array.isArray(serverArticles)
-        ? serverArticles.filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
-        : [];
-    const merged = Array.from(new Set([...localList, ...serverList]));
-    localStorage.setItem(`cg_read_articles_${todayKey}`, JSON.stringify(merged));
-    setReadArticlesState({ date: todayKey, titles: merged });
-    return { todayKey, localList, serverList, merged };
+    const localBefore = getLocalDailyTasks(todayKey);
+    const qsDelta = Math.max(0, Math.trunc(patch.qsSolvedDelta || 0));
+    const cleanArticle = (patch.readArticleTitle || '').trim();
+
+    const optimistic: DailyTasksState = {
+      date: todayKey,
+      qsSolved: localBefore.qsSolved + qsDelta,
+      completedTopic: localBefore.completedTopic || Boolean(patch.completedTopic),
+      mockTestDone: localBefore.mockTestDone || Boolean(patch.mockTestDone),
+      revisedTopic: localBefore.revisedTopic || Boolean(patch.revisedTopic),
+      readArticles: cleanArticle
+        ? Array.from(new Set([...localBefore.readArticles, cleanArticle]))
+        : localBefore.readArticles,
+      bonusClaimed: localBefore.bonusClaimed || Boolean(patch.bonusClaimed)
+    };
+
+    persistDailyTasksToLocal(optimistic);
+    setReadArticlesState({ date: todayKey, titles: optimistic.readArticles });
+    setDailyTasksState(prev => {
+      const base = prev.date === todayKey ? prev : getLocalDailyTasks(todayKey);
+      const next: DailyTasksState = {
+        date: todayKey,
+        qsSolved: Math.max(base.qsSolved + qsDelta, optimistic.qsSolved),
+        completedTopic: base.completedTopic || optimistic.completedTopic,
+        mockTestDone: base.mockTestDone || optimistic.mockTestDone,
+        revisedTopic: base.revisedTopic || optimistic.revisedTopic,
+        readArticles: Array.from(new Set([...base.readArticles, ...optimistic.readArticles])),
+        bonusClaimed: base.bonusClaimed || optimistic.bonusClaimed
+      };
+      persistDailyTasksToLocal(next);
+      return next;
+    });
+
+    if (!currentUser || isGuest) return;
+
+    let committed: DailyTasksState | null = null;
+    const firebase = (window as any).firebase;
+    if (firebase && firebase.apps && firebase.apps.length > 0) {
+      try {
+        const db = firebase.firestore();
+        const userRef = db.collection('users').doc(currentUser.uid);
+        committed = await db.runTransaction(async (tx: any) => {
+          const snap = await tx.get(userRef);
+          const existing = snap.exists ? (snap.data() || {}) : {};
+          const serverDaily = extractServerDailyTasks(existing, todayKey);
+          const prevDailyObj = (existing.dailyTasks && typeof existing.dailyTasks === 'object') ? existing.dailyTasks : {};
+
+          const nextQsSolved = Math.max(
+            serverDaily.qsSolved + qsDelta,
+            optimistic.qsSolved
+          );
+          const nextCompletedTopic = serverDaily.completedTopic || Boolean(patch.completedTopic);
+          const nextMockTestDone = serverDaily.mockTestDone || Boolean(patch.mockTestDone);
+          const nextRevisedTopic = serverDaily.revisedTopic || Boolean(patch.revisedTopic);
+          const nextBonusClaimed = serverDaily.bonusClaimed || Boolean(patch.bonusClaimed);
+          const nextReadArticles = cleanArticle
+            ? Array.from(new Set([...serverDaily.readArticles, cleanArticle]))
+            : Array.from(new Set([...serverDaily.readArticles, ...optimistic.readArticles]));
+
+          const nextDailyField: Record<string, any> = { ...prevDailyObj };
+          if (nextQsSolved > 0) {
+            nextDailyField.qsSolvedDate = todayKey;
+            nextDailyField.qsSolvedCount = nextQsSolved;
+          }
+          if (nextCompletedTopic) nextDailyField.completedTopicDate = todayKey;
+          if (nextMockTestDone) nextDailyField.mockTestDate = todayKey;
+          if (nextRevisedTopic) nextDailyField.revisedTopicDate = todayKey;
+          if (nextBonusClaimed) nextDailyField.bonusClaimedDate = todayKey;
+
+          const updatePayload: Record<string, any> = {
+            dailyTasks: nextDailyField,
+            completedTasksDate: todayKey,
+            completedTasksToday: {
+              qsSolved: nextQsSolved,
+              completedTopic: nextCompletedTopic,
+              mockTestDone: nextMockTestDone,
+              revisedTopic: nextRevisedTopic,
+              bonusClaimed: nextBonusClaimed
+            },
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+          if (nextReadArticles.length > 0) {
+            updatePayload.readArticlesDate = todayKey;
+            updatePayload.readArticlesToday = nextReadArticles;
+          }
+
+          tx.set(userRef, updatePayload, { merge: true });
+
+          return {
+            date: todayKey,
+            qsSolved: nextQsSolved,
+            completedTopic: nextCompletedTopic,
+            mockTestDone: nextMockTestDone,
+            revisedTopic: nextRevisedTopic,
+            readArticles: nextReadArticles,
+            bonusClaimed: nextBonusClaimed
+          } as DailyTasksState;
+        });
+
+        if (committed) {
+          applyDailyTasksMerged(committed, todayKey);
+        }
+      } catch (err) {
+        console.warn('[recordDailyTaskUpdate Transaction Error]:', err);
+      }
+    }
+
+    try {
+      const token = await currentUser.getIdToken();
+      const bodyPayload = committed
+        ? buildDailyTasksApiPayload(committed)
+        : buildDailyTasksApiPayload(optimistic, qsDelta);
+      if (Object.keys(bodyPayload).length > 0) {
+        await fetch(getApiUrl('/api/user/sync'), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(bodyPayload)
+        });
+      }
+    } catch (err) {
+      console.warn('[recordDailyTaskUpdate API Sync Error]:', err);
+    }
   };
 
   const clearSessionStates = () => {
@@ -1199,7 +1452,21 @@ export default function App() {
     setHasSelectedExamThisSession(false);
     setActiveExamId('cgv_master');
     setActiveTab('home');
-    setReadArticlesState({ date: getTodayKey(), titles: [] });
+    const todayKey = getTodayKey();
+    setReadArticlesState({ date: todayKey, titles: [] });
+    setDailyTasksState({
+      date: todayKey,
+      qsSolved: 0,
+      completedTopic: false,
+      mockTestDone: false,
+      revisedTopic: false,
+      readArticles: [],
+      bonusClaimed: false
+    });
+    setDailyTasksReady(false);
+    dailyTasksSyncedUidRef.current = null;
+    realtimeUserDocAppliedRef.current = null;
+    dailyBonusAwardedRef.current = null;
 
     const keysToRemove = [
       'examprep_points',
@@ -1225,6 +1492,7 @@ export default function App() {
         key.startsWith('cg_read_articles_') ||
         key.startsWith('cg_topic_completed_') ||
         key.startsWith('cg_topic_revised_') ||
+        key.startsWith('cg_mock_done_') ||
         key.startsWith('cg_qs_solved_') ||
         key.startsWith('cg_daily_bonus_claimed_')
       ) {
@@ -1560,15 +1828,11 @@ export default function App() {
                   setTopicProgress(prev => ({ ...prev, ...data.topicProgress }));
                 }
                 const todayKey = getTodayKey();
-                mergeServerReadArticles(data.readArticlesDate, data.readArticlesToday);
-                if (data.completedTasksDate === todayKey && data.completedTasksToday && typeof data.completedTasksToday === 'object') {
-                  if (data.completedTasksToday.completedTopic) {
-                    localStorage.setItem(`cg_topic_completed_${todayKey}`, 'true');
-                  }
-                  if (data.completedTasksToday.revisedTopic) {
-                    localStorage.setItem(`cg_topic_revised_${todayKey}`, 'true');
-                  }
-                }
+                realtimeUserDocAppliedRef.current = currentUser.uid;
+                const serverDaily = extractServerDailyTasks(data, todayKey);
+                applyDailyTasksMerged(serverDaily, todayKey);
+                dailyTasksSyncedUidRef.current = currentUser.uid;
+                setDailyTasksReady(true);
                 if (Array.isArray(data.savedNews)) {
                   localStorage.setItem('cg_saved_articles', JSON.stringify(data.savedNews));
                 }
@@ -1680,41 +1944,41 @@ export default function App() {
         let profileData: any = {};
         if (profileRes.ok) {
           profileData = await profileRes.json();
-          setXp(profileData.points || 0);
-          setStreak(profileData.streak?.count || 0);
-          setStreakLastDate(profileData.streak?.lastDate || '');
-          setSolvedMcqsCount(profileData.mcqsSolved || 0);
-          setTestHistory(profileData.testResults || []);
-          setTypingResults(profileData.typingResults || []);
+          const hasLiveSnapshot = realtimeUserDocAppliedRef.current === currentUser.uid;
+          if (!hasLiveSnapshot) {
+            setXp(profileData.points || 0);
+            setStreak(profileData.streak?.count || 0);
+            setStreakLastDate(profileData.streak?.lastDate || '');
+            setSolvedMcqsCount(profileData.mcqsSolved || 0);
+            setTestHistory(profileData.testResults || []);
+            setTypingResults(profileData.typingResults || []);
+          }
           setUserMobile(profileData.mobile || '');
           const todayKey = getTodayKey();
-          const { serverList: serverReadList, merged: mergedReadList } = mergeServerReadArticles(
-            profileData.readArticlesDate,
-            profileData.readArticlesToday
-          );
-          if (mergedReadList.length > 0 && (profileData.readArticlesDate !== todayKey || mergedReadList.length > serverReadList.length)) {
-            syncUserDataDirectly({
-              readArticlesToday: mergedReadList,
-              readArticlesDate: todayKey
-            });
-            fetch(getApiUrl('/api/user/sync'), {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-              },
-              body: JSON.stringify({
-                readArticlesToday: mergedReadList,
-                readArticlesDate: todayKey
-              })
-            }).catch(err => console.warn('[Read Articles Sync] Failed:', err));
-          }
-          if (profileData.completedTasksDate === todayKey && profileData.completedTasksToday && typeof profileData.completedTasksToday === 'object') {
-            if (profileData.completedTasksToday.completedTopic) {
-              localStorage.setItem(`cg_topic_completed_${todayKey}`, 'true');
-            }
-            if (profileData.completedTasksToday.revisedTopic) {
-              localStorage.setItem(`cg_topic_revised_${todayKey}`, 'true');
+          const serverDaily = extractServerDailyTasks(profileData, todayKey);
+          const mergedDaily = applyDailyTasksMerged(serverDaily, todayKey);
+          dailyTasksSyncedUidRef.current = currentUser.uid;
+          setDailyTasksReady(true);
+
+          const hasUnsyncedLocalDaily =
+            mergedDaily.qsSolved > serverDaily.qsSolved ||
+            (mergedDaily.completedTopic && !serverDaily.completedTopic) ||
+            (mergedDaily.mockTestDone && !serverDaily.mockTestDone) ||
+            (mergedDaily.revisedTopic && !serverDaily.revisedTopic) ||
+            (mergedDaily.bonusClaimed && !serverDaily.bonusClaimed) ||
+            mergedDaily.readArticles.length > serverDaily.readArticles.length;
+
+          if (hasUnsyncedLocalDaily) {
+            const syncPayload = buildDailyTasksApiPayload(mergedDaily);
+            if (Object.keys(syncPayload).length > 0) {
+              fetch(getApiUrl('/api/user/sync'), {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(syncPayload)
+              }).catch(err => console.warn('[Daily Tasks Sync] Failed:', err));
             }
           }
           if (profileData.topicProgress && typeof profileData.topicProgress === 'object') {
@@ -2174,7 +2438,18 @@ export default function App() {
     }
 
     const { streak: currentStreakVal } = recordStudyActivity();
-    const todayKey = new Date().toISOString().split('T')[0];
+    const prevTopic = topicProgress[topicId] || { status: 'Not Started', notesRead: false, mcqCompleted: false, videoWatched: false };
+    const prevAllCompleted = Boolean(prevTopic.notesRead && prevTopic.mcqCompleted && prevTopic.videoWatched);
+    const nextNotesRead = activityType === 'all' ? !prevAllCompleted : activityType === 'notesRead' ? !prevTopic.notesRead : Boolean(prevTopic.notesRead);
+    const nextMcqCompleted = activityType === 'all' ? !prevAllCompleted : activityType === 'mcqCompleted' ? !prevTopic.mcqCompleted : Boolean(prevTopic.mcqCompleted);
+    const nextVideoWatched = activityType === 'all' ? !prevAllCompleted : activityType === 'videoWatched' ? !prevTopic.videoWatched : Boolean(prevTopic.videoWatched);
+    const shouldMarkDailyTopicCompleted =
+      (nextNotesRead && nextMcqCompleted && nextVideoWatched) ||
+      (!prevTopic.notesRead && nextNotesRead) ||
+      (!prevTopic.mcqCompleted && nextMcqCompleted);
+    if (shouldMarkDailyTopicCompleted) {
+      recordDailyTaskUpdate({ completedTopic: true });
+    }
     setTopicProgress(prev => {
       const current = prev[topicId] || {
         topicId,
@@ -2209,7 +2484,6 @@ export default function App() {
       const { notesRead, mcqCompleted, videoWatched } = updated;
       if (notesRead && mcqCompleted && videoWatched) {
         updated.status = 'Completed';
-        localStorage.setItem(`cg_topic_completed_${todayKey}`, 'true');
       } else if (notesRead || mcqCompleted || videoWatched) {
         if (current.status !== 'Revised') {
           updated.status = 'In Progress';
@@ -2285,9 +2559,7 @@ export default function App() {
     }
 
     const { streak: currentStreakVal } = recordStudyActivity();
-    const todayKey = new Date().toISOString().split('T')[0];
-    localStorage.setItem(`cg_topic_completed_${todayKey}`, 'true');
-    localStorage.setItem(`cg_topic_revised_${todayKey}`, 'true');
+    recordDailyTaskUpdate({ completedTopic: true, revisedTopic: true });
 
     setTopicProgress(prev => {
       const current = prev[topicId] || {
@@ -2679,14 +2951,11 @@ export default function App() {
     const newMcqsSolved = solvedMcqsCount + questions.length;
     setSolvedMcqsCount(newMcqsSolved);
 
-    try {
-      const todayKey = new Date().toISOString().split('T')[0];
-      const attempted = correctCount + wrongCount;
-      const prevSolved = Number(localStorage.getItem(`cg_qs_solved_${todayKey}`) || 0);
-      localStorage.setItem(`cg_qs_solved_${todayKey}`, (prevSolved + attempted).toString());
-    } catch (e) {
-      console.warn(e);
-    }
+    const attempted = correctCount + wrongCount;
+    recordDailyTaskUpdate({
+      qsSolvedDelta: attempted,
+      mockTestDone: mode === 'mock'
+    });
 
     const newRecord = {
       testId: activeTestId,
@@ -2971,50 +3240,113 @@ export default function App() {
     (sum: number, sub: any) => sum + sub.chapters.reduce((s: number, chap: any) => s + chap.topics.length, 0), 0
   ) || 50;
 
-  const dailyBonusAwardedRef = useRef<string | null>(null);
-
   const handleClaimDailyBonus = async (bonusAmount: number = 20) => {
     if (!currentUser || isGuest) {
       setAuthModalOpen(true);
       return;
     }
 
-    const todayKey = new Date().toISOString().split('T')[0];
+    const todayKey = getTodayKey();
     const bonusClaimedKey = `cg_daily_bonus_claimed_${todayKey}`;
-    if (dailyBonusAwardedRef.current === todayKey || localStorage.getItem(bonusClaimedKey) === 'true') {
+    if (
+      dailyBonusAwardedRef.current === todayKey ||
+      localStorage.getItem(bonusClaimedKey) === 'true' ||
+      (dailyTasksState.date === todayKey && dailyTasksState.bonusClaimed)
+    ) {
       return;
     }
     dailyBonusAwardedRef.current = todayKey;
-    localStorage.setItem(bonusClaimedKey, 'true');
 
-    const newXp = Math.max(0, Math.round((xp + bonusAmount) * 100) / 100);
-    setXp(newXp);
-    localStorage.setItem('examprep_points', String(newXp));
+    let awarded = false;
+    let finalPoints = Math.max(0, Math.round((xp + bonusAmount) * 100) / 100);
+    let committedDaily: DailyTasksState | null = null;
+    const firebase = (window as any).firebase;
 
-    // Direct Firestore update
-    syncUserDataDirectly({
-      points: newXp
-    });
-
-    // Sync to Express backend if logged in
-    if (currentUser) {
+    if (firebase && firebase.apps && firebase.apps.length > 0) {
       try {
-        const token = await currentUser.getIdToken();
-        await fetch(getApiUrl('/api/user/sync'), {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          },
-          body: JSON.stringify({
-            points: newXp,
-            displayName: currentUser?.displayName || 'Aspirant',
-            email: currentUser?.email || ''
-          })
+        const db = firebase.firestore();
+        const userRef = db.collection('users').doc(currentUser.uid);
+        const txResult = await db.runTransaction(async (tx: any) => {
+          const snap = await tx.get(userRef);
+          const existing = snap.exists ? (snap.data() || {}) : {};
+          const serverDaily = extractServerDailyTasks(existing, todayKey);
+          if (serverDaily.bonusClaimed) {
+            return {
+              awarded: false,
+              points: typeof existing.points === 'number' ? existing.points : xp,
+              daily: serverDaily
+            };
+          }
+          const prevDailyObj = (existing.dailyTasks && typeof existing.dailyTasks === 'object') ? existing.dailyTasks : {};
+          const basePoints = typeof existing.points === 'number' ? existing.points : xp;
+          const nextPoints = Math.max(0, Math.round((basePoints + bonusAmount) * 100) / 100);
+          const nextDailyField: Record<string, any> = {
+            ...prevDailyObj,
+            bonusClaimedDate: todayKey
+          };
+          tx.set(userRef, {
+            points: nextPoints,
+            dailyTasks: nextDailyField,
+            completedTasksDate: todayKey,
+            completedTasksToday: {
+              qsSolved: serverDaily.qsSolved,
+              completedTopic: serverDaily.completedTopic,
+              mockTestDone: serverDaily.mockTestDone,
+              revisedTopic: serverDaily.revisedTopic,
+              bonusClaimed: true
+            },
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+          return {
+            awarded: true,
+            points: nextPoints,
+            daily: { ...serverDaily, bonusClaimed: true }
+          };
         });
-      } catch (e) {
-        console.warn('[Daily Bonus Sync Error]:', e);
+        awarded = txResult.awarded;
+        finalPoints = txResult.points;
+        committedDaily = txResult.daily;
+      } catch (err) {
+        console.warn('[Daily Bonus Transaction Error]:', err);
+        dailyBonusAwardedRef.current = null;
+        return;
       }
+    } else {
+      awarded = true;
+    }
+
+    localStorage.setItem(bonusClaimedKey, 'true');
+    setXp(finalPoints);
+    localStorage.setItem('examprep_points', String(finalPoints));
+    if (committedDaily) {
+      applyDailyTasksMerged(committedDaily, todayKey);
+    } else {
+      const localNow = getLocalDailyTasks(todayKey);
+      applyDailyTasksMerged({ ...localNow, bonusClaimed: true }, todayKey);
+    }
+
+    // Sync to Express backend to invalidate server cache & update leaderboard
+    try {
+      const token = await currentUser.getIdToken();
+      const baseDaily = committedDaily || { ...getLocalDailyTasks(todayKey), bonusClaimed: true };
+      const bodyPayload: Record<string, any> = {
+        ...buildDailyTasksApiPayload(baseDaily),
+        displayName: currentUser?.displayName || 'Aspirant',
+        email: currentUser?.email || ''
+      };
+      if (awarded) {
+        bodyPayload.points = finalPoints;
+      }
+      await fetch(getApiUrl('/api/user/sync'), {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify(bodyPayload)
+      });
+    } catch (e) {
+      console.warn('[Daily Bonus Sync Error]:', e);
     }
   };
 
@@ -3023,67 +3355,57 @@ export default function App() {
     if (!cleanTitle) return;
 
     const todayKey = getTodayKey();
-    const existing = getLocalReadArticles(todayKey);
-    if (existing.includes(cleanTitle)) {
-      setReadArticlesState({ date: todayKey, titles: existing });
+    const existingLocal = getLocalReadArticles(todayKey);
+    const existingSynced = dailyTasksState.date === todayKey ? dailyTasksState.readArticles : [];
+    if (existingLocal.includes(cleanTitle) || existingSynced.includes(cleanTitle)) {
       return;
     }
 
-    const updated = [...existing, cleanTitle];
-    localStorage.setItem(`cg_read_articles_${todayKey}`, JSON.stringify(updated));
-    setReadArticlesState({ date: todayKey, titles: updated });
-
-    if (currentUser && !isGuest) {
-      syncUserDataDirectly({
-        readArticlesToday: updated,
-        readArticlesDate: todayKey
-      });
-      try {
-        const token = await currentUser.getIdToken();
-        await fetch(getApiUrl('/api/user/sync'), {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          },
-          body: JSON.stringify({
-            readArticlesToday: updated,
-            readArticlesDate: todayKey
-          })
-        });
-      } catch (err) {
-        console.warn('[Article Read Sync Error]:', err);
-      }
-    }
+    await recordDailyTaskUpdate({ readArticleTitle: cleanTitle });
   };
 
   // Automatically award daily bonus XP when all 5 daily tasks are completed
   useEffect(() => {
+    if (!currentUser || isGuest) return;
+    if (!dailyTasksReady || dailyTasksSyncedUidRef.current !== currentUser.uid) return;
+
     const todayKey = getTodayKey();
     const bonusClaimedKey = `cg_daily_bonus_claimed_${todayKey}`;
-    if (dailyBonusAwardedRef.current === todayKey || localStorage.getItem(bonusClaimedKey) === 'true') {
+    const syncedDaily = dailyTasksState.date === todayKey ? dailyTasksState : null;
+    if (
+      dailyBonusAwardedRef.current === todayKey ||
+      Boolean(syncedDaily?.bonusClaimed) ||
+      localStorage.getItem(bonusClaimedKey) === 'true'
+    ) {
       return;
     }
 
+    const syncedQsSolved = syncedDaily ? Number(syncedDaily.qsSolved || 0) : 0;
     const todayQsSolved = Number(localStorage.getItem(`cg_qs_solved_${todayKey}`) || 0);
     const todayQuizQsFromHistory = (testHistory || [])
-      .filter((h: any) => h.timestamp && h.timestamp.split('T')[0] === todayKey)
+      .filter((h: any) => {
+        const ts = h.timestamp || h.date;
+        return typeof ts === 'string' && ts.split('T')[0] === todayKey;
+      })
       .reduce((sum: number, h: any) => sum + ((h.correct || 0) + (h.wrong || 0) + (h.skipped || 0)), 0);
-    const isTask1Done = Math.min(10, Math.max(todayQsSolved, todayQuizQsFromHistory)) >= 10;
+    const isTask1Done = Math.min(10, Math.max(syncedQsSolved, todayQsSolved, todayQuizQsFromHistory)) >= 10;
 
-    const isTask2Done = Object.values(topicProgress || {}).some((tp: any) => 
+    const isTask2Done = Boolean(syncedDaily?.completedTopic) || Object.values(topicProgress || {}).some((tp: any) => 
       (tp?.status === 'Completed' || tp?.notesRead || tp?.mcqCompleted) && 
       (tp?.lastStudied?.startsWith(todayKey) || tp?.lastUpdated?.startsWith(todayKey))
     ) || Boolean(localStorage.getItem(`cg_topic_completed_${todayKey}`));
 
-    const isTask3Done = (testHistory || []).some((h: any) => 
-      h.mode === 'mock' && h.timestamp && h.timestamp.split('T')[0] === todayKey
-    );
+    const isTask3Done = Boolean(syncedDaily?.mockTestDone) || (testHistory || []).some((h: any) => {
+      const ts = h.timestamp || h.date;
+      return h.mode === 'mock' && typeof ts === 'string' && ts.split('T')[0] === todayKey;
+    });
 
-    const readArticlesToday = readArticlesState.date === todayKey ? readArticlesState.titles : getLocalReadArticles(todayKey);
-    const isTask4Done = Array.isArray(readArticlesToday) && readArticlesToday.length >= 3;
+    const syncedRead = syncedDaily ? syncedDaily.readArticles : [];
+    const stateRead = readArticlesState.date === todayKey ? readArticlesState.titles : getLocalReadArticles(todayKey);
+    const mergedRead = Array.from(new Set([...syncedRead, ...stateRead]));
+    const isTask4Done = mergedRead.length >= 3;
 
-    const isTask5Done = Object.values(topicProgress || {}).some((tp: any) => 
+    const isTask5Done = Boolean(syncedDaily?.revisedTopic) || Object.values(topicProgress || {}).some((tp: any) => 
       tp?.status === 'Revised' && 
       (tp?.lastStudied?.startsWith(todayKey) || tp?.lastUpdated?.startsWith(todayKey) || tp?.revisedDate?.startsWith(todayKey))
     ) || Boolean(localStorage.getItem(`cg_topic_revised_${todayKey}`));
@@ -3091,7 +3413,7 @@ export default function App() {
     if (isTask1Done && isTask2Done && isTask3Done && isTask4Done && isTask5Done) {
       handleClaimDailyBonus(20);
     }
-  }, [testHistory, topicProgress, xp, readArticlesState]);
+  }, [testHistory, topicProgress, xp, readArticlesState, dailyTasksState, dailyTasksReady, currentUser, isGuest]);
 
   // Render tab modules
   const renderTabContent = () => {
@@ -3130,6 +3452,8 @@ export default function App() {
             }}
             onClaimDailyBonus={handleClaimDailyBonus}
             readArticlesToday={readArticlesTodayList}
+            dailyTasksState={dailyTasksState}
+            dailyTasksReady={dailyTasksReady}
           />
         );
       case 'practice':

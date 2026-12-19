@@ -32,10 +32,8 @@ if (!sourceApk) {
 }
 
 const apkTargets = [
-  // Output to project root only (avoids packaging APK inside public/assets)
-  path.resolve(rootDir, 'cgguru.apk'),
-  path.resolve(rootDir, `CG_Guru_v${cleanVer}.apk`),
-  path.resolve(rootDir, `cgguru_v${cleanVer}.apk`)
+  // Output a single canonical APK to project root (matches APP_DOWNLOAD_URL in constants.ts)
+  path.resolve(rootDir, 'cgguru.apk')
 ];
 
 console.log(`[Sync APK] Syncing v${cleanVer} (Code: ${versionCode}) from: ${sourceApk}`);
@@ -51,7 +49,5 @@ apkTargets.forEach(dest => {
 });
 
 const sizeMb = (fs.statSync(sourceApk).size / (1024 * 1024)).toFixed(2);
-console.log(`[Sync APK] Successfully generated & synced versioned APKs:`);
-console.log(`  - CG_Guru_v${cleanVer}.apk (${sizeMb} MB)`);
-console.log(`  - cgguru_v${cleanVer}.apk (${sizeMb} MB)`);
+console.log(`[Sync APK] Successfully synced APK:`);
 console.log(`  - cgguru.apk (${sizeMb} MB) ✅`);

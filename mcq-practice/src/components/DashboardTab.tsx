@@ -6,6 +6,16 @@ import {
 } from 'lucide-react';
 import { ProgressRing } from './syllabus/ProgressRing';
 
+export interface DailyTasksState {
+  date: string;
+  qsSolved: number;
+  completedTopic: boolean;
+  mockTestDone: boolean;
+  revisedTopic: boolean;
+  readArticles: string[];
+  bonusClaimed: boolean;
+}
+
 interface DashboardTabProps {
   userName: string;
   streak: number;
@@ -27,6 +37,8 @@ interface DashboardTabProps {
   onSelectArticle?: (article: any) => void;
   onClaimDailyBonus?: (amount: number) => void;
   readArticlesToday?: string[];
+  dailyTasksState?: DailyTasksState;
+  dailyTasksReady?: boolean;
 }
 
 export const DashboardTab: React.FC<DashboardTabProps> = ({
@@ -49,7 +61,9 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
   getApiUrl,
   onSelectArticle,
   onClaimDailyBonus,
-  readArticlesToday
+  readArticlesToday,
+  dailyTasksState,
+  dailyTasksReady = false
 }) => {
   const [showExamSelector, setShowExamSelector] = useState<boolean>(false);
   const [articles, setArticles] = useState<any[]>([]);
@@ -148,25 +162,31 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
   const level = Math.max(1, Math.floor(xp / 100) + 1);
 
   // STRICT AUTOMATIC MONITORING LOGIC FOR THE 5 DAILY TASKS (PREVENTS CHEATING)
+  const syncedDaily = dailyTasksState?.date === todayKey ? dailyTasksState : null;
 
   // Task 1: 10 Mixed Quiz Questions Attempted Today
+  const syncedQsSolved = syncedDaily ? Number(syncedDaily.qsSolved || 0) : 0;
   const todayQsSolved = Number(localStorage.getItem(`cg_qs_solved_${todayKey}`) || 0);
   const todayQuizQsFromHistory = (testHistory || [])
-    .filter(h => h.timestamp && h.timestamp.split('T')[0] === todayKey)
+    .filter(h => {
+      const ts = h.timestamp || h.date;
+      return typeof ts === 'string' && ts.split('T')[0] === todayKey;
+    })
     .reduce((sum, h) => sum + ((h.correct || 0) + (h.wrong || 0) + (h.skipped || 0)), 0);
-  const task1ProgressCount = Math.min(10, Math.max(todayQsSolved, todayQuizQsFromHistory));
+  const task1ProgressCount = Math.min(10, Math.max(syncedQsSolved, todayQsSolved, todayQuizQsFromHistory));
   const isTask1Done = task1ProgressCount >= 10;
 
   // Task 2: Complete 1 Syllabus Topic Today
-  const isTask2Done = Object.values(topicProgress || {}).some((tp: any) => 
+  const isTask2Done = Boolean(syncedDaily?.completedTopic) || Object.values(topicProgress || {}).some((tp: any) => 
     (tp?.status === 'Completed' || tp?.notesRead || tp?.mcqCompleted) && 
     (tp?.lastStudied?.startsWith(todayKey) || tp?.lastUpdated?.startsWith(todayKey))
   ) || Boolean(localStorage.getItem(`cg_topic_completed_${todayKey}`));
 
   // Task 3: 1 Mock Test Attempted Today
-  const isTask3Done = (testHistory || []).some(h => 
-    h.mode === 'mock' && h.timestamp && h.timestamp.split('T')[0] === todayKey
-  );
+  const isTask3Done = Boolean(syncedDaily?.mockTestDone) || (testHistory || []).some(h => {
+    const ts = h.timestamp || h.date;
+    return h.mode === 'mock' && typeof ts === 'string' && ts.split('T')[0] === todayKey;
+  });
 
   // Task 4: Read at least 3 News Articles from Current Date
   let localReadArticles: string[] = [];
@@ -176,12 +196,13 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
       localReadArticles = parsed.filter((t): t is string => typeof t === 'string' && t.trim().length > 0);
     }
   } catch {}
-  const effectiveReadArticles = Array.from(new Set([...(readArticlesToday || []), ...localReadArticles]));
+  const syncedReadArticles = syncedDaily && Array.isArray(syncedDaily.readArticles) ? syncedDaily.readArticles : [];
+  const effectiveReadArticles = Array.from(new Set([...(readArticlesToday || []), ...syncedReadArticles, ...localReadArticles]));
   const task4ProgressCount = Math.min(3, effectiveReadArticles.length);
   const isTask4Done = task4ProgressCount >= 3;
 
   // Task 5: Revise a Topic Studied on a Previous Date
-  const isTask5Done = Object.values(topicProgress || {}).some((tp: any) => 
+  const isTask5Done = Boolean(syncedDaily?.revisedTopic) || Object.values(topicProgress || {}).some((tp: any) => 
     tp?.status === 'Revised' && 
     (tp?.lastStudied?.startsWith(todayKey) || tp?.lastUpdated?.startsWith(todayKey) || tp?.revisedDate?.startsWith(todayKey))
   ) || Boolean(localStorage.getItem(`cg_topic_revised_${todayKey}`));
@@ -197,9 +218,11 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
   const completedCount = dailyTasksList.filter(t => t.isDone).length;
   const allTasksCompleted = completedCount === 5;
   const bonusClaimedKey = `cg_daily_bonus_claimed_${todayKey}`;
-  const [isBonusClaimed, setIsBonusClaimed] = useState<boolean>(() => {
-    return Boolean(localStorage.getItem(bonusClaimedKey));
-  });
+  const [localBonusClaimedKey, setLocalBonusClaimedKey] = useState<string | null>(null);
+  const isBonusClaimed =
+    Boolean(syncedDaily?.bonusClaimed) ||
+    localBonusClaimedKey === bonusClaimedKey ||
+    Boolean(localStorage.getItem(bonusClaimedKey));
 
   const [startingTaskId, setStartingTaskId] = useState<string | null>(null);
   const [startingQuickMode, setStartingQuickMode] = useState<string | null>(null);
@@ -215,17 +238,18 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
     }
   };
 
-  // Automatically award +20 XP as soon as all 5 tasks are completed
+  // Fallback auto-award when parent handler is not provided; logged-in auto-claim is owned by App.tsx
   useEffect(() => {
-    if (allTasksCompleted && !isBonusClaimed) {
-      setIsBonusClaimed(true);
-      if (onClaimDailyBonus) {
+    if (!allTasksCompleted || isBonusClaimed) return;
+    if (onClaimDailyBonus) {
+      if (!currentUser || dailyTasksReady) {
         onClaimDailyBonus(20);
-      } else {
-        localStorage.setItem(bonusClaimedKey, 'true');
       }
+      return;
     }
-  }, [allTasksCompleted, isBonusClaimed, bonusClaimedKey, onClaimDailyBonus]);
+    setLocalBonusClaimedKey(bonusClaimedKey);
+    localStorage.setItem(bonusClaimedKey, 'true');
+  }, [allTasksCompleted, isBonusClaimed, bonusClaimedKey, onClaimDailyBonus, currentUser, dailyTasksReady]);
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-6 w-full max-w-lg md:max-w-5xl mx-auto pb-10">

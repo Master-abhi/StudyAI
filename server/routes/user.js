@@ -515,6 +515,66 @@ router.post('/upgrade-plan', async (req, res) => {
   });
 });
 
+function cleanDateKey(value) {
+  const cleaned = cleanString(value, 10);
+  if (!cleaned || !/^\d{4}-\d{2}-\d{2}$/.test(cleaned)) return null;
+  return cleaned;
+}
+
+function cleanStringArray(value, maxItems = 100, maxLen = 300) {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const item of value) {
+    const cleaned = cleanString(typeof item === 'string' ? item : '', maxLen);
+    if (cleaned && !seen.has(cleaned)) {
+      seen.add(cleaned);
+      out.push(cleaned);
+      if (out.length >= maxItems) break;
+    }
+  }
+  return out;
+}
+
+function cleanDailyTasksPayload(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const out = {};
+  const qsSolvedDate = cleanDateKey(value.qsSolvedDate);
+  const qsSolvedCount = clampInteger(value.qsSolvedCount, 0, 10000);
+  const qsSolvedDelta = clampInteger(value.qsSolvedDelta, 0, 1000);
+  if (qsSolvedDate) {
+    out.qsSolvedDate = qsSolvedDate;
+    if (qsSolvedCount !== null) out.qsSolvedCount = qsSolvedCount;
+    if (qsSolvedDelta !== null && qsSolvedDelta > 0) out.qsSolvedDelta = qsSolvedDelta;
+  }
+  const completedTopicDate = cleanDateKey(value.completedTopicDate);
+  if (completedTopicDate) out.completedTopicDate = completedTopicDate;
+  const mockTestDate = cleanDateKey(value.mockTestDate);
+  if (mockTestDate) out.mockTestDate = mockTestDate;
+  const revisedTopicDate = cleanDateKey(value.revisedTopicDate);
+  if (revisedTopicDate) out.revisedTopicDate = revisedTopicDate;
+  const bonusClaimedDate = cleanDateKey(value.bonusClaimedDate);
+  if (bonusClaimedDate) out.bonusClaimedDate = bonusClaimedDate;
+  return Object.keys(out).length > 0 ? out : null;
+}
+
+function cleanCompletedTasksToday(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const out = {};
+  if (value.completedTopic === true) out.completedTopic = true;
+  if (value.mockTestDone === true) out.mockTestDone = true;
+  if (value.revisedTopic === true) out.revisedTopic = true;
+  if (value.bonusClaimed === true) out.bonusClaimed = true;
+  const qsSolved = clampInteger(value.qsSolved, 0, 10000);
+  if (qsSolved !== null) out.qsSolved = qsSolved;
+  return Object.keys(out).length > 0 ? out : null;
+}
+
+function pickLaterDate(a, b) {
+  if (a && b) return a >= b ? a : b;
+  return a || b || null;
+}
+
 router.post('/sync', async (req, res) => {
   try {
     // Enforce email verification check disabled to allow sync before verification
@@ -523,7 +583,7 @@ router.post('/sync', async (req, res) => {
     //   return res.status(403).json({ error: 'Please verify your email address before syncing data.' });
     // }
 
-    const { testResults, points, mcqsSolved, streak, subjects, progress, selectedExam, mobile, displayName, email, username, photoURL, typingResults, topicProgress, bookmarks, readArticlesToday, readArticlesDate, completedTasksToday, savedNews, savedJobs, examTargetDates, appLanguage, theme, testProgress } = req.body;
+    const { testResults, points, mcqsSolved, streak, subjects, progress, selectedExam, mobile, displayName, email, username, photoURL, typingResults, topicProgress, bookmarks, readArticlesToday, readArticlesDate, completedTasksToday, completedTasksDate, dailyTasks, savedNews, savedJobs, examTargetDates, appLanguage, theme, testProgress } = req.body;
 
     const update = {};
     const cleanTyping = cleanTypingResults(typingResults);
@@ -551,9 +611,12 @@ router.post('/sync', async (req, res) => {
     if (cleanPhotoURL) update.photoURL = cleanPhotoURL;
     if (topicProgress && typeof topicProgress === 'object') update.topicProgress = topicProgress;
     if (Array.isArray(bookmarks)) update.bookmarks = bookmarks;
-    if (readArticlesToday) update.readArticlesToday = readArticlesToday;
-    if (readArticlesDate) update.readArticlesDate = cleanString(readArticlesDate, 20);
-    if (completedTasksToday) update.completedTasksToday = completedTasksToday;
+    const cleanReadDate = cleanDateKey(readArticlesDate);
+    const cleanReadArticles = Array.isArray(readArticlesToday) ? cleanStringArray(readArticlesToday) : null;
+    const cleanTasksDate = cleanDateKey(completedTasksDate);
+    const cleanTasksToday = cleanCompletedTasksToday(completedTasksToday);
+    const cleanDailyTasks = cleanDailyTasksPayload(dailyTasks);
+    const hasDailyTaskSync = Boolean(cleanReadDate || cleanReadArticles || cleanTasksDate || cleanTasksToday || cleanDailyTasks);
     if (Array.isArray(savedNews)) update.savedNews = savedNews;
     if (Array.isArray(savedJobs)) update.savedJobs = savedJobs;
     if (examTargetDates && typeof examTargetDates === 'object') update.examTargetDates = examTargetDates;
@@ -598,11 +661,102 @@ router.post('/sync', async (req, res) => {
 
     update.updatedAt = admin.firestore.FieldValue.serverTimestamp();
 
-    if (Object.keys(update).length <= 1) {
+    if (Object.keys(update).length <= 1 && !hasDailyTaskSync) {
       return res.json({ success: true, skipped: true });
     }
 
-    await db.collection('users').doc(req.user.uid).set(update, { merge: true });
+    const userRef = db.collection('users').doc(req.user.uid);
+    if (hasDailyTaskSync) {
+      await db.runTransaction(async (tx) => {
+        const snap = await tx.get(userRef);
+        const existing = snap.exists ? (snap.data() || {}) : {};
+        const mergedUpdate = { ...update };
+
+        // 1. Merge readArticlesToday safely by date (never overwrite another device's articles)
+        if (cleanReadDate && cleanReadArticles) {
+          const existingReadDate = cleanDateKey(existing.readArticlesDate) || '';
+          if (cleanReadDate === existingReadDate) {
+            const existingArticles = cleanStringArray(existing.readArticlesToday);
+            mergedUpdate.readArticlesDate = cleanReadDate;
+            mergedUpdate.readArticlesToday = Array.from(new Set([...existingArticles, ...cleanReadArticles])).slice(0, 100);
+          } else if (cleanReadDate > existingReadDate) {
+            mergedUpdate.readArticlesDate = cleanReadDate;
+            mergedUpdate.readArticlesToday = cleanReadArticles;
+          }
+        }
+
+        // 2. Merge legacy-compatible completedTasksDate / completedTasksToday safely by date
+        if (cleanTasksDate && cleanTasksToday) {
+          const existingTasksDate = cleanDateKey(existing.completedTasksDate) || '';
+          if (cleanTasksDate === existingTasksDate) {
+            const prevTasks = (existing.completedTasksToday && typeof existing.completedTasksToday === 'object') ? existing.completedTasksToday : {};
+            const nextTasks = { ...prevTasks };
+            if (cleanTasksToday.completedTopic) nextTasks.completedTopic = true;
+            if (cleanTasksToday.mockTestDone) nextTasks.mockTestDone = true;
+            if (cleanTasksToday.revisedTopic) nextTasks.revisedTopic = true;
+            if (cleanTasksToday.bonusClaimed) nextTasks.bonusClaimed = true;
+            if (typeof cleanTasksToday.qsSolved === 'number') {
+              nextTasks.qsSolved = Math.max(Number(prevTasks.qsSolved) || 0, cleanTasksToday.qsSolved);
+            }
+            mergedUpdate.completedTasksDate = cleanTasksDate;
+            mergedUpdate.completedTasksToday = nextTasks;
+          } else if (cleanTasksDate > existingTasksDate) {
+            mergedUpdate.completedTasksDate = cleanTasksDate;
+            mergedUpdate.completedTasksToday = {
+              completedTopic: Boolean(cleanTasksToday.completedTopic),
+              mockTestDone: Boolean(cleanTasksToday.mockTestDone),
+              revisedTopic: Boolean(cleanTasksToday.revisedTopic),
+              bonusClaimed: Boolean(cleanTasksToday.bonusClaimed),
+              qsSolved: typeof cleanTasksToday.qsSolved === 'number' ? cleanTasksToday.qsSolved : 0
+            };
+          }
+        }
+
+        // 3. Merge date-stamped dailyTasks atomically (zero stale-day leakage across devices)
+        if (cleanDailyTasks) {
+          const prevDaily = (existing.dailyTasks && typeof existing.dailyTasks === 'object') ? existing.dailyTasks : {};
+          const nextDaily = { ...prevDaily };
+
+          const prevTopicDate = cleanDateKey(prevDaily.completedTopicDate);
+          const nextTopicDate = pickLaterDate(prevTopicDate, cleanDailyTasks.completedTopicDate);
+          if (nextTopicDate) nextDaily.completedTopicDate = nextTopicDate;
+
+          const prevMockDate = cleanDateKey(prevDaily.mockTestDate);
+          const nextMockDate = pickLaterDate(prevMockDate, cleanDailyTasks.mockTestDate);
+          if (nextMockDate) nextDaily.mockTestDate = nextMockDate;
+
+          const prevRevisedDate = cleanDateKey(prevDaily.revisedTopicDate);
+          const nextRevisedDate = pickLaterDate(prevRevisedDate, cleanDailyTasks.revisedTopicDate);
+          if (nextRevisedDate) nextDaily.revisedTopicDate = nextRevisedDate;
+
+          const prevBonusDate = cleanDateKey(prevDaily.bonusClaimedDate);
+          const nextBonusDate = pickLaterDate(prevBonusDate, cleanDailyTasks.bonusClaimedDate);
+          if (nextBonusDate) nextDaily.bonusClaimedDate = nextBonusDate;
+
+          if (cleanDailyTasks.qsSolvedDate) {
+            const prevQsDate = cleanDateKey(prevDaily.qsSolvedDate) || '';
+            const prevQsCount = prevQsDate === cleanDailyTasks.qsSolvedDate ? (Number(prevDaily.qsSolvedCount) || 0) : 0;
+            if (cleanDailyTasks.qsSolvedDate >= prevQsDate) {
+              let nextQsCount = prevQsCount;
+              if (typeof cleanDailyTasks.qsSolvedDelta === 'number') {
+                nextQsCount = prevQsCount + cleanDailyTasks.qsSolvedDelta;
+              }
+              if (typeof cleanDailyTasks.qsSolvedCount === 'number') {
+                nextQsCount = Math.max(nextQsCount, cleanDailyTasks.qsSolvedCount);
+              }
+              nextDaily.qsSolvedDate = cleanDailyTasks.qsSolvedDate;
+              nextDaily.qsSolvedCount = nextQsCount;
+            }
+          }
+
+          mergedUpdate.dailyTasks = nextDaily;
+        }
+
+        tx.set(userRef, mergedUpdate, { merge: true });
+      });
+    } else {
+      await userRef.set(update, { merge: true });
+    }
     invalidateCache(`user_data_${req.user.uid}`);
     invalidateCache(`dashboard_metrics_${req.user.uid}`);
     if (update.points !== undefined || update.displayName !== undefined || update.photoURL !== undefined) {
