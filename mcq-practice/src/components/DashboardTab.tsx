@@ -29,6 +29,7 @@ interface DashboardTabProps {
   onSelectExam: (examId: string) => void;
   onNavigateToTab: (tabId: string) => void;
   onStartPracticeMode: (mode: 'quiz' | 'mock' | 'pyq') => void | Promise<void>;
+  onOpenPracticeMode?: (mode: 'quiz' | 'mock' | 'pyq' | 'offline' | 'saved') => void;
   topicProgress: Record<string, any>;
   tabVisibility?: Record<string, boolean>;
   currentUser?: any;
@@ -54,6 +55,7 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
   onSelectExam,
   onNavigateToTab,
   onStartPracticeMode,
+  onOpenPracticeMode,
   topicProgress,
   tabVisibility,
   currentUser,
@@ -225,7 +227,6 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
     Boolean(localStorage.getItem(bonusClaimedKey));
 
   const [startingTaskId, setStartingTaskId] = useState<string | null>(null);
-  const [startingQuickMode, setStartingQuickMode] = useState<string | null>(null);
 
   const handleTaskAction = async (task: { id: string; action: () => void | Promise<void> }) => {
     try {
@@ -504,30 +505,18 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             {tabVisibility?.practice !== false && (
               <button
-                disabled={Boolean(startingQuickMode)}
-                onClick={async () => {
-                  try {
-                    setStartingQuickMode('mock');
-                    await onStartPracticeMode('mock');
-                  } catch (err) {
-                    console.error('[Quick mock error]:', err);
-                  } finally {
-                    setStartingQuickMode(null);
+                onClick={() => {
+                  if (onOpenPracticeMode) {
+                    onOpenPracticeMode('mock');
+                  } else {
+                    onNavigateToTab('practice');
                   }
                 }}
-                className="p-3 bg-blue-500/5 hover:bg-blue-500/10 disabled:opacity-70 border border-blue-500/15 rounded-xl text-left flex flex-col gap-1 transition-all hover:scale-[1.01] cursor-pointer"
+                className="p-3 bg-blue-500/5 hover:bg-blue-500/10 border border-blue-500/15 rounded-xl text-left flex flex-col gap-1 transition-all hover:scale-[1.01] cursor-pointer"
               >
-                {startingQuickMode === 'mock' ? (
-                  <Loader2 className="w-5 h-5 text-saffron animate-spin" />
-                ) : (
-                  <Trophy className="w-5 h-5 text-saffron" />
-                )}
-                <span className="text-xs font-bold text-text mt-0.5">
-                  {startingQuickMode === 'mock' ? 'Starting...' : 'Mock Test'}
-                </span>
-                <span className="text-[9px] text-text-muted font-bold leading-tight truncate">
-                  {startingQuickMode === 'mock' ? 'Loading questions...' : 'Full Pattern'}
-                </span>
+                <Trophy className="w-5 h-5 text-saffron" />
+                <span className="text-xs font-bold text-text mt-0.5">Mock Test</span>
+                <span className="text-[9px] text-text-muted font-bold leading-tight truncate">Full Pattern</span>
               </button>
             )}
 {tabVisibility?.typing !== false && (

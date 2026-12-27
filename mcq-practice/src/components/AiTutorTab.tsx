@@ -162,6 +162,7 @@ export const AiTutorTab: React.FC<AiTutorTabProps> = ({
       }));
 
       // 1. Direct Firestore write for instant real-time sync across devices
+      let savedDirectly = false;
       const firebase = (window as any).firebase;
       if (firebase && firebase.apps && firebase.apps.length > 0) {
         try {
@@ -171,26 +172,29 @@ export const AiTutorTab: React.FC<AiTutorTabProps> = ({
             messages: clean,
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
           }, { merge: true });
+          savedDirectly = true;
         } catch (fsErr) {
           console.warn('[Firestore direct chat save failed, fallback to API]:', fsErr);
         }
       }
 
-      // 2. Server API fallback
-      try {
-        const token = await currentUser.getIdToken();
-        await fetch(getApiUrl('/api/chat/history'), {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          },
-          body: JSON.stringify({
-            examId,
-            messages: clean
-          })
-        });
-      } catch (_) {}
+      // 2. Server API fallback only if direct write failed/unavailable
+      if (!savedDirectly) {
+        try {
+          const token = await currentUser.getIdToken();
+          await fetch(getApiUrl('/api/chat/history'), {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+              examId,
+              messages: clean
+            })
+          });
+        } catch (_) {}
+      }
     }
   };
 

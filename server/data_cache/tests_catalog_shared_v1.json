@@ -120,6 +120,66 @@
     "createdAt": "2026-12-08T02:28:55.444Z"
   },
   {
+    "id": "dq_2026-12-09_1796884213791",
+    "title": "Daily Quiz - 09 Dec 2026",
+    "topic": "",
+    "topicId": "",
+    "topicIds": [],
+    "examId": "all",
+    "examIds": [
+      "all"
+    ],
+    "examName": "All Exams",
+    "examNames": [
+      "All Exams"
+    ],
+    "subject": "Daily Quizes",
+    "mode": "quiz",
+    "language": "hindi",
+    "totalQuestions": 10,
+    "durationMinutes": 10,
+    "totalMarks": 10,
+    "pattern": {
+      "durationMinutes": 10,
+      "totalQuestions": 10,
+      "markingScheme": "+1 for correct, 0 for incorrect",
+      "totalMarks": 10
+    },
+    "isDailyQuiz": true,
+    "quizDate": "2026-12-09",
+    "createdAt": "2026-12-10T06:30:13.254Z"
+  },
+  {
+    "id": "dq_2026-12-10_1796884331897",
+    "title": "Daily Quiz - 10 Dec 2026",
+    "topic": "",
+    "topicId": "",
+    "topicIds": [],
+    "examId": "all",
+    "examIds": [
+      "all"
+    ],
+    "examName": "All Exams",
+    "examNames": [
+      "All Exams"
+    ],
+    "subject": "Daily Quizes",
+    "mode": "quiz",
+    "language": "hindi",
+    "totalQuestions": 10,
+    "durationMinutes": 10,
+    "totalMarks": 10,
+    "pattern": {
+      "durationMinutes": 10,
+      "totalQuestions": 10,
+      "markingScheme": "+1 for correct, 0 for incorrect",
+      "totalMarks": 10
+    },
+    "isDailyQuiz": true,
+    "quizDate": "2026-12-10",
+    "createdAt": "2026-12-10T06:32:11.239Z"
+  },
+  {
     "id": "pyq_cg_police_si_2021_1792718959649",
     "title": "CG Police Sub-Inspector (SI भर्ती परीक्षा) 2021",
     "topic": "CG Vyapam 2021 PYQ",
@@ -16769,6 +16829,38 @@
     "isDailyQuiz": false,
     "quizDate": "",
     "createdAt": "2026-09-27T17:09:26.675Z"
+  },
+  {
+    "id": "test_1797768064586",
+    "title": "CSPDCL DEO Practice Mock Test (PYQ Pattern Inspired - 100 Qs)",
+    "topic": "",
+    "topicId": "",
+    "topicIds": [],
+    "examId": "cspdcl_deo",
+    "examIds": [
+      "cspdcl_deo",
+      "cgv_master"
+    ],
+    "examName": "CG VYAPAM BASICS",
+    "examNames": [
+      "CG VYAPAM BASICS",
+      "CSPDCL/CSPTCL/CSPGCL DEO"
+    ],
+    "subject": "CG GK, India GK, Computer, Reasoning, Maths, Hindi & English",
+    "mode": "pyq",
+    "language": "hindi",
+    "totalQuestions": 100,
+    "durationMinutes": 120,
+    "totalMarks": 100,
+    "pattern": {
+      "totalQuestions": 100,
+      "totalMarks": 100,
+      "durationMinutes": 120,
+      "markingScheme": "+1 for correct, -0.25 for incorrect"
+    },
+    "isDailyQuiz": false,
+    "quizDate": "",
+    "createdAt": "2026-12-20T12:01:04.586Z"
   },
   {
     "id": "test_ca_ca_award_1_01_1790821657470",

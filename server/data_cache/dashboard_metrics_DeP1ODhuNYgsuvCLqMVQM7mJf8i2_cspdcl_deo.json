@@ -1,12 +1,12 @@
 {
   "metrics": {
-    "readinessScore": 17,
-    "completionRate": 0.73,
-    "averageMastery": 1.52,
-    "averageAccuracy": 66.5,
-    "revisionCoverage": 5.11,
-    "consistencyIndex": 10,
-    "completedCount": 1,
+    "readinessScore": 21,
+    "completionRate": 1.46,
+    "averageMastery": 6.53,
+    "averageAccuracy": 92.81818181818181,
+    "revisionCoverage": 5.84,
+    "consistencyIndex": 20,
+    "completedCount": 2,
     "weakCount": 0,
     "totalTopics": 137,
     "weeklyMcqVolume": [
@@ -14,8 +14,8 @@
       0,
       0,
       0,
-      0,
-      0,
+      30,
+      10,
       0
     ]
   },
@@ -24,15 +24,15 @@
     0,
     0,
     0,
-    0,
-    0,
+    30,
+    10,
     0
   ],
   "predictions": {
-    "qualificationProbability": 0.24,
-    "predictedScore": 53,
-    "predictedRank": 39001,
-    "completionForecastDate": "2027-09-17T06:17:05.967Z"
+    "qualificationProbability": 0.33,
+    "predictedScore": 75,
+    "predictedRank": 35001,
+    "completionForecastDate": "2027-09-17T17:14:22.494Z"
   },
   "profileClassification": "practice_focused",
   "dailyStudyPlan": {
@@ -67,16 +67,35 @@
     {
       "topicId": "cg_geo_1",
       "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
-      "status": "In Progress",
       "notesReadCount": 4,
       "videosWatchedCount": 1,
-      "lastUpdated": {
-        "_seconds": 1797656388,
-        "_nanoseconds": 258000000
-      },
       "examId": "cspdcl_deo",
       "subjectId": "cspdcl_cg_gk",
-      "masteryScore": 33
+      "guessingAttemptsCount": 0,
+      "revisionCount": 1,
+      "status": "Completed",
+      "mcqsCorrect": 7,
+      "averageResponseTimeMs": 13913,
+      "lastUpdated": {
+        "_seconds": 1797662770,
+        "_nanoseconds": 753000000
+      },
+      "totalMcqsAttempted": 8,
+      "masteryScore": 76,
+      "accuracy": 88
+    },
+    {
+      "videosWatchedCount": 1,
+      "lastUpdated": {
+        "_seconds": 1797701076,
+        "_nanoseconds": 761000000
+      },
+      "topicId": "cg_geo_2",
+      "examId": "cspdcl_deo",
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "masteryScore": 23,
+      "status": "In Progress"
     },
     {
       "topicId": "cg_hist_1",
@@ -124,9 +143,200 @@
       "totalMcqsAttempted": 6,
       "masteryScore": 63,
       "accuracy": 83
+    },
+    {
+      "averageResponseTimeMs": 45200,
+      "lastUpdated": {
+        "_seconds": 1797763255,
+        "_nanoseconds": 349000000
+      },
+      "topicId": "छत्तीसगढ़ के चार भौतिक विभाजन - क्षेत्रफल विस्तार",
+      "totalMcqsAttempted": 1,
+      "examId": "cspdcl_deo",
+      "masteryScore": 72,
+      "mcqsCorrect": 1,
+      "accuracy": 100,
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress"
+    },
+    {
+      "averageResponseTimeMs": 45200,
+      "lastUpdated": {
+        "_seconds": 1797763255,
+        "_nanoseconds": 335000000
+      },
+      "topicId": "छत्तीसगढ़ के मैदान की भू-आकृति",
+      "totalMcqsAttempted": 1,
+      "examId": "cspdcl_deo",
+      "masteryScore": 22,
+      "mcqsCorrect": 0,
+      "accuracy": 0,
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress"
+    },
+    {
+      "averageResponseTimeMs": 45200,
+      "lastUpdated": {
+        "_seconds": 1797763257,
+        "_nanoseconds": 55000000
+      },
+      "topicId": "जशपुर-सामरी पाठ प्रदेश - जलवायु एवं विशेषताएँ",
+      "totalMcqsAttempted": 1,
+      "examId": "cspdcl_deo",
+      "masteryScore": 72,
+      "mcqsCorrect": 1,
+      "accuracy": 100,
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress"
+    },
+    {
+      "averageResponseTimeMs": 45200,
+      "lastUpdated": {
+        "_seconds": 1797763256,
+        "_nanoseconds": 880000000
+      },
+      "topicId": "दंडकारण्य का पठार - अबूझमाड़",
+      "totalMcqsAttempted": 1,
+      "examId": "cspdcl_deo",
+      "masteryScore": 22,
+      "mcqsCorrect": 0,
+      "accuracy": 0,
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress"
+    },
+    {
+      "averageResponseTimeMs": 45200,
+      "lastUpdated": {
+        "_seconds": 1797763254,
+        "_nanoseconds": 161000000
+      },
+      "topicId": "पर्वत चोटियों की ऊँचाई का तुलनात्मक क्रम",
+      "totalMcqsAttempted": 1,
+      "examId": "cspdcl_deo",
+      "masteryScore": 72,
+      "mcqsCorrect": 1,
+      "accuracy": 100,
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress"
+    },
+    {
+      "averageResponseTimeMs": 45200,
+      "lastUpdated": {
+        "_seconds": 1797763256,
+        "_nanoseconds": 955000000
+      },
+      "topicId": "पाठ प्रदेश - मैनपाट की विशिष्टता",
+      "totalMcqsAttempted": 1,
+      "examId": "cspdcl_deo",
+      "masteryScore": 72,
+      "mcqsCorrect": 1,
+      "accuracy": 100,
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress"
+    },
+    {
+      "averageResponseTimeMs": 45200,
+      "lastUpdated": {
+        "_seconds": 1797763256,
+        "_nanoseconds": 906000000
+      },
+      "topicId": "पूर्वी बघेलखंड का पठार - भूगर्भिक व भौगोलिक विशेषताएँ",
+      "totalMcqsAttempted": 1,
+      "examId": "cspdcl_deo",
+      "masteryScore": 72,
+      "mcqsCorrect": 1,
+      "accuracy": 100,
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress"
+    },
+    {
+      "averageResponseTimeMs": 45200,
+      "lastUpdated": {
+        "_seconds": 1797763254,
+        "_nanoseconds": 114000000
+      },
+      "topicId": "भौतिक प्रदेश, भूगर्भिक शैल एवं खनिज संबंध",
+      "totalMcqsAttempted": 1,
+      "examId": "cspdcl_deo",
+      "masteryScore": 72,
+      "mcqsCorrect": 1,
+      "accuracy": 100,
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress"
+    },
+    {
+      "averageResponseTimeMs": 45200,
+      "lastUpdated": {
+        "_seconds": 1797763254,
+        "_nanoseconds": 74000000
+      },
+      "topicId": "भौतिक प्रदेश एवं प्रमुख पर्वत चोटियाँ",
+      "totalMcqsAttempted": 1,
+      "examId": "cspdcl_deo",
+      "masteryScore": 72,
+      "mcqsCorrect": 1,
+      "accuracy": 100,
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress"
+    },
+    {
+      "averageResponseTimeMs": 45200,
+      "lastUpdated": {
+        "_seconds": 1797763255,
+        "_nanoseconds": 323000000
+      },
+      "topicId": "मैकल पर्वत श्रेणी एवं वृष्टि-छाया प्रदेश",
+      "totalMcqsAttempted": 1,
+      "examId": "cspdcl_deo",
+      "masteryScore": 72,
+      "mcqsCorrect": 1,
+      "accuracy": 100,
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk",
+      "status": "In Progress"
     }
   ],
   "spacedRepetitions": [
+    {
+      "easeFactor": 2.6,
+      "lastUpdated": {
+        "_seconds": 1797661989,
+        "_nanoseconds": 532000000
+      },
+      "nextRevisionDate": {
+        "_seconds": 1797921189,
+        "_nanoseconds": 34000000
+      },
+      "topicId": "cg_geo_1",
+      "repetitionCount": 1,
+      "halfLifeHours": 72,
+      "lastRevisionDate": {
+        "_seconds": 1797661989,
+        "_nanoseconds": 532000000
+      },
+      "forgettingProbability": 0.1,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "subjectId": "cspdcl_cg_gk"
+    },
     {
       "easeFactor": 2.5,
       "topicId": "cg_hist_1",

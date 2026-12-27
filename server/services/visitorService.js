@@ -5,8 +5,8 @@ const {
   markQuotaExceeded
 } = require('./firestoreCache');
 
-const LIVE_WINDOW_MS = 5 * 60 * 1000; // 5 minutes active window for live visitors
-const HEARTBEAT_WRITE_INTERVAL_MS = 3 * 60 * 1000; // Coalesce Firestore heartbeat writes per visitor
+const LIVE_WINDOW_MS = 15 * 60 * 1000; // 15 minutes active window for live visitors
+const HEARTBEAT_WRITE_INTERVAL_MS = 10 * 60 * 1000; // Coalesce Firestore heartbeat writes per visitor (saves ~3x writes)
 const VALID_PLATFORMS = new Set(['android_apk', 'mobile_web', 'desktop_web']);
 const recentVisitorSyncMap = new Map();
 

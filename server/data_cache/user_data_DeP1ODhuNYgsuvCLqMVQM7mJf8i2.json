@@ -6724,12 +6724,1090 @@
     }
   ],
   "selectedExam": "cspdcl_deo",
-  "streak": {
-    "count": 1,
-    "lastDate": "2026-12-08"
+  "readArticlesDate": "2026-12-19",
+  "readArticlesToday": [
+    "11th World Ayurveda Congress & National Arogya Expo 2026 Commences in Bhubaneswar, Odisha",
+    "Human Rights Day 2026 Observed on December 10 Under Theme 'Making Humanity Together'; First 'Nasha Mukti Sankalp Diwas'",
+    "Armed Forces Flag Day Observed on December 7, 2026; Vice-President C.P. Radhakrishnan Donates Month's Salary"
+  ],
+  "completedTasksToday": {
+    "bonusClaimed": false,
+    "qsSolved": 10,
+    "revisedTopic": false,
+    "mockTestDone": true,
+    "completedTopic": false
   },
-  "mcqsSolved": 473,
+  "completedTasksDate": "2026-12-20",
+  "dailyTasks": {
+    "revisedTopicDate": "2026-12-19",
+    "completedTopicDate": "2026-12-19",
+    "bonusClaimedDate": "2026-12-19",
+    "qsSolvedCount": 10,
+    "mockTestDate": "2026-12-20",
+    "qsSolvedDate": "2026-12-20"
+  },
+  "mcqsSolved": 513,
+  "streak": {
+    "count": 2,
+    "lastDate": "2026-12-20"
+  },
   "testResults": [
+    {
+      "date": "2026-12-20T10:40:48.644Z",
+      "timestamp": "2026-12-20T10:40:48.644Z",
+      "exam": "cspdcl_deo",
+      "subject": "छत्तीसगढ़ का भौतिक विभाजन - Test 01",
+      "mode": "mock",
+      "score": 8,
+      "correct": 8,
+      "wrong": 2,
+      "skipped": 0,
+      "total": 10,
+      "percent": 80,
+      "questions": [
+        {
+          "id": "q_test_1789387177585_0",
+          "question": "भौगोलिक संरचना के आधार पर छत्तीसगढ़ को चार प्रमुख भौतिक संभागों में विभाजित किया गया है। क्षेत्रफल की दृष्टि से राज्य का सबसे बड़ा तथा सबसे छोटा भौतिक भू-भाग क्रमशः कौन-सा है?",
+          "options": [
+            "सबसे बड़ा: दंडकारण्य (बस्तर का पठार), सबसे छोटा: पूर्वी बघेलखंड का पठार",
+            "सबसे बड़ा: छत्तीसगढ़ का मैदान (महानदी बेसिन), सबसे छोटा: जशपुर-सामरी पाठ प्रदेश",
+            "सबसे बड़ा: छत्तीसगढ़ का मैदान, सबसे छोटा: पूर्वी बघेलखंड का पठार",
+            "सबसे बड़ा: पूर्वी बघेलखंड का पठार, सबसे छोटा: जशपुर-सामरी पाठ प्रदेश"
+          ],
+          "correctIndex": 1,
+          "explanation": "छत्तीसगढ़ के कुल क्षेत्रफल में छत्तीसगढ़ का मैदान (महानदी बेसिन) लगभग 50.34% भू-भाग पर विस्तृत होकर सबसे बड़ा भौतिक प्रदेश है, जबकि जशपुर-सामरी पाठ प्रदेश मात्र 4.59% क्षेत्रफल के साथ सबसे छोटा भौतिक प्रदेश है।",
+          "subject": "Chhattisgarh Geography",
+          "difficulty": "easy",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "छत्तीसगढ़ के चार भौतिक विभाजन - क्षेत्रफल विस्तार",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2019-2024",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_1789387177585_1",
+          "question": "छत्तीसगढ़ के प्रमुख भौतिक प्रदेशों को उनकी सर्वोच्च पर्वत चोटियों से सुमेलित कीजिए-\n\n| कॉलम-I | कॉलम-II |\n| :--- | :--- |\n| (a) जशपुर-सामरी पाठ प्रदेश | (I) नंदीराज (1210 मीटर) |\n| (b) बस्तर का पठार (बैलाडीला) | (II) गौरलाटा (1225 मीटर) |\n| (c) मैकल पर्वत श्रेणी | (III) पलमागढ़ (1080 मीटर) |\n| (d) छुरी-उदयपुर की पहाड़ियाँ | (IV) बदरगढ़ (1176 मीटर) |",
+          "options": [
+            "a-I, b-II, c-III, d-IV",
+            "a-II, b-I, c-IV, d-III",
+            "a-III, b-IV, c-I, d-II",
+            "a-II, b-IV, c-I, d-III"
+          ],
+          "correctIndex": 1,
+          "explanation": "जशपुर-सामरी पाठ की सर्वोच्च चोटी गौरलाटा (1225 मी.) है[cite: 1], बस्तर पठार/बैलाडीला की नंदीराज (1210 मी.), मैकल श्रेणी की बदरगढ़ (1176 मी.), तथा छुरी-उदयपुर/कोरबा क्षेत्र की प्रमुख चोटी पलमागढ़ (1080 मी.) है।",
+          "subject": "Chhattisgarh Geography",
+          "difficulty": "hard",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "भौतिक प्रदेश एवं प्रमुख पर्वत चोटियाँ",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2021-2025",
+          "expectedIn2026": true,
+          "qType": "match_column",
+          "columnI": [
+            "(a) जशपुर-सामरी पाठ प्रदेश",
+            "(b) बस्तर का पठार (बैलाडीला)",
+            "(c) मैकल पर्वत श्रेणी",
+            "(d) छुरी-उदयपुर की पहाड़ियाँ"
+          ],
+          "columnII": [
+            "(I) नंदीराज (1210 मीटर)",
+            "(II) गौरलाटा (1225 मीटर)",
+            "(III) पलमागढ़ (1080 मीटर)",
+            "(IV) बदरगढ़ (1176 मीटर)"
+          ]
+        },
+        {
+          "id": "q_test_1789387177585_2",
+          "question": "निर्देश - नीचे दिए गए कथन [As] और कारण [R] के लिए सही विकल्प चुनिए-\n\n**कथन [As] :** जशपुर-सामरी पाठ प्रदेश को छत्तीसगढ़ का सर्वाधिक ऊँचा और सबसे ठंडा प्राकृतिक प्रदेश माना जाता है।\n\n**कारण [R] :** इस भू-भाग की औसत समुद्र तल से ऊँचाई अधिक है तथा यहाँ स्थित 'मैनपाट' को अपनी शीतल जलवायु एवं प्राकृतिक सौंदर्य के कारण 'छत्तीसगढ़ का शिमला' कहा जाता है।",
+          "options": [
+            "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।",
+            "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+            "[As] सत्य है, लेकिन [R] असत्य है।",
+            "[As] असत्य है, लेकिन [R] सत्य है।"
+          ],
+          "correctIndex": 0,
+          "explanation": "पाठ प्रदेश औसतन 600 से 1200 मीटर से अधिक ऊँचाई पर स्थित सीढ़ीदार पठारी संरचना है। ऊँचाई और सघन वनों के कारण यहाँ ग्रीष्म व शीत ऋतु में तापमान अपेक्षाकृत काफी कम रहता है, अतः कारण कथन की सटीक व्याख्या करता है।",
+          "subject": "Chhattisgarh Geography",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "जशपुर-सामरी पाठ प्रदेश - जलवायु एवं विशेषताएँ",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2020-2025",
+          "expectedIn2026": true,
+          "qType": "assertion_reason",
+          "assertion": "जशपुर-सामरी पाठ प्रदेश को छत्तीसगढ़ का सर्वाधिक ऊँचा और सबसे ठंडा प्राकृतिक प्रदेश माना जाता है।",
+          "reason": "इस भू-भाग की औसत समुद्र तल से ऊँचाई अधिक है तथा यहाँ स्थित 'मैनपाट' को अपनी शीतल जलवायु एवं प्राकृतिक सौंदर्य के कारण 'छत्तीसगढ़ का शिमला' कहा जाता है।"
+        },
+        {
+          "id": "q_test_1789387177585_3",
+          "question": "'पूर्वी बघेलखंड का पठार' भौतिक संभाग के संदर्भ में कौन-से कथन सत्य हैं?\n\n(E1) यह छत्तीसगढ़ के उत्तर-पश्चिमी भाग में विस्तृत है और राज्य के कुल क्षेत्रफल का लगभग 16.16% भाग घेरता है।\n(E2) इस क्षेत्र में मुख्य रूप से गोंडवाना शैल समूह का विस्तार है, जिसके कारण यह कोयला खनन के लिए प्रसिद्ध है।\n(E3) इस भौतिक प्रदेश की सबसे ऊँची पर्वत चोटी 'देवगढ़ की पहाड़ी' (1033 मीटर) है।\n(E4) यह भौतिक प्रदेश पूर्ण रूप से महानदी अपवाह तंत्र के अंतर्गत आता है।",
+          "options": [
+            "E1, E2, E3 और E4 सभी",
+            "केवल E1, E2 और E3",
+            "केवल E1 और E4",
+            "केवल E2 और E3"
+          ],
+          "correctIndex": 1,
+          "explanation": "पूर्वी बघेलखंड का पठार सोन-गंगा अपवाह तंत्र (रिहंद, कन्हार, बनास नदियों) के अंतर्गत आता है, महानदी अपवाह के अंतर्गत नहीं; अतः कथन E4 असत्य है तथा E1, E2 और E3 ऐतिहासिक-भौगोलिक दृष्टि से सत्य हैं।",
+          "subject": "Chhattisgarh Geography",
+          "difficulty": "hard",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "पूर्वी बघेलखंड का पठार - भूगर्भिक व भौगोलिक विशेषताएँ",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2021-2025",
+          "expectedIn2026": true,
+          "qType": "multi_statement",
+          "statements": [
+            "यह छत्तीसगढ़ के उत्तर-पश्चिमी भाग में विस्तृत है और राज्य के कुल क्षेत्रफल का लगभग 16.16% भाग घेरता है।",
+            "इस क्षेत्र में मुख्य रूप से गोंडवाना शैल समूह का विस्तार है, जिसके कारण यह कोयला खनन के लिए प्रसिद्ध है।",
+            "इस भौतिक प्रदेश की सबसे ऊँची पर्वत चोटी 'देवगढ़ की पहाड़ी' (1033 मीटर) है।",
+            "यह भौतिक प्रदेश पूर्ण रूप से महानदी अपवाह तंत्र के अंतर्गत आता है।"
+          ],
+          "statementLabels": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ]
+        },
+        {
+          "id": "q_test_1789387177585_4",
+          "question": "छत्तीसगढ़ के पाठ प्रदेशों के अंतर्गत स्थित 'मैनपाट' (सरगुजा जिला) के संदर्भ में कौन-सा ऐतिहासिक एवं भौगोलिक तथ्य प्रसिद्ध है?",
+          "options": [
+            "यहाँ 1962 में भारत-चीन युद्ध के उपरांत तिब्बती शरणार्थियों को बसाया गया था।",
+            "यह छत्तीसगढ़ की सबसे ऊँची पर्वत चोटी गौरलाटा का मूल स्थल है।",
+            "यहाँ धारवाड़ शैल समूह के कारण लौह अयस्क का सर्वाधिक उत्खनन होता है।",
+            "यहाँ से इंद्रावती नदी का उद्गम होता है।"
+          ],
+          "correctIndex": 0,
+          "explanation": "मैनपाट (ऊँचाई लगभग 1152 मीटर) बॉक्साइट निक्षेपों के लिए विख्यात है। 1962 में तिब्बत संकट के बाद यहाँ भारत सरकार द्वारा तिब्बती शरणार्थियों को बसाया गया था और यहाँ प्रसिद्ध बौद्ध मंदिर (धिरगु मठ) स्थित है। गौरलाटा चोटी सामरी पाठ में है[cite: 1]।",
+          "subject": "Chhattisgarh Geography",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "पाठ प्रदेश - मैनपाट की विशिष्टता",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2019-2024",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_1789387177585_5",
+          "question": "छत्तीसगढ़ की निम्नलिखित प्रमुख पर्वत चोटियों को उनकी समुद्र तल से ऊँचाई के घटते क्रम (Highest to Lowest) में व्यवस्थित करें-\n\n(P1) गौरलाटा (सामरी पाठ)\n(P2) नंदीराज (बैलाडीला)\n(P3) बदरगढ़ (मैकल श्रेणी)\n(P4) लाफागढ़ (कोरबा/बिलासपुर कगार)",
+          "options": [
+            "P1 → P2 → P3 → P4",
+            "P2 → P1 → P3 → P4",
+            "P1 → P3 → P2 → P4",
+            "P4 → P3 → P2 → P1"
+          ],
+          "correctIndex": 0,
+          "explanation": "ऊँचाई का सही घटता क्रम: गौरलाटा (1225 मी.)[cite: 1] → नंदीराज (1210 मी.) → बदरगढ़ (1176 मी.) → लाफागढ़ (1048 मी.)। अतः P1 → P2 → P3 → P4 सही क्रम है।",
+          "subject": "Chhattisgarh Geography",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "पर्वत चोटियों की ऊँचाई का तुलनात्मक क्रम",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2020-2025",
+          "expectedIn2026": true,
+          "qType": "ordering",
+          "statements": [
+            "गौरलाटा (सामरी पाठ)",
+            "नंदीराज (बैलाडीला)",
+            "बदरगढ़ (मैकल श्रेणी)",
+            "लाफागढ़ (कोरबा/बिलासपुर कगार)"
+          ],
+          "statementLabels": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        {
+          "id": "q_test_1789387177585_6",
+          "question": "छत्तीसगढ़ के चार भौतिक प्रदेशों को उनमें प्रमुखता से पाए जाने वाले शैल समूहों एवं खनिजों से सुमेलित कीजिए-\n\n| कॉलम-I | कॉलम-II |\n| :--- | :--- |\n| (a) छत्तीसगढ़ का मैदान | (I) दक्कन ट्रैप एवं लेटराइट (बॉक्साइट) |\n| (b) दंडकारण्य का पठार | (II) कड़प्पा शैल समूह (चूना पत्थर एवं डोलोमाइट) |\n| (c) जशपुर-सामरी पाठ | (III) गोंडवाना शैल समूह (कोयला) |\n| (d) पूर्वी बघेलखंड का पठार | (IV) धारवाड़ शैल समूह (लौह अयस्क) |",
+          "options": [
+            "a-I, b-II, c-III, d-IV",
+            "a-II, b-IV, c-I, d-III",
+            "a-IV, b-III, c-II, d-I",
+            "a-II, b-I, c-IV, d-III"
+          ],
+          "correctIndex": 1,
+          "explanation": "छत्तीसगढ़ का मैदान कड़प्पा शैल/चूना पत्थर से युक्त है (a-II), दंडकारण्य धारवाड़ शैल/लौह अयस्क हेतु (b-IV), जशपुर-सामरी पाठ दक्कन ट्रैप/बॉक्साइट हेतु (c-I), तथा पूर्वी बघेलखंड गोंडवाना शैल/कोयला हेतु जाना जाता है (d-III)।",
+          "subject": "Chhattisgarh Geography",
+          "difficulty": "hard",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "भौतिक प्रदेश, भूगर्भिक शैल एवं खनिज संबंध",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2020-2025",
+          "expectedIn2026": true,
+          "qType": "match_column",
+          "columnI": [
+            "(a) छत्तीसगढ़ का मैदान",
+            "(b) दंडकारण्य का पठार",
+            "(c) जशपुर-सामरी पाठ",
+            "(d) पूर्वी बघेलखंड का पठार"
+          ],
+          "columnII": [
+            "(I) दक्कन ट्रैप एवं लेटराइट (बॉक्साइट)",
+            "(II) कड़प्पा शैल समूह (चूना पत्थर एवं डोलोमाइट)",
+            "(III) गोंडवाना शैल समूह (कोयला)",
+            "(IV) धारवाड़ शैल समूह (लौह अयस्क)"
+          ]
+        },
+        {
+          "id": "q_test_1789387177585_7",
+          "question": "छत्तीसगढ़ के मैदान के पश्चिमी किनारे पर विस्तृत 'मैकल पर्वत श्रेणी' के वृष्टि-छाया (Rain Shadow Area) प्रभाव के कारण राज्य के किस जिले में सबसे कम औसत वार्षिक वर्षा दर्ज की जाती है?",
+          "options": [
+            "जशपुर",
+            "कबीरधाम (कवर्धा)",
+            "बस्तर",
+            "बलरामपुर"
+          ],
+          "correctIndex": 1,
+          "explanation": "मैकल श्रेणी दक्षिण-पश्चिम मानसून की अरब सागर शाखा के पवनों को रोक लेती है, जिससे इसके पूर्वी ढाल पर स्थित कबीरधाम (कवर्धा) और राजनांदगांव के कुछ क्षेत्र वृष्टि-छाया प्रदेश में आ जाते हैं और यहाँ राज्य में सबसे कम वर्षा (लगभग 900-1000 मिमी) होती है।",
+          "subject": "Chhattisgarh Geography",
+          "difficulty": "easy",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "मैकल पर्वत श्रेणी एवं वृष्टि-छाया प्रदेश",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2019-2024",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_1789387177585_8",
+          "question": "बस्तर के पठार (दंडकारण्य) के अंतर्गत स्थित प्रसिद्ध 'अबूझमाड़ की पहाड़ियाँ' मुख्य रूप से किस जिले में विस्तृत हैं, जिसे अपनी भौगोलिक दुर्गमता और सघन वर्षा के कारण 'छत्तीसगढ़ का चेरापूंजी' भी कहा जाता है?",
+          "options": [
+            "दंतेवाड़ा",
+            "नारायणपुर",
+            "सुकमा",
+            "कांकेर"
+          ],
+          "correctIndex": 1,
+          "explanation": "अबूझमाड़ का पठारी एवं पर्वतीय क्षेत्र मुख्य रूप से नारायणपुर जिले (कुछ भाग बीजापुर) में स्थित है। यहाँ 160 सेमी से अधिक वर्षा होने के कारण इसे छत्तीसगढ़ का चेरापूंजी कहा जाता है।",
+          "subject": "Chhattisgarh Geography",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "दंडकारण्य का पठार - अबूझमाड़",
+          "sourcePattern": "CGPSC PYQ Inspired",
+          "yearTrend": "2020-2025",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_1789387177585_9",
+          "question": "छत्तीसगढ़ के मैदान (महानदी बेसिन) की भौगोलिक आकृति को बेसिन के रूप में परिभाषित किया जाता है। इसकी समग्र भू-आकृतिक संरचना किस घरेलू उपकरण के सदृश दिखाई देती है?",
+          "options": [
+            "घड़े के समान",
+            "पंखाकार / तश्तरीनुमा (Saucer-shaped)",
+            "शंक्वाकार (Conical)",
+            "मेहराबदार"
+          ],
+          "correctIndex": 1,
+          "explanation": "छत्तीसगढ़ का मैदान चारों ओर से पहाड़ियों और उच्च भूमियों (उत्तर में मैकल, दक्षिण में बस्तर कगार, पूर्व में ओडिशा की सीमांत उच्च भूमि) से घिरा हुआ है तथा बीच में समतल ढलान है, जिससे इसकी आकृति पंखाकार या तश्तरीनुमा (Saucer-shaped) बनती है[cite: 1][cite: 1]।",
+          "subject": "Chhattisgarh Geography",
+          "difficulty": "easy",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "छत्तीसगढ़ के मैदान की भू-आकृति",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2018-2024",
+          "expectedIn2026": true,
+          "qType": "standard"
+        }
+      ],
+      "userAnswers": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        3,
+        0
+      ],
+      "testId": "test_1789387177585"
+    },
+    {
+      "date": "2026-12-19T06:46:04.325Z",
+      "timestamp": "2026-12-19T06:46:04.325Z",
+      "exam": "cspdcl_deo",
+      "subject": "स्थिति एवं सीमाएँ - Test 03",
+      "mode": "mock",
+      "score": 8,
+      "correct": 8,
+      "wrong": 1,
+      "skipped": 1,
+      "total": 10,
+      "percent": 80,
+      "questions": [
+        {
+          "id": "q_test_cggk_1790699279696_19_1",
+          "question": "छत्तीसगढ़ का कौन-सा जिला 'ओडिशा' और 'झारखंड' दोनों राज्यों से सीमा साझा करता है?",
+          "options": [
+            "रायगढ़",
+            "बलरामपुर",
+            "जशपुर",
+            "सरगुजा"
+          ],
+          "correctIndex": 2,
+          "explanation": "जशपुर जिला उत्तर-पूर्व में झारखंड से और पूर्व/दक्षिण-पूर्व में ओडिशा राज्य से घिरा हुआ है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279696_19_2",
+          "question": "छत्तीसगढ़ का कौन-सा जिला 'मध्य प्रदेश' और 'महाराष्ट्र' दोनों राज्यों की सीमाओं को छूता है?",
+          "options": [
+            "राजनांदगांव",
+            "कबीरधाम",
+            "खैरागढ़",
+            "मोहला-मानपुर"
+          ],
+          "correctIndex": 0,
+          "explanation": "राजनांदगांव जिला उत्तर-पश्चिम में मध्य प्रदेश (बालाघाट) और पश्चिम में महाराष्ट्र (गोंदिया/गढ़चिरौली) को छूता है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279696_19_3",
+          "question": "छत्तीसगढ़ के भौगोलिक आकार की तुलना सामान्यतः किससे की जाती है?",
+          "options": [
+            "तितली",
+            "हाथी",
+            "समुद्री घोड़ा (Hippocampus / Sea Horse)",
+            "भारत का नक्शा"
+          ],
+          "correctIndex": 2,
+          "explanation": "छत्तीसगढ़ का मानचित्र उत्तर से दक्षिण लंबा और मुड़ा हुआ होने के कारण 'सी-हॉर्स' (समुद्री घोड़े) जैसा दिखाई देता है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279696_19_4",
+          "question": "छत्तीसगढ़ राज्य की कुल सीमा परिधि (Border Perimeter) लगभग कितनी है?",
+          "options": [
+            "लगभग 1,500 किमी",
+            "लगभग 3,100 किमी",
+            "लगभग 1,800 किमी",
+            "लगभग 2,216 किमी"
+          ],
+          "correctIndex": 3,
+          "explanation": "छत्तीसगढ़ की संपूर्ण सीमा रेखा की कुल लंबाई लगभग 2,216 से 2,250 किमी के बीच आकलित है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279696_19_5",
+          "question": "छत्तीसगढ़ का सबसे पूर्वी जिला कौन-सा है?",
+          "options": [
+            "जशपुर",
+            "रायगढ़",
+            "महासमुंद",
+            "सारंगढ़"
+          ],
+          "correctIndex": 0,
+          "explanation": "छत्तीसगढ़ का सबसे पूर्वी बिंदु (84°24' E) जशपुर जिले में स्थित है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279696_19_6",
+          "question": "छत्तीसगढ़ का सबसे पश्चिमी जिला कौन-सा है?",
+          "options": [
+            "राजनांदगांव",
+            "बीजापुर (भद्रकाली)",
+            "सुकमा",
+            "कबीरधाम"
+          ],
+          "correctIndex": 1,
+          "explanation": "छत्तीसगढ़ का सबसे पश्चिमी सिरा (80°15' E) बीजापुर जिले के भद्रकाली (गोदावरी-इंद्रावती संगम) में स्थित है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279696_19_7",
+          "question": "कथन [As]: छत्तीसगढ़ पूर्णतः प्रायद्वीपीय पठार (Peninsular Plateau) का हिस्सा है।\nकारण [R]: इसकी भूगर्भीय संरचना में आर्कियन, धारवाड़, कड़प्पा और गोंडवाना शैल समूह पाए जाते हैं।",
+          "options": [
+            "[As] सत्य है, लेकिन [R] असत्य है।",
+            "[As] असत्य है, लेकिन [R] सत्य है।",
+            "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+            "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।"
+          ],
+          "correctIndex": 3,
+          "explanation": "छत्तीसगढ़ भारत के प्राचीनतम भूखंड 'गोंडवानालैंड' और दक्कन प्रायद्वीपीय पठार का अभिन्न अंग है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "assertion_reason",
+          "assertion": "छत्तीसगढ़ पूर्णतः प्रायद्वीपीय पठार का हिस्सा है।",
+          "reason": "इसकी भूगर्भीय संरचना में आर्कियन, धारवाड़, कड़प्पा और गोंडवाना शैल समूह पाए जाते हैं।"
+        },
+        {
+          "id": "q_test_cggk_1790699279696_19_8",
+          "question": "छत्तीसगढ़ के पड़ोसी राज्यों को उनकी सीमा लंबाई के घटते क्रम में व्यवस्थित करें-",
+          "options": [
+            "ओडिशा → मध्य प्रदेश → महाराष्ट्र → झारखंड",
+            "मध्य प्रदेश → ओडिशा → महाराष्ट्र → झारखंड",
+            "ओडिशा → महाराष्ट्र → मध्य प्रदेश → झारखंड",
+            "झारखंड → ओडिशा → मध्य प्रदेश → महाराष्ट्र"
+          ],
+          "correctIndex": 0,
+          "explanation": "सर्वाधिक सीमा ओडिशा के साथ, उसके बाद मध्य प्रदेश, फिर महाराष्ट्र और झारखंड के साथ लगती है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "ordering",
+          "statements": [
+            "ओडिशा",
+            "मध्य प्रदेश",
+            "महाराष्ट्र",
+            "झारखंड"
+          ],
+          "statementLabels": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "id": "q_test_cggk_1790699279696_19_9",
+          "question": "छत्तीसगढ़ के किस संभाग में सबसे अधिक जिले (8 जिले) शामिल हैं?",
+          "options": [
+            "बिलासपुर संभाग",
+            "बस्तर संभाग",
+            "दुर्ग संभाग",
+            "रायपुर संभाग"
+          ],
+          "correctIndex": 0,
+          "explanation": "बिलासपुर संभाग में वर्तमान में 8 जिले (बिलासपुर, मुंगेली, कोरबा, जांजगीर-चांपा, सक्ती, रायगढ़, सारंगढ़-बिलाईगढ़, गौरेला-पेंड्रा-मरवाही) आते हैं।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279696_19_10",
+          "question": "बस्तर संभाग में कुल कितने जिले शामिल हैं?",
+          "options": [
+            "6 जिले",
+            "7 जिले (बस्तर, दंतेवाड़ा, कांकेर, कोंडागांव, नारायणपुर, सुकमा, बीजापुर)",
+            "5 जिले",
+            "8 जिले"
+          ],
+          "correctIndex": 1,
+          "explanation": "बस्तर संभाग के अंतर्गत 7 जिले आते हैं, जो संपूर्ण दक्षिण छत्तीसगढ़ (दंडकारण्य) का निर्माण करते हैं।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        }
+      ],
+      "userAnswers": [
+        2,
+        1,
+        2,
+        null,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1
+      ],
+      "testId": "test_cggk_1790699279696_19"
+    },
+    {
+      "date": "2026-12-19T06:27:21.688Z",
+      "timestamp": "2026-12-19T06:27:21.688Z",
+      "exam": "cspdcl_deo",
+      "subject": "स्थिति एवं सीमाएँ - Test 02",
+      "mode": "mock",
+      "score": 9,
+      "correct": 9,
+      "wrong": 1,
+      "skipped": 0,
+      "total": 10,
+      "percent": 90,
+      "questions": [
+        {
+          "id": "q_test_cggk_1790699279372_168_1",
+          "question": "छत्तीसगढ़ में कितने जिले पूर्णतः 'भू-आवेष्ठित' (Landlocked - जो किसी अन्य राज्य की सीमा को नहीं छूते) हैं?",
+          "options": [
+            "11 जिले",
+            "10 जिले",
+            "14 जिले",
+            "9 जिले"
+          ],
+          "correctIndex": 0,
+          "explanation": "33 जिलों के गठन के पश्चात छत्तीसगढ़ में 11 भू-आवेष्ठित जिले हैं: सरगुजा, कोरबा, बिलासपुर, जांजगीर-चांपा, सक्ती, बलौदाबाजार, रायपुर, दुर्ग, बेमेतरा, बालोद और दंतेवाड़ा।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279372_168_2",
+          "question": "छत्तीसगढ़ का क्षेत्रफल (1,35,192 वर्ग किमी) भारत के कुल भौगोलिक क्षेत्रफल का कितना प्रतिशत है?",
+          "options": [
+            "3.28%",
+            "5.65%",
+            "2.14%",
+            "4.11%"
+          ],
+          "correctIndex": 3,
+          "explanation": "छत्तीसगढ़ का क्षेत्रफल 1,35,192 वर्ग किमी है, जो देश के कुल क्षेत्रफल का 4.11% है। क्षेत्रफल की दृष्टि से यह देश का 9वाँ सबसे बड़ा राज्य है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279372_168_3",
+          "question": "क्षेत्रफल की दृष्टि से छत्तीसगढ़ का सबसे बड़ा जिला वर्तमान में कौन-सा है?",
+          "options": [
+            "राजनांदगांव",
+            "कोरबा",
+            "बस्तर",
+            "बीजापुर"
+          ],
+          "correctIndex": 1,
+          "explanation": "नए जिलों (मोहला-मानपुर व खैरागढ़) के गठन के बाद कोरबा जिला (लगभग 7,145 वर्ग किमी) छत्तीसगढ़ का सबसे बड़ा जिला बन गया है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279372_168_4",
+          "question": "क्षेत्रफल की दृष्टि से छत्तीसगढ़ का सबसे छोटा जिला कौन-सा है?",
+          "options": [
+            "कबीरधाम",
+            "धमतरी",
+            "गौरेला-पेंड्रा-मरवाही / दुर्ग / सक्ती",
+            "सुकमा"
+          ],
+          "correctIndex": 2,
+          "explanation": "नवीनतम पुनर्गठन के अनुसार सक्ती और दुर्ग न्यूनतम क्षेत्रफल वाले जिलों में आते हैं।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279372_168_5",
+          "question": "छत्तीसगढ़ राज्य की उत्तर से दक्षिण तक कुल अनुमानित लंबाई कितनी है?",
+          "options": [
+            "लगभग 700 से 800 किमी",
+            "लगभग 350 किमी",
+            "लगभग 950 किमी",
+            "लगभग 500 किमी"
+          ],
+          "correctIndex": 0,
+          "explanation": "बलरामपुर के उत्तरी छोर से सुकमा के दक्षिणी छोर तक राज्य की लंबाई लगभग 700-800 किमी है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279372_168_6",
+          "question": "छत्तीसगढ़ राज्य की पूर्व से पश्चिम तक अधिकतम चौड़ाई कितनी है?",
+          "options": [
+            "लगभग 200 किमी",
+            "लगभग 300 किमी",
+            "लगभग 435 किमी",
+            "लगभग 600 किमी"
+          ],
+          "correctIndex": 2,
+          "explanation": "जशपुर के पूर्वी छोर से बीजापुर के पश्चिमी छोर तक चौड़ाई लगभग 435 किमी है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279372_168_7",
+          "question": "छत्तीसगढ़ का वह एकमात्र जिला कौन-सा है जो तीन राज्यों (उत्तर प्रदेश, झारखंड और मध्य प्रदेश) की सीमाओं को स्पर्श करता है?",
+          "options": [
+            "कोरिया",
+            "बलरामपुर-रामानुजगंज",
+            "सूरजपुर",
+            "जशपुर"
+          ],
+          "correctIndex": 1,
+          "explanation": "बलरामपुर जिला उत्तर में उत्तर प्रदेश, पूर्व में झारखंड और पश्चिम में मध्य प्रदेश को स्पर्श करता है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279372_168_8",
+          "question": "सुकमा जिला किन तीन राज्यों की सीमाओं को स्पर्श करता है?",
+          "options": [
+            "ओडिशा, झारखंड और बिहार",
+            "आंध्र प्रदेश, कर्नाटक और तमिलनाडु",
+            "महाराष्ट्र, मध्य प्रदेश और तेलंगाना",
+            "ओडिशा, आंध्र प्रदेश और तेलंगाना"
+          ],
+          "correctIndex": 3,
+          "explanation": "सुकमा जिला दक्षिण-पूर्व में ओडिशा, दक्षिण में आंध्र प्रदेश तथा दक्षिण-पश्चिम में तेलंगाना को छूता है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279372_168_9",
+          "question": "मध्य प्रदेश की सीमा को स्पर्श करने वाले छत्तीसगढ़ के जिलों की संख्या कितनी है?",
+          "options": [
+            "9 जिले",
+            "7 जिले",
+            "5 जिले",
+            "11 जिले"
+          ],
+          "correctIndex": 0,
+          "explanation": "बलरामपुर, सूरजपुर, कोरिया, MCB, गौरेला-पेंड्रा-मरवाही, मुंगेली, कबीरधाम, खैरागढ़-छुईखदान-गंडई, और राजनांदगांव मध्य प्रदेश से लगे हैं।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699279372_168_10",
+          "question": "छत्तीसगढ़ का कौन-सा जिला महाराष्ट्र और तेलंगाना दोनों राज्यों की सीमाओं को स्पर्श करता है?",
+          "options": [
+            "बीजापुर",
+            "सुकमा",
+            "कांकेर",
+            "दंतेवाड़ा"
+          ],
+          "correctIndex": 0,
+          "explanation": "बीजापुर जिला पश्चिम में महाराष्ट्र (गढ़चिरौली) और दक्षिण-पश्चिम में तेलंगाना से सीमा बनाता है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        }
+      ],
+      "userAnswers": [
+        0,
+        3,
+        1,
+        2,
+        0,
+        2,
+        1,
+        3,
+        0,
+        2
+      ],
+      "testId": "test_cggk_1790699279372_168"
+    },
+    {
+      "date": "2026-12-19T06:24:35.128Z",
+      "timestamp": "2026-12-19T06:24:35.128Z",
+      "exam": "cspdcl_deo",
+      "subject": "स्थिति एवं सीमाएँ - Test 01",
+      "mode": "mock",
+      "score": 10,
+      "correct": 10,
+      "wrong": 0,
+      "skipped": 0,
+      "total": 10,
+      "percent": 100,
+      "questions": [
+        {
+          "id": "q_test_cggk_1790699278093_62_1",
+          "question": "छत्तीसगढ़ राज्य का अक्षांशीय विस्तार (Latitudinal Extent) कितना है?",
+          "options": [
+            "15°30' उत्तरी अक्षांश से 22°45' उत्तरी अक्षांश",
+            "18°00' उत्तरी अक्षांश से 25°00' उत्तरी अक्षांश",
+            "17°46' उत्तरी अक्षांश से 24°05' उत्तरी अक्षांश",
+            "20°10' उत्तरी अक्षांश से 26°15' उत्तरी अक्षांश"
+          ],
+          "correctIndex": 2,
+          "explanation": "छत्तीसगढ़ का अक्षांशीय विस्तार दक्षिण में सुकमा जिले के कोंटा (17°46' N) से उत्तर में बलरामपुर के सुंडरी (24°05' N) तक है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699278093_62_2",
+          "question": "छत्तीसगढ़ राज्य का देशांतरीय विस्तार (Longitudinal Extent) कितना है?",
+          "options": [
+            "79°45' पूर्वी देशांतर से 83°50' पूर्वी देशांतर",
+            "81°00' पूर्वी देशांतर से 85°00' पूर्वी देशांतर",
+            "80°15' पूर्वी देशांतर से 84°24' पूर्वी देशांतर",
+            "78°10' पूर्वी देशांतर से 82°30' पूर्वी देशांतर"
+          ],
+          "correctIndex": 2,
+          "explanation": "छत्तीसगढ़ का देशांतरीय विस्तार पश्चिम में बीजापुर के भद्रकाली (80°15' E) से पूर्व में जशपुर के गिरला (84°24' E) तक है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699278093_62_3",
+          "question": "छत्तीसगढ़ राज्य की सीमा कितने भारतीय राज्यों को स्पर्श करती है?",
+          "options": [
+            "8 राज्यों को",
+            "6 राज्यों को",
+            "5 राज्यों को",
+            "7 राज्यों को"
+          ],
+          "correctIndex": 3,
+          "explanation": "छत्तीसगढ़ 7 राज्यों से घिरा है: उत्तर में उत्तर प्रदेश, उत्तर-पूर्व में झारखंड, पूर्व में ओडिशा, दक्षिण में आंध्र प्रदेश व तेलंगाना, पश्चिम में महाराष्ट्र तथा उत्तर-पश्चिम में मध्य प्रदेश।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699278093_62_4",
+          "question": "छत्तीसगढ़ के साथ सर्वाधिक लंबी सीमा साझा करने वाला पड़ोसी राज्य कौन-सा है?",
+          "options": [
+            "महाराष्ट्र",
+            "मध्य प्रदेश",
+            "झारखंड",
+            "ओडिशा"
+          ],
+          "correctIndex": 3,
+          "explanation": "ओडिशा राज्य छत्तीसगढ़ के पूर्व में स्थित है और सर्वाधिक 9 जिलों (जशपुर, रायगढ़, सारंगढ़, महासमुंद, गरियाबंद, धमतरी, कोंडागांव, बस्तर, सुकमा) से सीमा बनाता है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699278093_62_5",
+          "question": "छत्तीसगढ़ के साथ सबसे कम (न्यूनतम) सीमा साझा करने वाला राज्य कौन-सा है?",
+          "options": [
+            "उत्तर प्रदेश",
+            "तेलंगाना",
+            "झारखंड",
+            "आंध्र प्रदेश (केवल सुकमा)"
+          ],
+          "correctIndex": 3,
+          "explanation": "आंध्र प्रदेश छत्तीसगढ़ के केवल एक जिले (सुकमा) के साथ सबसे छोटी सीमा (लगभग 36 किमी) साझा करता है। उत्तर प्रदेश भी केवल बलरामपुर को छूता है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699278093_62_6",
+          "question": "कर्क रेखा (Tropic of Cancer - 23½° N) छत्तीसगढ़ के कितने जिलों से होकर गुजरती है?",
+          "options": [
+            "2 जिलों से",
+            "4 जिलों से (MCB, कोरिया, सूरजपुर, बलरामपुर)",
+            "5 जिलों से",
+            "3 जिलों से"
+          ],
+          "correctIndex": 1,
+          "explanation": "नवीन जिला पुनर्गठन के अनुसार कर्क रेखा 4 जिलों: मनेंद्रगढ़-चिरमिरी-भरतपुर (MCB), कोरिया, सूरजपुर और बलरामपुर से गुजरती है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699278093_62_7",
+          "question": "भारतीय मानक समय रेखा (IST - 82½° E) छत्तीसगढ़ के लगभग कितने जिलों से होकर गुजरती है?",
+          "options": [
+            "5 जिलों से",
+            "3 जिलों से",
+            "8 जिलों से",
+            "10 जिलों से"
+          ],
+          "correctIndex": 2,
+          "explanation": "82½° पूर्वी देशांतर रेखा सूरजपुर, कोरिया, MCB, कोरबा, जांजगीर-चांपा, बलौदाबाजार, महासमुंद और गरियाबंद से गुजरती है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699278093_62_8",
+          "question": "कर्क रेखा और भारतीय मानक समय रेखा (IST) का आपस में कटान बिंदु छत्तीसगढ़ के किस जिले में स्थित माना जाता है?",
+          "options": [
+            "कोरिया / MCB जिला",
+            "बलरामपुर",
+            "सरगुजा",
+            "सूरजपुर"
+          ],
+          "correctIndex": 0,
+          "explanation": "कर्क रेखा (23½° N) और भारतीय मानक समय रेखा (82½° E) का प्रतिच्छेदन कोरिया/मनेंद्रगढ़-चिरमिरी-भरतपुर जिले में होता है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699278093_62_9",
+          "question": "छत्तीसगढ़ का सबसे उत्तरी जिला कौन-सा है?",
+          "options": [
+            "बलरामपुर-रामानुजगंज",
+            "सूरजपुर",
+            "सरगुजा",
+            "कोरिया"
+          ],
+          "correctIndex": 0,
+          "explanation": "छत्तीसगढ़ का सबसे उत्तरी बिंदु सुंडरी गाँव (बलरामपुर-रामानुजगंज) में स्थित है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        },
+        {
+          "id": "q_test_cggk_1790699278093_62_10",
+          "question": "छत्तीसगढ़ का सबसे दक्षिणी जिला कौन-सा है?",
+          "options": [
+            "बीजापुर",
+            "सुकमा",
+            "बस्तर",
+            "दंतेवाड़ा"
+          ],
+          "correctIndex": 1,
+          "explanation": "छत्तीसगढ़ का सबसे दक्षिणी छोर कोंटा तहसील (सुकमा जिला) में शबरी नदी के मुहाने पर स्थित है।",
+          "subject": "छत्तीसगढ़ सामान्य ज्ञान (CG GK)",
+          "difficulty": "moderate",
+          "weightage": "medium",
+          "isCgSpecific": false,
+          "examRelevance": "",
+          "topic": "स्थिति एवं सीमाएँ",
+          "sourcePattern": "CG Vyapam PYQ Inspired",
+          "yearTrend": "2020-2026",
+          "expectedIn2026": true,
+          "qType": "standard"
+        }
+      ],
+      "userAnswers": [
+        2,
+        2,
+        3,
+        3,
+        3,
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      "testId": "test_cggk_1790699278093_62"
+    },
     {
       "date": "2026-12-08T17:44:28.952Z",
       "timestamp": "2026-12-08T17:44:28.952Z",
@@ -17367,75 +18445,11 @@
         1,
         3
       ]
-    },
-    {
-      "date": "2026-05-23T17:32:53.622Z",
-      "timestamp": "2026-05-23T17:32:53.622Z",
-      "exam": "cgv_patwari",
-      "subject": "",
-      "mode": "quiz",
-      "score": 5,
-      "correct": 5,
-      "wrong": 0,
-      "skipped": 0,
-      "total": 5,
-      "percent": 100,
-      "questions": [],
-      "userAnswers": []
-    },
-    {
-      "date": "2026-05-24T18:02:07.121Z",
-      "timestamp": "2026-05-24T18:02:07.121Z",
-      "exam": "cgv_patwari",
-      "subject": "",
-      "mode": "quiz",
-      "score": 5,
-      "correct": 5,
-      "wrong": 0,
-      "skipped": 0,
-      "total": 5,
-      "percent": 100,
-      "questions": [],
-      "userAnswers": []
-    },
-    {
-      "date": "2026-05-26T02:57:31.128Z",
-      "timestamp": "2026-05-26T02:57:31.128Z",
-      "exam": "cgv_patwari",
-      "subject": "",
-      "mode": "quiz",
-      "score": 3,
-      "correct": 3,
-      "wrong": 0,
-      "skipped": 0,
-      "total": 5,
-      "percent": 60,
-      "questions": [],
-      "userAnswers": []
-    },
-    {
-      "date": "2026-05-27T16:46:26.975Z",
-      "timestamp": "2026-05-27T16:46:26.975Z",
-      "exam": "cgv_patwari",
-      "subject": "",
-      "mode": "quiz",
-      "score": 2,
-      "correct": 2,
-      "wrong": 0,
-      "skipped": 0,
-      "total": 5,
-      "percent": 40,
-      "questions": [],
-      "userAnswers": []
     }
   ],
-  "points": 596,
-  "readArticlesToday": [
-    "11th World Ayurveda Congress & National Arogya Expo 2026 Commences in Bhubaneswar, Odisha"
-  ],
-  "readArticlesDate": "2026-12-10",
+  "points": 648,
   "updatedAt": {
-    "_seconds": 1796883625,
-    "_nanoseconds": 857000000
+    "_seconds": 1797843459,
+    "_nanoseconds": 718000000
   }
 }

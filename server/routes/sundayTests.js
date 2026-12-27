@@ -411,33 +411,23 @@ router.post('/:id/enroll', verifyFirebaseToken, async (req, res) => {
     const uid = req.user.uid;
     const now = Date.now();
 
+    const testData = await getCachedTestDoc(testId);
+    if (!testData) {
+      return res.status(404).json({ error: 'Sunday Maha Test not found.' });
+    }
+    if (now >= (testData.endTimeMs || 0)) {
+      return res.status(400).json({ error: 'Enrollment closed because this Sunday Maha Test has already ended.' });
+    }
+
     const testRef = db.collection(COLLECTION).doc(testId);
     const enrollRef = testRef.collection('enrollments').doc(uid);
 
     let resultStatus = 'enrolled';
-    let enrolledCount = 0;
+    let enrolledCount = testData.enrolledCount || 0;
 
+    // Only lock the user's own enrollment doc to eliminate single-doc transaction contention on testRef
     await db.runTransaction(async (transaction) => {
-      const [testSnap, enrollSnap] = await Promise.all([
-        transaction.get(testRef),
-        transaction.get(enrollRef)
-      ]);
-
-      if (!testSnap.exists) {
-        const notFound = new Error('Sunday Maha Test not found.');
-        notFound.statusCode = 404;
-        throw notFound;
-      }
-
-      const testData = testSnap.data() || {};
-      if (now >= (testData.endTimeMs || 0)) {
-        const endedErr = new Error('Enrollment closed because this Sunday Maha Test has already ended.');
-        endedErr.statusCode = 400;
-        throw endedErr;
-      }
-
-      enrolledCount = testData.enrolledCount || 0;
-
+      const enrollSnap = await transaction.get(enrollRef);
       if (enrollSnap.exists) {
         resultStatus = 'already_enrolled';
         return;
@@ -463,16 +453,16 @@ router.post('/:id/enroll', verifyFirebaseToken, async (req, res) => {
         enrolledAt: new Date(now).toISOString(),
         enrolledAtMs: now
       });
-
-      transaction.set(
-        testRef,
-        {
-          enrolledCount: admin.firestore.FieldValue.increment(1)
-        },
-        { merge: true }
-      );
-      enrolledCount += 1;
     });
+
+    if (resultStatus === 'enrolled') {
+      enrolledCount += 1;
+      // Atomic counter increment outside transaction so concurrent enrolls never retry/fail
+      testRef.set(
+        { enrolledCount: admin.firestore.FieldValue.increment(1) },
+        { merge: true }
+      ).catch((incErr) => console.warn('[Sunday Test Enroll Count Increment Warn]:', incErr.message));
+    }
 
     invalidateCache(`sunday_test_user_${testId}_${uid}`);
     invalidateCache('sunday_tests_catalog');
@@ -568,24 +558,33 @@ router.post('/:id/submit', verifyFirebaseToken, async (req, res) => {
       return res.status(400).json({ error: 'Answers array is required.' });
     }
 
+    const testData = await getCachedTestDoc(testId);
+    if (!testData) {
+      return res.status(404).json({ error: 'Sunday Maha Test not found.' });
+    }
+
+    const startMs = Number(testData.startTimeMs) || 0;
+    const endMs = Number(testData.endTimeMs) || 0;
+    if (now < startMs) {
+      return res.status(400).json({ error: 'Test has not started yet.' });
+    }
+    // 2-minute grace period for auto-submit right at endTime
+    if (now > endMs + 2 * 60 * 1000) {
+      return res.status(400).json({ error: 'Submission window has closed.' });
+    }
+
     const testRef = db.collection(COLLECTION).doc(testId);
     const enrollRef = testRef.collection('enrollments').doc(uid);
     const subRef = testRef.collection('submissions').doc(uid);
 
     let savedSubmission = null;
 
+    // Only lock this user's own enrollment/submission docs (no single-doc hotspot on testRef)
     await db.runTransaction(async (transaction) => {
-      const [testSnap, enrollSnap, subSnap] = await Promise.all([
-        transaction.get(testRef),
+      const [enrollSnap, subSnap] = await Promise.all([
         transaction.get(enrollRef),
         transaction.get(subRef)
       ]);
-
-      if (!testSnap.exists) {
-        const err = new Error('Sunday Maha Test not found.');
-        err.statusCode = 404;
-        throw err;
-      }
 
       if (!enrollSnap.exists) {
         const err = new Error('You must enroll before submitting this test.');
@@ -608,22 +607,6 @@ router.post('/:id/submit', verifyFirebaseToken, async (req, res) => {
           timeTakenSeconds: existingSd.timeTakenSeconds || 0,
           submittedAt: existingSd.submittedAt || ''
         };
-        throw err;
-      }
-
-      const testData = testSnap.data() || {};
-      const startMs = Number(testData.startTimeMs) || 0;
-      const endMs = Number(testData.endTimeMs) || 0;
-
-      if (now < startMs) {
-        const err = new Error('Test has not started yet.');
-        err.statusCode = 400;
-        throw err;
-      }
-      // 2-minute grace period for auto-submit right at endTime
-      if (now > endMs + 2 * 60 * 1000) {
-        const err = new Error('Submission window has closed.');
-        err.statusCode = 400;
         throw err;
       }
 
@@ -677,14 +660,13 @@ router.post('/:id/submit', verifyFirebaseToken, async (req, res) => {
       };
 
       transaction.set(subRef, savedSubmission);
-      transaction.set(
-        testRef,
-        {
-          submittedCount: admin.firestore.FieldValue.increment(1)
-        },
-        { merge: true }
-      );
     });
+
+    // Atomic counter increment outside transaction so simultaneous submits never contend
+    testRef.set(
+      { submittedCount: admin.firestore.FieldValue.increment(1) },
+      { merge: true }
+    ).catch((incErr) => console.warn('[Sunday Test Submit Count Increment Warn]:', incErr.message));
 
     invalidateCache(`sunday_test_user_${testId}_${uid}`);
     invalidateCache('sunday_tests_catalog');

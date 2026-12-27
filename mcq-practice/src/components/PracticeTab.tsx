@@ -35,6 +35,8 @@ interface PracticeTabProps {
   tabVisibility?: Record<string, boolean>;
   userPlan?: 'free' | 'paid';
   onOpenUpgrade?: (reason?: string) => void;
+  initialMode?: 'quiz' | 'mock' | 'pyq' | 'offline' | 'saved';
+  initialModeNonce?: number;
 }
 
 export const PracticeTab: React.FC<PracticeTabProps> = ({
@@ -48,9 +50,17 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
   onOpenUpgrade,
   currentUser,
   isGuest,
-  onOpenAuth
+  onOpenAuth,
+  initialMode,
+  initialModeNonce
 }) => {
-  const [activeMode, setActiveMode] = useState<'quiz' | 'mock' | 'pyq' | 'offline' | 'saved'>('quiz');
+  const [activeMode, setActiveMode] = useState<'quiz' | 'mock' | 'pyq' | 'offline' | 'saved'>(initialMode || 'quiz');
+
+  useEffect(() => {
+    if (initialMode) {
+      setActiveMode(initialMode);
+    }
+  }, [initialMode, initialModeNonce]);
   const [tests, setTests] = useState<ServerTest[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [selectedSavedQuestion, setSelectedSavedQuestion] = useState<Question | null>(null);

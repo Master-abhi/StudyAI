@@ -1,9 +1,9 @@
 {
   "websiteLogo": "",
-  "updatedBy": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
   "appLogo": "",
-  "appUpdateAvailable": true,
-  "appUpdateVersion": "1.5",
+  "appUpdateAvailable": false,
   "appUpdateUrl": "https://qduvlyvueztczchfloog.supabase.co/storage/v1/object/public/app/CG_Guru_v1.5.apk",
-  "updatedAt": "2026-12-19T16:35:12.753Z"
+  "appUpdateVersion": "1.6",
+  "updatedBy": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+  "updatedAt": "2026-12-19T16:36:03.426Z"
 }

@@ -245,6 +245,165 @@ router.post('/log-mcq-attempt', async (req, res) => {
 });
 
 /**
+ * Endpoint: Batch log multiple MCQ attempts in a single request (minimizes Firestore reads/writes)
+ */
+router.post('/log-mcq-attempts-batch', async (req, res) => {
+  try {
+    const userId = req.user.uid;
+    const rawAttempts = Array.isArray(req.body?.attempts) ? req.body.attempts : [];
+    const validAttempts = rawAttempts.filter(
+      (a) => a && typeof a === 'object' && a.examId && a.topicId && a.questionId
+    );
+
+    if (validAttempts.length === 0) {
+      return res.json({ success: true, loggedCount: 0 });
+    }
+
+    const timestamp = admin.firestore.FieldValue.serverTimestamp();
+
+    // 1. Collect unique topic mastery refs and fetch each ONCE via db.getAll
+    const topicRefMap = new Map();
+    const attemptTopicMeta = validAttempts.map((a) => {
+      const safeTopicId = sanitizeDocId(a.topicId, 'general');
+      const docKey = `${userId}_${safeTopicId}`;
+      if (!topicRefMap.has(docKey)) {
+        topicRefMap.set(docKey, db.collection('topic_mastery').doc(docKey));
+      }
+      return { a, docKey };
+    });
+
+    const topicKeys = Array.from(topicRefMap.keys());
+    const topicRefs = topicKeys.map((k) => topicRefMap.get(k));
+    const masteryDocs = topicRefs.length > 0 ? await db.getAll(...topicRefs) : [];
+
+    const masteryStateMap = new Map();
+    masteryDocs.forEach((doc, idx) => {
+      const cur = doc && doc.exists ? (doc.data() || {}) : {};
+      masteryStateMap.set(topicKeys[idx], {
+        totalMcqsAttempted: cur.totalMcqsAttempted || 0,
+        mcqsCorrect: cur.mcqsCorrect || 0,
+        averageResponseTimeMs: cur.averageResponseTimeMs || 0,
+        guessingAttemptsCount: cur.guessingAttemptsCount || 0,
+        notesRead: (cur.notesReadCount || 0) > 0,
+        videoWatched: (cur.videosWatchedCount || 0) > 0,
+        revisionCount: cur.revisionCount || 0,
+        examId: cur.examId || '',
+        subjectId: cur.subjectId || '',
+        topicId: cur.topicId || ''
+      });
+    });
+
+    // 2. Build all writes (attempt docs + 1 aggregated mastery update per unique topic)
+    const pendingWrites = [];
+    for (const { a, docKey } of attemptTopicMeta) {
+      const responseTimeMs = Number(a.responseTimeMs) || 0;
+      const isCorrect = Boolean(a.isCorrect);
+      const isGuess = checkIsGuess(responseTimeMs, isCorrect);
+
+      const attemptRef = db.collection('mcq_attempts').doc();
+      pendingWrites.push({
+        ref: attemptRef,
+        data: {
+          userId,
+          examId: a.examId,
+          subjectId: a.subjectId,
+          topicId: a.topicId,
+          questionId: a.questionId,
+          difficulty: a.difficulty,
+          answerSelected: a.answerSelected,
+          correctIndex: a.correctIndex,
+          isCorrect,
+          responseTimeMs,
+          attemptCount: a.attemptCount || 1,
+          isGuess,
+          timestamp
+        },
+        merge: false
+      });
+
+      const state = masteryStateMap.get(docKey);
+      const prevAttempted = state.totalMcqsAttempted;
+      const newAttempted = prevAttempted + 1;
+      const newCorrect = state.mcqsCorrect + (isCorrect ? 1 : 0);
+      const newAvgTime = Math.round(((state.averageResponseTimeMs * prevAttempted) + responseTimeMs) / newAttempted);
+      const newGuesses = state.guessingAttemptsCount + (isGuess ? 1 : 0);
+
+      state.totalMcqsAttempted = newAttempted;
+      state.mcqsCorrect = newCorrect;
+      state.averageResponseTimeMs = newAvgTime;
+      state.guessingAttemptsCount = newGuesses;
+      state.examId = a.examId;
+      state.subjectId = a.subjectId;
+      state.topicId = a.topicId;
+    }
+
+    for (const [docKey, state] of masteryStateMap.entries()) {
+      const newAccuracy = state.totalMcqsAttempted > 0
+        ? Math.round((state.mcqsCorrect / state.totalMcqsAttempted) * 100)
+        : 0;
+      const guessingRatio = state.totalMcqsAttempted > 0
+        ? state.guessingAttemptsCount / state.totalMcqsAttempted
+        : 0;
+      const newMastery = calculateTopicMastery(
+        newAccuracy,
+        state.notesRead,
+        state.videoWatched,
+        true,
+        state.averageResponseTimeMs,
+        state.revisionCount,
+        guessingRatio
+      );
+
+      let status = 'In Progress';
+      if (newMastery >= 75) status = 'Completed';
+      else if (newMastery < 50 && state.totalMcqsAttempted >= 5) status = 'Weak Area';
+
+      pendingWrites.push({
+        ref: topicRefMap.get(docKey),
+        data: {
+          userId,
+          examId: state.examId,
+          subjectId: state.subjectId,
+          topicId: state.topicId,
+          totalMcqsAttempted: state.totalMcqsAttempted,
+          mcqsCorrect: state.mcqsCorrect,
+          accuracy: newAccuracy,
+          averageResponseTimeMs: state.averageResponseTimeMs,
+          guessingAttemptsCount: state.guessingAttemptsCount,
+          masteryScore: newMastery,
+          status,
+          lastUpdated: timestamp
+        },
+        merge: true
+      });
+    }
+
+    // 3. Commit in chunks under Firestore's 500-op batch limit
+    const CHUNK_SIZE = 450;
+    for (let i = 0; i < pendingWrites.length; i += CHUNK_SIZE) {
+      const batch = db.batch();
+      const chunk = pendingWrites.slice(i, i + CHUNK_SIZE);
+      for (const w of chunk) {
+        if (w.merge) batch.set(w.ref, w.data, { merge: true });
+        else batch.set(w.ref, w.data);
+      }
+      await batch.commit();
+    }
+
+    invalidateCache(`dashboard_metrics_${userId}`);
+
+    res.json({
+      success: true,
+      loggedCount: validAttempts.length,
+      topicsUpdated: masteryStateMap.size
+    });
+  } catch (err) {
+    console.error('[MCQ Batch Log Error]:', err.message);
+    res.status(500).json({ error: 'Failed to log MCQ attempts batch' });
+  }
+});
+
+/**
  * Endpoint: Register Revision Checkpoint (Spaced Repetition Trigger)
  */
 router.post('/log-revision', async (req, res) => {
@@ -524,9 +683,24 @@ router.get('/dashboard', async (req, res) => {
         }
 
         try {
-          const mcqSnap = await db.collection('mcq_attempts')
-            .where('userId', '==', userId)
-            .get();
+          const sevenDaysAgo = new Date();
+          sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+          sevenDaysAgo.setHours(0, 0, 0, 0);
+
+          let mcqSnap;
+          try {
+            mcqSnap = await db.collection('mcq_attempts')
+              .where('userId', '==', userId)
+              .where('timestamp', '>=', sevenDaysAgo)
+              .select('timestamp')
+              .get();
+          } catch (indexErr) {
+            // Graceful fallback if composite index (userId + timestamp) is not yet created
+            mcqSnap = await db.collection('mcq_attempts')
+              .where('userId', '==', userId)
+              .select('timestamp')
+              .get();
+          }
 
           mcqSnap.docs.forEach(doc => {
             const data = doc.data();
@@ -567,7 +741,7 @@ router.get('/dashboard', async (req, res) => {
         };
       },
       fallbackDashboard,
-      3 * 60 * 1000
+      5 * 60 * 1000
     );
 
     res.json(dashboardData || fallbackDashboard);

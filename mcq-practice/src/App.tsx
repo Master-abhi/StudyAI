@@ -634,6 +634,14 @@ export default function App() {
   const [upgradeModalTopic, setUpgradeModalTopic] = useState<string>('');
   const [upgradeModalInitialPlan, setUpgradeModalInitialPlan] = useState<'6_months' | '1_year'>('1_year');
   const [pendingAiPrompt, setPendingAiPrompt] = useState<string | null>(null);
+  const [practiceInitialMode, setPracticeInitialMode] = useState<'quiz' | 'mock' | 'pyq' | 'offline' | 'saved' | undefined>(undefined);
+  const [practiceInitialModeNonce, setPracticeInitialModeNonce] = useState<number>(0);
+
+  useEffect(() => {
+    if (activeTab !== 'practice' && practiceInitialMode) {
+      setPracticeInitialMode(undefined);
+    }
+  }, [activeTab, practiceInitialMode]);
   const profileExamAppliedForUidRef = useRef<string | null>(null);
 
   // 3. Quiz Taking Workspace State (from old App)
@@ -1418,23 +1426,23 @@ export default function App() {
       }
     }
 
-    try {
-      const token = await currentUser.getIdToken();
-      const bodyPayload = committed
-        ? buildDailyTasksApiPayload(committed)
-        : buildDailyTasksApiPayload(optimistic, qsDelta);
-      if (Object.keys(bodyPayload).length > 0) {
-        await fetch(getApiUrl('/api/user/sync'), {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
-          },
-          body: JSON.stringify(bodyPayload)
-        });
+    if (!committed) {
+      try {
+        const token = await currentUser.getIdToken();
+        const bodyPayload = buildDailyTasksApiPayload(optimistic, qsDelta);
+        if (Object.keys(bodyPayload).length > 0) {
+          await fetch(getApiUrl('/api/user/sync'), {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(bodyPayload)
+          });
+        }
+      } catch (err) {
+        console.warn('[recordDailyTaskUpdate API Sync Error]:', err);
       }
-    } catch (err) {
-      console.warn('[recordDailyTaskUpdate API Sync Error]:', err);
     }
   };
 
@@ -1574,10 +1582,10 @@ export default function App() {
       if (document.visibilityState === 'visible') {
         ping('heartbeat');
       }
-    }, 180 * 1000);
+    }, 600 * 1000);
 
     const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible' && Date.now() - lastVisitorPingAtRef.current >= 120 * 1000) {
+      if (document.visibilityState === 'visible' && Date.now() - lastVisitorPingAtRef.current >= 300 * 1000) {
         ping('heartbeat');
       }
     };
@@ -1734,8 +1742,8 @@ export default function App() {
   }, [currentUser]);
 
   // Direct Firestore Sync helper for multi-device instant broadcast
-  const syncUserDataDirectly = async (updateObj: Record<string, any>) => {
-    if (!currentUser) return;
+  const syncUserDataDirectly = async (updateObj: Record<string, any>): Promise<boolean> => {
+    if (!currentUser) return false;
     try {
       const firebase = (window as any).firebase;
       if (firebase && firebase.apps && firebase.apps.length > 0) {
@@ -1744,10 +1752,12 @@ export default function App() {
           ...updateObj,
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         }, { merge: true });
+        return true;
       }
     } catch (e) {
       console.warn('[syncUserDataDirectly Error]:', e);
     }
+    return false;
   };
 
   // Real-time multi-device Firestore Synchronization Listener
@@ -2194,6 +2204,44 @@ export default function App() {
       options: shuffledOptions,
       correctIndex: newCorrectIndex >= 0 ? newCorrectIndex : question.correctIndex
     };
+  };
+
+  const handleStartLatestDailyQuiz = async () => {
+    if (!currentUser && !isGuest) {
+      setAuthModalOpen(true);
+      return;
+    }
+
+    try {
+      // Server sorts Daily Quizes by quizDate desc, then createdAt desc (index 0 = latest)
+      const res = await fetch(getApiUrl('/api/tests?subject=Daily%20Quizes'));
+      if (res.ok) {
+        const dailyQuizzes: any[] = await res.json();
+        if (Array.isArray(dailyQuizzes) && dailyQuizzes.length > 0) {
+          const latestQuiz = dailyQuizzes[0];
+          const detailRes = await fetch(getApiUrl(`/api/tests/${latestQuiz.id}`));
+          if (detailRes.ok) {
+            const detail = await detailRes.json();
+            if (detail && Array.isArray(detail.questions) && detail.questions.length > 0) {
+              const duration = detail.pattern?.durationMinutes || detail.durationMinutes || 15;
+              startTestPractice(
+                detail.questions,
+                'quiz',
+                detail.title || detail.subject || 'Daily Quiz',
+                duration,
+                detail.id || latestQuiz.id
+              );
+              return;
+            }
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('[Latest Daily Quiz] Could not fetch latest daily quiz:', err);
+    }
+
+    // Fallback if no daily quiz is uploaded yet or request failed
+    await handleStartRandomPractice('quiz');
   };
 
   const handleStartRandomPractice = async (modeType: 'quiz' | 'mock') => {
@@ -2978,15 +3026,7 @@ export default function App() {
       saveTestProgress(activeTestId, answers, true);
     }
 
-    // Direct multi-device broadcast & server sync
-    syncUserDataDirectly({
-      points: newXp,
-      mcqsSolved: newMcqsSolved,
-      testResults: newHistory,
-      streak: { count: currentStreakVal, lastDate: currentStreakDate }
-    });
-
-    // Sync to Express REST databases if authenticated user is logged in
+    // Sync to Express REST database if authenticated user is logged in (single validated write; triggers onSnapshot across devices)
     if (currentUser) {
       try {
         const token = await currentUser.getIdToken();
@@ -2995,8 +3035,8 @@ export default function App() {
           'Authorization': `Bearer ${token}`
         };
 
-        // 1. Sync statistics
-        await fetch(getApiUrl('/api/user/sync'), {
+        // 1. Sync statistics (also invalidates ranking/leaderboard caches on server)
+        const syncRes = await fetch(getApiUrl('/api/user/sync'), {
           method: 'POST',
           headers,
           body: JSON.stringify({
@@ -3011,6 +3051,14 @@ export default function App() {
             email: currentUser?.email || ''
           })
         });
+        if (!syncRes.ok) {
+          syncUserDataDirectly({
+            points: newXp,
+            mcqsSolved: newMcqsSolved,
+            testResults: newHistory,
+            streak: { count: currentStreakVal, lastDate: currentStreakDate }
+          });
+        }
 
         // 2. Log MCQ attempts to server database to train AI coach (concurrent + syllabus matched)
         const findQuestionSyllabusMeta = (q: any) => {
@@ -3041,26 +3089,28 @@ export default function App() {
           };
         };
 
-        await Promise.allSettled(questions.map((q, i) => {
-          const isCorrect = answers[i] === q.correctIndex;
+        const avgResponseMs = Math.max(1000, Math.round((elapsedTime * 1000) / Math.max(questions.length, 1)));
+        const batchAttempts = questions.map((q, i) => {
           const meta = findQuestionSyllabusMeta(q);
-          return fetch(getApiUrl('/api/study-intelligence/log-mcq-attempt'), {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({
-              examId: activeExamId,
-              subjectId: meta.subjectId,
-              topicId: meta.topicId,
-              questionId: q.id || `q_${i}`,
-              difficulty: q.difficulty || 'medium',
-              answerSelected: answers[i],
-              correctIndex: q.correctIndex,
-              isCorrect,
-              responseTimeMs: Math.max(1000, Math.round((elapsedTime * 1000) / Math.max(questions.length, 1))),
-              attemptCount: 1
-            })
-          });
-        }));
+          return {
+            examId: activeExamId,
+            subjectId: meta.subjectId,
+            topicId: meta.topicId,
+            questionId: q.id || `q_${i}`,
+            difficulty: q.difficulty || 'medium',
+            answerSelected: answers[i],
+            correctIndex: q.correctIndex,
+            isCorrect: answers[i] === q.correctIndex,
+            responseTimeMs: avgResponseMs,
+            attemptCount: 1
+          };
+        });
+
+        await fetch(getApiUrl('/api/study-intelligence/log-mcq-attempts-batch'), {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ attempts: batchAttempts })
+        });
 
         // 3. Reload dashboard recommendations
         const res = await fetch(getApiUrl(`/api/study-intelligence/dashboard?examId=${activeExamId}`), { headers });
@@ -3109,27 +3159,31 @@ export default function App() {
           'Authorization': `Bearer ${token}`
         };
 
-        // 1. Client-side Firestore direct update
+        // 1. Client-side Firestore direct update (avoid duplicate server write if this succeeds)
+        let savedDirectly = false;
         const firebase = (window as any).firebase;
-        if (firebase) {
+        if (firebase && firebase.apps && firebase.apps.length > 0) {
           try {
             await firebase.firestore().collection('users').doc(currentUser.uid).set({
               typingResults: newHistory,
               updatedAt: firebase.firestore.FieldValue.serverTimestamp()
             }, { merge: true });
+            savedDirectly = true;
           } catch (fsErr) {
             console.warn('[Firestore Direct Save typingResults Failed]:', fsErr);
           }
         }
 
-        // 2. Sync to express server database
-        await fetch(getApiUrl('/api/user/sync'), {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({
-            typingResults: newHistory
-          })
-        });
+        // 2. Fallback to express server API only if direct write failed/unavailable
+        if (!savedDirectly) {
+          await fetch(getApiUrl('/api/user/sync'), {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              typingResults: newHistory
+            })
+          });
+        }
       } catch (err) {
         console.error('[Save Typing Results Error]:', err);
       }
@@ -3139,17 +3193,18 @@ export default function App() {
   const handleSelectExam = (examId: string) => {
     setActiveExamId(examId);
     localStorage.setItem('examprep_selectedExam', examId);
-    // Direct multi-device broadcast & server sync
-    syncUserDataDirectly({ selectedExam: examId });
-    if (currentUser) {
-      currentUser.getIdToken().then((token: string) => {
-        fetch(getApiUrl('/api/user/sync'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-          body: JSON.stringify({ selectedExam: examId })
-        }).catch(err => console.warn('Exam sync failed', err));
-      });
-    }
+    // Direct multi-device broadcast; fall back to server API only if direct write fails
+    syncUserDataDirectly({ selectedExam: examId }).then((savedDirectly) => {
+      if (!savedDirectly && currentUser) {
+        currentUser.getIdToken().then((token: string) => {
+          fetch(getApiUrl('/api/user/sync'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+            body: JSON.stringify({ selectedExam: examId })
+          }).catch(err => console.warn('Exam sync failed', err));
+        });
+      }
+    });
   };
 
   const handleFirstTimeSelectExam = (examId: string) => {
@@ -3435,11 +3490,18 @@ export default function App() {
             onSelectExam={handleSelectExam}
             onNavigateToTab={(tabId) => setActiveTab(tabId as any)}
             onStartPracticeMode={async (modeType) => {
-              if (modeType === 'quiz' || modeType === 'mock') {
-                await handleStartRandomPractice(modeType);
+              if (modeType === 'quiz') {
+                await handleStartLatestDailyQuiz();
+              } else if (modeType === 'mock') {
+                await handleStartRandomPractice('mock');
               } else {
                 setActiveTab('practice');
               }
+            }}
+            onOpenPracticeMode={(modeType) => {
+              setPracticeInitialMode(modeType);
+              setPracticeInitialModeNonce((n) => n + 1);
+              setActiveTab('practice');
             }}
             topicProgress={topicProgress}
             tabVisibility={tabVisibility}
@@ -3473,6 +3535,8 @@ export default function App() {
               setUpgradeModalReason(reason as any || 'general');
               setUpgradeModalOpen(true);
             }}
+            initialMode={practiceInitialMode}
+            initialModeNonce={practiceInitialModeNonce}
           />
         );
       case 'sunday_test':
