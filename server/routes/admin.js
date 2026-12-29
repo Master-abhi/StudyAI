@@ -810,6 +810,7 @@ router.post('/news/upload', verifyStaffOrAdmin('news'), async (req, res) => {
         pubDate: art.pubDate || art.date || timestamp.split('T')[0],
         date: art.date || art.pubDate || timestamp.split('T')[0],
         url: art.url || '',
+        image: String(art.image || art.imageUrl || art.thumbnail || art.thumbnailUrl || '').trim(),
         examRelevance: art.examRelevance || true,
         icon: art.icon || (category === 'chhattisgarh' ? '🏔️' : '📰'),
         lang: art.lang || 'hi',
@@ -865,6 +866,9 @@ router.post('/news/edit', verifyStaffOrAdmin('news'), async (req, res) => {
     
     const updatedArt = {
       ...article,
+      ...(article.image !== undefined || article.imageUrl !== undefined || article.thumbnail !== undefined || article.thumbnailUrl !== undefined
+        ? { image: String(article.image || article.imageUrl || article.thumbnail || article.thumbnailUrl || '').trim() }
+        : {}),
       id: docId,
       updatedAt: new Date().toISOString()
     };

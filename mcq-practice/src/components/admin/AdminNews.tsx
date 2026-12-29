@@ -24,6 +24,10 @@ interface Article {
   category: string;
   source: string;
   url: string;
+  image?: string;
+  imageUrl?: string;
+  thumbnail?: string;
+  thumbnailUrl?: string;
   date?: string;
   examRelevance?: string;
   department?: string;
@@ -226,6 +230,7 @@ export const AdminNews: React.FC<AdminNewsProps> = ({ currentUser }) => {
         category: "exams",
         source: "CGPSC Portal",
         url: "https://psc.cg.gov.in",
+        image: "https://example.com/news-thumbnail.jpg",
         examRelevance: "CGPSC Mains Paper 3",
         intelligence: {
           title_hi: "सीजीपीएससी राज्य सेवा मुख्य परीक्षा 2026 समय सारणी घोषित",
@@ -261,6 +266,7 @@ export const AdminNews: React.FC<AdminNewsProps> = ({ currentUser }) => {
         category: "affairs",
         source: "DPR Chhattisgarh",
         url: "https://dprcg.gov.in",
+        image: "https://example.com/scheme-thumbnail.jpg",
         examRelevance: "CG Schemes & Economy"
       }
     ];
@@ -327,6 +333,7 @@ export const AdminNews: React.FC<AdminNewsProps> = ({ currentUser }) => {
         category: "exams",
         source: "CGPSC Portal",
         url: "https://psc.cg.gov.in",
+        image: "https://example.com/news-thumbnail.jpg",
         examRelevance: "CGPSC Mains Paper 3",
         intelligence: {
           title_hi: "सीजीपीएससी राज्य सेवा मुख्य परीक्षा 2026 समय सारणी घोषित",
@@ -1479,6 +1486,32 @@ export const AdminNews: React.FC<AdminNewsProps> = ({ currentUser }) => {
                     className="bg-bg-s3 border border-border focus:border-saffron rounded-lg p-2.5 outline-none text-text"
                   />
                 </div>
+
+                {activeAdminTab !== 'jobs' && (
+                  <div className="flex flex-col gap-1 sm:col-span-2">
+                    <label className="text-[10px] font-black uppercase text-text-muted">
+                      Thumbnail Image URL (Actual News Photo Link)
+                    </label>
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="url"
+                        placeholder="https://example.com/actual-news-photo.jpg"
+                        value={editingArticle.image || editingArticle.imageUrl || editingArticle.thumbnail || editingArticle.thumbnailUrl || ''}
+                        onChange={(e) => setEditingArticle({ ...editingArticle, image: e.target.value })}
+                        className="flex-1 bg-bg-s3 border border-border focus:border-saffron rounded-lg p-2.5 outline-none text-text"
+                      />
+                      {(editingArticle.image || editingArticle.imageUrl || editingArticle.thumbnail || editingArticle.thumbnailUrl) && (
+                        <img
+                          src={editingArticle.image || editingArticle.imageUrl || editingArticle.thumbnail || editingArticle.thumbnailUrl}
+                          alt="Thumbnail preview"
+                          referrerPolicy="no-referrer"
+                          className="w-16 h-10 rounded-md object-cover border border-border shrink-0 bg-bg-s3"
+                          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                        />
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex flex-col gap-1 sm:col-span-2">
                   <label className="text-[10px] font-black uppercase text-text-muted">

@@ -2,37 +2,37 @@
   "metrics": {
     "readinessScore": 21,
     "completionRate": 1.46,
-    "averageMastery": 6.53,
-    "averageAccuracy": 92.81818181818181,
+    "averageMastery": 6.96,
+    "averageAccuracy": 92.25,
     "revisionCoverage": 5.84,
-    "consistencyIndex": 20,
+    "consistencyIndex": 10,
     "completedCount": 2,
     "weakCount": 0,
     "totalTopics": 137,
     "weeklyMcqVolume": [
       0,
-      0,
-      0,
-      0,
-      30,
       10,
+      0,
+      0,
+      0,
+      0,
       0
     ]
   },
   "weeklyMcqVolume": [
     0,
-    0,
-    0,
-    0,
-    30,
     10,
+    0,
+    0,
+    0,
+    0,
     0
   ],
   "predictions": {
     "qualificationProbability": 0.33,
-    "predictedScore": 75,
+    "predictedScore": 74,
     "predictedRank": 35001,
-    "completionForecastDate": "2027-09-17T17:14:22.494Z"
+    "completionForecastDate": "2027-09-25T02:41:11.078Z"
   },
   "profileClassification": "practice_focused",
   "dailyStudyPlan": {
@@ -126,6 +126,23 @@
       "examId": "cspdcl_deo",
       "subjectId": "cspdcl_cg_gk",
       "status": "In Progress"
+    },
+    {
+      "topicId": "comp_basic_1",
+      "guessingAttemptsCount": 0,
+      "userId": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
+      "status": "In Progress",
+      "examId": "cspdcl_deo",
+      "subjectId": "cspdcl_cg_gk",
+      "averageResponseTimeMs": 25429,
+      "lastUpdated": {
+        "_seconds": 1798134011,
+        "_nanoseconds": 371000000
+      },
+      "totalMcqsAttempted": 7,
+      "masteryScore": 59,
+      "mcqsCorrect": 6,
+      "accuracy": 86
     },
     {
       "topicId": "छत्तीसगढ़ का प्रागैतिहासिक इतिहास",

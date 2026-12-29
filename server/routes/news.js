@@ -539,6 +539,119 @@ router.post('/refresh', verifyRefreshSecret, async (req, res) => {
   });
 });
 
+// In-memory cache for extracted og:image URLs (url -> { imageUrl, ts })
+const ogImageCache = new Map();
+const OG_IMAGE_CACHE_MAX = 500;
+const OG_IMAGE_TTL_MS = 24 * 60 * 60 * 1000;
+
+function isPrivateOrBlockedHost(hostname) {
+  const h = String(hostname || '').toLowerCase();
+  if (!h || h === 'localhost' || h.endsWith('.local') || h.endsWith('.internal')) return true;
+  if (h === '0.0.0.0' || h === '::1') return true;
+  if (/^127\./.test(h) || /^10\./.test(h) || /^192\.168\./.test(h)) return true;
+  if (/^172\.(1[6-9]|2\d|3[0-1])\./.test(h) || /^169\.254\./.test(h)) return true;
+  return false;
+}
+
+function extractMetaImage(html, baseUrl) {
+  if (!html) return null;
+  const patterns = [
+    /<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i,
+    /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image(?::secure_url)?["']/i,
+    /<meta[^>]+name=["']twitter:image(?::src)?["'][^>]+content=["']([^"']+)["']/i,
+    /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image(?::src)?["']/i
+  ];
+  for (const re of patterns) {
+    const m = html.match(re);
+    if (m && m[1]) {
+      try {
+        const resolved = new URL(m[1].trim().replace(/&amp;/g, '&'), baseUrl).href;
+        if (
+          /^https?:\/\//i.test(resolved) &&
+          !/drishti-dual-logo|indian-emblem|favicon|default-logo|placeholder/i.test(resolved)
+        ) {
+          return resolved;
+        }
+      } catch (_) {}
+    }
+  }
+  return null;
+}
+
+// GET /api/news/og-image?url=... — extracts article thumbnail image safely with caching
+router.get('/og-image', async (req, res) => {
+  try {
+    const rawUrl = String(req.query.url || '').trim();
+    if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) {
+      return res.json({ imageUrl: null });
+    }
+
+    let parsed;
+    try {
+      parsed = new URL(rawUrl);
+    } catch (_) {
+      return res.json({ imageUrl: null });
+    }
+
+    if (isPrivateOrBlockedHost(parsed.hostname)) {
+      return res.json({ imageUrl: null });
+    }
+
+    const cached = ogImageCache.get(rawUrl);
+    if (cached && (Date.now() - cached.ts < OG_IMAGE_TTL_MS)) {
+      res.set('Cache-Control', 'public, max-age=86400');
+      return res.json({ imageUrl: cached.imageUrl });
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4000);
+    let imageUrl = null;
+    try {
+      const response = await fetch(rawUrl, {
+        signal: controller.signal,
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; CGGuruBot/1.0)',
+          'Accept': 'text/html,application/xhtml+xml'
+        },
+        redirect: 'follow'
+      });
+      const contentType = String(response.headers.get('content-type') || '');
+      if (response.ok && contentType.includes('text/html')) {
+        const reader = response.body && response.body.getReader ? response.body.getReader() : null;
+        let html = '';
+        if (reader) {
+          const decoder = new TextDecoder('utf-8');
+          while (html.length < 65536) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            html += decoder.decode(value, { stream: true });
+            if (html.includes('</head>')) break;
+          }
+          try { await reader.cancel(); } catch (_) {}
+        } else {
+          html = (await response.text()).slice(0, 65536);
+        }
+        imageUrl = extractMetaImage(html, response.url || rawUrl);
+      }
+    } catch (_) {
+      imageUrl = null;
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (ogImageCache.size >= OG_IMAGE_CACHE_MAX) {
+      const oldestKey = ogImageCache.keys().next().value;
+      ogImageCache.delete(oldestKey);
+    }
+    ogImageCache.set(rawUrl, { imageUrl, ts: Date.now() });
+
+    res.set('Cache-Control', 'public, max-age=86400');
+    return res.json({ imageUrl });
+  } catch (_) {
+    return res.json({ imageUrl: null });
+  }
+});
+
 router.clearUserRecsCache = () => {
   userRecsCache.clear();
 };

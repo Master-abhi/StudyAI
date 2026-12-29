@@ -6,7 +6,7 @@ import {
   Award, CheckCircle, Brain, Clock,
   ChevronRight, Bookmark,
   Trophy,
-  RotateCcw, Flame, BookOpen, Sparkle, ChevronDown,
+  RotateCcw, BookOpen, Sparkle, ChevronDown,
   Printer, X, ArrowLeft, ArrowRight
 } from 'lucide-react';
 import { getApiUrl } from '../utils/api';
@@ -39,6 +39,10 @@ interface Article {
   category: string;
   source: string;
   url: string;
+  image?: string;
+  imageUrl?: string;
+  thumbnail?: string;
+  thumbnailUrl?: string;
   date?: string;
   state?: string;
   tags?: string[];
@@ -121,6 +125,125 @@ interface NewsTabProps {
   onOpenAuth?: () => void;
   onArticleRead?: (articleTitle: string) => void;
 }
+
+const ogImageClientCache = new Map<string, string | null>();
+const ogImagePending = new Map<string, Promise<string | null>>();
+
+function getCategoryVisualStyle(category?: string): string {
+  const cat = (category || '').toLowerCase();
+  if (cat.includes('chhattisgarh') || cat.includes('cg')) return 'from-orange-500/20 via-amber-500/10 to-bg-s3 border-orange-500/25';
+  if (cat.includes('environment') || cat.includes('forest')) return 'from-emerald-500/20 via-green-500/10 to-bg-s3 border-emerald-500/25';
+  if (cat.includes('polity') || cat.includes('governance') || cat.includes('law')) return 'from-indigo-500/20 via-blue-500/10 to-bg-s3 border-indigo-500/25';
+  if (cat.includes('economy') || cat.includes('budget') || cat.includes('business')) return 'from-amber-500/20 via-yellow-500/10 to-bg-s3 border-amber-500/25';
+  if (cat.includes('science') || cat.includes('tech') || cat.includes('defense') || cat.includes('defence')) return 'from-sky-500/20 via-cyan-500/10 to-bg-s3 border-sky-500/25';
+  if (cat.includes('national') || cat.includes('india')) return 'from-orange-500/15 via-slate-500/10 to-emerald-500/15 border-orange-500/20';
+  if (cat.includes('culture') || cat.includes('award') || cat.includes('art')) return 'from-rose-500/20 via-pink-500/10 to-bg-s3 border-rose-500/25';
+  if (cat.includes('education') || cat.includes('scheme') || cat.includes('yojana')) return 'from-purple-500/20 via-violet-500/10 to-bg-s3 border-purple-500/25';
+  if (cat.includes('sport')) return 'from-teal-500/20 via-emerald-500/10 to-bg-s3 border-teal-500/25';
+  return 'from-saffron/15 via-bg-s3 to-bg-s2 border-border';
+}
+
+const ArticleThumbnail: React.FC<{ article: Article; icon: string }> = ({ article, icon }) => {
+  const directImg = article.image || article.imageUrl || article.thumbnail || article.thumbnailUrl || '';
+  const [imgSrc, setImgSrc] = useState<string | null>(() => {
+    if (directImg) return directImg;
+    if (article.url && ogImageClientCache.has(article.url)) {
+      return ogImageClientCache.get(article.url) || null;
+    }
+    return null;
+  });
+  const [imgLoaded, setImgLoaded] = useState<boolean>(false);
+  const [imgError, setImgError] = useState<boolean>(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setImgError(false);
+    setImgLoaded(false);
+    if (directImg) {
+      setImgSrc(directImg);
+      return;
+    }
+    const url = (article.url || '').trim();
+    if (!url || !/^https?:\/\//i.test(url)) {
+      setImgSrc(null);
+      return;
+    }
+    if (ogImageClientCache.has(url)) {
+      setImgSrc(ogImageClientCache.get(url) || null);
+      return;
+    }
+
+    let cancelled = false;
+    const el = containerRef.current;
+    if (!el) return;
+
+    const loadOgImage = () => {
+      let req = ogImagePending.get(url);
+      if (!req) {
+        req = fetch(getApiUrl(`/api/news/og-image?url=${encodeURIComponent(url)}`))
+          .then(res => (res.ok ? res.json() : { imageUrl: null }))
+          .then(data => {
+            const found = typeof data?.imageUrl === 'string' && /^https?:\/\//i.test(data.imageUrl) ? data.imageUrl : null;
+            ogImageClientCache.set(url, found);
+            return found;
+          })
+          .catch(() => {
+            ogImageClientCache.set(url, null);
+            return null;
+          })
+          .finally(() => {
+            ogImagePending.delete(url);
+          });
+        ogImagePending.set(url, req);
+      }
+      req.then(found => {
+        if (!cancelled && found) setImgSrc(found);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      entries => {
+        if (entries[0]?.isIntersecting) {
+          observer.disconnect();
+          loadOgImage();
+        }
+      },
+      { rootMargin: '200px' }
+    );
+    observer.observe(el);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, [directImg, article.url]);
+
+  const showImg = Boolean(imgSrc && !imgError);
+  const gradientClass = getCategoryVisualStyle(article.category);
+
+  return (
+    <div
+      ref={containerRef}
+      className={`relative w-full sm:w-44 md:w-48 h-36 sm:h-auto sm:min-h-[120px] shrink-0 rounded-lg border overflow-hidden bg-gradient-to-br ${gradientClass} flex flex-col items-center justify-center gap-1.5`}
+    >
+      <span className="text-3xl select-none drop-shadow-sm">{icon}</span>
+      <span className="text-[9px] font-black uppercase tracking-widest text-text-muted px-2 text-center line-clamp-1">
+        {article.category || 'Current Affairs'}
+      </span>
+      {showImg && (
+        <img
+          src={imgSrc!}
+          alt={article.title_hi || article.title}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onLoad={() => setImgLoaded(true)}
+          onError={() => setImgError(true)}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
+        />
+      )}
+    </div>
+  );
+};
 
 export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialArticle, onClearInitialArticle, onOpenAuth, onArticleRead }) => {
   const [activeSubTab, setActiveSubTab] = useState<'hub' | 'capsules' | 'analytics' | 'saved'>('hub');
@@ -509,12 +632,6 @@ export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialA
   }, [visibleCount, filteredArticles.length]);
 
   const displayedArticles = filteredArticles.slice(0, visibleCount);
-
-  // Trending Section (Top 5 scoring articles or just first 5 articles)
-  const trendingArticles = displayFeed
-    .slice()
-    .sort((a, b) => (b.recommendationScore || 50) - (a.recommendationScore || 50))
-    .slice(0, 5);
 
   // Quiz Answers selector
   const handleSelectQuizOption = (optIdx: number) => {
@@ -1062,55 +1179,6 @@ export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialA
               </div>
             </div>
 
-            {/* Trending Section */}
-            {!searchQuery && activeCategory === 'all' && trendingArticles.length > 0 && (
-              <div className="flex flex-col gap-2">
-                <h4 className="text-[10px] font-black text-saffron uppercase tracking-widest flex items-center gap-1">
-                  <Flame className="w-3.5 h-3.5 text-orange-500 animate-bounce" />
-                  <span>Trending for Exam</span>
-                </h4>
-                <div className="flex items-stretch gap-4 overflow-x-auto no-scrollbar pb-1">
-                  {trendingArticles.map((art, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => {
-                        setSelectedArticle(art);
-                        fetchArticleIntelligence(art);
-                      }}
-                      className="p-4 bg-gradient-to-br from-bg-s2 to-bg-s3 hover:from-bg-s3 hover:to-bg-s2 border border-border rounded-xl text-left shadow flex flex-col justify-between gap-3 w-72 shrink-0 cursor-pointer transition-all hover:scale-[1.005]"
-                    >
-                      <div className="flex justify-between items-center w-full">
-                        <span className="text-[8px] font-black uppercase tracking-wider text-saffron bg-saffron-dim/40 px-2 py-0.5 rounded border border-saffron-border/30 flex items-center gap-1">
-                          <span>{getCategoryIcon(art.category)}</span>
-                          <span>{art.category}</span>
-                        </span>
-                        {art.recommendationScore && (
-                          <span className="text-[9px] font-black text-greenL bg-greenL/15 px-1.5 py-0.5 rounded uppercase">
-                            Relevance: {art.recommendationScore}%
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex flex-col gap-1 flex-1">
-                        <h5 className="text-sm font-bold leading-relaxed line-clamp-2 text-text animate-fade-in" title={art.title_hi || art.title}>
-                          {art.title_hi || art.title}
-                        </h5>
-                        <p className="text-xs text-text/90 font-medium leading-relaxed bg-bg-s3/60 border border-border/50 p-2 rounded-lg whitespace-pre-line">
-                          {art.description_hi || art.summary_hi || art.description || art.summary || art.title}
-                        </p>
-                      </div>
-                      <div className="flex justify-between items-center text-[10px] text-text-muted border-t border-border/40 pt-2 w-full font-bold">
-                        <span>📡 {art.source}</span>
-                        <span className="text-saffron-border uppercase text-[9px] tracking-wider flex items-center gap-0.5 group">
-                          <span>Analyze</span>
-                          <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                        </span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
             {/* Articles feed list */}
             <div className="flex flex-col gap-3">
               <h4 className="text-[10px] font-black text-text-muted uppercase tracking-widest">
@@ -1133,7 +1201,7 @@ export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialA
                   No current affairs matching criteria found.
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4">
                   {displayedArticles.map((art, idx) => (
                     <motion.button
                       key={idx}
@@ -1144,48 +1212,54 @@ export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialA
                       initial={{ opacity: 0, y: 5 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: Math.min((idx % 10) * 0.04, 0.3) }}
-                      className="p-4 bg-bg-s2 hover:bg-bg-s2/90 border border-border rounded-xl text-left shadow-sm transition-all hover:scale-[1.005] cursor-pointer flex flex-col gap-3 group relative overflow-hidden"
+                      className="h-full w-full p-4 bg-bg-s2 hover:bg-bg-s2/90 border border-border rounded-xl text-left shadow-sm transition-all hover:scale-[1.003] cursor-pointer flex flex-col sm:flex-row items-stretch gap-4 group relative overflow-hidden"
                     >
                       {/* Left border highlight */}
                       <div className="absolute left-0 top-0 bottom-0 w-1 bg-saffron" />
-                      
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-black uppercase text-saffron bg-saffron-dim/30 border border-saffron-border/30 px-2 py-0.5 rounded leading-none flex items-center gap-1">
-                          <span>{getCategoryIcon(art.category)}</span>
-                          <span>{art.category}</span>
-                        </span>
-                        
-                        <span className="text-[9px] text-text-muted font-bold flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          <span>{art.date || 'Today'}</span>
-                        </span>
-                      </div>
 
-                      <h4 className="text-sm font-bold text-text group-hover:text-saffron transition-colors leading-normal line-clamp-2 animate-fade-in" title={art.title_hi || art.title}>
-                        {art.title_hi || art.title}
-                      </h4>
+                      <ArticleThumbnail article={art} icon={getCategoryIcon(art.category)} />
 
-                      <p className="text-xs text-text/90 font-medium leading-relaxed bg-bg-s3/60 border border-border/50 p-2.5 rounded-lg whitespace-pre-line">
-                        {art.description_hi || art.summary_hi || art.description || art.summary || art.title}
-                      </p>
-
-                      <div className="flex justify-between items-center text-[10px] text-text-muted border-t border-border/40 pt-2 mt-1">
-                        <span className="font-bold uppercase tracking-wider">{art.source}</span>
-                        {art.recommendationScore && art.recommendationScore > 50 && (
-                          <span className="text-[9px] font-black text-saffron bg-saffron-dim/30 px-2 py-0.5 rounded border border-saffron-border/30">
-                            Recommended
+                      <div className="flex-1 min-w-0 flex flex-col items-stretch gap-2.5">
+                        <div className="flex items-center justify-between gap-2 w-full">
+                          <span className="text-[9px] font-black uppercase text-saffron bg-saffron-dim/30 border border-saffron-border/30 px-2 py-0.5 rounded leading-none flex items-center gap-1 shrink-0">
+                            <span>{getCategoryIcon(art.category)}</span>
+                            <span>{art.category}</span>
                           </span>
-                        )}
-                        <span className="text-saffron-border font-bold uppercase text-[9px] tracking-wider group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
-                          <span>Analyze with AI</span>
-                          <ExternalLink className="w-2.5 h-2.5" />
-                        </span>
+                          
+                          <span className="text-[9px] text-text-muted font-bold flex items-center gap-1 shrink-0">
+                            <Calendar className="w-3 h-3" />
+                            <span>{art.date || 'Today'}</span>
+                          </span>
+                        </div>
+
+                        <h4 className="text-sm font-bold text-text group-hover:text-saffron transition-colors leading-normal line-clamp-2 animate-fade-in" title={art.title_hi || art.title}>
+                          {art.title_hi || art.title}
+                        </h4>
+
+                        <p className="flex-1 text-xs text-text/90 font-medium leading-relaxed bg-bg-s3/60 border border-border/50 p-2.5 rounded-lg whitespace-pre-line">
+                          {art.description_hi || art.summary_hi || art.description || art.summary || art.title}
+                        </p>
+
+                        <div className="flex justify-between items-center gap-3 text-[10px] text-text-muted border-t border-border/40 pt-2.5 mt-auto w-full">
+                          <span className="font-bold uppercase tracking-wider truncate">{art.source}</span>
+                          <div className="flex items-center gap-2 shrink-0">
+                            {art.recommendationScore && art.recommendationScore > 50 && (
+                              <span className="text-[9px] font-black text-saffron bg-saffron-dim/30 px-2 py-0.5 rounded border border-saffron-border/30">
+                                Recommended
+                              </span>
+                            )}
+                            <span className="text-saffron-border font-bold uppercase text-[9px] tracking-wider group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5 whitespace-nowrap">
+                              <span>Analyze with AI</span>
+                              <ExternalLink className="w-2.5 h-2.5" />
+                            </span>
+                          </div>
+                        </div>
                       </div>
                     </motion.button>
                   ))}
 
                   {visibleCount < filteredArticles.length && (
-                    <div ref={loadMoreRef} className="col-span-1 md:col-span-2 py-4 flex flex-col items-center justify-center gap-2">
+                    <div ref={loadMoreRef} className="w-full py-4 flex flex-col items-center justify-center gap-2">
                       <button
                         onClick={() => setVisibleCount(prev => prev + 10)}
                         className="px-5 py-2.5 bg-bg-s2 hover:bg-bg-s3 border border-border hover:border-saffron text-xs font-black uppercase text-saffron rounded-xl shadow-xs transition-all cursor-pointer flex items-center gap-2"
@@ -1300,7 +1374,7 @@ export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialA
                 </div>
 
                 {/* Capsule list */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4">
                   {currentCapsuleArticles.map((art, idx) => (
                     <button
                       key={idx}
@@ -1308,33 +1382,37 @@ export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialA
                         setSelectedArticle(art);
                         fetchArticleIntelligence(art);
                       }}
-                      className="p-4 bg-bg-s2 border border-border rounded-xl text-left shadow-sm transition-all hover:scale-[1.005] cursor-pointer flex flex-col gap-2 relative overflow-hidden group"
+                      className="h-full w-full p-4 bg-bg-s2 border border-border rounded-xl text-left shadow-sm transition-all hover:scale-[1.003] cursor-pointer flex flex-col sm:flex-row items-stretch gap-4 relative overflow-hidden group"
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-black uppercase text-saffron bg-saffron-dim/30 border border-saffron-border/30 px-2 py-0.5 rounded leading-none flex items-center gap-1">
-                          <span>{getCategoryIcon(art.category)}</span>
-                          <span>{art.category}</span>
-                        </span>
-                        
-                        <span className="text-[9px] text-text-muted font-bold flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5" />
-                          <span>{art.date || (art as any).pubDate || 'Recent'}</span>
-                        </span>
-                      </div>
+                      <ArticleThumbnail article={art} icon={getCategoryIcon(art.category)} />
 
-                      <h4 className="text-sm font-bold text-text group-hover:text-saffron transition-colors leading-normal line-clamp-2 animate-fade-in" title={art.title_hi || art.title}>
-                        {art.title_hi || art.title}
-                      </h4>
-                      <p className="text-xs text-text/90 font-medium leading-relaxed bg-bg-s3/60 border border-border/50 p-2.5 rounded-lg whitespace-pre-line">
-                        {art.description_hi || art.summary_hi || art.description || art.summary || art.title}
-                      </p>
+                      <div className="flex-1 min-w-0 flex flex-col items-stretch gap-2.5">
+                        <div className="flex items-center justify-between gap-2 w-full">
+                          <span className="text-[9px] font-black uppercase text-saffron bg-saffron-dim/30 border border-saffron-border/30 px-2 py-0.5 rounded leading-none flex items-center gap-1 shrink-0">
+                            <span>{getCategoryIcon(art.category)}</span>
+                            <span>{art.category}</span>
+                          </span>
+                          
+                          <span className="text-[9px] text-text-muted font-bold flex items-center gap-1 shrink-0">
+                            <Calendar className="w-3.5 h-3.5" />
+                            <span>{art.date || (art as any).pubDate || 'Recent'}</span>
+                          </span>
+                        </div>
 
-                      <div className="flex justify-between items-center text-[10px] text-text-muted border-t border-border/40 pt-2 mt-1 w-full font-bold">
-                        <span>📡 {art.source}</span>
-                        <span className="text-saffron-border uppercase text-[9px] tracking-wider flex items-center gap-0.5">
-                          <span>Study Notes</span>
-                          <ChevronRight className="w-3 h-3" />
-                        </span>
+                        <h4 className="text-sm font-bold text-text group-hover:text-saffron transition-colors leading-normal line-clamp-2 animate-fade-in" title={art.title_hi || art.title}>
+                          {art.title_hi || art.title}
+                        </h4>
+                        <p className="flex-1 text-xs text-text/90 font-medium leading-relaxed bg-bg-s3/60 border border-border/50 p-2.5 rounded-lg whitespace-pre-line">
+                          {art.description_hi || art.summary_hi || art.description || art.summary || art.title}
+                        </p>
+
+                        <div className="flex justify-between items-center gap-3 text-[10px] text-text-muted border-t border-border/40 pt-2.5 mt-auto w-full font-bold">
+                          <span className="truncate">📡 {art.source}</span>
+                          <span className="text-saffron-border uppercase text-[9px] tracking-wider flex items-center gap-0.5 shrink-0 whitespace-nowrap">
+                            <span>Study Notes</span>
+                            <ChevronRight className="w-3 h-3" />
+                          </span>
+                        </div>
                       </div>
                     </button>
                   ))}
@@ -1450,59 +1528,63 @@ export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialA
                 <span>No saved current affairs notes. Save articles during study to revise later.</span>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 {savedArticles.map((art, idx) => (
                   <div
                     key={idx}
-                    className="p-4 bg-bg-s2 border border-border rounded-xl text-left shadow-sm flex flex-col gap-3 relative overflow-hidden group"
+                    className="h-full w-full p-4 bg-bg-s2 border border-border rounded-xl text-left shadow-sm flex flex-col sm:flex-row items-stretch gap-4 relative overflow-hidden group"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[9px] font-black uppercase text-saffron bg-saffron-dim/30 border border-saffron-border/30 px-2 py-0.5 rounded leading-none flex items-center gap-1">
-                        <span>{getCategoryIcon(art.category)}</span>
-                        <span>{art.category}</span>
-                      </span>
-                      
-                      <div className="flex items-center gap-2">
+                    <ArticleThumbnail article={art} icon={getCategoryIcon(art.category)} />
+
+                    <div className="flex-1 min-w-0 flex flex-col items-stretch gap-2.5">
+                      <div className="flex items-center justify-between gap-2 w-full">
+                        <span className="text-[9px] font-black uppercase text-saffron bg-saffron-dim/30 border border-saffron-border/30 px-2 py-0.5 rounded leading-none flex items-center gap-1 shrink-0">
+                          <span>{getCategoryIcon(art.category)}</span>
+                          <span>{art.category}</span>
+                        </span>
+                        
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            onClick={() => handleSaveArticle(art)}
+                            className="text-saffron hover:text-orange-500 cursor-pointer"
+                            title="Remove from saved"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      </div>
+
+                      <h4 className="text-sm font-bold text-text group-hover:text-saffron transition-colors leading-normal line-clamp-2 animate-fade-in" title={art.title_hi || art.title}>
+                        {art.title_hi || art.title}
+                      </h4>
+
+                      <p className="flex-1 text-xs text-text/90 font-medium leading-relaxed bg-bg-s3/60 border border-border/50 p-2.5 rounded-lg whitespace-pre-line">
+                        {art.description_hi || art.summary_hi || art.description || art.summary || art.title}
+                      </p>
+
+                      <div className="flex gap-2 border-t border-border/40 pt-3 mt-auto w-full">
                         <button
-                          onClick={() => handleSaveArticle(art)}
-                          className="text-saffron hover:text-orange-500 cursor-pointer"
-                          title="Remove from saved"
+                          onClick={() => {
+                            setSelectedArticle(art);
+                            fetchArticleIntelligence(art);
+                          }}
+                          className="flex-1 py-2 bg-bg-s3 hover:bg-bg-s1 text-text border border-border text-[9px] font-black uppercase rounded-lg flex items-center justify-center gap-1 cursor-pointer transition-colors"
                         >
-                          ✕
+                          <BookOpen className="w-3.5 h-3.5 text-saffron" />
+                          <span>Revise Notes</span>
+                        </button>
+                        <button
+                          onClick={() => {
+                            setSelectedArticle(art);
+                            fetchArticleIntelligence(art);
+                            setTimeout(() => setModalTab('quiz'), 600);
+                          }}
+                          className="flex-1 py-2 bg-saffron hover:bg-orange-500 text-bg-s1 text-[9px] font-black uppercase rounded-lg flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                        >
+                          <Trophy className="w-3.5 h-3.5" />
+                          <span>Re-test MCQs</span>
                         </button>
                       </div>
-                    </div>
-
-                    <h4 className="text-sm font-bold text-text group-hover:text-saffron transition-colors leading-normal line-clamp-2 animate-fade-in" title={art.title_hi || art.title}>
-                      {art.title_hi || art.title}
-                    </h4>
-
-                    <p className="text-xs text-text/90 font-medium leading-relaxed bg-bg-s3/60 border border-border/50 p-2.5 rounded-lg whitespace-pre-line">
-                      {art.description_hi || art.summary_hi || art.description || art.summary || art.title}
-                    </p>
-
-                    <div className="flex gap-2 border-t border-border/40 pt-3 mt-1">
-                      <button
-                        onClick={() => {
-                          setSelectedArticle(art);
-                          fetchArticleIntelligence(art);
-                        }}
-                        className="flex-1 py-2 bg-bg-s3 hover:bg-bg-s1 text-text border border-border text-[9px] font-black uppercase rounded-lg flex items-center justify-center gap-1 cursor-pointer transition-colors"
-                      >
-                        <BookOpen className="w-3.5 h-3.5 text-saffron" />
-                        <span>Revise Notes</span>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setSelectedArticle(art);
-                          fetchArticleIntelligence(art);
-                          setTimeout(() => setModalTab('quiz'), 600);
-                        }}
-                        className="flex-1 py-2 bg-saffron hover:bg-orange-500 text-bg-s1 text-[9px] font-black uppercase rounded-lg flex items-center justify-center gap-1 cursor-pointer transition-colors"
-                      >
-                        <Trophy className="w-3.5 h-3.5" />
-                        <span>Re-test MCQs</span>
-                      </button>
                     </div>
                   </div>
                 ))}

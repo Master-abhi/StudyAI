@@ -199,6 +199,7 @@ async function updateNewsCacheInFirestore() {
       pubDate: art.pubDate || art.date || timestamp.split('T')[0],
       date: art.date || art.pubDate || timestamp.split('T')[0],
       url: art.url || '',
+      image: art.image || art.imageUrl || art.thumbnail || '',
       examRelevance: art.examRelevance || true,
       icon: art.icon || '📰',
       lang: art.lang || 'hi',
@@ -232,6 +233,7 @@ async function updateNewsCacheInFirestore() {
         pubDate: art.pubDate,
         date: art.date,
         url: art.url,
+        ...(art.image ? { image: art.image } : {}),
         examRelevance: art.examRelevance,
         icon: art.icon,
         lang: art.lang

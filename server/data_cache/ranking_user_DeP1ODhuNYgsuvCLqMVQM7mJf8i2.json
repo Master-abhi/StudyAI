@@ -1,6 +1,6 @@
 {
   "rank": 3,
-  "totalUsers": 15,
+  "totalUsers": 17,
   "leaderboard": [
     {
       "uid": "qSO62CCE8Ff3YcdYtquWwAbrnOB2",
@@ -17,19 +17,19 @@
     {
       "uid": "DeP1ODhuNYgsuvCLqMVQM7mJf8i2",
       "displayName": "Abhishek",
-      "points": 596,
+      "points": 663.5,
+      "photoURL": ""
+    },
+    {
+      "uid": "VRhdx2o20AfFLW5WuM0owKYnYCN2",
+      "displayName": "Jhashketan Pradhan",
+      "points": 40,
       "photoURL": ""
     },
     {
       "uid": "A58mGaE0fCc1Xj6T9GhFOO9hDIg2",
       "displayName": "Jitendra",
       "points": 9,
-      "photoURL": ""
-    },
-    {
-      "uid": "tqgSvpYVUtPiKpDJPAgYoTtixC83",
-      "displayName": "SAURABH BHARDWAJ",
-      "points": 6,
       "photoURL": ""
     }
   ],
