@@ -1,8 +1,8 @@
 [
   {
     "subject": "Daily Quizes",
-    "count": 2,
-    "totalQuestions": 20,
+    "count": 6,
+    "totalQuestions": 60,
     "modes": [
       "quiz"
     ],
@@ -10,24 +10,40 @@
   },
   {
     "subject": "Full Syllabus / All Subjects",
-    "count": 14,
-    "totalQuestions": 120,
+    "count": 15,
+    "totalQuestions": 130,
     "modes": [
       "quiz"
     ]
   },
   {
     "subject": "CG GK",
-    "count": 13,
-    "totalQuestions": 115,
+    "count": 14,
+    "totalQuestions": 125,
     "modes": [
       "quiz"
     ]
   },
   {
     "subject": "General Knowledge",
+    "count": 14,
+    "totalQuestions": 125,
+    "modes": [
+      "quiz"
+    ]
+  },
+  {
+    "subject": "General Science",
+    "count": 14,
+    "totalQuestions": 125,
+    "modes": [
+      "quiz"
+    ]
+  },
+  {
+    "subject": "Hindi Language",
     "count": 13,
-    "totalQuestions": 115,
+    "totalQuestions": 120,
     "modes": [
       "quiz"
     ]
@@ -41,22 +57,6 @@
     ]
   },
   {
-    "subject": "General Science",
-    "count": 13,
-    "totalQuestions": 115,
-    "modes": [
-      "quiz"
-    ]
-  },
-  {
-    "subject": "Hindi Language",
-    "count": 12,
-    "totalQuestions": 110,
-    "modes": [
-      "quiz"
-    ]
-  },
-  {
     "subject": "Reasoning",
     "count": 12,
     "totalQuestions": 110,
@@ -65,15 +65,15 @@
     ]
   },
   {
-    "subject": "Current Affairs",
-    "count": 10,
-    "totalQuestions": 100,
+    "subject": "Computer Knowledge",
+    "count": 11,
+    "totalQuestions": 110,
     "modes": [
       "quiz"
     ]
   },
   {
-    "subject": "Computer Knowledge",
+    "subject": "Current Affairs",
     "count": 10,
     "totalQuestions": 100,
     "modes": [

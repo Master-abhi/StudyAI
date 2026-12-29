@@ -1,0 +1,182 @@
+[
+  {
+    "id": "dq_2026-12-10_1796884331897",
+    "title": "Daily Quiz - 10 Dec 2026",
+    "topic": "",
+    "topicId": "",
+    "topicIds": [],
+    "examId": "all",
+    "examIds": [
+      "all"
+    ],
+    "examName": "All Exams",
+    "examNames": [
+      "All Exams"
+    ],
+    "subject": "Daily Quizes",
+    "mode": "quiz",
+    "language": "hindi",
+    "totalQuestions": 10,
+    "durationMinutes": 10,
+    "totalMarks": 10,
+    "pattern": {
+      "durationMinutes": 10,
+      "totalQuestions": 10,
+      "markingScheme": "+1 for correct, 0 for incorrect",
+      "totalMarks": 10
+    },
+    "isDailyQuiz": true,
+    "quizDate": "2026-12-10",
+    "createdAt": "2026-12-10T06:32:11.239Z"
+  },
+  {
+    "id": "dq_2026-12-09_1796884213791",
+    "title": "Daily Quiz - 09 Dec 2026",
+    "topic": "",
+    "topicId": "",
+    "topicIds": [],
+    "examId": "all",
+    "examIds": [
+      "all"
+    ],
+    "examName": "All Exams",
+    "examNames": [
+      "All Exams"
+    ],
+    "subject": "Daily Quizes",
+    "mode": "quiz",
+    "language": "hindi",
+    "totalQuestions": 10,
+    "durationMinutes": 10,
+    "totalMarks": 10,
+    "pattern": {
+      "durationMinutes": 10,
+      "totalQuestions": 10,
+      "markingScheme": "+1 for correct, 0 for incorrect",
+      "totalMarks": 10
+    },
+    "isDailyQuiz": true,
+    "quizDate": "2026-12-09",
+    "createdAt": "2026-12-10T06:30:13.254Z"
+  },
+  {
+    "id": "dq_2026-12-08_1796696935843",
+    "title": "Daily Quiz - 08 Dec 2026",
+    "topic": "",
+    "topicId": "",
+    "topicIds": [],
+    "examId": "all",
+    "examIds": [
+      "all"
+    ],
+    "examName": "All Exams",
+    "examNames": [
+      "All Exams"
+    ],
+    "subject": "Daily Quizes",
+    "mode": "quiz",
+    "language": "hindi",
+    "totalQuestions": 10,
+    "durationMinutes": 10,
+    "totalMarks": 10,
+    "pattern": {
+      "durationMinutes": 10,
+      "totalQuestions": 10,
+      "markingScheme": "+1 for correct, 0 for incorrect",
+      "totalMarks": 10
+    },
+    "isDailyQuiz": true,
+    "quizDate": "2026-12-08",
+    "createdAt": "2026-12-08T02:28:55.444Z"
+  },
+  {
+    "id": "dq_2026-12-07_1796696815744",
+    "title": "Daily Quiz - 07 Dec 2026",
+    "topic": "",
+    "topicId": "",
+    "topicIds": [],
+    "examId": "all",
+    "examIds": [
+      "all"
+    ],
+    "examName": "All Exams",
+    "examNames": [
+      "All Exams"
+    ],
+    "subject": "Daily Quizes",
+    "mode": "quiz",
+    "language": "hindi",
+    "totalQuestions": 10,
+    "durationMinutes": 10,
+    "totalMarks": 10,
+    "pattern": {
+      "durationMinutes": 10,
+      "totalQuestions": 10,
+      "markingScheme": "+1 for correct, 0 for incorrect",
+      "totalMarks": 10
+    },
+    "isDailyQuiz": true,
+    "quizDate": "2026-12-07",
+    "createdAt": "2026-12-08T02:26:55.372Z"
+  },
+  {
+    "id": "dq_2026-12-06_1796578294395",
+    "title": "Daily Quiz - 06 Dec 2026",
+    "topic": "",
+    "topicId": "",
+    "topicIds": [],
+    "examId": "all",
+    "examIds": [
+      "all"
+    ],
+    "examName": "All Exams",
+    "examNames": [
+      "All Exams"
+    ],
+    "subject": "Daily Quizes",
+    "mode": "quiz",
+    "language": "hindi",
+    "totalQuestions": 10,
+    "durationMinutes": 10,
+    "totalMarks": 10,
+    "pattern": {
+      "durationMinutes": 10,
+      "totalQuestions": 10,
+      "markingScheme": "+1 for correct, 0 for incorrect",
+      "totalMarks": 10
+    },
+    "isDailyQuiz": true,
+    "quizDate": "2026-12-06",
+    "createdAt": "2026-12-06T17:31:34.069Z"
+  },
+  {
+    "id": "dq_2026-12-04_1796402054570",
+    "title": "Daily Quiz - 04 Dec 2026",
+    "topic": "",
+    "topicId": "",
+    "topicIds": [],
+    "examId": "all",
+    "examIds": [
+      "all"
+    ],
+    "examName": "All Exams",
+    "examNames": [
+      "All Exams"
+    ],
+    "subject": "Daily Quizes",
+    "mode": "quiz",
+    "language": "hindi",
+    "totalQuestions": 10,
+    "durationMinutes": 10,
+    "totalMarks": 10,
+    "pattern": {
+      "durationMinutes": 10,
+      "totalQuestions": 10,
+      "markingScheme": "+1 for correct, 0 for incorrect",
+      "totalMarks": 10
+    },
+    "isDailyQuiz": true,
+    "quizDate": "2026-12-04",
+    "createdAt": "2026-12-04T16:34:14.151Z"
+  }
+]

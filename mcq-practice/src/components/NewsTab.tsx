@@ -224,9 +224,9 @@ const ArticleThumbnail: React.FC<{ article: Article; icon: string }> = ({ articl
   return (
     <div
       ref={containerRef}
-      className={`relative w-full sm:w-44 md:w-48 h-36 sm:h-auto sm:min-h-[120px] shrink-0 rounded-lg border overflow-hidden bg-gradient-to-br ${gradientClass} flex flex-col items-center justify-center gap-1.5`}
+      className={`relative w-full sm:w-56 md:w-64 lg:w-72 h-48 sm:h-auto sm:min-h-[168px] shrink-0 rounded-lg border overflow-hidden bg-gradient-to-br ${gradientClass} flex flex-col items-center justify-center gap-2`}
     >
-      <span className="text-3xl select-none drop-shadow-sm">{icon}</span>
+      <span className="text-4xl select-none drop-shadow-sm">{icon}</span>
       <span className="text-[9px] font-black uppercase tracking-widest text-text-muted px-2 text-center line-clamp-1">
         {article.category || 'Current Affairs'}
       </span>
