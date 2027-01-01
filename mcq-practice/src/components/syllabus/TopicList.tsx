@@ -5,12 +5,14 @@ import {
   ChevronDown, ChevronUp, CheckSquare, Square, FileText, BookOpen, Lock
 } from 'lucide-react';
 import type { Chapter, TopicProgress, Topic } from './syllabusData';
+import type { UserPlan } from '../../utils/userTierLimits';
+import { hasUnlimitedAccess, PRO_PLAN_PRICE } from '../../utils/userTierLimits';
 
 interface TopicListProps {
   chapter: Chapter;
   topicProgress: Record<string, TopicProgress>;
   unlockedTopicIds?: Set<string>;
-  userPlan?: 'free' | 'paid';
+  userPlan?: UserPlan;
   onOpenUpgrade?: (topicName?: string) => void;
   onToggleActivity: (topicId: string, activityType: 'notesRead' | 'mcqCompleted' | 'videoWatched' | 'all') => void;
   onMarkRevised: (topicId: string) => void;
@@ -25,7 +27,7 @@ export const TopicList: React.FC<TopicListProps> = ({
   chapter,
   topicProgress,
   unlockedTopicIds,
-  userPlan = 'free',
+  userPlan = 'free_pass',
   onOpenUpgrade,
   onToggleActivity,
   onMarkRevised,
@@ -68,7 +70,7 @@ export const TopicList: React.FC<TopicListProps> = ({
         };
 
         const isExpanded = expandedTopicId === topic.id;
-        const isLocked = Boolean(unlockedTopicIds && !unlockedTopicIds.has(topic.id) && userPlan !== 'paid');
+        const isLocked = !hasUnlimitedAccess(userPlan) && Boolean(unlockedTopicIds && !unlockedTopicIds.has(topic.id));
 
         // Custom styling for topic progress states
         const stateConfig = {
@@ -150,7 +152,7 @@ export const TopicList: React.FC<TopicListProps> = ({
                           e.stopPropagation();
                           if (isLocked) {
                             if (onOpenUpgrade) onOpenUpgrade(topic.nameHi || topic.name);
-                            else alert('यह टॉपिक Pro Pass में उपलब्ध है।');
+                            else alert(`आपका 3 महीने का Free Pass समाप्त हो चुका है। यह टॉपिक ₹${PRO_PLAN_PRICE} Pro Plan में अनलॉक होगा।`);
                             return;
                           }
                           if (onOpenNotes) onOpenNotes(topic);
@@ -161,7 +163,7 @@ export const TopicList: React.FC<TopicListProps> = ({
                             ? 'bg-amber-500/10 text-amber-400 border-amber-500/30 hover:bg-amber-500/20'
                             : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/25'
                         }`}
-                        title={isLocked ? "Pro Plan Required" : "Open Interactive Study Notes"}
+                        title={isLocked ? `₹${PRO_PLAN_PRICE} Pro Plan Required` : "Open Interactive Study Notes"}
                       >
                         {isLocked ? <Lock className="w-2.5 h-2.5" /> : <BookOpen className="w-2.5 h-2.5" />}
                         <span>{isLocked ? 'NOTES (LOCKED)' : 'STUDY NOTES'}</span>
@@ -173,7 +175,7 @@ export const TopicList: React.FC<TopicListProps> = ({
                           e.stopPropagation();
                           if (isLocked) {
                             if (onOpenUpgrade) onOpenUpgrade(topic.nameHi || topic.name);
-                            else alert('यह टॉपिक Pro Pass में उपलब्ध है।');
+                            else alert(`आपका 3 महीने का Free Pass समाप्त हो चुका है। यह टॉपिक ₹${PRO_PLAN_PRICE} Pro Plan में अनलॉक होगा।`);
                             return;
                           }
                           if (onOpenPdf) onOpenPdf(topic);
@@ -183,7 +185,7 @@ export const TopicList: React.FC<TopicListProps> = ({
                             ? 'bg-amber-500/10 text-amber-400 border-amber-500/30 hover:bg-amber-500/20'
                             : 'bg-saffron/15 text-saffron border-saffron/30 hover:bg-saffron/25'
                         }`}
-                        title={isLocked ? "Pro Plan Required" : "Open Attached PDF Notes"}
+                        title={isLocked ? `₹${PRO_PLAN_PRICE} Pro Plan Required` : "Open Attached PDF Notes"}
                       >
                         {isLocked ? <Lock className="w-2.5 h-2.5" /> : <FileText className="w-2.5 h-2.5" />}
                         <span>{isLocked ? 'PDF (LOCKED)' : 'PDF NOTES'}</span>
@@ -218,7 +220,7 @@ export const TopicList: React.FC<TopicListProps> = ({
                     onToggleActivity(topic.id, 'all');
                   }}
                   className="p-1.5 rounded hover:bg-bg-s2 text-saffron transition-all cursor-pointer"
-                  title={isLocked ? "Pro Plan Required" : isCompleted ? "Mark Incomplete" : "Mark Completed"}
+                  title={isLocked ? `₹${PRO_PLAN_PRICE} Pro Plan Required` : isCompleted ? "Mark Incomplete" : "Mark Completed"}
                 >
                   {isLocked ? (
                     <Lock className="w-4 h-4 text-amber-400" />
@@ -251,7 +253,7 @@ export const TopicList: React.FC<TopicListProps> = ({
                         {isLocked && (
                           <span className="text-[9px] font-bold text-amber-400 flex items-center gap-1">
                             <Lock className="w-3 h-3" />
-                            <span>Pro Pass में अनलॉक होगा</span>
+                            <span>₹{PRO_PLAN_PRICE} Pro Plan में अनलॉक होगा</span>
                           </span>
                         )}
                       </div>
@@ -262,7 +264,7 @@ export const TopicList: React.FC<TopicListProps> = ({
                           onClick={() => {
                             if (isLocked) {
                               if (onOpenUpgrade) onOpenUpgrade(topic.nameHi || topic.name);
-                              else alert('यह टॉपिक Pro Pass में उपलब्ध है।');
+                              else alert(`आपका 3 महीने का Free Pass समाप्त हो चुका है। यह टॉपिक ₹${PRO_PLAN_PRICE} Pro Plan में अनलॉक होगा।`);
                               return;
                             }
                             if ((topic.hasStudyNotes || topic.studyNotes) && onOpenNotes) {
@@ -335,7 +337,7 @@ export const TopicList: React.FC<TopicListProps> = ({
                           onClick={() => {
                             if (isLocked) {
                               if (onOpenUpgrade) onOpenUpgrade(topic.nameHi || topic.name);
-                              else alert('यह टॉपिक Pro Pass में उपलब्ध है।');
+                              else alert(`आपका 3 महीने का Free Pass समाप्त हो चुका है। यह टॉपिक ₹${PRO_PLAN_PRICE} Pro Plan में अनलॉक होगा।`);
                               return;
                             }
                             if (onOpenPracticeMcqs) {

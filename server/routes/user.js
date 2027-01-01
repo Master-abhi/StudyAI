@@ -3,7 +3,7 @@ const router = express.Router();
 const multer = require('multer');
 const { admin, db, bucket } = require('../firebase-admin');
 const { safeFirestoreQuery, invalidateCache } = require('../services/firestoreCache');
-const { isUserPlanActive } = require('../utils/planUtils');
+const { getUserAccessState, computeFreePassExpiry } = require('../utils/planUtils');
 const { getCachedAuthUidList } = require('../services/userDirectory');
 
 const upload = multer({
@@ -495,13 +495,46 @@ router.get('/data', async (req, res) => {
       2 * 60 * 1000
     );
 
-    const safeData = data || { selectedExam: 'cgv_master' };
-    const isActive = isUserPlanActive(safeData);
+    let safeData = data || { selectedExam: 'cgv_master' };
+    let access = getUserAccessState(safeData);
+
+    // Automatically grant 3-month Unlimited Free Pass to every new/eligible user once
+    if (access.needsFreePassGrant) {
+      const now = new Date();
+      const freePassExpiry = computeFreePassExpiry(now);
+      const grantPayload = {
+        freePassGranted: true,
+        freePassStartedAt: admin.firestore.Timestamp.fromDate(now),
+        freePassExpiresAt: admin.firestore.Timestamp.fromDate(freePassExpiry),
+        plan: 'free_pass',
+        isPaid: false
+      };
+      try {
+        await db.collection('users').doc(uid).set(grantPayload, { merge: true });
+        invalidateCache(`user_data_${uid}`);
+        safeData = {
+          ...safeData,
+          freePassGranted: true,
+          freePassStartedAt: now.toISOString(),
+          freePassExpiresAt: freePassExpiry.toISOString(),
+          plan: 'free_pass',
+          isPaid: false
+        };
+        access = getUserAccessState(safeData);
+      } catch (grantErr) {
+        console.warn('[User Free Pass Grant Error]:', grantErr.message);
+      }
+    }
+
     res.json({
       ...safeData,
       selectedExam: safeData.selectedExam || 'cgv_master',
-      isPaid: isActive,
-      plan: isActive ? 'paid' : 'free'
+      isPaid: access.isPaid,
+      isFreePass: access.isFreePass,
+      freePassExpired: access.freePassExpired,
+      freePassExpiresAt: safeData.freePassExpiresAt || null,
+      planExpiresAt: access.expiresAt || safeData.planExpiresAt || null,
+      plan: access.plan
     });
   } catch (err) {
     console.error('[User Data] Read error:', err.message);

@@ -35,16 +35,17 @@ router.get('/config', (req, res) => {
 /**
  * Protected: Create Razorpay Order
  * POST /api/payment/create-order
- * Body: { planDuration: '6_months' | '1_year' }
+ * Body: { planDuration?: '1_year' | 'pro_plan' }
  */
 router.post('/create-order', verifyFirebaseToken, async (req, res) => {
   try {
-    const { planDuration = '1_year' } = req.body || {};
     const uid = req.user.uid;
 
-    const planConfig = planDuration === '6_months' 
-      ? { price: 99, name: 'CG Guru 6 Months Pro Pass', duration: '6_months' }
-      : { price: 149, name: 'CG Guru 1 Year Pro Pass', duration: '1_year' };
+    const planConfig = {
+      price: 199,
+      name: 'CG Guru Pro Plan (1 Year)',
+      duration: '1_year'
+    };
 
     const amountInPaise = Math.round(planConfig.price * 100);
     const receipt = `rcpt_${uid.substring(0, 8)}_${Date.now()}`;
@@ -196,15 +197,11 @@ router.post('/verify-payment', verifyFirebaseToken, async (req, res) => {
     }
 
     // Derive authoritative plan duration & price from server-side order record
-    const planDuration = orderData.planDuration === '6_months' ? '6_months' : '1_year';
-    const planPrice = planDuration === '6_months' ? 99 : 149;
+    const planDuration = '1_year';
+    const planPrice = 199;
     const now = new Date();
-    const expiryDate = new Date();
-    if (planDuration === '6_months') {
-      expiryDate.setMonth(now.getMonth() + 6);
-    } else {
-      expiryDate.setFullYear(now.getFullYear() + 1);
-    }
+    const expiryDate = new Date(now.getTime());
+    expiryDate.setFullYear(now.getFullYear() + 1);
 
     // 1. Update order record in Firestore
     await orderRef.set({
@@ -216,7 +213,7 @@ router.post('/verify-payment', verifyFirebaseToken, async (req, res) => {
       price: planPrice
     }, { merge: true });
 
-    // 2. Activate Pro Pass on user profile
+    // 2. Activate Pro Plan on user profile
     await db.collection('users').doc(uid).set({
       plan: 'paid',
       isPaid: true,
@@ -228,11 +225,11 @@ router.post('/verify-payment', verifyFirebaseToken, async (req, res) => {
       planExpiresAt: admin.firestore.Timestamp.fromDate(expiryDate)
     }, { merge: true });
 
-    console.log(`[Payment Success] User ${uid} activated Pro Pass (${planDuration}, ₹${planPrice}) via Payment ID: ${razorpay_payment_id} ✅`);
+    console.log(`[Payment Success] User ${uid} activated Pro Plan (${planDuration}, ₹${planPrice}) via Payment ID: ${razorpay_payment_id} ✅`);
 
     res.json({
       success: true,
-      message: 'Payment verified and Pro Pass activated successfully!',
+      message: 'Payment verified and Pro Plan activated successfully!',
       plan: 'paid',
       isPaid: true,
       planDuration,
@@ -281,16 +278,12 @@ router.post('/webhook', async (req, res) => {
     if (event && event.event === 'payment.captured') {
       const payment = event.payload.payment.entity;
       const uid = payment.notes && payment.notes.uid;
-      const planDuration = (payment.notes && payment.notes.planDuration) || '1_year';
-      const price = (payment.notes && Number(payment.notes.planPrice)) || (planDuration === '6_months' ? 99 : 149);
+      const planDuration = '1_year';
+      const price = (payment.notes && Number(payment.notes.planPrice)) || 199;
 
       if (uid) {
         const expiryDate = new Date();
-        if (planDuration === '6_months') {
-          expiryDate.setMonth(expiryDate.getMonth() + 6);
-        } else {
-          expiryDate.setFullYear(expiryDate.getFullYear() + 1);
-        }
+        expiryDate.setFullYear(expiryDate.getFullYear() + 1);
 
         await db.collection('users').doc(uid).set({
           plan: 'paid',
@@ -303,7 +296,7 @@ router.post('/webhook', async (req, res) => {
           planExpiresAt: admin.firestore.Timestamp.fromDate(expiryDate)
         }, { merge: true });
 
-        console.log(`[Razorpay Webhook] Webhook captured Pro Pass for ${uid}`);
+        console.log(`[Razorpay Webhook] Webhook captured Pro Plan for ${uid}`);
       }
     }
 

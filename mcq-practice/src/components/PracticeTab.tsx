@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Trophy, AlertCircle, Play, Bookmark, Trash2, ChevronRight, ChevronLeft, Zap, BookOpen, Search, SlidersHorizontal, X, Download, CheckCircle2, HardDriveDownload, Loader2, Share2, FolderOpen, Layers, Crown, Calendar } from 'lucide-react';
 import type { Question } from '../types';
 import { getCanonicalSubject, isTestMatchingExamSyllabus } from '../utils/subjectUtils';
-import { canTakeMockTest, canSolveMcq, getRemainingMockTests, getRemainingMcqs } from '../utils/userTierLimits';
+import { hasUnlimitedAccess, getRemainingAccessDays, PRO_PLAN_PRICE } from '../utils/userTierLimits';
+import type { UserPlan } from '../utils/userTierLimits';
 import { getApiUrl } from '../utils/api';
 
 interface ServerTest {
@@ -33,7 +34,8 @@ interface PracticeTabProps {
   onOpenAuth?: () => void;
   onSaveTypingResults?: (netWpm: number, grossWpm: number, accuracy: number, correctChars: number, incorrectChars: number, language: string, duration: number, topicId: string, topicTitle: string) => void;
   tabVisibility?: Record<string, boolean>;
-  userPlan?: 'free' | 'paid';
+  userPlan?: UserPlan;
+  planExpiresAt?: string | null;
   onOpenUpgrade?: (reason?: string) => void;
   initialMode?: 'quiz' | 'mock' | 'pyq' | 'offline' | 'saved';
   initialModeNonce?: number;
@@ -46,7 +48,8 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
   onToggleBookmark,
   testHistory = [],
   tabVisibility,
-  userPlan = 'free',
+  userPlan = 'free_pass',
+  planExpiresAt,
   onOpenUpgrade,
   currentUser,
   isGuest,
@@ -451,18 +454,11 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
       return;
     }
 
-    // Check Free user daily limits
-    if (userPlan !== 'paid') {
-      if (testMode === 'mock' && !canTakeMockTest(userPlan)) {
-        if (onOpenUpgrade) onOpenUpgrade('mock_limit');
-        else alert('आज के 3 Mock Tests की सीमा पूरी हो चुकी है। असीमित टेस्ट देने के लिए Pro Pass अनलॉक करें।');
-        return;
-      }
-      if (!canSolveMcq(userPlan)) {
-        if (onOpenUpgrade) onOpenUpgrade('mcq_limit');
-        else alert('आज के 30 MCQs की सीमा पूरी हो चुकी है। असीमित MCQs सॉल्व करने के लिए Pro Pass अनलॉक करें।');
-        return;
-      }
+    // Check 3-month Free Pass / Pro Plan expiry for logged-in users (no daily limits while active)
+    if (currentUser && !isGuest && !hasUnlimitedAccess(userPlan)) {
+      if (onOpenUpgrade) onOpenUpgrade('free_pass_expired');
+      else alert(`आपका 3 महीने का Free Pass समाप्त हो चुका है। असीमित टेस्ट जारी रखने के लिए ₹${PRO_PLAN_PRICE} का Pro Plan लें।`);
+      return;
     }
 
     // Check internal app offline storage first
@@ -657,33 +653,45 @@ export const PracticeTab: React.FC<PracticeTabProps> = ({
         </div>
       </div>
 
-      {/* Plan Quota Banner */}
+      {/* Plan Status Banner */}
       {userPlan === 'paid' ? (
         <div className="flex items-center justify-between p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl">
           <div className="flex items-center gap-2">
             <Crown className="w-4 h-4 text-emerald-400" />
-            <span className="text-xs font-black text-emerald-400 uppercase tracking-wider">Pro Pass Active</span>
+            <span className="text-xs font-black text-emerald-400 uppercase tracking-wider">Pro Plan Active</span>
           </div>
           <span className="text-xs font-bold text-text-muted">असीमित Mock Tests और MCQs अनलॉक हैं</span>
         </div>
+      ) : userPlan === 'free_pass' ? (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl">
+          <div className="flex items-center gap-2">
+            <Zap className="w-4 h-4 text-emerald-400 fill-emerald-400 shrink-0" />
+            <span className="text-xs font-black text-emerald-400 uppercase tracking-wider">
+              3-Month Free Pass Active
+              {(() => {
+                const days = getRemainingAccessDays(planExpiresAt);
+                return days !== null ? ` • ${days} दिन शेष` : '';
+              })()}
+            </span>
+          </div>
+          <span className="text-xs font-bold text-text-muted">सभी Mock Tests और MCQs 100% अनलिमिटेड हैं</span>
+        </div>
       ) : (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 bg-gradient-to-r from-saffron/15 via-amber-500/10 to-orange-500/15 border border-saffron-border/40 rounded-xl shadow-sm">
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-0.5">
             <span className="text-[10px] font-black uppercase text-saffron tracking-wider flex items-center gap-1">
-              <Zap className="w-3.5 h-3.5 fill-saffron" />
-              <span>Free Plan: दैनिक उपयोग सीमा</span>
+              <Crown className="w-3.5 h-3.5" />
+              <span>3 महीने का Free Pass समाप्त</span>
             </span>
-            <div className="flex items-center gap-3 text-xs font-bold text-text">
-              <span>📝 Mock Tests: <strong className="text-saffron font-black">{getRemainingMockTests(userPlan)}/3</strong> शेष</span>
-              <span>•</span>
-              <span>🎯 MCQs: <strong className="text-saffron font-black">{getRemainingMcqs(userPlan)}/30</strong> शेष</span>
-            </div>
+            <span className="text-xs font-bold text-text">
+              असीमित Mock Tests और MCQs जारी रखने के लिए ₹{PRO_PLAN_PRICE} का Pro Plan लें।
+            </span>
           </div>
           <button
-            onClick={() => onOpenUpgrade && onOpenUpgrade('general')}
+            onClick={() => onOpenUpgrade && onOpenUpgrade('free_pass_expired')}
             className="px-3.5 py-1.5 bg-gradient-to-r from-saffron to-orange-500 hover:from-orange-500 hover:to-saffron text-white rounded-lg text-[10px] font-black uppercase tracking-wider shadow cursor-pointer self-start sm:self-auto transition-all active:scale-95"
           >
-            👑 Pro Pass लें
+            👑 ₹{PRO_PLAN_PRICE} Pro Plan लें
           </button>
         </div>
       )}

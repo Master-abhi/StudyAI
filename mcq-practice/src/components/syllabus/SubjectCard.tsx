@@ -2,13 +2,15 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ChevronUp, Layers } from 'lucide-react';
 import { TopicList } from './TopicList';
+import { hasUnlimitedAccess } from '../../utils/userTierLimits';
+import type { UserPlan } from '../../utils/userTierLimits';
 import type { Subject, TopicProgress, Topic } from './syllabusData';
 
 interface SubjectCardProps {
   subject: Subject;
   topicProgress: Record<string, TopicProgress>;
   isExpanded: boolean;
-  userPlan?: 'free' | 'paid';
+  userPlan?: UserPlan;
   onOpenUpgrade?: (topicName?: string) => void;
   onToggleExpand: () => void;
   onToggleActivity: (topicId: string, activityType: 'notesRead' | 'mcqCompleted' | 'videoWatched' | 'all') => void;
@@ -24,7 +26,7 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({
   subject,
   topicProgress,
   isExpanded,
-  userPlan = 'free',
+  userPlan = 'free_pass',
   onOpenUpgrade,
   onToggleExpand,
   onToggleActivity,
@@ -66,16 +68,15 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({
     Low: 'bg-bg-s3 text-text-muted border-border'
   }[subject.importance];
 
-  // Pre-calculate unlocked topics for this subject (First 3 topics are free for Free Plan)
+  // All topics unlocked when Free Pass or Pro Plan is active; locked only when expired
   const unlockedTopicIds = new Set<string>();
-  let subjectTopicCounter = 0;
+  const hasAccess = hasUnlimitedAccess(userPlan);
   chapters.forEach(chapter => {
     const tList = Array.isArray(chapter?.topics) ? chapter.topics : [];
     tList.forEach(t => {
-      if (userPlan === 'paid' || subjectTopicCounter < 3) {
+      if (hasAccess) {
         unlockedTopicIds.add(t.id);
       }
-      subjectTopicCounter++;
     });
   });
 
@@ -117,9 +118,13 @@ export const SubjectCard: React.FC<SubjectCardProps> = ({
               <span className="text-[8px] font-black px-2 py-0.5 border rounded uppercase tracking-wider shrink-0 bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
                 PRO: ALL UNLOCKED
               </span>
+            ) : userPlan === 'free_pass' ? (
+              <span className="text-[8px] font-black px-2 py-0.5 border rounded uppercase tracking-wider shrink-0 bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
+                3M FREE PASS: UNLOCKED
+              </span>
             ) : (
               <span className="text-[8px] font-black px-2 py-0.5 border rounded uppercase tracking-wider shrink-0 bg-amber-500/10 text-amber-400 border-amber-500/30">
-                FREE: 3 TOPICS UNLOCKED
+                FREE PASS EXPIRED
               </span>
             )}
           </div>

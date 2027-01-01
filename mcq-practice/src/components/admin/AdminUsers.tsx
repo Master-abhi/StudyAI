@@ -639,11 +639,15 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ currentUser }) => {
                       <div className="flex flex-col items-center gap-2">
                         {user.plan === 'paid' ? (
                           <span className="px-2.5 py-1 bg-saffron/10 border border-saffron-border/40 text-saffron rounded text-[10px] font-black uppercase tracking-wider">
-                            Paid Course
+                            Pro Plan (₹199)
+                          </span>
+                        ) : user.plan === 'free_pass' ? (
+                          <span className="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded text-[10px] font-black uppercase tracking-wider">
+                            3M Free Pass
                           </span>
                         ) : (
                           <span className="px-2.5 py-1 bg-bg-s3 border border-border text-text-muted rounded text-[10px] font-black uppercase tracking-wider">
-                            Free Course
+                            Pass Expired
                           </span>
                         )}
 
@@ -1070,7 +1074,7 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ currentUser }) => {
                       {viewingUser.displayName}
                     </h3>
                     <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-saffron text-bg-s1">
-                      {viewingUser.plan === 'paid' ? 'Pro pass' : 'Free Tier'}
+                      {viewingUser.plan === 'paid' ? 'Pro Plan' : viewingUser.plan === 'free_pass' ? '3M Free Pass' : 'Pass Expired'}
                     </span>
                     {viewingUser.disabled && (
                       <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded bg-red-500/20 text-redL border border-red-500/30">
@@ -1216,7 +1220,7 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ currentUser }) => {
                             <span className="text-text-muted text-[10px] block uppercase font-bold">Subscription Plan & Validity</span>
                             {userDetailsData.firestore?.plan === 'paid' || viewingUser.plan === 'paid' ? (
                               <div className="flex items-center gap-1.5 flex-wrap">
-                                <span className="font-black text-emerald-400">Pro pass Active</span>
+                                <span className="font-black text-emerald-400">Pro Plan Active</span>
                                 {userDetailsData.firestore?.planExpiresAt && (
                                   <span className="text-text-muted font-bold text-[10px]">
                                     (Valid till: {new Date(
@@ -1227,8 +1231,21 @@ export const AdminUsers: React.FC<AdminUsersProps> = ({ currentUser }) => {
                                   </span>
                                 )}
                               </div>
+                            ) : viewingUser.plan === 'free_pass' ? (
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span className="font-black text-emerald-400">3-Month Free Pass Active</span>
+                                {userDetailsData.firestore?.freePassExpiresAt && (
+                                  <span className="text-text-muted font-bold text-[10px]">
+                                    (Free till: {new Date(
+                                      userDetailsData.firestore.freePassExpiresAt._seconds 
+                                        ? userDetailsData.firestore.freePassExpiresAt._seconds * 1000 
+                                        : userDetailsData.firestore.freePassExpiresAt
+                                    ).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })})
+                                  </span>
+                                )}
+                              </div>
                             ) : (
-                              <span className="font-bold text-text-muted">Free Plan</span>
+                              <span className="font-bold text-text-muted">Free Pass Expired</span>
                             )}
                           </div>
                         </div>

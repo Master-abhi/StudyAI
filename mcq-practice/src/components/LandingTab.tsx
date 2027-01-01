@@ -5,7 +5,6 @@ import {
   CheckCircle2, 
   Trophy, 
   Zap, 
-  MessageSquare, 
   BookOpen, 
   Keyboard, 
   Newspaper, 
@@ -21,7 +20,6 @@ import {
   Target, 
   Flame, 
   Play, 
-  Tag, 
   Award,
   LayoutDashboard,
   LogIn
@@ -29,14 +27,16 @@ import {
 import { Capacitor } from '@capacitor/core';
 import { SUPABASE_APK_URL, getApkFilename } from '../constants';
 import { getApiUrl } from '../utils/api';
+import type { UserPlan } from '../utils/userTierLimits';
+import { PRO_PLAN_PRICE } from '../utils/userTierLimits';
 
 interface LandingTabProps {
   onStartPractice: () => void;
   onOpenAuth: () => void;
   onNavigateToTab: (tabId: string) => void;
   currentUser?: any;
-  userPlan?: 'free' | 'paid';
-  onOpenUpgrade?: (reason?: string, plan?: '6_months' | '1_year') => void;
+  userPlan?: UserPlan;
+  onOpenUpgrade?: (reason?: string, plan?: '1_year') => void;
   appUpdateUrl?: string;
   appUpdateVersion?: string;
 }
@@ -46,6 +46,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
   onOpenAuth,
   onNavigateToTab,
   currentUser,
+  userPlan = 'free_pass',
   onOpenUpgrade,
   appUpdateUrl,
   appUpdateVersion,
@@ -54,7 +55,6 @@ export const LandingTab: React.FC<LandingTabProps> = ({
   const [demoSelectedOption, setDemoSelectedOption] = useState<number | null>(null);
   const [showDemoExplanation, setShowDemoExplanation] = useState<boolean>(false);
   const [showOfferModal, setShowOfferModal] = useState<boolean>(false);
-  const [copiedCoupon, setCopiedCoupon] = useState<boolean>(false);
 
   // Dynamic APK download URL & version configured from admin
   const [apkDownloadUrl, setApkDownloadUrl] = useState<string>(() => {
@@ -130,7 +130,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
     ],
     correctIndex: 1,
     explanation: "महानदी को छत्तीसगढ़ की 'जीवन रेखा' (Lifeline of Chhattisgarh) कहा जाता है। इसका उद्गम धमतरी जिले के सिहावा पर्वत से होता है। छत्तीसगढ़ के कुल drainage system का लगभग 56.15% हिस्सा महानदी बेसिन के अंतर्गत आता है।",
-    aiHint: "💡 AI Guru Tip: महानदी बेसिन को छत्तीसगढ़ का मैदान या 'Rice Bowl of Central India' भी कहा जाता है।"
+    aiHint: "💡 Pro Tip: महानदी बेसिन को छत्तीसगढ़ का मैदान या 'Rice Bowl of Central India' भी कहा जाता है।"
   };
 
   const handleDemoOptionClick = (idx: number) => {
@@ -138,20 +138,10 @@ export const LandingTab: React.FC<LandingTabProps> = ({
     setShowDemoExplanation(true);
   };
 
-  const copyCouponCode = () => {
-    navigator.clipboard.writeText('CGGURU60');
-    setCopiedCoupon(true);
-    setTimeout(() => setCopiedCoupon(false), 2500);
-  };
-
   const faqs = [
     {
       q: "Kya CG Guru app bilkul Free me use kiya ja sakta hai?",
-      a: "Yes, bilkul! Hamara 'Free Aspirant Pass' sabhi new users ke liye 100% lifetime free hai. Aap bina kisi charge ke Daily 50+ MCQs, Chhattisgarh GK, Daily Current Affairs aur basic Mock Tests ka unlimited practice kar sakte hain."
-    },
-    {
-      q: "AI Guru Tutor kaise kaam karta hai aur doubts kaise solve karta hai?",
-      a: "AI Guru ek 24/7 personal smart mentor ki tarah kaam karta hai. Jab bhi aap kisi difficult question ya topic (History, Geography, Panchayati Raj, CSAT) me atak jayein, to AI Guru simple Hindi-English me step-by-step logic aur memory tricks ke saath instant explanation deta hai."
+      a: `Haan, bilkul! Sabhi naye users ko account banate hi 3 Months ka Free Pass milta hai — 100% Unlimited Access ke sath (Mock Tests, MCQs, Syllabus Notes, PDFs, PYQs, Typing Test — koi daily limit nahi). 3 months ke baad continue karne ke liye sirf ₹${PRO_PLAN_PRICE} ka Pro Plan lena hoga.`
     },
     {
       q: "Kya app me CGPSC aur CG Vyapam ke Previous Year Questions (PYQs) available hain?",
@@ -166,8 +156,8 @@ export const LandingTab: React.FC<LandingTabProps> = ({
       a: "Yes! CG Guru ek fast modern Web App hai jo Mobile browser, Laptop, Tablet aur PC par smooth chalta hai. Sath hi aap direct hamara lightweight Android APK bhi download kar sakte hain."
     },
     {
-      q: "Launch Welcome Offer (Special Offer) kaise claim karein?",
-      a: "Pro Pass choose karte samay coupon code 'PRO99' apply karein. Isse 6 Months Pro Pass ₹299 ki jagah sirf ₹99 (matra ₹16.5/month) me instantly activate ho jayega."
+      q: "3 Months Free Pass aur ₹199 Pro Plan kaise activate karein?",
+      a: `Kisi coupon code ki zaroorat nahi hai! Sign up karte hi sabhi naye users ko 3 Months ka Unlimited Free Pass automatically mil jata hai. 3 months pure hone ke baad aap app ke andar se sirf ₹${PRO_PLAN_PRICE} me Pro Plan instantly activate kar sakte hain.`
     }
   ];
 
@@ -187,7 +177,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
       <div className="bg-gradient-to-r from-orange-600 via-saffron to-amber-500 text-white px-4 py-2.5 text-xs font-bold tracking-wide flex items-center justify-between shadow-md">
         <div className="flex items-center gap-2 mx-auto sm:mx-0">
           <Gift className="w-4 h-4 animate-bounce shrink-0 text-white" />
-          <span>🎉 <strong>New User Launch Offer:</strong> Pro Pass par paayein <strong>FLAT 60% OFF</strong>! Use Code: <strong>CGGURU60</strong></span>
+          <span>🎉 <strong>New User Offer:</strong> Sabhi naye users ko <strong>3 Months FREE Pass</strong> (Unlimited Uses) — Uske baad sirf <strong>₹{PRO_PLAN_PRICE} Pro Plan</strong>!</span>
         </div>
         <button 
           onClick={() => setShowOfferModal(true)}
@@ -232,7 +222,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
           <a href="#features" className="hover:text-saffron transition-colors">Features</a>
           <button onClick={() => setShowOfferModal(true)} className="hover:text-saffron transition-colors flex items-center gap-1 cursor-pointer">
             <span>Special Offers</span>
-            <span className="text-[9px] bg-redL text-white px-1.5 py-0.2 rounded-full font-black animate-pulse">60% OFF</span>
+            <span className="text-[9px] bg-greenL text-bg-s1 px-1.5 py-0.2 rounded-full font-black animate-pulse">3M FREE</span>
           </button>
           <button onClick={() => onNavigateToTab('practice')} className="hover:text-saffron transition-colors cursor-pointer">Mock Tests</button>
           <button onClick={() => onNavigateToTab('typing')} className="hover:text-saffron transition-colors cursor-pointer">Typing Test</button>
@@ -323,7 +313,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
 
           {/* Subheading */}
           <p className="text-base sm:text-lg text-text-muted max-w-3xl mx-auto leading-relaxed mb-8">
-            25,000+ High-Quality MCQs, Real Exam Timer Mock Tests, 24/7 AI Guru Doubt Solver, Bilingual Hindi/English Typing Test aur Daily Chhattisgarh Current Affairs — sab kuch ek hi platform par.
+            25,000+ High-Quality MCQs, Real Exam Timer Mock Tests, Detailed Explanations, Bilingual Hindi/English Typing Test aur Daily Chhattisgarh Current Affairs — sab kuch ek hi platform par.
           </p>
 
           {/* Action CTAs */}
@@ -385,77 +375,71 @@ export const LandingTab: React.FC<LandingTabProps> = ({
         </div>
       </section>
 
-      {/* Special Limited-Time Offers Banner Section */}
+      {/* Special 3-Month Free Pass Banner Section */}
       <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div className="relative rounded-3xl bg-gradient-to-br from-saffron/15 via-bg-s2 to-amber-500/10 border-2 border-saffron/40 p-6 sm:p-10 shadow-2xl">
           
-          {/* Discount badge - Never Clipped */}
-          <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-redL to-orange-500 text-white text-[11px] font-black uppercase px-4 py-1.5 rounded-full shadow-lg tracking-wider mb-5 sm:mb-0 sm:absolute sm:-top-3.5 sm:right-6 animate-pulse z-10">
-            <Flame className="w-3.5 h-3.5 fill-white text-white" />
-            <span>Launch Special • FLAT 60% OFF</span>
+          {/* Badge */}
+          <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-500 to-greenL text-bg-s1 text-[11px] font-black uppercase px-4 py-1.5 rounded-full shadow-lg tracking-wider mb-5 sm:mb-0 sm:absolute sm:-top-3.5 sm:right-6 animate-pulse z-10">
+            <Flame className="w-3.5 h-3.5 fill-bg-s1 text-bg-s1" />
+            <span>New User Offer • 3 Months FREE Unlimited</span>
           </div>
 
           <div className="flex flex-col lg:flex-row items-center justify-between gap-8 pt-2">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-1.5 text-xs font-black text-saffron uppercase tracking-wider mb-2">
                 <Gift className="w-4 h-4" />
-                Special Welcome Offer for New Aspirants
+                Zero Daily Limits • Sabhi Features 100% Unlocked
               </span>
               <h2 className="text-2xl sm:text-4xl font-black text-text leading-tight mb-3">
-                CG Guru Pro Pass par paayein 60% Launch Discount!
+                Sabhi Naye Users ko 3 Months ka Free Pass — Unlimited Uses ke Saath!
               </h2>
               <p className="text-text-muted text-sm sm:text-base leading-relaxed mb-6">
-                All CGPSC & Vyapam exams ke liye Unlimited Mock Tests, Last 10 Years PYQs with solutions, 24/7 AI Tutor aur Hindi/English Typing Test ka complete access.
+                Koi limited access nahi! Sign up karte hi 3 mahine tak Unlimited Mock Tests, Unlimited MCQs, sabhi Syllabus Notes & PDFs, PYQs aur Bilingual Typing Test bilkul FREE. Uske baad continue karne ke liye sirf ₹{PRO_PLAN_PRICE} ka Pro Plan.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
-                <div className="flex items-center gap-2 bg-bg-s1 border border-border px-4 py-2 rounded-xl shadow-sm">
-                  <Tag className="w-4 h-4 text-saffron" />
-                  <span className="text-xs text-text-muted font-bold">Coupon Code:</span>
-                  <span className="text-sm font-black text-saffron tracking-wider">CGGURU60</span>
-                  <button 
-                    onClick={copyCouponCode}
-                    className="ml-2 text-[10px] font-black uppercase px-2 py-0.5 rounded bg-saffron/20 hover:bg-saffron/30 text-saffron cursor-pointer"
-                  >
-                    {copiedCoupon ? 'Copied! ✅' : 'Copy'}
-                  </button>
+                <div className="flex items-center gap-2 bg-bg-s1 border border-emerald-500/40 px-4 py-2 rounded-xl shadow-sm">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <span className="text-xs text-text font-bold">Auto-Activated on Sign Up • No Coupon Needed</span>
                 </div>
 
                 <div className="flex items-center gap-2 text-xs text-text-muted font-bold">
                   <Clock className="w-4 h-4 text-gold" />
-                  <span>Limited Time Deal • Ends Tonight 12 AM</span>
+                  <span>After 3 Months: ₹{PRO_PLAN_PRICE} / Year Pro Plan</span>
                 </div>
               </div>
             </div>
 
-            {/* Price Showcase Card */}
+            {/* Free Pass Showcase Card */}
             <div className="w-full lg:w-80 bg-bg-s2 border-2 border-saffron/50 rounded-2xl p-6 text-center shadow-xl shrink-0">
-              <div className="text-xs font-bold text-text-muted uppercase tracking-wider mb-1">6 Months Pro Pass</div>
+              <div className="text-xs font-bold text-text-muted uppercase tracking-wider mb-1">All New Users Free Pass</div>
               <div className="flex items-center justify-center gap-2 my-2">
-                <span className="text-sm text-text-muted line-through font-bold">₹299</span>
-                <span className="text-4xl font-black text-greenL">₹99</span>
-                <span className="text-xs text-text-muted font-bold">/ 6 Months</span>
+                <span className="text-4xl font-black text-greenL">₹0</span>
+                <span className="text-xs text-text-muted font-bold">/ 3 Months</span>
               </div>
               <div className="text-[11px] font-black text-saffron mb-5 bg-saffron/10 py-1.5 rounded-lg">
-                Only ₹16.5 / month • Unlock All Features
+                100% Unlimited • Uske baad ₹{PRO_PLAN_PRICE}/Year Pro Plan
               </div>
 
               <button
                 onClick={() => {
-                  if (onOpenUpgrade) {
-                    onOpenUpgrade('general', '6_months');
+                  if (currentUser && userPlan === 'free' && onOpenUpgrade) {
+                    onOpenUpgrade('free_pass_expired', '1_year');
+                  } else if (!currentUser) {
+                    onOpenAuth();
                   } else {
-                    setShowOfferModal(true);
+                    onStartPractice();
                   }
                 }}
                 className="w-full py-3.5 bg-gradient-to-r from-saffron to-orange-500 hover:from-orange-500 hover:to-saffron text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer transition-all flex items-center justify-center gap-2 active:scale-95"
               >
-                <span>Claim Offer Now</span>
+                <span>{currentUser && userPlan === 'free' ? `Get Pro Plan — ₹${PRO_PLAN_PRICE}` : 'Claim 3 Months Free Pass'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <div className="text-[10px] text-text-muted mt-3 font-medium">
-                ⚡ Instant Activation • 100% Safe & Secure
+                ⚡ Instant Activation • Zero Limited Access
               </div>
             </div>
           </div>
@@ -470,7 +454,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
             Powerful Features
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-text mt-3 mb-4">
-            Aapki Taiyari ko Top Level Par Le Jaane Wale 6 Smart Tools
+            Aapki Taiyari ko Top Level Par Le Jaane Wale 5 Smart Tools
           </h2>
           <p className="text-text-muted text-sm sm:text-base">
             Old-school coaching aur boring books ko bye-bye bolein. CG Guru ke smart digital tools ke saath apni learning speed 3x fast karein.
@@ -479,29 +463,6 @@ export const LandingTab: React.FC<LandingTabProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           
-          {/* Feature 1: AI Tutor */}
-          <div className="p-7 rounded-2xl bg-bg-s2 border border-border hover:border-saffron/40 transition-all group shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="w-12 h-12 rounded-xl bg-saffron/10 border border-saffron/25 flex items-center justify-center text-saffron mb-5 group-hover:scale-110 transition-transform">
-                <MessageSquare className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-black text-text mb-2 flex items-center gap-2">
-                <span>24/7 Personal AI Tutor</span>
-                <span className="text-[10px] bg-saffron/20 text-saffron px-2 py-0.5 rounded-full font-bold uppercase">AI Guru</span>
-              </h3>
-              <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
-                Kisi bhi tough question me doubt ho? AI Tutor se turant poochein. Chhattisgarh History, Geography ya Acts ka simple Hindi & Chhattisgarhi examples ke saath detailed explanation paayein.
-              </p>
-            </div>
-            <button 
-              onClick={() => onNavigateToTab('chat')}
-              className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-saffron hover:text-orange-400 cursor-pointer"
-            >
-              <span>Chat with AI Tutor</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
           {/* Feature 2: Mock Tests */}
           <div className="p-7 rounded-2xl bg-bg-s2 border border-border hover:border-saffron/40 transition-all group shadow-sm flex flex-col justify-between">
             <div>
@@ -689,7 +650,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
               >
                 <div className="flex items-center gap-2 text-xs font-black text-saffron uppercase tracking-wider">
                   <Sparkles className="w-4 h-4" />
-                  <span>AI Guru In-Depth Explanation</span>
+                  <span>Detailed Explanation</span>
                 </div>
                 <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
                   {demoQuestion.explanation}
@@ -763,152 +724,107 @@ export const LandingTab: React.FC<LandingTabProps> = ({
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto" id="plans">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <span className="text-xs font-black text-greenL uppercase tracking-widest bg-greenL/10 px-3 py-1 rounded-full">
-            Affordable & Transparent Pricing
+            Simple & Transparent Pricing
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-text mt-3 mb-3">
-            Apne Goal aur Preparation ke According Plan Chunein
+            3 Months Free Unlimited, Uske Baad Sirf ₹{PRO_PLAN_PRICE} Pro Plan
           </h2>
           <p className="text-text-muted text-sm sm:text-base">
-            No hidden charges. Start karein 100% Free me ya upgrade karein Pro Pass par huge savings ke saath.
+            Koi hidden charges nahi aur koi daily limit nahi. Sabhi naye users ko pehle 3 mahine 100% Unlimited Free Pass milta hai.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
           
-          {/* Plan 1: Free Pass */}
-          <div className="rounded-3xl bg-bg-s2 border border-border p-7 flex flex-col justify-between shadow-lg">
-            <div>
-              <div className="text-xs font-black uppercase tracking-wider text-text-muted mb-1">Starter Plan</div>
-              <h3 className="text-xl font-black text-text">Free Aspirant Pass</h3>
-              <p className="text-xs text-text-muted mt-1">Beginners & Daily Self-Assessment ke liye</p>
-              
-              <div className="my-6">
-                <span className="text-3xl font-black text-text">₹0</span>
-                <span className="text-xs text-text-muted ml-1">/ Lifetime Free</span>
-              </div>
-
-              <ul className="space-y-3 text-xs text-text-muted mb-8">
-                <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-greenL shrink-0" />
-                  <span>Daily 50+ Mixed MCQs Practice</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-greenL shrink-0" />
-                  <span>Daily Chhattisgarh Current Affairs Notes</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-greenL shrink-0" />
-                  <span>Basic Typing Speed Test</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-greenL shrink-0" />
-                  <span>Latest Govt Job Alerts</span>
-                </li>
-                <li className="flex items-center gap-2 text-text-muted/50">
-                  <span className="w-4 h-4 text-center">✕</span>
-                  <span>24/7 Unlimited AI Tutor (Limited)</span>
-                </li>
-                <li className="flex items-center gap-2 text-text-muted/50">
-                  <span className="w-4 h-4 text-center">✕</span>
-                  <span>10 Years PYQs with full solutions</span>
-                </li>
-              </ul>
+          {/* Plan 1: 3 Months Free Pass */}
+          <div className="rounded-3xl bg-bg-s2 border-2 border-emerald-500/50 p-8 flex flex-col justify-between shadow-xl relative">
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-emerald-500 to-greenL text-bg-s1 text-[10px] font-black uppercase tracking-wider px-4 py-1 rounded-full shadow-md z-10 whitespace-nowrap">
+              🎁 All New Users • No Limit
             </div>
 
-            <button
-              onClick={onStartPractice}
-              className="w-full py-3 rounded-xl bg-bg-s3 hover:bg-border/40 text-text font-bold text-xs uppercase tracking-wider cursor-pointer transition-all border border-border"
-            >
-              Start Free Practice
-            </button>
-          </div>
-
-          {/* Plan 2: 6 Months Pro Pass */}
-          <div className="rounded-3xl bg-bg-s2 border border-border p-7 flex flex-col justify-between shadow-lg">
             <div>
-              <div className="text-xs font-black uppercase tracking-wider text-saffron mb-1">Standard Pro Plan</div>
-              <h3 className="text-xl font-black text-text">6 Months Pro Pass</h3>
-              <p className="text-xs text-text-muted mt-1">6 महीने के लिए कम्पलीट प्रिपरेशन पैकेज</p>
+              <div className="text-xs font-black uppercase tracking-wider text-emerald-400 mb-1">Welcome Offer</div>
+              <h3 className="text-2xl font-black text-text">3 Months Free Pass</h3>
+              <p className="text-xs text-text-muted mt-1">Sabhi naye users ke liye automatically active</p>
               
               <div className="my-6">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-sm text-text-muted line-through font-bold">₹299</span>
-                  <span className="text-3xl font-black text-saffron">₹99</span>
-                  <span className="text-xs text-text-muted font-bold">/ 6 Months</span>
+                  <span className="text-4xl font-black text-greenL">₹0</span>
+                  <span className="text-xs text-text-muted font-bold">/ 3 Months</span>
                 </div>
-                <span className="inline-block mt-1 text-[11px] font-bold text-saffron bg-saffron/10 px-2 py-0.5 rounded">
-                  मात्र ₹16.5/माह • कूपन: PRO99
+                <span className="inline-block mt-1 text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                  100% Unlimited Access • Koi Daily Limit Nahi
                 </span>
               </div>
 
-              <ul className="space-y-3 text-xs text-text-muted mb-8">
-                <li className="flex items-center gap-2 font-bold text-saffron">
-                  <Check className="w-4 h-4 text-saffron shrink-0" />
-                  <span>Free Pass के सभी फीचर्स शामिल</span>
+              <ul className="space-y-3 text-xs text-text mb-8">
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-greenL shrink-0" />
+                  <span><strong>Unlimited Mock Tests</strong> & All-CG Live Rank</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-greenL shrink-0" />
-                  <span><strong>24/7 Unlimited AI Tutor</strong> (Doubt solving)</span>
+                  <span><strong>Unlimited MCQs Practice</strong> (Zero daily limit)</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-greenL shrink-0" />
-                  <span><strong>Full Mock Tests</strong> (नेगेटिव मार्किंग & CG रैंक)</span>
+                  <span><strong>10 Years PYQs</strong> Detailed Solutions ke sath</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-greenL shrink-0" />
-                  <span><strong>सभी विषयों के नोट्स & टेस्ट</strong> 100% अनलॉक</span>
+                  <span><strong>Sabhi Syllabus Topics, Notes & PDFs</strong> 100% Unlocked</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-greenL shrink-0" />
-                  <span>कंप्लीट टाइपिंग स्पीड टेस्ट व PYQs</span>
+                  <span>10 Years PYQs & Bilingual Typing Test</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-greenL shrink-0" />
+                  <span>Daily Current Affairs & Govt Job Alerts</span>
                 </li>
               </ul>
             </div>
 
             <button
               onClick={() => {
-                if (onOpenUpgrade) {
-                  onOpenUpgrade('general', '6_months');
-                } else {
-                  setShowOfferModal(true);
-                }
+                if (!currentUser) onOpenAuth();
+                else onStartPractice();
               }}
-              className="w-full py-3.5 rounded-xl bg-bg-s3 hover:bg-saffron/20 hover:text-saffron text-text font-bold text-xs uppercase tracking-wider cursor-pointer transition-all border border-border hover:border-saffron/40"
+              className="w-full py-3.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 font-black text-xs uppercase tracking-wider cursor-pointer transition-all border border-emerald-500/40"
             >
-              Get 6 Months Pass — ₹99
+              {currentUser ? 'Start Unlimited Practice' : 'Sign Up & Claim 3 Months Free'}
             </button>
           </div>
 
-          {/* Plan 3: 1 Year Pro Pass (Featured - Replaced 699 offer) */}
+          {/* Plan 2: ₹199 Pro Plan */}
           <div className="rounded-3xl bg-gradient-to-b from-bg-s2 via-bg-s3/30 to-bg-s2 border-2 border-saffron p-8 flex flex-col justify-between shadow-2xl relative">
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-saffron to-orange-500 text-white text-[10px] font-black uppercase tracking-wider px-4 py-1 rounded-full shadow-md z-10">
-              🌟 Most Popular • Best Value
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-saffron to-orange-500 text-white text-[10px] font-black uppercase tracking-wider px-4 py-1 rounded-full shadow-md z-10 whitespace-nowrap">
+              👑 After 3 Months Free Pass
             </div>
 
             <div>
-              <div className="text-xs font-black uppercase tracking-wider text-saffron mb-1">Annual Pro Plan</div>
-              <h3 className="text-2xl font-black text-text">1 Year Pro Pass</h3>
-              <p className="text-xs text-text-muted mt-1">पूरे 1 साल की वैलिडिटी • Serious Aspirants के लिए</p>
+              <div className="text-xs font-black uppercase tracking-wider text-saffron mb-1">Full Annual Plan</div>
+              <h3 className="text-2xl font-black text-text">CG Guru Pro Plan</h3>
+              <p className="text-xs text-text-muted mt-1">3 Months Free Pass ke baad continue karne ke liye</p>
               
               <div className="my-6">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-sm text-text-muted line-through font-bold">₹499</span>
-                  <span className="text-4xl font-black text-greenL">₹149</span>
+                  <span className="text-4xl font-black text-saffron">₹{PRO_PLAN_PRICE}</span>
                   <span className="text-xs text-text-muted font-bold">/ 1 Year</span>
                 </div>
-                <span className="inline-block mt-1 text-[11px] font-black text-greenL bg-greenL/15 px-2 py-0.5 rounded">
-                  🔥 बेस्ट वैल्यू • मात्र ₹12.4/माह (PRO149)
+                <span className="inline-block mt-1 text-[11px] font-black text-saffron bg-saffron/10 px-2 py-0.5 rounded">
+                  🔥 Best Value • Unlimited All-Access for 1 Year
                 </span>
               </div>
 
               <ul className="space-y-3 text-xs text-text mb-8">
                 <li className="flex items-center gap-2 font-bold text-saffron">
                   <Check className="w-4 h-4 text-saffron shrink-0" />
-                  <span>Pro Pass के सभी फीचर्स पूरे 1 साल उपलब्ध</span>
+                  <span>Free Pass ke sabhi unlimited features pure 1 saal</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-greenL shrink-0" />
-                  <span><strong>24/7 AI Guru Mentorship</strong> (असीमित प्रश्न)</span>
+                  <span><strong>Live Analytics & Weak Area Tracker</strong></span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-greenL shrink-0" />
@@ -939,7 +855,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
               }}
               className="w-full py-4 rounded-xl bg-gradient-to-r from-saffron to-orange-500 hover:from-orange-500 hover:to-saffron text-white font-black text-xs uppercase tracking-wider cursor-pointer shadow-lg hover:shadow-saffron/20 transition-all flex items-center justify-center gap-2 active:scale-95"
             >
-              <span>Claim 1 Year Pass — ₹149 Only</span>
+              <span>Get Pro Plan — ₹{PRO_PLAN_PRICE} Only</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -966,7 +882,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
               ))}
             </div>
             <p className="text-xs sm:text-sm text-text-muted leading-relaxed mb-4">
-              "CG Guru ke AI Tutor ne mere Chhattisgarh History aur Art-Culture ke saare confusing doubts minutes me clear kar diye. Mock tests ka level exact CGPSC jaisa hai!"
+              "CG Guru ke detailed explanations aur topic-wise tests ne mere Chhattisgarh History aur Art-Culture ke saare confusing doubts minutes me clear kar diye. Mock tests ka level exact CGPSC jaisa hai!"
             </p>
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-saffron flex items-center justify-center font-black text-white text-sm shadow">
@@ -1006,7 +922,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
               ))}
             </div>
             <p className="text-xs sm:text-sm text-text-muted leading-relaxed mb-4">
-              "Daily Current Affairs aur PYQs ki explanation itni detailed hai ki alag se books khareedne ki zaroorat hi nahi padi. ₹299 me best deal hai!"
+              "Daily Current Affairs aur PYQs ki explanation itni detailed hai ki alag se books khareedne ki zaroorat hi nahi padi. ₹199 me best deal hai!"
             </p>
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-blue-500 flex items-center justify-center font-black text-white text-sm shadow">
@@ -1168,31 +1084,29 @@ export const LandingTab: React.FC<LandingTabProps> = ({
                 <div className="w-12 h-12 rounded-2xl bg-saffron/10 border border-saffron/30 flex items-center justify-center text-saffron mx-auto mb-3">
                   <Gift className="w-6 h-6 animate-bounce" />
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-saffron bg-saffron/10 px-3 py-0.5 rounded-full">
-                  Special Coupon Activated
+                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-0.5 rounded-full">
+                  New User Special Offer
                 </span>
                 <h3 className="text-xl font-black text-text mt-2">
-                  Claim CG Guru Pro Pass
+                  3 Months Free Unlimited Pass
                 </h3>
                 <p className="text-xs text-text-muted mt-1">
-                  Annual Pass par FLAT 60% instant discount!
+                  Sabhi naye users ke liye 3 mahine bilkul FREE — uske baad ₹{PRO_PLAN_PRICE} Pro Plan!
                 </p>
               </div>
 
               {/* Price Details */}
               <div className="bg-bg-s1 rounded-2xl p-4 border border-border mb-6">
                 <div className="flex justify-between items-center text-xs text-text-muted mb-1.5 pb-2 border-b border-border/40">
-                  <span className="font-bold">6 Months Pass (PRO99)</span>
+                  <span className="font-bold text-emerald-400">3 Months Free Pass (New Users)</span>
                   <div className="flex items-center gap-2">
-                    <span className="line-through text-text-muted">₹299</span>
-                    <span className="font-black text-saffron text-sm">₹99</span>
+                    <span className="font-black text-greenL text-sm">₹0</span>
                   </div>
                 </div>
                 <div className="flex justify-between items-center text-xs text-text-muted pt-1">
-                  <span className="font-bold text-greenL">1 Year Pass (PRO149) 🔥</span>
+                  <span className="font-bold text-saffron">Pro Plan (After 3 Months)</span>
                   <div className="flex items-center gap-2">
-                    <span className="line-through text-text-muted">₹499</span>
-                    <span className="font-black text-greenL text-sm">₹149</span>
+                    <span className="font-black text-saffron text-sm">₹{PRO_PLAN_PRICE} / Year</span>
                   </div>
                 </div>
               </div>
@@ -1201,7 +1115,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
               <div className="space-y-2 text-xs text-text-muted mb-6">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-greenL shrink-0" />
-                  <span>24/7 AI Tutor & Unlimited Doubt Solving</span>
+                  <span>Unlimited Mock Tests & All Syllabus Notes</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-greenL shrink-0" />
@@ -1218,8 +1132,8 @@ export const LandingTab: React.FC<LandingTabProps> = ({
                 <button
                   onClick={() => {
                     setShowOfferModal(false);
-                    if (onOpenUpgrade) {
-                      onOpenUpgrade('general', '1_year');
+                    if (currentUser && userPlan === 'free' && onOpenUpgrade) {
+                      onOpenUpgrade('free_pass_expired', '1_year');
                     } else if (!currentUser) {
                       onOpenAuth();
                     } else {
@@ -1229,7 +1143,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
                   className="w-full py-3.5 bg-gradient-to-r from-saffron to-orange-500 hover:from-orange-500 hover:to-saffron text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-lg cursor-pointer transition-all flex items-center justify-center gap-2 active:scale-95"
                 >
                   <Sparkles className="w-4 h-4 fill-white text-white" />
-                  <span>{currentUser ? 'Start Practice with Pro Offer' : 'Sign Up & Claim Discount'}</span>
+                  <span>{currentUser && userPlan === 'free' ? `Get Pro Plan — ₹${PRO_PLAN_PRICE}` : currentUser ? 'Start Unlimited Practice' : 'Sign Up & Get 3 Months Free'}</span>
                 </button>
 
                 <button
@@ -1239,7 +1153,7 @@ export const LandingTab: React.FC<LandingTabProps> = ({
                   }}
                   className="w-full py-2.5 bg-transparent hover:bg-bg-s3 text-text-muted text-xs font-semibold rounded-xl cursor-pointer"
                 >
-                  Continue with Free Practice First
+                  Close
                 </button>
               </div>
 

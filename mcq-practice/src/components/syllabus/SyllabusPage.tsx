@@ -20,6 +20,7 @@ import { TopicNotesReaderModal } from './TopicNotesReaderModal';
 import { IndiaMap3DModal } from './IndiaMap3DModal';
 import { getApiUrl } from '../../utils/api';
 import type { Exam, Subject, Chapter, Topic } from './syllabusData';
+import type { UserPlan } from '../../utils/userTierLimits';
 
 // Helper to look up topic across exams
 export const findTopicInAllExams = (
@@ -62,7 +63,7 @@ interface SyllabusPageProps {
   onTargetDateChange: (date: string) => void;
   currentUser?: any;
   onOpenAuth?: () => void;
-  userPlan?: 'free' | 'paid';
+  userPlan?: UserPlan;
   onOpenUpgrade?: (reason?: string, topicName?: string) => void;
 }
 
@@ -84,7 +85,7 @@ export const SyllabusPage: React.FC<SyllabusPageProps> = ({
   onTargetDateChange,
   currentUser,
   onOpenAuth,
-  userPlan = 'free',
+  userPlan = 'free_pass',
   onOpenUpgrade
 }) => {
   const [activeTab, setActiveTab] = useState<ActiveTab>('tracker');

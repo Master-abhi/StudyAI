@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const { chat, chatStream } = require('../services/aiManager');
-const { db } = require('../firebase-admin');
+const { admin, db } = require('../firebase-admin');
 const { verifyFirebaseToken } = require('../middleware/verifyFirebaseToken');
 const { aiRateLimiter } = require('../middleware/rateLimiter');
-const { isUserPlanActive } = require('../utils/planUtils');
+const { getUserAccessState, computeFreePassExpiry } = require('../utils/planUtils');
 
 router.post('/', verifyFirebaseToken, aiRateLimiter, async (req, res) => {
   try {
@@ -14,34 +14,34 @@ router.post('/', verifyFirebaseToken, aiRateLimiter, async (req, res) => {
       return res.status(400).json({ error: 'Message is required' });
     }
 
-    // Check free user limit (max 3 questions/day)
+    // Check 3-month Free Pass / ₹199 Pro Plan access (no daily limit while active)
     if (req.user && req.user.uid) {
       try {
-        const userDoc = await db.collection('users').doc(req.user.uid).get();
+        const userRef = db.collection('users').doc(req.user.uid);
+        const userDoc = await userRef.get();
         const userData = userDoc.exists ? userDoc.data() : {};
-        const isPaid = isUserPlanActive(userData);
-        
-        if (!isPaid) {
-          const now = new Date();
-          const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-          const countToday = userData.aiQuestionsDate === today ? (userData.aiQuestionsToday || 0) : 0;
-          
-          if (countToday >= 3) {
-            return res.status(403).json({
-              error: 'आज के 3 निःशुल्क AI Guru प्रश्नों की सीमा पूरी हो चुकी है। असीमित सवालों के लिए Pro Pass में अपग्रेड करें।',
-              limitReached: true,
-              upgradeRequired: true
-            });
-          }
+        const access = getUserAccessState(userData);
 
-          // Increment daily count
-          await db.collection('users').doc(req.user.uid).set({
-            aiQuestionsDate: today,
-            aiQuestionsToday: countToday + 1
+        if (access.needsFreePassGrant) {
+          const now = new Date();
+          const freePassExpiry = computeFreePassExpiry(now);
+          await userRef.set({
+            freePassGranted: true,
+            freePassStartedAt: admin.firestore.Timestamp.fromDate(now),
+            freePassExpiresAt: admin.firestore.Timestamp.fromDate(freePassExpiry),
+            plan: 'free_pass',
+            isPaid: false
           }, { merge: true });
+        } else if (!access.hasAccess) {
+          return res.status(403).json({
+            error: 'आपका 3 महीने का Free Pass समाप्त हो चुका है। असीमित AI Guru सवालों के लिए ₹199 का Pro Plan लें।',
+            limitReached: true,
+            freePassExpired: true,
+            upgradeRequired: true
+          });
         }
       } catch (tierCheckErr) {
-        console.warn('[AI Guru Tier Check Error]:', tierCheckErr.message);
+        console.warn('[AI Guru Access Check Error]:', tierCheckErr.message);
       }
     }
 

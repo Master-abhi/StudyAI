@@ -11,7 +11,7 @@
     "totalTopics": 137,
     "weeklyMcqVolume": [
       0,
-      10,
+      0,
       0,
       0,
       0,
@@ -21,7 +21,7 @@
   },
   "weeklyMcqVolume": [
     0,
-    10,
+    0,
     0,
     0,
     0,
@@ -32,7 +32,7 @@
     "qualificationProbability": 0.33,
     "predictedScore": 74,
     "predictedRank": 35001,
-    "completionForecastDate": "2027-09-25T16:13:20.922Z"
+    "completionForecastDate": "2027-09-28T02:40:21.381Z"
   },
   "profileClassification": "practice_focused",
   "dailyStudyPlan": {

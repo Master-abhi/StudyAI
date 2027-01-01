@@ -4,13 +4,13 @@ import {
   CheckCircle, 
   RotateCcw, 
   BookOpen, 
-  Award, 
+  Award,
+  Crown,
   BookmarkCheck, 
   ChevronLeft, 
   ChevronRight,
   Home,
   Trophy,
-  MessageSquare,
   Newspaper,
   User,
   Settings,
@@ -29,7 +29,6 @@ import {
   X,
   BellRing,
   Gift,
-  Zap,
   Lock
 } from 'lucide-react';
 
@@ -41,7 +40,6 @@ import { OptionList } from './components/OptionList';
 import { ExplanationCard } from './components/ExplanationCard';
 import { QuestionPalette } from './components/QuestionPalette';
 import { PerformancePanel } from './components/PerformancePanel';
-import { AiTutorModal } from './components/AiTutorModal';
 import { 
   requestPushNotificationPermission, 
   registerServiceWorker, 
@@ -63,7 +61,6 @@ import { DashboardTab, type DailyTasksState } from './components/DashboardTab';
 const PracticeTab = lazy(() => import('./components/PracticeTab').then(m => ({ default: m.PracticeTab })));
 const SundayMahaTestTab = lazy(() => import('./components/SundayMahaTestTab').then(m => ({ default: m.SundayMahaTestTab })));
 const TypingTest = lazy(() => import('./components/TypingTest').then(m => ({ default: m.TypingTest })));
-const AiTutorTab = lazy(() => import('./components/AiTutorTab').then(m => ({ default: m.AiTutorTab })));
 const NewsTab = lazy(() => import('./components/NewsTab').then(m => ({ default: m.NewsTab })));
 const JobsTab = lazy(() => import('./components/JobsTab').then(m => ({ default: m.JobsTab })));
 const ProfileTab = lazy(() => import('./components/ProfileTab').then(m => ({ default: m.ProfileTab })));
@@ -79,13 +76,8 @@ const PublicProfileModal = lazy(() => import('./components/PublicProfileModal').
 const NotificationsModal = lazy(() => import('./components/NotificationsModal').then(m => ({ default: m.NotificationsModal })));
 const UpgradeModal = lazy(() => import('./components/UpgradeModal').then(m => ({ default: m.UpgradeModal })));
 import type { UpgradeReason } from './components/UpgradeModal';
-import { 
-  canTakeMockTest, 
-  canSolveMcq, 
-  getRemainingMcqs, 
-  incrementDailyMockTests, 
-  incrementDailyMcqs 
-} from './utils/userTierLimits';
+import { hasUnlimitedAccess, PRO_PLAN_PRICE } from './utils/userTierLimits';
+import type { UserPlan } from './utils/userTierLimits';
 import { getCurrentDeviceInfo } from './utils/deviceSession';
 import { sendVisitorTrack, sendVisitorLeave } from './utils/visitorTracker';
 
@@ -221,7 +213,7 @@ const MOCK_QUESTIONS: Question[] = [
   }
 ];
 
-type AppTab = 'home' | 'practice' | 'sunday_test' | 'typing' | 'chat' | 'news' | 'jobs' | 'profile' | 'syllabus' | 'admin' | 'staff' | 'landing';
+type AppTab = 'home' | 'practice' | 'sunday_test' | 'typing' | 'news' | 'jobs' | 'profile' | 'syllabus' | 'admin' | 'staff' | 'landing';
 
 const resolveTabFromPathname = (pathname: string): AppTab | null => {
   const clean = (pathname || '').replace(/\/+$/, '').toLowerCase();
@@ -232,7 +224,6 @@ const resolveTabFromPathname = (pathname: string): AppTab | null => {
   if (clean === '/syllabus') return 'syllabus';
   if (clean === '/jobs') return 'jobs';
   if (clean === '/news') return 'news';
-  if (clean === '/chat') return 'chat';
   if (clean === '/typing') return 'typing';
   if (clean === '/profile') return 'profile';
   return null;
@@ -250,7 +241,7 @@ export default function App() {
       const isNative = !!(window as any).Capacitor?.isNativePlatform?.();
       const params = new URLSearchParams(window.location.search);
       const urlTab = params.get('tab') || params.get('page');
-      if (urlTab && ['home', 'practice', 'sunday_test', 'typing', 'chat', 'news', 'jobs', 'profile', 'syllabus', 'admin', 'staff', 'landing'].includes(urlTab)) {
+      if (urlTab && ['home', 'practice', 'sunday_test', 'typing', 'news', 'jobs', 'profile', 'syllabus', 'admin', 'staff', 'landing'].includes(urlTab)) {
         return urlTab as AppTab;
       }
       if (params.get('testId')) {
@@ -266,7 +257,7 @@ export default function App() {
       // If running inside Android/iOS native app, go straight to home or saved tab!
       if (isNative) {
         const savedTab = localStorage.getItem('cg_active_tab');
-        if (savedTab && ['home', 'practice', 'sunday_test', 'typing', 'chat', 'news', 'jobs', 'profile', 'syllabus'].includes(savedTab)) {
+        if (savedTab && ['home', 'practice', 'sunday_test', 'typing', 'news', 'jobs', 'profile', 'syllabus'].includes(savedTab)) {
           return savedTab as AppTab;
         }
         return 'home';
@@ -429,7 +420,7 @@ export default function App() {
       const pathname = window.location.pathname;
 
       const pathTab = resolveTabFromPathname(pathname);
-      if (urlTab && ['home', 'practice', 'sunday_test', 'typing', 'chat', 'news', 'jobs', 'profile', 'syllabus', 'admin', 'staff', 'landing'].includes(urlTab)) {
+      if (urlTab && ['home', 'practice', 'sunday_test', 'typing', 'news', 'jobs', 'profile', 'syllabus', 'admin', 'staff', 'landing'].includes(urlTab)) {
         setActiveTab(urlTab as AppTab);
       } else if (pathTab) {
         setActiveTab(pathTab);
@@ -594,11 +585,12 @@ export default function App() {
   const [hasSelectedExamThisSession, setHasSelectedExamThisSession] = useState<boolean>(false);
   const [topicProgress, setTopicProgress] = useState<Record<string, any>>({});
   const [serverAnalytics, setServerAnalytics] = useState<any>(null);
-  const [userPlan, setUserPlanState] = useState<'free' | 'paid'>(() => {
+  const [userPlan, setUserPlanState] = useState<UserPlan>(() => {
     try {
-      return (localStorage.getItem('cgguru_user_plan') as 'free' | 'paid') || 'free';
+      const saved = localStorage.getItem('cgguru_user_plan') as UserPlan | null;
+      return saved === 'paid' || saved === 'free_pass' || saved === 'free' ? saved : 'free_pass';
     } catch {
-      return 'free';
+      return 'free_pass';
     }
   });
   const [planExpiresAt, setPlanExpiresAtState] = useState<string | null>(() => {
@@ -609,9 +601,9 @@ export default function App() {
     }
   });
 
-  const setUserPlan = (plan: 'free' | 'paid', expiresAt?: string | null) => {
-    const expired = plan === 'paid' && isPlanExpired(expiresAt);
-    const effectivePlan: 'free' | 'paid' = expired ? 'free' : plan;
+  const setUserPlan = (plan: UserPlan, expiresAt?: string | null) => {
+    const expired = (plan === 'paid' || plan === 'free_pass') && isPlanExpired(expiresAt);
+    const effectivePlan: UserPlan = expired ? 'free' : plan;
     const effectiveExpiry = expired ? null : expiresAt;
 
     setUserPlanState(effectivePlan);
@@ -632,8 +624,7 @@ export default function App() {
   const [upgradeModalOpen, setUpgradeModalOpen] = useState<boolean>(false);
   const [upgradeModalReason, setUpgradeModalReason] = useState<UpgradeReason>('general');
   const [upgradeModalTopic, setUpgradeModalTopic] = useState<string>('');
-  const [upgradeModalInitialPlan, setUpgradeModalInitialPlan] = useState<'6_months' | '1_year'>('1_year');
-  const [pendingAiPrompt, setPendingAiPrompt] = useState<string | null>(null);
+  const [upgradeModalInitialPlan, setUpgradeModalInitialPlan] = useState<'1_year'>('1_year');
   const [practiceInitialMode, setPracticeInitialMode] = useState<'quiz' | 'mock' | 'pyq' | 'offline' | 'saved' | undefined>(undefined);
   const [practiceInitialModeNonce, setPracticeInitialModeNonce] = useState<number>(0);
 
@@ -665,7 +656,6 @@ export default function App() {
   const [sessionCompleted, setSessionCompleted] = useState(false);
 
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [aiModalOpen, setAiModalOpen] = useState(false);
   const [feedbackEnabled, setFeedbackEnabled] = useState<boolean>(false);
   const [rulesAccepted, setRulesAccepted] = useState<boolean>(false);
   const [isReviewMode, setIsReviewMode] = useState<boolean>(false);
@@ -784,7 +774,7 @@ export default function App() {
           // Redirect if current active tab is hidden
           const currentTab = activeTab;
           if (data.visibility[currentTab] === false) {
-            const tabsOrder = ['home', 'practice', 'chat', 'news', 'syllabus', 'profile'];
+            const tabsOrder = ['home', 'practice', 'news', 'syllabus', 'profile'];
             const firstVisible = tabsOrder.find(t => data.visibility[t] !== false);
             if (firstVisible) {
               setActiveTab(firstVisible as any);
@@ -1686,9 +1676,7 @@ export default function App() {
   // Sync state values with back button handler to avoid React stale closures
   useEffect(() => {
     (window as any).onCapacitorBackButton = (data: any) => {
-      if (aiModalOpen) {
-        setAiModalOpen(false);
-      } else if (notificationsModalOpen) {
+      if (notificationsModalOpen) {
         setNotificationsModalOpen(false);
       } else if (reportModalOpen) {
         setReportModalOpen(false);
@@ -1710,7 +1698,6 @@ export default function App() {
       }
     };
   }, [
-    aiModalOpen,
     notificationsModalOpen,
     reportModalOpen,
     settingsModalOpen,
@@ -1819,20 +1806,21 @@ export default function App() {
                   setUserMobile(data.mobile);
                   localStorage.setItem('examprep_userMobile', data.mobile);
                 }
-                let expiryStr: string | null = null;
-                if (data.planExpiresAt) {
-                  if (typeof data.planExpiresAt.toDate === 'function') {
-                    expiryStr = data.planExpiresAt.toDate().toISOString();
-                  } else if (data.planExpiresAt._seconds) {
-                    expiryStr = new Date(data.planExpiresAt._seconds * 1000).toISOString();
-                  } else if (typeof data.planExpiresAt === 'string') {
-                    expiryStr = data.planExpiresAt;
-                  }
-                }
+                const extractExpiryIso = (raw: any): string | null => {
+                  if (!raw) return null;
+                  if (typeof raw.toDate === 'function') return raw.toDate().toISOString();
+                  if (raw._seconds) return new Date(raw._seconds * 1000).toISOString();
+                  if (typeof raw === 'string') return raw;
+                  return null;
+                };
+                const paidExpiryStr = extractExpiryIso(data.planExpiresAt);
+                const freePassExpiryStr = extractExpiryIso(data.freePassExpiresAt);
                 if (data.plan === 'paid' || data.isPaid === true) {
-                  setUserPlan(isPlanExpired(expiryStr) ? 'free' : 'paid', expiryStr);
+                  setUserPlan(isPlanExpired(paidExpiryStr) ? 'free' : 'paid', paidExpiryStr);
+                } else if (data.freePassGranted === true || data.plan === 'free_pass') {
+                  setUserPlan(freePassExpiryStr && !isPlanExpired(freePassExpiryStr) ? 'free_pass' : 'free', freePassExpiryStr);
                 } else {
-                  setUserPlan('free', null);
+                  setUserPlan('free_pass', null);
                 }
                 if (data.topicProgress && typeof data.topicProgress === 'object') {
                   setTopicProgress(prev => ({ ...prev, ...data.topicProgress }));
@@ -1938,9 +1926,9 @@ export default function App() {
         const localProgress = getProgressFromLocalStorage(activeExamId);
         setTopicProgress(localProgress.topicProgress);
       }
-      // Reset server analytics
+      // Reset server analytics (guests/logged-out visitors still see unlimited preview access)
       setServerAnalytics(null);
-      setUserPlan('free');
+      setUserPlan('free_pass', null);
       return;
     }
 
@@ -2029,20 +2017,24 @@ export default function App() {
               setShowFirstTimeExamSelector(false);
             }
           }
-          let apiExpiryStr: string | null = null;
-          if (profileData.planExpiresAt) {
-            if (typeof profileData.planExpiresAt.toDate === 'function') {
-              apiExpiryStr = profileData.planExpiresAt.toDate().toISOString();
-            } else if (profileData.planExpiresAt._seconds) {
-              apiExpiryStr = new Date(profileData.planExpiresAt._seconds * 1000).toISOString();
-            } else if (typeof profileData.planExpiresAt === 'string') {
-              apiExpiryStr = profileData.planExpiresAt;
-            }
-          }
+          const extractApiExpiry = (raw: any): string | null => {
+            if (!raw) return null;
+            if (typeof raw.toDate === 'function') return raw.toDate().toISOString();
+            if (raw._seconds) return new Date(raw._seconds * 1000).toISOString();
+            if (typeof raw === 'string') return raw;
+            return null;
+          };
+          const apiPaidExpiry = extractApiExpiry(profileData.planExpiresAt);
+          const apiFreePassExpiry = extractApiExpiry(profileData.freePassExpiresAt);
           if (profileData.plan === 'paid' || profileData.isPaid === true) {
-            setUserPlan(isPlanExpired(apiExpiryStr) ? 'free' : 'paid', apiExpiryStr);
+            setUserPlan(isPlanExpired(apiPaidExpiry) ? 'free' : 'paid', apiPaidExpiry);
+          } else if (profileData.plan === 'free_pass' || profileData.isFreePass === true) {
+            const effectiveFreeExp = apiFreePassExpiry || apiPaidExpiry;
+            setUserPlan(effectiveFreeExp && isPlanExpired(effectiveFreeExp) ? 'free' : 'free_pass', effectiveFreeExp);
+          } else if (profileData.freePassExpired === true || profileData.freePassGranted === true) {
+            setUserPlan('free', apiFreePassExpiry || null);
           } else {
-            setUserPlan('free', null);
+            setUserPlan('free_pass', null);
           }
         }
 
@@ -2728,14 +2720,11 @@ export default function App() {
     if (sessionCompleted) return;
     if (feedbackEnabled && answers[currentIndex] !== null) return;
 
-    // Check Free user daily MCQ limit (30 MCQs/day)
-    if (userPlan !== 'paid' && answers[currentIndex] === null && optIdx !== null) {
-      if (!canSolveMcq(userPlan)) {
-        setUpgradeModalReason('mcq_limit');
-        setUpgradeModalOpen(true);
-        return;
-      }
-      incrementDailyMcqs(1);
+    // Check 3-month Free Pass / Pro Plan expiry for logged-in users (zero daily limits while active)
+    if (currentUser && !isGuest && !hasUnlimitedAccess(userPlan) && answers[currentIndex] === null && optIdx !== null) {
+      setUpgradeModalReason('free_pass_expired');
+      setUpgradeModalOpen(true);
+      return;
     }
 
     const newAnswers = [...answers];
@@ -2831,22 +2820,11 @@ export default function App() {
       return;
     }
 
-    // Check Free user daily limits
-    if (userPlan !== 'paid') {
-      if (testMode === 'mock' && !canTakeMockTest(userPlan)) {
-        setUpgradeModalReason('mock_limit');
-        setUpgradeModalOpen(true);
-        return;
-      }
-      if (!canSolveMcq(userPlan)) {
-        setUpgradeModalReason('mcq_limit');
-        setUpgradeModalOpen(true);
-        return;
-      }
-    }
-
-    if (userPlan !== 'paid' && testMode === 'mock') {
-      incrementDailyMockTests();
+    // Check 3-month Free Pass / Pro Plan expiry for logged-in users (zero daily limits while active)
+    if (currentUser && !isGuest && !hasUnlimitedAccess(userPlan)) {
+      setUpgradeModalReason('free_pass_expired');
+      setUpgradeModalOpen(true);
+      return;
     }
 
     const effectiveTestId = testId || `test_${testMode}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
@@ -3528,6 +3506,7 @@ export default function App() {
             testHistory={testHistory}
             tabVisibility={tabVisibility}
             userPlan={userPlan}
+            planExpiresAt={planExpiresAt}
             currentUser={currentUser}
             isGuest={isGuest}
             onOpenAuth={() => setAuthModalOpen(true)}
@@ -3559,21 +3538,6 @@ export default function App() {
             onOpenAuth={() => setAuthModalOpen(true)}
           />
         );
-      case 'chat':
-        return (
-          <AiTutorTab 
-            activeExam={activeExam} 
-            userPlan={userPlan}
-            currentUser={currentUser}
-            onOpenAuth={() => setAuthModalOpen(true)}
-            initialPrompt={pendingAiPrompt}
-            onConsumeInitialPrompt={() => setPendingAiPrompt(null)}
-            onOpenUpgrade={() => {
-              setUpgradeModalReason('ai_limit');
-              setUpgradeModalOpen(true);
-            }}
-          />
-        );
       case 'news':
         return (
           <NewsTab
@@ -3582,14 +3546,6 @@ export default function App() {
             onClearInitialArticle={() => setInitialSelectedArticle(null)}
             onOpenAuth={() => setAuthModalOpen(true)}
             onArticleRead={handleArticleRead}
-            onAskAi={(promptText) => {
-              if (!currentUser || isGuest) {
-                setAuthModalOpen(true);
-                return;
-              }
-              setPendingAiPrompt(promptText);
-              setActiveTab('chat');
-            }}
           />
         );
       case 'jobs':
@@ -3795,7 +3751,7 @@ export default function App() {
             }}
             currentUser={currentUser}
             userPlan={userPlan}
-            onOpenUpgrade={(reason?: string, plan?: '6_months' | '1_year') => {
+            onOpenUpgrade={(reason?: string, plan?: '1_year') => {
               setUpgradeModalReason((reason as any) || 'general');
               if (plan) setUpgradeModalInitialPlan(plan);
               setUpgradeModalOpen(true);
@@ -3812,7 +3768,7 @@ export default function App() {
   const isWorkspaceActive = isTestActive && rulesAccepted;
 
   return (
-    <div className={`${activeTab === 'chat' ? 'h-[100dvh] max-h-[100dvh] overflow-hidden' : 'min-h-screen'} bg-bg-s0 text-text flex flex-col md:flex-row items-stretch select-none font-sans overflow-x-hidden relative`}>
+    <div className="min-h-screen bg-bg-s0 text-text flex flex-col md:flex-row items-stretch select-none font-sans overflow-x-hidden relative">
       
       {/* Desktop Left Sidebar Navigation */}
       {!isTestActive && !isSundayTestRunning && activeTab !== 'admin' && activeTab !== 'staff' && activeTab !== 'landing' && (
@@ -3836,7 +3792,6 @@ export default function App() {
               { id: 'home', label: 'Home', icon: Home },
               { id: 'practice', label: 'Tests', icon: Trophy },
               { id: 'typing', label: 'Typing Test', icon: Keyboard },
-              { id: 'chat', label: 'AI Guru', icon: MessageSquare },
               { id: 'news', label: 'News', icon: Newspaper },
               { id: 'jobs', label: 'Jobs', icon: Briefcase },
               { id: 'syllabus', label: 'Syllabus', icon: BookOpen },
@@ -3864,8 +3819,8 @@ export default function App() {
                     <span>{item.label}</span>
                   </div>
                   {isOffer && !isSelected && (
-                    <span className="text-[9px] bg-redL text-white font-black px-1.5 py-0.5 rounded-full animate-pulse">
-                      60% OFF
+                    <span className="text-[9px] bg-greenL text-bg-s1 font-black px-1.5 py-0.5 rounded-full animate-pulse">
+                      3M FREE
                     </span>
                   )}
                   {badge && !isSelected && (
@@ -3989,11 +3944,7 @@ export default function App() {
       )}
 
       {/* Main Content Area Container */}
-      <div className={`flex-1 flex flex-col bg-bg-s1 relative transition-all duration-300 ${
-        activeTab === 'chat' 
-          ? 'h-[100dvh] max-h-[100dvh] md:h-screen overflow-hidden' 
-          : 'min-h-screen'
-      } ${!isTestActive && !isSundayTestRunning && activeTab !== 'admin' && activeTab !== 'staff' && activeTab !== 'landing' ? (activeTab === 'chat' ? 'pb-20 md:pb-0 md:pl-72' : 'pb-24 md:pb-0 md:pl-72') : 'pb-0'}`}>
+      <div className={`flex-1 flex flex-col bg-bg-s1 relative transition-all duration-300 min-h-screen ${!isTestActive && !isSundayTestRunning && activeTab !== 'admin' && activeTab !== 'staff' && activeTab !== 'landing' ? 'pb-24 md:pb-0 md:pl-72' : 'pb-0'}`}>
         
         {/* Mobile Sticky Top Header (Shown if test workspace is NOT active, hidden on desktop) */}
         {!isTestActive && !isSundayTestRunning && activeTab !== 'admin' && activeTab !== 'staff' && activeTab !== 'landing' && (
@@ -4106,13 +4057,11 @@ export default function App() {
           className={`flex-1 flex flex-col min-h-0 ${
             isWorkspaceActive
               ? 'h-[100dvh] max-h-[100dvh] overflow-hidden w-full p-0 gap-0'
-              : (activeTab === 'chat' 
-                  ? 'flex-1 min-h-0 overflow-hidden w-full max-w-lg md:max-w-4xl mx-auto px-3 py-2 md:px-6 md:py-3 gap-0' 
-                  : (activeTab === 'landing'
-                      ? 'overflow-y-auto w-full p-0 gap-0'
-                      : (activeTab === 'admin' || activeTab === 'staff' 
-                          ? 'overflow-y-auto px-4 py-4 md:px-8 gap-4 w-full' 
-                          : 'overflow-y-auto w-full max-w-lg md:max-w-7xl md:px-8 mx-auto border-x border-border/40 px-4 py-4 gap-4')))
+              : (activeTab === 'landing'
+                  ? 'overflow-y-auto w-full p-0 gap-0'
+                  : (activeTab === 'admin' || activeTab === 'staff' 
+                      ? 'overflow-y-auto px-4 py-4 md:px-8 gap-4 w-full' 
+                      : 'overflow-y-auto w-full max-w-lg md:max-w-7xl md:px-8 mx-auto border-x border-border/40 px-4 py-4 gap-4'))
           }`}
         >
           {/* 1-Tap Notification Permission Banner if permission not granted yet */}
@@ -4168,7 +4117,7 @@ export default function App() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -5 }}
                 transition={{ duration: 0.15 }}
-                className={`flex-1 flex flex-col min-h-0 ${activeTab === 'chat' ? 'h-full overflow-hidden' : ''}`}
+                className="flex-1 flex flex-col min-h-0"
               >
                 <Suspense fallback={<TabFallback />}>
                   {renderTabContent()}
@@ -4298,21 +4247,21 @@ export default function App() {
                 <div className="flex-1 px-4 py-3 flex flex-col gap-4 overflow-y-auto">
                   {!sessionCompleted ? (
                     <div className="flex flex-col gap-4">
-                      {userPlan !== 'paid' && (
+                      {currentUser && !isGuest && !hasUnlimitedAccess(userPlan) && (
                         <div className="p-2.5 bg-saffron/10 border border-saffron/30 rounded-xl flex items-center justify-between text-xs">
                           <span className="flex items-center gap-1.5 font-bold text-text">
-                            <Zap className="w-3.5 h-3.5 fill-saffron text-saffron" />
-                            <span>दैनिक MCQs कोटा: <strong className="text-saffron">{getRemainingMcqs(userPlan)} / 30 शेष</strong></span>
+                            <Crown className="w-3.5 h-3.5 text-saffron" />
+                            <span>आपका 3 महीने का Free Pass समाप्त हो चुका है।</span>
                           </span>
                           <button
                             type="button"
                             onClick={() => {
-                              setUpgradeModalReason('mcq_limit');
+                              setUpgradeModalReason('free_pass_expired');
                               setUpgradeModalOpen(true);
                             }}
                             className="text-[10px] font-black uppercase text-saffron underline hover:text-orange-500 cursor-pointer"
                           >
-                            👑 Pro Pass लें
+                            👑 ₹{PRO_PLAN_PRICE} Pro Plan लें
                           </button>
                         </div>
                       )}
@@ -4507,7 +4456,6 @@ export default function App() {
               { id: 'home', label: 'Home', icon: Home },
               { id: 'practice', label: 'Tests', icon: Trophy },
               { id: 'syllabus', label: 'Syllabus', icon: BookOpen },
-              { id: 'chat', label: 'AI Guru', icon: MessageSquare },
               { id: 'news', label: 'News', icon: Newspaper },
               { id: 'jobs', label: 'Jobs', icon: Briefcase }
             ].filter(tab => tabVisibility[tab.id] !== false).map(tab => {
@@ -4655,21 +4603,6 @@ export default function App() {
           onTargetDateChange={(dateStr) => {
             localStorage.setItem('examprep_target_date_' + activeExamId, dateStr);
             setActiveExamTargetDate(dateStr);
-          }}
-        />
-
-        {/* AI Chat Tutor Modal for Workspace Questions */}
-        <AiTutorModal
-          isOpen={aiModalOpen}
-          onClose={() => setAiModalOpen(false)}
-          question={questions[currentIndex]}
-          initialPromptType={null}
-          userPlan={userPlan}
-          currentUser={currentUser}
-          onOpenAuth={() => setAuthModalOpen(true)}
-          onOpenUpgrade={() => {
-            setUpgradeModalReason('ai_limit');
-            setUpgradeModalOpen(true);
           }}
         />
 

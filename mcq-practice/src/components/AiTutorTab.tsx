@@ -6,7 +6,8 @@ import {
   Crown, Zap, Lock
 } from 'lucide-react';
 import { MarkdownRenderer } from './MarkdownRenderer';
-import { canAskAiQuestion, getRemainingAiQuestions, incrementDailyAiQuestions } from '../utils/userTierLimits';
+import { hasUnlimitedAccess, PRO_PLAN_PRICE } from '../utils/userTierLimits';
+import type { UserPlan } from '../utils/userTierLimits';
 import { getApiUrl } from '../utils/api';
 
 interface ChatMessage {
@@ -18,7 +19,7 @@ interface ChatMessage {
 
 interface AiTutorTabProps {
   activeExam: any;
-  userPlan?: 'free' | 'paid';
+  userPlan?: UserPlan;
   onOpenUpgrade?: () => void;
   currentUser?: any;
   onOpenAuth?: () => void;
@@ -29,7 +30,7 @@ interface AiTutorTabProps {
 
 export const AiTutorTab: React.FC<AiTutorTabProps> = ({ 
   activeExam, 
-  userPlan = 'free', 
+  userPlan = 'free_pass', 
   onOpenUpgrade, 
   currentUser,
   onOpenAuth,
@@ -235,12 +236,12 @@ export const AiTutorTab: React.FC<AiTutorTabProps> = ({
       return;
     }
 
-    const isPro = userPlan === 'paid';
-    if (!isPro && !canAskAiQuestion(userPlan)) {
+    const hasAccess = hasUnlimitedAccess(userPlan);
+    if (!hasAccess) {
       if (onOpenUpgrade) {
         onOpenUpgrade();
       } else {
-        alert('आज के 3 निःशुल्क सवालों की सीमा पूरी हो चुकी है। असीमित AI Guru सवालों के लिए Pro Pass में अपग्रेड करें।');
+        alert(`आपका 3 महीने का Free Pass समाप्त हो चुका है। असीमित AI Guru सवालों के लिए ₹${PRO_PLAN_PRICE} का Pro Plan लें।`);
       }
       return;
     }
@@ -257,10 +258,6 @@ export const AiTutorTab: React.FC<AiTutorTabProps> = ({
     const updatedMessages = [...messages, userMsg];
     setMessages(updatedMessages);
     saveChatHistory(updatedMessages);
-
-    if (!isPro) {
-      incrementDailyAiQuestions();
-    }
 
     // Initializing AI Response placeholder
     setGenerating(true);
@@ -437,21 +434,26 @@ export const AiTutorTab: React.FC<AiTutorTabProps> = ({
         </div>
 
         <div className="flex items-center gap-2.5">
-          {/* Plan Quota Badge */}
+          {/* Plan Access Badge */}
           {userPlan === 'paid' ? (
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-black text-emerald-400">
               <Crown className="w-3 h-3 fill-emerald-400" />
               <span>Pro: असीमित सवाल</span>
             </div>
+          ) : userPlan === 'free_pass' ? (
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-black text-emerald-400">
+              <Zap className="w-3 h-3 fill-emerald-400" />
+              <span>3M Free Pass: असीमित</span>
+            </div>
           ) : (
             <button
               onClick={onOpenUpgrade}
               className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-saffron/15 border border-saffron/30 text-[10px] font-black text-saffron hover:bg-saffron/25 transition-all cursor-pointer shadow-sm"
-              title="Upgrade to Pro for unlimited doubts"
+              title="Get Pro Plan for unlimited doubts"
             >
-              <Zap className="w-3 h-3 fill-saffron" />
-              <span>Free: {getRemainingAiQuestions(userPlan)}/3 सवाल शेष</span>
-              <span className="text-[9px] underline font-bold ml-1 text-white bg-saffron px-1.5 py-0.5 rounded">Pro लें</span>
+              <Crown className="w-3 h-3" />
+              <span>Free Pass समाप्त</span>
+              <span className="text-[9px] font-bold ml-1 text-white bg-saffron px-1.5 py-0.5 rounded">₹{PRO_PLAN_PRICE} Pro</span>
             </button>
           )}
 
@@ -546,18 +548,18 @@ export const AiTutorTab: React.FC<AiTutorTabProps> = ({
 
       {/* 3. Message typing input field (Pinned to bottom) */}
       <div className="border-t border-border pt-2.5 pb-2 md:pb-1 bg-bg-s1 shrink-0 z-20 mt-auto">
-        {userPlan !== 'paid' && getRemainingAiQuestions(userPlan) <= 0 && (
+        {!hasUnlimitedAccess(userPlan) && (
           <div className="mb-2 p-2.5 bg-saffron/10 border border-saffron/30 rounded-lg flex items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2 text-saffron font-bold text-[11px]">
               <Lock className="w-3.5 h-3.5 shrink-0" />
-              <span>आज के 3 निःशुल्क सवालों की सीमा पूरी हो चुकी है।</span>
+              <span>आपका 3 महीने का Free Pass समाप्त हो चुका है।</span>
             </div>
             <button
               type="button"
               onClick={onOpenUpgrade}
               className="px-2.5 py-1 bg-gradient-to-r from-saffron to-orange-500 hover:from-orange-500 hover:to-saffron text-white rounded font-black text-[10px] uppercase tracking-wider shrink-0 shadow cursor-pointer transition-all active:scale-95"
             >
-              Pro Pass अनलॉक करें
+              ₹{PRO_PLAN_PRICE} Pro Plan लें
             </button>
           </div>
         )}
@@ -572,8 +574,8 @@ export const AiTutorTab: React.FC<AiTutorTabProps> = ({
           <input
             type="text"
             placeholder={
-              userPlan !== 'paid' && getRemainingAiQuestions(userPlan) <= 0 
-                ? 'दैनिक सीमा समाप्त (Pro Pass अनलॉक करें)...' 
+              !hasUnlimitedAccess(userPlan)
+                ? `Free Pass समाप्त (₹${PRO_PLAN_PRICE} Pro Plan अनलॉक करें)...` 
                 : 'Ask anything about your exam...'
             }
             value={inputVal}
@@ -583,7 +585,7 @@ export const AiTutorTab: React.FC<AiTutorTabProps> = ({
                 scrollToBottom('auto');
               }, 250);
             }}
-            disabled={generating || (userPlan !== 'paid' && getRemainingAiQuestions(userPlan) <= 0)}
+            disabled={generating || !hasUnlimitedAccess(userPlan)}
             className="flex-1 bg-bg-s3 text-xs text-text border border-border focus:border-saffron px-4 py-2.5 sm:py-3 rounded-full outline-none transition-colors disabled:opacity-60 shadow-inner"
           />
 
@@ -599,7 +601,7 @@ export const AiTutorTab: React.FC<AiTutorTabProps> = ({
           ) : (
             <button
               type="submit"
-              disabled={!inputVal.trim() || (userPlan !== 'paid' && getRemainingAiQuestions(userPlan) <= 0)}
+              disabled={!inputVal.trim() || !hasUnlimitedAccess(userPlan)}
               className="w-10 h-10 sm:w-11 sm:h-11 bg-saffron hover:bg-orange-500 disabled:opacity-50 text-bg-s1 rounded-full flex items-center justify-center cursor-pointer transition-transform active:scale-95 shadow shrink-0"
             >
               <Send className="w-4.5 h-4.5 fill-bg-s1" />

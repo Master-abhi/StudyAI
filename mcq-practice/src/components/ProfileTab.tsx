@@ -54,7 +54,7 @@ interface ProfileTabProps {
   tabVisibility?: Record<string, boolean>;
   currentUser?: any;
   onOpenAuth?: () => void;
-  userPlan?: 'free' | 'paid';
+  userPlan?: 'free' | 'free_pass' | 'paid';
   planExpiresAt?: string | null;
   onUploadAvatar?: (file: File) => Promise<string>;
   onVisitProfile?: (uid: string) => void;
@@ -82,7 +82,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
   onReviewTest,
   rankingData,
   tabVisibility,
-  userPlan = 'free',
+  userPlan = 'free_pass',
   planExpiresAt,
   onUploadAvatar,
   onVisitProfile
@@ -582,16 +582,16 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                 {rankInfo.title}
               </span>
               <span className={`text-[9px] font-black uppercase px-2.5 py-0.5 rounded shadow-sm leading-none flex items-center justify-center border ${
-                userPlan === 'paid'
+                userPlan === 'paid' || userPlan === 'free_pass'
                   ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                  : 'bg-bg-s3/80 text-text-muted border-border/40'
+                  : 'bg-saffron/15 text-saffron border-saffron/30'
               }`}>
-                {userPlan === 'paid' ? 'Pro pass' : 'Free Plan'}
+                {userPlan === 'paid' ? 'Pro Plan' : userPlan === 'free_pass' ? '3M Free Pass' : 'Free Pass Expired'}
               </span>
-              {userPlan === 'paid' && planExpiresAt && (
+              {(userPlan === 'paid' || userPlan === 'free_pass') && planExpiresAt && (
                 <span className="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded flex items-center gap-1">
                   <Calendar className="w-2.5 h-2.5 shrink-0" />
-                  <span>Valid till: {new Date(planExpiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                  <span>{userPlan === 'free_pass' ? 'Free till' : 'Valid till'}: {new Date(planExpiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                 </span>
               )}
             </div>
@@ -1329,7 +1329,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             <p className="leading-relaxed text-[11px] text-text-muted">
               {normalizedHistory.length > 0 
                 ? `Your average score is ${overallAccuracy}%. Based on your recent responses, you show excellent dedication! However, to secure top ranks in ${activeExam?.name || 'CGPSC'}, focus on weak topics. We have created a custom list of study plans for you below.`
-                : `To start your personalized smart preparation path for ${activeExam?.name || 'CGPSC'}, take a quick practice quiz. This helps our AI tutor map your learning persona and design custom revision intervals for you.`
+                : `To start your personalized smart preparation path for ${activeExam?.name || 'CGPSC'}, take a quick practice quiz. This helps map your strong and weak subjects and design custom revision intervals for you.`
               }
             </p>
           </div>
@@ -1420,10 +1420,10 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                 </div>
                 {onNavigateToTab && (
                   <button 
-                    onClick={() => onNavigateToTab('chat')}
+                    onClick={() => onNavigateToTab('practice')}
                     className="w-full py-2.5 bg-bg-s1 hover:bg-bg-s1/90 border border-border hover:border-saffron-border text-text text-[10px] font-black uppercase rounded-lg cursor-pointer transition-all active:scale-95 flex items-center justify-center gap-1"
                   >
-                    <span>Ask AI Guru</span>
+                    <span>Start Practice</span>
                     <ArrowRight className="w-3.5 h-3.5 text-saffron" />
                   </button>
                 )}

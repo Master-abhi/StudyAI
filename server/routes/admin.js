@@ -11,7 +11,7 @@ const { getTestsCatalog, invalidateTestsCatalog, invalidateSyllabiCatalog } = re
 const { setInMemoryNewsCache, getCachedNews, updateNewsCacheInFirestore } = require('../services/newsService');
 const newsRouter = require('./news');
 const { setInMemoryJobsCache, getCachedJobs, updateJobsCacheInFirestore } = require('../services/jobsService');
-const { isUserPlanActive } = require('../utils/planUtils');
+const { getUserAccessState, isPaidPlanActive } = require('../utils/planUtils');
 const { getVisitorStats, getOverviewVisitorSummary } = require('../services/visitorService');
 const {
   listAllAuthUsers,
@@ -3045,8 +3045,15 @@ router.get('/users', verifyAdmin, async (req, res) => {
         streak: fDoc.streak?.count || 0,
         mcqsSolved: fDoc.mcqsSolved !== undefined ? fDoc.mcqsSolved : 25, // default match client initial
         testResultsCount: Array.isArray(fDoc.testResults) ? fDoc.testResults.length : 0,
-        isPaid: isUserPlanActive(fDoc),
-        plan: isUserPlanActive(fDoc) ? 'paid' : 'free'
+        ...(() => {
+          const access = getUserAccessState(fDoc);
+          return {
+            isPaid: isPaidPlanActive(fDoc),
+            isFreePass: access.isFreePass,
+            plan: access.needsFreePassGrant ? 'free_pass' : access.plan,
+            planExpiresAt: access.expiresAt || null
+          };
+        })()
       };
     });
 
@@ -3115,10 +3122,30 @@ router.post('/users/:uid/tier', verifyAdmin, async (req, res) => {
       updates.isPaid = !!isPaid;
     }
     if (plan !== undefined) {
-      updates.plan = plan === 'paid' ? 'paid' : 'free';
-      updates.isPaid = updates.plan === 'paid';
+      if (plan === 'paid') {
+        updates.plan = 'paid';
+        updates.isPaid = true;
+      } else if (plan === 'free_pass') {
+        const now = new Date();
+        const expiry = new Date(now.getTime());
+        expiry.setMonth(expiry.getMonth() + 3);
+        updates.plan = 'free_pass';
+        updates.isPaid = false;
+        updates.freePassGranted = true;
+        updates.freePassStartedAt = admin.firestore.Timestamp.fromDate(now);
+        updates.freePassExpiresAt = admin.firestore.Timestamp.fromDate(expiry);
+      } else {
+        updates.plan = 'free';
+        updates.isPaid = false;
+        updates.freePassGranted = true;
+        updates.freePassExpiresAt = admin.firestore.Timestamp.fromDate(new Date());
+      }
     } else if (isPaid !== undefined) {
       updates.plan = isPaid ? 'paid' : 'free';
+      if (!isPaid) {
+        updates.freePassGranted = true;
+        updates.freePassExpiresAt = admin.firestore.Timestamp.fromDate(new Date());
+      }
     }
 
     updates.updatedAt = admin.firestore.FieldValue.serverTimestamp();

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  Flame, BookOpen, ChevronRight, Trophy, Zap, Landmark, Home, Shield, Bot, Sparkles,
+  Flame, BookOpen, ChevronRight, Trophy, Zap, Landmark, Home, Shield, Sparkles,
   CheckCircle2, Circle, Award, Newspaper, RefreshCw, Target, Keyboard, Loader2, Crown
 } from 'lucide-react';
 import { ProgressRing } from './syllabus/ProgressRing';
@@ -527,17 +527,6 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
                 <Keyboard className="w-5 h-5 text-saffron" />
                 <span className="text-xs font-bold text-text mt-0.5">Typing Test</span>
                 <span className="text-[9px] text-text-muted font-bold leading-tight truncate">Speed & Accuracy</span>
-              </button>
-            )}
-
-            {tabVisibility?.chat !== false && (
-              <button
-                onClick={() => onNavigateToTab('chat')}
-                className="p-3 bg-green-500/5 hover:bg-green-500/10 border border-green-500/15 rounded-xl text-left flex flex-col gap-1 transition-all hover:scale-[1.01] cursor-pointer"
-              >
-                <Bot className="w-5 h-5 text-saffron" />
-                <span className="text-xs font-bold text-text mt-0.5">AI Tutor</span>
-                <span className="text-[9px] text-text-muted font-bold leading-tight truncate">Doubt Solver</span>
               </button>
             )}
 

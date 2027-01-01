@@ -2,22 +2,24 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   X, CheckCircle, Sparkles, Crown, Lock,
-  AlertCircle, Loader2
+  AlertCircle, Loader2, Gift
 } from 'lucide-react';
 import { getApiUrl } from '../utils/api';
+import type { UserPlan } from '../utils/userTierLimits';
+import { PRO_PLAN_PRICE } from '../utils/userTierLimits';
 
-export type UpgradeReason = 'mock_limit' | 'mcq_limit' | 'ai_limit' | 'syllabus_locked' | 'general';
+export type UpgradeReason = 'mock_limit' | 'mcq_limit' | 'ai_limit' | 'syllabus_locked' | 'free_pass_expired' | 'general';
 
 interface UpgradeModalProps {
   isOpen: boolean;
   onClose: () => void;
   reason?: UpgradeReason;
   topicName?: string;
-  userPlan?: 'free' | 'paid';
+  userPlan?: UserPlan;
   currentUser?: any;
   onOpenAuth?: () => void;
   onUpgradeSuccess?: () => void;
-  initialPlan?: '6_months' | '1_year';
+  initialPlan?: string;
 }
 
 export const UpgradeModal: React.FC<UpgradeModalProps> = ({
@@ -25,58 +27,64 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
   onClose,
   reason = 'general',
   topicName,
+  userPlan = 'free_pass',
   currentUser,
   onOpenAuth,
   onUpgradeSuccess,
-  initialPlan = '1_year'
 }) => {
-  const [selectedPlan, setSelectedPlan] = useState<'6_months' | '1_year'>(initialPlan);
   const [upgrading, setUpgrading] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
 
-  React.useEffect(() => {
-    if (initialPlan) {
-      setSelectedPlan(initialPlan);
-    }
-  }, [initialPlan, isOpen]);
-
   if (!isOpen) return null;
+
+  const isExpired = Boolean(currentUser) && userPlan === 'free';
+  const isFreePassActive = userPlan === 'free_pass';
 
   const reasonInfo = {
     mock_limit: {
-      badge: 'डेली मॉक टेस्ट सीमा समाप्त',
-      title: 'आज के 3 Mock Tests की सीमा पूरी हो चुकी है',
-      desc: 'Free Plan में प्रतिदिन केवल 3 Mock Tests उपलब्ध हैं। असीमित मॉक टेस्ट्स देने के लिए Pro Pass अनलॉक करें।',
+      badge: '3-MONTH FREE PASS समाप्त',
+      title: 'असीमित Mock Tests जारी रखने के लिए Pro Plan लें',
+      desc: 'आपका 3 महीने का Free Pass समाप्त हो चुका है। सभी फुल-लेंथ मॉक टेस्ट्स व लाइव रैंक का अनलिमिटेड एक्सेस जारी रखने के लिए ₹199 का Pro Plan लें।',
       icon: AlertCircle
     },
     mcq_limit: {
-      badge: 'डेली MCQs सीमा समाप्त',
-      title: 'आज के 30 MCQs की सीमा पूरी हो चुकी है',
-      desc: 'Free Plan में प्रतिदिन 30 MCQs सॉल्व कर सकते हैं। बिना किसी रुकावट के असीमित अभ्यास के लिए Pro Pass अनलॉक करें।',
+      badge: '3-MONTH FREE PASS समाप्त',
+      title: 'असीमित MCQs अभ्यास जारी रखने के लिए Pro Plan लें',
+      desc: 'आपका 3 महीने का Free Pass समाप्त हो चुका है। बिना किसी सीमा के सभी MCQs और PYQs सॉल्व करने के लिए ₹199 का Pro Plan अनलॉक करें।',
       icon: AlertCircle
     },
     ai_limit: {
-      badge: 'AI Guru सीमा समाप्त',
-      title: 'आज के 3 AI Guru सवालों की सीमा पूरी हो चुकी है',
-      desc: 'Free Plan में प्रतिदिन केवल 3 सवाल पूछ सकते हैं। 24/7 असीमित शंका समाधान और AI मेंटरशिप के लिए Pro Pass अनलॉक करें।',
+      badge: '3-MONTH FREE PASS समाप्त',
+      title: 'असीमित एक्सेस जारी रखने के लिए Pro Plan लें',
+      desc: 'आपका 3 महीने का Free Pass समाप्त हो चुका है। सभी फीचर्स, नोट्स और टेस्ट्स का अनलिमिटेड एक्सेस जारी रखने के लिए ₹199 का Pro Plan लें।',
       icon: Sparkles
     },
     syllabus_locked: {
-      badge: '🔒 टॉपिक लॉक है',
-      title: topicName ? `"${topicName}" लॉक है` : 'यह टॉपिक Pro Pass में अनलॉक है',
-      desc: 'Free Plan में प्रत्येक विषय के सिर्फ पहले 3 टॉपिक अनलॉक हैं। सभी विषयों के सम्पूर्ण नोट्स पढ़ने और टेस्ट देने के लिए Pro Pass अनलॉक करें।',
+      badge: '🔒 FREE PASS समाप्त',
+      title: topicName ? `"${topicName}" अनलॉक करने के लिए Pro Plan लें` : 'सभी टॉपिक्स व नोट्स के लिए Pro Plan लें',
+      desc: 'आपका 3 महीने का Free Pass समाप्त हो चुका है। सभी विषयों के सम्पूर्ण नोट्स, PDFs और टेस्ट्स का अनलिमिटेड एक्सेस जारी रखने के लिए ₹199 का Pro Plan लें।',
       icon: Lock
     },
-    general: {
-      badge: 'CG GURU PRO PASS',
-      title: 'सुपरचार्ज करें अपनी परीक्षा की तैयारी',
-      desc: 'CG Guru Pro Pass के साथ सभी फीचर्स, नोट्स और टेस्ट्स को बिना किसी सीमा के एक्सेस करें।',
+    free_pass_expired: {
+      badge: '3-MONTH FREE PASS समाप्त',
+      title: 'आपका 3 महीने का Free Pass पूरा हो गया है',
+      desc: 'अब सभी फीचर्स का अनलिमिटेड उपयोग जारी रखने के लिए सिर्फ ₹199 में 1 साल का Pro Plan एक्टिवेट करें।',
       icon: Crown
+    },
+    general: {
+      badge: isExpired ? 'FREE PASS समाप्त' : '3M FREE PASS + ₹199 PRO PLAN',
+      title: isExpired
+        ? 'असीमित तैयारी जारी रखने के लिए Pro Plan लें'
+        : 'नए यूज़र्स के लिए 3 महीने 100% फ्री अनलिमिटेड!',
+      desc: isExpired
+        ? 'आपका 3 महीने का Free Pass समाप्त हो चुका है। सिर्फ ₹199/साल में सभी फीचर्स, नोट्स और टेस्ट्स अनलिमिटेड अनलॉक करें।'
+        : 'सभी नए यूज़र्स को 3 महीने का Free Pass मिलता है — बिना किसी सीमा के। उसके बाद सिर्फ ₹199 में 1 साल का Pro Plan लें।',
+      icon: isExpired ? Crown : Gift
     }
   }[reason] || {
-    badge: 'CG GURU PRO PASS',
-    title: 'अपग्रेड करें Pro Pass',
-    desc: 'सभी फीचर्स का असीमित लाभ उठाएं।',
+    badge: 'CG GURU PRO PLAN',
+    title: 'अनलॉक करें ₹199 Pro Plan',
+    desc: 'सभी फीचर्स का 100% असीमित लाभ उठाएं।',
     icon: Crown
   };
 
@@ -99,14 +107,12 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
         onClose();
         onOpenAuth();
       } else {
-        alert('कृपया Pro Pass एक्टिवेट करने के लिए पहले लॉगिन करें।');
+        alert('कृपया Pro Plan या 3-Month Free Pass एक्टिवेट करने के लिए पहले लॉगिन करें।');
       }
       return;
     }
 
-    const planInfo = selectedPlan === '1_year' 
-      ? { title: '1 Year Pro Pass', price: 149 }
-      : { title: '6 Months Pro Pass', price: 99 };
+    const planInfo = { title: 'CG Guru Pro Plan (1 Year)', price: PRO_PLAN_PRICE };
 
     try {
       setUpgrading(true);
@@ -120,7 +126,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
           'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({
-          planDuration: selectedPlan
+          planDuration: '1_year'
         })
       });
 
@@ -131,14 +137,12 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
       }
 
       const orderData = await orderRes.json();
-      console.log('[Payment] Order received from server:', orderData);
 
       // Ensure Razorpay script is loaded
       await loadRazorpayScript();
       const RazorpaySDK = (window as any).Razorpay;
 
       if (!RazorpaySDK) {
-        console.error('[Payment] Razorpay SDK could not be loaded into window.Razorpay');
         alert('Razorpay पेमेंट लाइब्रेरी लोड नहीं हो सकी। कृपया इंटरनेट कनेक्शन जांचें।');
         setUpgrading(false);
         return;
@@ -165,8 +169,6 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
         },
         handler: async (response: any) => {
           try {
-            console.log('[Razorpay Handler Success]:', response);
-            // Verify payment on backend
             const verifyRes = await fetch(getApiUrl('/api/payment/verify-payment'), {
               method: 'POST',
               headers: {
@@ -177,7 +179,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
-                planDuration: selectedPlan
+                planDuration: '1_year'
               })
             });
 
@@ -186,7 +188,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
               throw new Error(errData.error || 'पेमेंट सत्यापन (Verification) विफल रहा। यदि पैसे कटे हैं तो कृपया सहायता टीम से संपर्क करें।');
             }
 
-            setSuccessMsg(`बधाई हो! पेमेंट सफल रहा। आपका ${planInfo.title} एक्टिवेट हो गया है 🎉`);
+            setSuccessMsg(`बधाई हो! पेमेंट सफल रहा। आपका ₹${PRO_PLAN_PRICE} Pro Plan एक्टिवेट हो गया है 🎉`);
             if (onUpgradeSuccess) onUpgradeSuccess();
             setTimeout(() => {
               setSuccessMsg('');
@@ -201,17 +203,10 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
         },
         modal: {
           ondismiss: () => {
-            console.log('[Razorpay Modal Dismissed]');
             setUpgrading(false);
           }
         }
       };
-
-      console.log('[Payment] Opening Razorpay Checkout with options:', {
-        key: options.key,
-        amount: options.amount,
-        order_id: options.order_id
-      });
 
       const rzpPayment = new RazorpaySDK(options);
       rzpPayment.on('payment.failed', (resp: any) => {
@@ -247,14 +242,16 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
               <X className="w-4 h-4" />
             </button>
 
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
               <span className="text-[10px] font-black uppercase tracking-wider text-saffron bg-saffron/15 border border-saffron/30 px-2.5 py-0.5 rounded-full flex items-center gap-1">
                 <Sparkles className="w-3 h-3 fill-saffron" />
                 <span>{reasonInfo.badge}</span>
               </span>
-              <span className="text-[10px] font-black uppercase tracking-wider text-greenL bg-greenL/15 border border-greenL/30 px-2 py-0.5 rounded-full">
-                SPECIAL OFFER
-              </span>
+              {!isExpired && (
+                <span className="text-[10px] font-black uppercase tracking-wider text-greenL bg-greenL/15 border border-greenL/30 px-2 py-0.5 rounded-full">
+                  NO DAILY LIMITS
+                </span>
+              )}
             </div>
 
             <h2 className="text-lg sm:text-xl font-black text-text leading-tight">
@@ -271,7 +268,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
               <div className="p-6 bg-emerald-500/15 border border-emerald-500/30 rounded-xl text-center space-y-2">
                 <CheckCircle className="w-12 h-12 text-emerald-400 mx-auto animate-bounce" />
                 <p className="text-sm font-black text-emerald-400">{successMsg}</p>
-                <p className="text-xs text-text-muted">सभी सीमाएं हटा दी गई हैं। असीमित अध्ययन का आनंद लें!</p>
+                <p className="text-xs text-text-muted">असीमित अध्ययन का आनंद लें!</p>
               </div>
             ) : (
               <>
@@ -279,110 +276,63 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                 <div className="border border-border/80 rounded-xl overflow-hidden bg-bg-s1">
                   <div className="grid grid-cols-3 bg-bg-s3/80 p-2.5 text-[11px] font-black uppercase text-text border-b border-border">
                     <span>फ़ीचर</span>
-                    <span className="text-center text-text-muted">Free Plan</span>
-                    <span className="text-right text-saffron">👑 Pro Pass</span>
+                    <span className="text-center text-greenL">3M Free Pass</span>
+                    <span className="text-right text-saffron">👑 Pro (₹199)</span>
                   </div>
 
                   <div className="divide-y divide-border/40 text-xs">
                     <div className="grid grid-cols-3 p-2.5 items-center">
                       <span className="font-bold text-text">मॉक टेस्ट्स</span>
-                      <span className="text-center text-text-muted font-semibold">3 / दिन</span>
-                      <span className="text-right font-black text-greenL">असीमित (Unlimited)</span>
+                      <span className="text-center text-greenL font-bold">असीमित</span>
+                      <span className="text-right font-black text-greenL">असीमित</span>
                     </div>
 
                     <div className="grid grid-cols-3 p-2.5 items-center">
                       <span className="font-bold text-text">MCQs सॉल्विंग</span>
-                      <span className="text-center text-text-muted font-semibold">30 / दिन</span>
-                      <span className="text-right font-black text-greenL">असीमित (Unlimited)</span>
+                      <span className="text-center text-greenL font-bold">असीमित</span>
+                      <span className="text-right font-black text-greenL">असीमित</span>
                     </div>
 
                     <div className="grid grid-cols-3 p-2.5 items-center">
-                      <span className="font-bold text-text">AI Guru सवाल</span>
-                      <span className="text-center text-text-muted font-semibold">3 सवाल / दिन</span>
-                      <span className="text-right font-black text-greenL">24/7 असीमित</span>
-                    </div>
-
-                    <div className="grid grid-cols-3 p-2.5 items-center">
-                      <span className="font-bold text-text">सिलेबस नोट्स व टेस्ट</span>
-                      <span className="text-center text-text-muted font-semibold">सिर्फ 3 टॉपिक / विषय</span>
-                      <span className="text-right font-black text-greenL">सभी विषय 100% अनलॉक</span>
-                    </div>
-
-                    <div className="grid grid-cols-3 p-2.5 items-center">
-                      <span className="font-bold text-text">PDF नोट्स व PYQs</span>
-                      <span className="text-center text-text-muted font-semibold">सीमित</span>
+                      <span className="font-bold text-text">PYQs व टाइपिंग टेस्ट</span>
+                      <span className="text-center text-greenL font-bold">फुल एक्सेस</span>
                       <span className="text-right font-black text-greenL">फुल एक्सेस</span>
                     </div>
+
+                    <div className="grid grid-cols-3 p-2.5 items-center">
+                      <span className="font-bold text-text">सिलेबस नोट्स व PDFs</span>
+                      <span className="text-center text-greenL font-bold">100% अनलॉक</span>
+                      <span className="text-right font-black text-greenL">100% अनलॉक</span>
+                    </div>
+
+                    <div className="grid grid-cols-3 p-2.5 items-center">
+                      <span className="font-bold text-text">वैलिडिटी</span>
+                      <span className="text-center text-text-muted font-bold">3 महीने (नए यूज़र्स)</span>
+                      <span className="text-right font-black text-saffron">1 साल (₹199)</span>
+                    </div>
                   </div>
                 </div>
 
-                {/* Plan Selection Cards: Offer 1 (₹99 / 6M) & Offer 2 (₹149 / 1Y) */}
-                <div className="space-y-2">
-                  <span className="text-[11px] font-black uppercase text-text-muted tracking-wider block">
-                    अपना पसंदीदा प्लान चुनें (Select Plan)
+                {/* Single Pro Plan Card: ₹199 */}
+                <div className="relative p-4 rounded-xl border-2 border-saffron bg-saffron/10 shadow-sm">
+                  <span className="absolute -top-2.5 right-3 bg-gradient-to-r from-saffron to-orange-500 text-white text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full shadow-sm">
+                    {isFreePassActive ? '3 महीने बाद उपलब्ध' : 'UNLIMITED PRO PLAN'}
                   </span>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {/* Offer 1: ₹99 for 6 Months */}
-                    <div 
-                      onClick={() => setSelectedPlan('6_months')}
-                      className={`relative p-3 rounded-xl border-2 cursor-pointer transition-all ${
-                        selectedPlan === '6_months' 
-                          ? 'border-saffron bg-saffron/10 shadow-sm ring-1 ring-saffron/40' 
-                          : 'border-border bg-bg-s1 hover:border-saffron/40'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-black uppercase text-text">6 Months Pass</span>
-                        <input 
-                          type="radio" 
-                          name="plan_choice" 
-                          checked={selectedPlan === '6_months'} 
-                          onChange={() => setSelectedPlan('6_months')}
-                          className="accent-saffron cursor-pointer"
-                        />
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <div className="text-xs font-black uppercase text-saffron tracking-wider">CG Guru Pro Plan</div>
+                      <div className="text-[11px] text-text-muted mt-0.5">
+                        3 Months Free Pass के बाद सभी फीचर्स 100% अनलिमिटेड
                       </div>
-                      <div className="flex items-baseline gap-1.5 mt-1">
-                        <span className="text-xl font-black text-text">₹99</span>
-                        <span className="text-xs text-text-muted line-through">₹299</span>
-                        <span className="text-[9px] font-black text-greenL bg-greenL/15 px-1 py-0.5 rounded">67% OFF</span>
-                      </div>
-                      <div className="text-[10px] text-text-muted mt-0.5">₹16.5/महीना • कोड: PRO99</div>
                     </div>
-
-                    {/* Offer 2: ₹149 for 1 Year (Recommended) */}
-                    <div 
-                      onClick={() => setSelectedPlan('1_year')}
-                      className={`relative p-3 rounded-xl border-2 cursor-pointer transition-all ${
-                        selectedPlan === '1_year' 
-                          ? 'border-saffron bg-saffron/10 shadow-sm ring-1 ring-saffron/40' 
-                          : 'border-border bg-bg-s1 hover:border-saffron/40'
-                      }`}
-                    >
-                      <span className="absolute -top-2 right-2.5 bg-gradient-to-r from-saffron to-orange-500 text-white text-[8px] font-black uppercase px-2 py-0.5 rounded-full shadow-sm">
-                        🔥 BEST VALUE
-                      </span>
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-black uppercase text-text">1 Year Pass</span>
-                        <input 
-                          type="radio" 
-                          name="plan_choice" 
-                          checked={selectedPlan === '1_year'} 
-                          onChange={() => setSelectedPlan('1_year')}
-                          className="accent-saffron cursor-pointer"
-                        />
-                      </div>
-                      <div className="flex items-baseline gap-1.5 mt-1">
-                        <span className="text-xl font-black text-greenL">₹149</span>
-                        <span className="text-xs text-text-muted line-through">₹499</span>
-                        <span className="text-[9px] font-black text-greenL bg-greenL/15 px-1 py-0.5 rounded">70% OFF</span>
-                      </div>
-                      <div className="text-[10px] text-text-muted mt-0.5">मात्र ₹12.4/महीना • कोड: PRO149</div>
+                    <div className="text-right shrink-0">
+                      <div className="text-2xl font-black text-greenL">₹{PRO_PLAN_PRICE}</div>
+                      <div className="text-[10px] font-bold text-text-muted">/ 1 Year</div>
                     </div>
                   </div>
                 </div>
 
-                {/* Upgrade Button */}
+                {/* Action Button */}
                 <div className="space-y-2 pt-1">
                   <button
                     onClick={handleActivatePro}
@@ -396,11 +346,15 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                       </>
                     ) : (
                       <>
-                        <Crown className="w-4 h-4 fill-white text-white" />
+                        {currentUser ? (
+                          <Crown className="w-4 h-4 fill-white text-white" />
+                        ) : (
+                          <Gift className="w-4 h-4 text-white" />
+                        )}
                         <span>
-                          {currentUser 
-                            ? (selectedPlan === '1_year' ? '₹149 में 1 Year Pro Pass अनलॉक करें' : '₹99 में 6 Months Pro Pass अनलॉक करें') 
-                            : 'लॉगिन करें & Pro Pass पाएं'}
+                          {currentUser
+                            ? `₹${PRO_PLAN_PRICE} में Pro Plan अनलॉक करें`
+                            : 'लॉगिन करें & 3 महीने FREE Pass पाएं'}
                         </span>
                       </>
                     )}
@@ -410,7 +364,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                     onClick={onClose}
                     className="w-full py-2 text-center text-xs text-text-muted hover:text-text font-semibold transition-colors cursor-pointer"
                   >
-                    बाद में देखें (Continue Free)
+                    बंद करें
                   </button>
                 </div>
               </>

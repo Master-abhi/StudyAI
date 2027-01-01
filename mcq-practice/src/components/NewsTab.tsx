@@ -119,7 +119,7 @@ interface CurrentAffairsAnalytics {
 
 interface NewsTabProps {
   currentUser: any;
-  onAskAi: (promptText: string) => void;
+  onAskAi?: (promptText: string) => void;
   initialArticle?: any;
   onClearInitialArticle?: () => void;
   onOpenAuth?: () => void;
@@ -1915,17 +1915,19 @@ export const NewsTab: React.FC<NewsTabProps> = ({ currentUser, onAskAi, initialA
 
                   {/* Modal Footer actions */}
                   <div className="flex gap-3 border-t border-border pt-4 mt-2 shrink-0">
-                    <button
-                      onClick={() => {
-                        const prompt = `Can you explain the exam relevance of this news article: "${selectedArticle.title}"? Provide a detailed study note on its GK connections for my CGPSC SSE exam preparation.`;
-                        onAskAi(prompt);
-                        handleCloseModal();
-                      }}
-                      className="flex-1 py-3 bg-bg-s3 hover:bg-saffron-dim/20 border border-border text-[10px] font-black uppercase text-text flex items-center justify-center gap-1.5 rounded-lg transition-colors cursor-pointer"
-                    >
-                      <MessageSquare className="w-3.5 h-3.5 text-saffron" />
-                      <span>Discuss with AI Coach</span>
-                    </button>
+                    {onAskAi && (
+                      <button
+                        onClick={() => {
+                          const prompt = `Can you explain the exam relevance of this news article: "${selectedArticle.title}"? Provide a detailed study note on its GK connections for my CGPSC SSE exam preparation.`;
+                          onAskAi(prompt);
+                          handleCloseModal();
+                        }}
+                        className="flex-1 py-3 bg-bg-s3 hover:bg-saffron-dim/20 border border-border text-[10px] font-black uppercase text-text flex items-center justify-center gap-1.5 rounded-lg transition-colors cursor-pointer"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5 text-saffron" />
+                        <span>Discuss with AI Coach</span>
+                      </button>
+                    )}
                     
                     <a
                       href={selectedArticle.url}

@@ -43,8 +43,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   targetExamDate,
   onTargetDateChange
 }) => {
-  const [clearingChat, setClearingChat] = useState<boolean>(false);
-  
   // Feedback states
   const [feedbackText, setFeedbackText] = useState<string>('');
   const [feedbackLoading, setFeedbackLoading] = useState<boolean>(false);
@@ -261,21 +259,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       setCredError(err.message || 'Failed to set email and password.');
     } finally {
       setCredLoading(false);
-    }
-  };
-
-  const handleClearChatHistory = () => {
-    if (window.confirm('Delete all stored AI Guru chat conversation logs?')) {
-      setClearingChat(true);
-      Object.keys(localStorage).forEach(key => {
-        if (key.startsWith('cg_chat_history_')) {
-          localStorage.removeItem(key);
-        }
-      });
-      setTimeout(() => {
-        setClearingChat(false);
-        alert('Chat histories cleared successfully!');
-      }, 500);
     }
   };
 
@@ -810,15 +793,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <span>Clear All Local Progress</span>
             </button>
           </div>
-
-          <button
-            onClick={handleClearChatHistory}
-            disabled={clearingChat}
-            className="w-full py-2.5 bg-bg-s3 hover:bg-red-500/10 border border-border text-redL text-[10px] font-black uppercase rounded-lg flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span>{clearingChat ? 'Clearing...' : 'Clear Chat History'}</span>
-          </button>
 
           <button
             onClick={() => {
